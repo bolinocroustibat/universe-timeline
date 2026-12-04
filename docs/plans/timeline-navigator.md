@@ -82,7 +82,7 @@ newOffset = targetCenterYear - START_YEAR - (viewportWidth * yearsPerPixel) / 2
 // then clamp so [leftEdge, rightEdge] stays within [START_YEAR, END_YEAR]
 ```
 
-Extract this into [`timelineViewport.ts`](../../src/lib/utils/timelineViewport.ts) per [`.cursor/rules/main-svelte.mdc`](../../.cursor/rules/main-svelte.mdc):
+Extract this into [`timelineViewport.ts`](../../src/lib/utils/timelineViewport.ts) per [`AGENTS.md`](../../AGENTS.md):
 
 - `computeCenteredLeftEdgeOffset(centerYear, viewportWidth, yearsPerPixel): number`
 - `clampLeftEdgeOffset(offset, viewportWidth, yearsPerPixel): number`

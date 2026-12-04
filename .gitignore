@@ -26,8 +26,6 @@ vite.config.ts.timestamp-*
 .env.sentry-build-plugin
 
 # IDE
-.cursor/*
-!.cursor/rules/
-!.cursor/rules/**
+.cursor/
 .kilo
 .vscode

@@ -5,7 +5,9 @@
 This is a single self-contained **SvelteKit 5 + Bun** static-data web app ("The Timeline of the Universe"). There is no database, backend API, or other external service — the timeline is driven entirely by static `.jsonc` files in `static/` fetched client-side. The `db`/`api` entries in `docker-compose.yaml` are commented-out placeholders and are not part of the current product.
 
 ### Toolchain
-- **Bun is the required package manager and runtime** (see `.cursor/rules/bun.mdc`). Never use `npm`/`npx`/`pnpm`. Use `bun`/`bunx`. Bun is installed at `~/.bun/bin` and symlinked into `/usr/local/bin`, so it is on `PATH` for non-interactive shells. Dependencies are refreshed automatically by the startup update script (`bun install`).
+- **Bun is the required package manager and runtime**. Never use `npm`/`npx`/`pnpm`. Use `bun`/`bunx` (`bun install`, `bun add`/`bun remove`, `bun run <script>`, `bunx <tool>`; CI/Docker use `bun install --frozen-lockfile`). Bun is installed at `~/.bun/bin` and symlinked into `/usr/local/bin`, so it is on `PATH` for non-interactive shells. Dependencies are refreshed automatically by the startup update script (`bun install`).
+- Commit `bun.lock` as the single lockfile; never add `package-lock.json`, `pnpm-lock.yaml` or `yarn.lock`.
+- `@sveltejs/adapter-bun` is the SvelteKit adapter, not another package manager. Production builds must run with Bun (`bun run --bun build`).
 
 ### Commands (standard ones are in `README.md` / `package.json`)
 - Dev server: `bun run dev` (Vite, serves on port **5173**, not the Docker port 3000). Use `bun run dev --host` to bind on all interfaces.
@@ -18,3 +20,24 @@ This is a single self-contained **SvelteKit 5 + Bun** static-data web app ("The 
 - Copy `.env.example` to `.env` before running (it is gitignored). Defaults are fine for local dev; `PUBLIC_ENV=local` keeps Sentry inert, so no Sentry DSN or auth token is needed. Sentry warnings during `bun run build` about a missing auth token are expected and harmless in dev.
 - `bun run dev` serves on **5173**; only the Docker/production run (`docker compose up --build`) uses **3000**.
 - Lint (`bunx biome check src`) may report pre-existing import-ordering violations in the current tree; these are not caused by environment setup.
+
+## Code conventions
+
+### Svelte 5
+- Use runes (`$state`, `$derived`, `$effect`, `$props`), never legacy `$:` reactive statements; refactor any you touch.
+- Use attribute event handlers (`onclick`, `onkeydown`, `oninput`, …), never `on:click`-style directives.
+
+### TypeScript
+- Strict mode (`tsconfig.json`). Avoid `any`; if unavoidable, justify it in a comment.
+- Prefer explicit types on function parameters and return values.
+
+### Styling
+- Tailwind CSS v4 utility classes for component styling, with responsive utilities. Write custom CSS only when no utility can do it.
+
+### Timeline architecture
+- `src/lib/components/main/Main.svelte` is the single orchestrator for viewport navigation (pan, zoom, drag, wheel, arrow hold-pan). Keep it one file; do not split handlers into per-handler modules, a runes module or a global viewport store unless asked.
+- Keep pure math out of components: screen→layout geometry in `src/lib/utils/timelineCoordinates.ts`, viewport offset clamping/zoom in `src/lib/utils/timelineViewport.ts`, year→X span math in `src/lib/utils/spanPosition.ts`, event geometry in `src/lib/utils/eventLayout.ts` (`buildEventLayouts()`), geological period geometry in `src/lib/utils/geologicalPeriodLayout.ts`. Components receive computed layouts and do not compute their own X/Y. Layout constants live in `src/lib/constants/layout.ts`.
+- Card selection (`Content.svelte`): select on `pointerup` via `bindPointerClick` from `src/lib/utils/pointerClickOrDrag.ts`, so movement beyond `POINTER_DRAG_THRESHOLD_PX` bubbles to `Main.svelte` as a pan. Do not `stopPropagation` on card `pointerdown`.
+- Deselection happens in `Main.svelte` on a tap outside `[data-event-card]`, `[data-geological-period-card]` and `[data-geological-period-popover]`, using the pointerdown target (pointer capture retargets pointerup). Do not use per-card click-outside handlers; they race with selection.
+- Localize user-facing text with `$currentLocale`.
+- Plans for larger features live in `docs/plans/`; do not implement them unless asked.
