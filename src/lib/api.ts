@@ -4,6 +4,7 @@ import {
 	type GeologicalPeriodSource,
 	resolveGeologicalPeriodColors,
 } from "#lib/utils/geologicalPeriodColors.js"
+import { parseJsonc } from "#lib/utils/jsonc.js"
 import { extendPresentDayPeriods } from "#lib/utils/presentDayPeriods.js"
 
 export async function fetchGeologicalPeriods(): Promise<GeologicalPeriod[]> {
@@ -12,7 +13,7 @@ export async function fetchGeologicalPeriods(): Promise<GeologicalPeriod[]> {
 		if (!response.ok) {
 			throw new Error("Failed to fetch geological periods")
 		}
-		const raw = (await response.json()) as GeologicalPeriodSource[]
+		const raw = parseJsonc<GeologicalPeriodSource[]>(await response.text())
 		return extendPresentDayPeriods(
 			resolveGeologicalPeriodColors(raw),
 			TIME_CONSTANTS.END_YEAR,
@@ -29,8 +30,8 @@ export async function fetchEvents(): Promise<Event[]> {
 		if (!response.ok) {
 			throw new Error("Failed to fetch events")
 		}
-		// `await` so a JSON parse error is caught below instead of rejecting the caller
-		return (await response.json()) as Event[]
+		// Parsed here (not returned as a promise) so a syntax error is caught below
+		return parseJsonc<Event[]>(await response.text())
 	} catch (error) {
 		console.error("Error loading events:", error)
 		return []
