@@ -1,9 +1,10 @@
 import { writable } from "svelte/store"
+import { safeGetItem, safeSetItem } from "#lib/utils/safeStorage.js"
 
 // Get initial display settings from localStorage or default to showing both
 const getInitialDisplaySettings = () => {
 	if (typeof window !== "undefined") {
-		const saved = localStorage.getItem("displaySettings")
+		const saved = safeGetItem("displaySettings")
 		if (saved) {
 			try {
 				const parsed = JSON.parse(saved)
@@ -27,6 +28,6 @@ export const displaySettings = writable(getInitialDisplaySettings())
 // Subscribe to changes and save to localStorage
 if (typeof window !== "undefined") {
 	displaySettings.subscribe((settings) => {
-		localStorage.setItem("displaySettings", JSON.stringify(settings))
+		safeSetItem("displaySettings", JSON.stringify(settings))
 	})
 }

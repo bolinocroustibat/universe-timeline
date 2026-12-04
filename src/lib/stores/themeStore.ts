@@ -1,4 +1,5 @@
 import { writable } from "svelte/store"
+import { safeGetItem, safeSetItem } from "#lib/utils/safeStorage.js"
 
 export type ColorScheme = "dark" | "light"
 
@@ -11,7 +12,7 @@ function applyColorScheme(scheme: ColorScheme) {
 
 const getInitialColorScheme = (): ColorScheme => {
 	if (typeof window !== "undefined") {
-		const saved = localStorage.getItem(STORAGE_KEY)
+		const saved = safeGetItem(STORAGE_KEY)
 		if (saved === "light" || saved === "dark") {
 			return saved
 		}
@@ -29,7 +30,7 @@ if (typeof window !== "undefined") {
 	applyColorScheme(getInitialColorScheme())
 
 	colorScheme.subscribe((scheme) => {
-		localStorage.setItem(STORAGE_KEY, scheme)
+		safeSetItem(STORAGE_KEY, scheme)
 		applyColorScheme(scheme)
 	})
 }

@@ -1,10 +1,11 @@
 import { writable } from "svelte/store"
 import type { SupportedLocales } from "#lib/types/index.js"
+import { safeGetItem, safeSetItem } from "#lib/utils/safeStorage.js"
 
 // Get initial locale from localStorage or default to English
 const getInitialLocale = (): SupportedLocales => {
 	if (typeof window !== "undefined") {
-		const savedLocale = localStorage.getItem("locale")
+		const savedLocale = safeGetItem("locale")
 		if (savedLocale === "fr" || savedLocale === "en") {
 			return savedLocale
 		}
@@ -18,7 +19,7 @@ export const currentLocale = writable<SupportedLocales>(getInitialLocale())
 // Subscribe to changes and save to localStorage
 if (typeof window !== "undefined") {
 	currentLocale.subscribe((selectedLocale) => {
-		localStorage.setItem("locale", selectedLocale)
+		safeSetItem("locale", selectedLocale)
 	})
 }
 
