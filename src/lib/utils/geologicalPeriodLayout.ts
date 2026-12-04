@@ -231,11 +231,6 @@ export function getAdjacentGeologicalPeriodsInBand(
 	}
 }
 
-export type GeologicalPeriodPopoverPlacement = "above" | "below"
-
-/** @deprecated Use {@link DetailPopoverLayout} from detailPopoverLayout.ts */
-export type GeologicalPeriodPopoverLayout = DetailPopoverLayout
-
 export function getGeologicalPeriodHorizontalPosition({
 	start,
 	end,

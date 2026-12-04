@@ -8,10 +8,6 @@ type TimeLocale = {
 	era: {
 		before: string
 		after: string
-		century: {
-			before: string
-			after: string
-		}
 	}
 }
 
@@ -31,10 +27,6 @@ const TIME_LOCALES: Record<SupportedLocales, TimeLocale> = {
 		era: {
 			before: " BCE",
 			after: " CE",
-			century: {
-				before: " BC",
-				after: " AD",
-			},
 		},
 	},
 	fr: {
@@ -51,10 +43,6 @@ const TIME_LOCALES: Record<SupportedLocales, TimeLocale> = {
 		era: {
 			before: " av. J.-C.",
 			after: " ap. J.-C.",
-			century: {
-				before: " av. J.-C.",
-				after: " ap. J.-C.",
-			},
 		},
 	},
 }
@@ -177,15 +165,4 @@ export function formatZoomTierLabel(
 	locale: SupportedLocales = "en",
 ): string {
 	return ZOOM_TIER_LABELS[tierId]?.[locale] ?? tierId
-}
-
-/**
- * Formats a year into a century representation with BC/AD suffix
- * @param year - The year to format (negative for BC, positive for AD)
- * @returns Formatted century string (e.g., "20th BC" or "21st AD")
- */
-export function formatCentury(year: number): string {
-	const centuryNum = Math.abs(Math.floor(year / 100))
-	const suffix = year < 0 ? " BC" : " AD"
-	return `${centuryNum}${suffix}`
 }
