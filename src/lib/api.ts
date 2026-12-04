@@ -1,8 +1,10 @@
+import { TIME_CONSTANTS } from "#lib/constants/index.js"
 import type { Event, GeologicalPeriod } from "#lib/types/index.js"
 import {
 	type GeologicalPeriodSource,
 	resolveGeologicalPeriodColors,
 } from "#lib/utils/geologicalPeriodColors.js"
+import { extendPresentDayPeriods } from "#lib/utils/presentDayPeriods.js"
 
 export async function fetchGeologicalPeriods(): Promise<GeologicalPeriod[]> {
 	try {
@@ -11,7 +13,10 @@ export async function fetchGeologicalPeriods(): Promise<GeologicalPeriod[]> {
 			throw new Error("Failed to fetch geological periods")
 		}
 		const raw = (await response.json()) as GeologicalPeriodSource[]
-		return resolveGeologicalPeriodColors(raw)
+		return extendPresentDayPeriods(
+			resolveGeologicalPeriodColors(raw),
+			TIME_CONSTANTS.END_YEAR,
+		)
 	} catch (error) {
 		console.error("Error loading geological periods:", error)
 		return []

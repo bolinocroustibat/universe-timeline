@@ -22,7 +22,8 @@ export interface GeologicalPeriod {
 	 * For example: if end = -251902000 and endUncertainty = 24000,
 	 * the end boundary range is from -251914000 to -251890000 (±12,000 years).
 	 *
-	 * Note: For geological periods that end at the present day (end = 2015), endUncertainty is 0.
+	 * Note: For geological periods that end at the present day (end = 2015 in the source data), endUncertainty is 0.
+	 * Such periods are stretched to the current year at load time (see extendPresentDayPeriods).
 	 */
 	endUncertainty: number
 	duration: number
