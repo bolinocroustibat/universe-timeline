@@ -4,7 +4,9 @@ import { EVENT_CARD_MIN_BOTTOM_OFFSET_PX } from "#lib/constants/index.js"
 import { currentLocale } from "#lib/stores/localeStore.js"
 import type { DetailContentParts } from "#lib/utils/detailContentFit.js"
 import {
+	DETAIL_POPOVER_GAP,
 	DETAIL_POPOVER_MAX_SCROLL_HEIGHT,
+	DETAIL_POPOVER_Z_INDEX,
 	estimateDetailPopoverHeight,
 	getBottomAnchoredDetailPopoverLayout,
 	getDetailPopoverWidth,
@@ -18,61 +20,84 @@ import {
 	EVENT_Z_INDEX_MAX_DEFAULT,
 	EVENT_Z_INDEX_SELECTED,
 } from "#lib/utils/eventLayout.js"
+import { getEventDateRange } from "#lib/utils/eventSpan.js"
 import { formatDate } from "#lib/utils/formatters.js"
 import { bindPointerClick } from "#lib/utils/pointerClickOrDrag.js"
 
 /**
- * Atlas-style event: a numbered marker on the time axis, a leader line and a label.
+ * Atlas "lavis" event: a card washed with the event's ink, hanging on a talon that
+ * reaches the time axis over the event's whole extent:
+ * - point (no visible uncertainty): the talon is a single ink line on the date
+ * - range (uncertainty narrower than the card): a hatched column as wide as the margin
+ * - interval (uncertainty wider than the card): the same column, carrying a card as wide
  *
- * Three shapes, by on-screen width of the date uncertainty:
- * - "point": no visible uncertainty → numbered marker
- * - "range": uncertainty narrower than the label → hatched bracket on the axis + marker
- * - "interval": uncertainty wider than the label → the event becomes a band holding its label
+ * Each ink has its own hatch angle, so overlapping margins cross-hatch instead of
+ * hiding one another.
  */
 type EventShape = "point" | "range" | "interval"
 
 interface Props {
 	layout: EventLayout
-	/** Chronological number shown on the marker */
-	number: number
+	/** Index of the event's ink (`--ink-N` in app.css) */
+	ink: number
 	zoneHeight: number
 	viewportWidth: number
 	isTopCard: boolean
 	isHovered: boolean
+	/** Another event is selected: fade this one back */
+	isDimmed: boolean
 	onCardClick: (eventId: number) => void
 	onCardHover: (eventId: number | null) => void
 }
 
 let {
 	layout,
-	number,
+	ink,
 	zoneHeight,
 	viewportWidth,
 	isTopCard,
 	isHovered,
+	isDimmed,
 	onCardClick,
 	onCardHover,
 }: Props = $props()
 
 const AXIS = EVENT_CARD_MIN_BOTTOM_OFFSET_PX
-const MARKER_SIZE = 20
-const INTERVAL_DOT_SIZE = 9
-const RANGE_BRACKET_HEIGHT = 8
+/** Hatch angle per ink, so two overlapping margins never hatch the same way. */
+const HATCH_ANGLES_DEG = [45, -45, 15, 90, -15, 0]
+const POINT_TALON_WIDTH = 2.5
 
 const isSelected = $derived(isTopCard)
+const inkColor = $derived(`var(--ink-${ink})`)
+const hatchAngle = $derived(HATCH_ANGLES_DEG[ink % HATCH_ANGLES_DEG.length])
 
-// Labels are opaque paper slips. In a compressed stack, lower lanes sit on top so
-// each higher label still shows its first line (the title) above the one below it.
+// Cards overlap like a deck: lower lanes sit on top, so each card higher up still
+// shows its title line above the one below.
 const restingZIndex = $derived(
 	Math.max(EVENT_Z_INDEX_BASE, EVENT_Z_INDEX_MAX_DEFAULT - layout.lane),
 )
-
 const zIndex = $derived(
-	isTopCard
+	isSelected
 		? EVENT_Z_INDEX_SELECTED
 		: isHovered
 			? EVENT_Z_INDEX_HOVERED
 			: restingZIndex,
+)
+// Talons stay behind every resting card; a hovered/selected one comes to the front
+// with its card, so you can follow it down to the axis.
+const talonZIndex = $derived(
+	isSelected || isHovered ? zIndex : EVENT_Z_INDEX_BASE - 100,
+)
+
+// Aerial perspective: cards further back in the pile get slightly darker paper.
+// While another event is selected, cards fade back but stay opaque, so the pile
+// below never shows through.
+const cardFilter = $derived(
+	isDimmed
+		? "var(--theme-dim-filter)"
+		: isSelected || isHovered
+			? "none"
+			: `brightness(${(1 - Math.min(layout.lane, 12) * 0.012).toFixed(3)})`,
 )
 
 const shape: EventShape = $derived(
@@ -87,30 +112,35 @@ const label = $derived(layout.event.name[$currentLocale])
 const description = $derived(layout.event.description[$currentLocale])
 
 const halfUncertainty = $derived((layout.event.dateUncertainty ?? 0) / 2)
-// Labels stay short; the ± margin is shown on the axis and in the notice
-const labelDate = $derived(formatDate(layout.event.date, $currentLocale))
-const dateLine = $derived(
+const marginText = $derived(
 	halfUncertainty > 0
-		? `${formatDate(layout.event.date, $currentLocale)} · ± ${formatDate(halfUncertainty, $currentLocale, false)}`
-		: formatDate(layout.event.date, $currentLocale),
+		? ` ± ${formatDate(halfUncertainty, $currentLocale, false)}`
+		: "",
+)
+const cardDate = $derived.by(() => {
+	if (shape !== "interval") {
+		return formatDate(layout.event.date, $currentLocale)
+	}
+	const range = getEventDateRange(layout.event)
+	return `${formatDate(Math.round(range.start), $currentLocale)} – ${formatDate(Math.round(range.end), $currentLocale)}`
+})
+const noticeDate = $derived(
+	`${formatDate(layout.event.date, $currentLocale)}${marginText ? ` ·${marginText}` : ""}`,
 )
 
 const markerX = $derived(layout.dateMarkerX)
-const markerVisible = $derived(markerX >= 0 && markerX <= viewportWidth)
+const talonHeight = $derived(Math.max(0, layout.bottom - AXIS))
 
-// Leader from the top of the marker up to the label (point / range)
-const leaderBottom = $derived(AXIS + MARKER_SIZE / 2)
-const leaderHeight = $derived(Math.max(0, layout.bottom - leaderBottom))
-
-// Label text follows the leader: left-aligned when the leader is near the label's left edge, etc.
-const labelAlign = $derived.by(() => {
+// Card text follows the talon: left-aligned when it hangs near the card's left edge, etc.
+const cardAlign = $derived.by(() => {
+	if (shape === "interval") return "text-left"
 	const ratio = (markerX - layout.card.x) / Math.max(1, layout.card.width)
 	if (ratio < 0.3) return "text-left"
 	if (ratio > 0.7) return "text-right"
 	return "text-center"
 })
 
-// An interval cut by the viewport edge keeps an open (dashed) side
+// A margin cut by the viewport edge keeps an open (dashed) side
 const clippedLeft = $derived(layout.anchor.x <= 0.5)
 const clippedRight = $derived(
 	layout.anchor.x + layout.anchor.width >= viewportWidth - 0.5,
@@ -123,7 +153,7 @@ const detailParts = $derived.by((): DetailContentParts | null => {
 
 	return {
 		title: label,
-		subtitle: dateLine,
+		subtitle: noticeDate,
 		description,
 	}
 })
@@ -152,149 +182,107 @@ const detailPopoverLayout = $derived.by(() => {
 	})
 })
 
-const descriptionMaxHeight = DETAIL_POPOVER_MAX_SCROLL_HEIGHT
+/** Smallest description height worth showing before it scrolls (px). */
+const MIN_DESCRIPTION_HEIGHT = 48
 
-function select() {
+// Fit the notice in the room left on its side: the description scrolls if needed
+const descriptionMaxHeight = $derived.by(() => {
+	if (!detailPopoverLayout || !detailParts)
+		return DETAIL_POPOVER_MAX_SCROLL_HEIGHT
+	const available = detailPopoverLayout.availableHeight
+	if (available === undefined) return DETAIL_POPOVER_MAX_SCROLL_HEIGHT
+	const chrome =
+		estimateDetailPopoverHeight(
+			detailParts.title,
+			detailParts.subtitle,
+			"",
+			detailPopoverLayout.popoverWidth,
+		) + DETAIL_POPOVER_GAP
+	return Math.max(
+		MIN_DESCRIPTION_HEIGHT,
+		Math.min(DETAIL_POPOVER_MAX_SCROLL_HEIGHT, available - chrome),
+	)
+})
+
+function select(): void {
 	onCardClick(layout.event.id)
 }
 
 // Pointer clicks go through bindPointerClick (ignores drags); this only handles
 // keyboard activation, whose synthetic click has detail === 0.
-function handleKeyboardClick(e: MouseEvent) {
+function handleKeyboardClick(e: MouseEvent): void {
 	if (e.detail === 0) {
 		select()
 	}
 }
 
-function handlePointerEnter() {
+function handlePointerEnter(): void {
 	onCardHover(layout.event.id)
 }
 
-function handlePointerLeave() {
+function handlePointerLeave(): void {
 	onCardHover(null)
 }
 </script>
 
-{#if shape === "range"}
-	<!-- Uncertainty bracket on the axis -->
+<!-- Talon -->
+{#if shape === "point"}
 	<div
-		class="event-hatch absolute pointer-events-none border-x-[1.5px] {isSelected
-			? 'border-accent'
-			: 'border-foreground'}"
-		style="left: {layout.anchor.x}px; width: {layout.anchor.width}px; bottom: {AXIS -
-			RANGE_BRACKET_HEIGHT / 2}px; height: {RANGE_BRACKET_HEIGHT}px; z-index: {zIndex};"
+		class="absolute pointer-events-none transition-opacity duration-200"
+		style="left: {markerX - POINT_TALON_WIDTH / 2}px; width: {POINT_TALON_WIDTH}px; bottom: {AXIS}px; height: {talonHeight}px; background: {inkColor}; z-index: {talonZIndex}; opacity: {isDimmed
+			? 0.3
+			: 1};"
 		aria-hidden="true"
 	></div>
-{/if}
-
-{#if shape === "interval"}
-	{#if layout.bottom > AXIS}
-		<!-- Stacked interval: leader down to the axis -->
-		<div
-			class="absolute w-px pointer-events-none {isSelected ? 'bg-accent' : 'bg-foreground'}"
-			style="left: {layout.anchor.centerX}px; bottom: {AXIS}px; height: {layout.bottom -
-				AXIS}px; z-index: {zIndex};"
-			aria-hidden="true"
-		></div>
-	{/if}
-
-	<button
-		type="button"
-		data-event-card
-		class="event-hatch-surface absolute flex flex-col justify-start overflow-hidden px-2.5 py-1.5 text-left cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-accent {isSelected
-			? 'border-2 border-b-0 border-accent'
-			: 'border border-b-0 border-foreground'}"
+{:else}
+	<div
+		class="event-talon absolute pointer-events-none box-border transition-opacity duration-200"
 		class:border-l-dashed={clippedLeft}
 		class:border-r-dashed={clippedRight}
-		style="left: {layout.card.x}px; width: {layout.card.width}px; bottom: {layout.bottom}px; height: {EVENT_CARD_HEIGHT}px; z-index: {zIndex};"
-		aria-label={label}
-		aria-pressed={isSelected}
-		use:bindPointerClick={select}
-		onclick={handleKeyboardClick}
-		onpointerenter={handlePointerEnter}
-		onpointerleave={handlePointerLeave}
-	>
-		<span class="font-serif text-[14px] leading-[1.2] text-foreground whitespace-nowrap overflow-hidden text-ellipsis {isHovered &&
-		!isSelected
-			? 'underline underline-offset-2'
-			: ''}"
-		>
-			<span class="font-semibold text-accent">{number}.</span>
-			{label}
-		</span>
-		<span class="mt-0.5 text-[10px] tracking-[0.06em] uppercase text-muted whitespace-nowrap overflow-hidden text-ellipsis">
-			{labelDate}
-		</span>
-	</button>
-
-	{#if markerVisible}
-		<div
-			class="absolute rounded-full pointer-events-none {isSelected ? 'bg-accent' : 'bg-foreground'}"
-			style="left: {markerX - INTERVAL_DOT_SIZE / 2}px; bottom: {AXIS -
-				INTERVAL_DOT_SIZE / 2}px; width: {INTERVAL_DOT_SIZE}px; height: {INTERVAL_DOT_SIZE}px; z-index: {zIndex};"
-			aria-hidden="true"
-		></div>
-	{/if}
-{:else}
-	<!-- Leader line -->
-	<div
-		class="absolute w-px pointer-events-none {isSelected ? 'bg-accent' : 'bg-foreground'}"
-		style="left: {markerX}px; bottom: {leaderBottom}px; height: {leaderHeight}px; z-index: {zIndex};"
+		style="--ink: {inkColor}; --hatch-angle: {hatchAngle}deg; --talon-edge: {isSelected
+			? 3
+			: 2.5}px; left: {layout.anchor.x}px; width: {layout.anchor.width}px; bottom: {AXIS}px; height: {talonHeight}px; z-index: {talonZIndex}; opacity: {isDimmed
+			? 0.3
+			: 1};"
 		aria-hidden="true"
 	></div>
-
-	<!-- Label -->
-	<button
-		type="button"
-		data-event-card
-		class="absolute flex flex-col justify-start px-1.5 pt-0.5 bg-background border-t border-tick cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-accent {labelAlign}"
-		style="left: {layout.card.x}px; width: {layout.card.width}px; bottom: {layout.bottom}px; height: {EVENT_CARD_HEIGHT}px; z-index: {zIndex};"
-		aria-label={label}
-		aria-pressed={isSelected}
-		use:bindPointerClick={select}
-		onclick={handleKeyboardClick}
-		onpointerenter={handlePointerEnter}
-		onpointerleave={handlePointerLeave}
-	>
-		<span
-			class="font-serif text-[15px] leading-[1.2] text-foreground line-clamp-2 {isHovered &&
-			!isSelected
-				? 'underline underline-offset-2'
-				: ''}"
-		>
-			<span class="font-semibold text-accent">{number}.</span>
-			{label}
-		</span>
-		<span class="block mt-0.5 text-[11px] leading-[1.3] tracking-[0.06em] uppercase text-muted whitespace-nowrap overflow-hidden text-ellipsis">
-			{labelDate}
-		</span>
-	</button>
-
-	<!-- Numbered marker on the axis -->
-	<div
-		data-event-card
-		class="absolute flex items-center justify-center rounded-full border-[1.5px] font-serif text-[11px] font-semibold cursor-pointer box-border {isSelected
-			? 'bg-accent border-accent text-background'
-			: 'bg-background border-foreground text-foreground'}"
-		style="left: {markerX - MARKER_SIZE / 2}px; bottom: {AXIS -
-			MARKER_SIZE / 2}px; width: {MARKER_SIZE}px; height: {MARKER_SIZE}px; z-index: {zIndex};"
-		aria-hidden="true"
-		use:bindPointerClick={select}
-		onpointerenter={handlePointerEnter}
-		onpointerleave={handlePointerLeave}
-	>
-		{number}
-	</div>
 {/if}
+
+<!-- Card -->
+<button
+	type="button"
+	data-event-card
+	class="event-card absolute flex flex-col justify-start overflow-hidden pl-3 pr-2.5 py-1.5 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-foreground {cardAlign}"
+	class:is-hovered={isHovered && !isSelected}
+	class:is-selected={isSelected}
+	class:border-l-dashed={shape === "interval" && clippedLeft}
+	class:border-r-dashed={shape === "interval" && clippedRight}
+	style="--ink: {inkColor}; left: {layout.card.x}px; width: {layout.card.width}px; bottom: {layout.bottom}px; height: {EVENT_CARD_HEIGHT}px; z-index: {zIndex}; filter: {cardFilter};"
+	aria-label={label}
+	aria-pressed={isSelected}
+	use:bindPointerClick={select}
+	onclick={handleKeyboardClick}
+	onpointerenter={handlePointerEnter}
+	onpointerleave={handlePointerLeave}
+>
+	<span class="block font-serif text-[14px] leading-[1.25] text-foreground whitespace-nowrap overflow-hidden text-ellipsis">
+		{label}
+	</span>
+	<span class="block mt-0.5 font-serif whitespace-nowrap overflow-hidden text-ellipsis">
+		<span class="text-[13px] font-semibold" style="color: {inkColor}">{cardDate}</span>
+		{#if shape !== "interval" && marginText}
+			<span class="text-[12px] italic text-muted">{marginText}</span>
+		{/if}
+	</span>
+</button>
 
 {#if detailPopoverLayout && detailParts}
 	<DetailPopover
 		parts={detailParts}
 		layout={detailPopoverLayout}
-		{zIndex}
+		zIndex={DETAIL_POPOVER_Z_INDEX}
 		ariaLabel={label}
 		dataEventCard
-		onCardClick={select}
 		onPointerEnter={handlePointerEnter}
 		onPointerLeave={handlePointerLeave}
 		{descriptionMaxHeight}
@@ -302,22 +290,46 @@ function handlePointerLeave() {
 {/if}
 
 <style>
-	.event-hatch {
-		background: repeating-linear-gradient(
-			135deg,
-			var(--theme-foreground) 0 1px,
-			transparent 1px 4px
-		);
-	}
-
-	.event-hatch-surface {
+	/* Ink wash + ink hatching at this ink's own angle; transparent between the
+	   hatch lines, so overlapping margins cross-hatch and their washes add up. */
+	.event-talon {
 		background:
 			repeating-linear-gradient(
-				135deg,
-				color-mix(in srgb, var(--theme-foreground) 10%, transparent) 0 1px,
-				transparent 1px 5px
+				var(--hatch-angle),
+				var(--ink) 0 1.2px,
+				transparent 1.2px 5px
 			),
-			var(--theme-surface-raised);
+			color-mix(in srgb, var(--ink) 22%, transparent);
+		border-left: var(--talon-edge) solid var(--ink);
+		border-right: var(--talon-edge) solid var(--ink);
+	}
+
+	/* Paper card washed with its ink, floating on a soft shadow */
+	.event-card {
+		background: color-mix(in srgb, var(--ink) 16%, var(--theme-surface-raised));
+		border: 1px solid var(--ink);
+		box-shadow: var(--theme-card-shadow);
+		transition:
+			transform 0.18s ease,
+			box-shadow 0.18s ease,
+			opacity 0.2s ease;
+	}
+
+	.event-card.is-hovered {
+		transform: translateY(-4px);
+		box-shadow: var(--theme-card-shadow-raised);
+	}
+
+	.event-card.is-selected {
+		border-width: 2px;
+		transform: translateY(-6px) scale(1.03);
+		box-shadow: var(--theme-card-shadow-raised);
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.event-card {
+			transition: none;
+		}
 	}
 
 	.border-l-dashed {

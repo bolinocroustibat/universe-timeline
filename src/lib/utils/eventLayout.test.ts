@@ -105,7 +105,7 @@ describe("buildEventLayouts", () => {
 		expect(layouts[0]?.markerHeight).toBe(EVENT_CONNECTOR_MIN_HEIGHT_PX)
 	})
 
-	test("widens the text block to the span and drops the funnel when the span is wider", () => {
+	test("widens the card to the span and keeps its talon when the span is wider", () => {
 		const layouts = buildEventLayouts({
 			events: [createEvent({ date: 5000, dateUncertainty: 5000 })],
 			...baseParams,
@@ -115,14 +115,19 @@ describe("buildEventLayouts", () => {
 		expect(layouts[0]?.anchor.width).toBeGreaterThan(EVENT_CARD_WIDTH)
 		expect(layouts[0]?.card.width).toBe(layouts[0]?.anchor.width)
 		expect(layouts[0]?.card.x).toBe(layouts[0]?.anchor.x)
-		expect(layouts[0]?.markerHeight).toBe(0)
-		expect(layouts[0]?.bottom).toBe(EVENT_CARD_MIN_BOTTOM_OFFSET_PX)
+		expect(layouts[0]?.markerHeight).toBe(EVENT_CONNECTOR_MIN_HEIGHT_PX)
+		expect(layouts[0]?.bottom).toBe(
+			EVENT_CARD_MIN_BOTTOM_OFFSET_PX + EVENT_CONNECTOR_MIN_HEIGHT_PX,
+		)
 	})
 
-	test("stacks overlapping wide spans as plain blocks", () => {
+	test("stacks overlapping wide spans like the other cards", () => {
 		const naturalLaneStep = EVENT_CARD_HEIGHT + EVENT_LANE_PEEK_GAP_PX
 		const zoneHeight =
-			naturalLaneStep + EVENT_CARD_HEIGHT + EVENT_CARD_MIN_BOTTOM_OFFSET_PX
+			naturalLaneStep +
+			EVENT_CARD_HEIGHT +
+			EVENT_CARD_MIN_BOTTOM_OFFSET_PX +
+			EVENT_CONNECTOR_MIN_HEIGHT_PX
 
 		const layouts = buildEventLayouts({
 			events: [
@@ -136,15 +141,18 @@ describe("buildEventLayouts", () => {
 		expect(layouts).toHaveLength(2)
 		expect(layouts[0]?.lane).toBe(0)
 		expect(layouts[1]?.lane).toBe(1)
-		expect(layouts[0]?.markerHeight).toBe(0)
-		expect(layouts[1]?.markerHeight).toBe(naturalLaneStep)
-		expect(layouts[0]?.bottom).toBe(EVENT_CARD_MIN_BOTTOM_OFFSET_PX)
+		expect(layouts[0]?.markerHeight).toBe(EVENT_CONNECTOR_MIN_HEIGHT_PX)
+		expect(layouts[1]?.markerHeight).toBe(
+			EVENT_CONNECTOR_MIN_HEIGHT_PX + naturalLaneStep,
+		)
 		expect(layouts[1]?.bottom).toBe(
-			EVENT_CARD_MIN_BOTTOM_OFFSET_PX + naturalLaneStep,
+			EVENT_CARD_MIN_BOTTOM_OFFSET_PX +
+				EVENT_CONNECTOR_MIN_HEIGHT_PX +
+				naturalLaneStep,
 		)
 	})
 
-	test("lifts a wide span stacked above a point label so they don't overlap", () => {
+	test("stacks a wide span over a point card like a deck, both keeping a talon", () => {
 		// Point event at 4000 (lane 0), wide span starting after it (lane 1)
 		const layouts = buildEventLayouts({
 			events: [
@@ -160,9 +168,12 @@ describe("buildEventLayouts", () => {
 		expect(point?.lane).toBe(0)
 		expect(span?.lane).toBe(1)
 		expect(span?.card.width).toBeGreaterThan(EVENT_CARD_WIDTH)
+		expect(point?.markerHeight).toBe(EVENT_CONNECTOR_MIN_HEIGHT_PX)
 
-		const pointLabelTop = (point?.bottom ?? 0) + EVENT_CARD_HEIGHT
-		expect(span?.bottom ?? 0).toBeGreaterThanOrEqual(pointLabelTop)
+		// The upper card overlaps the lower one, leaving its title line visible
+		const laneStep = (span?.bottom ?? 0) - (point?.bottom ?? 0)
+		expect(laneStep).toBe(EVENT_CARD_HEIGHT + EVENT_LANE_PEEK_GAP_PX)
+		expect(laneStep).toBeLessThan(EVENT_CARD_HEIGHT)
 	})
 
 	test("assigns overlapping cards to separate lanes", () => {
@@ -227,7 +238,12 @@ describe("buildEventLayouts", () => {
 	test("compresses lane spacing when stack exceeds zone height", () => {
 		const cardHeight = EVENT_CARD_HEIGHT
 		const peekGap = EVENT_LANE_PEEK_GAP_PX
-		const zoneHeight = cardHeight + peekGap + 10
+		// Room for the talon and one card plus 10px: too little for a second card at natural spacing
+		const zoneHeight =
+			EVENT_CARD_MIN_BOTTOM_OFFSET_PX +
+			EVENT_CONNECTOR_MIN_HEIGHT_PX +
+			cardHeight +
+			10
 
 		const layouts = buildEventLayouts({
 			events: [
@@ -243,7 +259,8 @@ describe("buildEventLayouts", () => {
 			peekGap,
 		})
 
-		expect(layouts[1]?.bottom).toBeLessThan(cardHeight + peekGap)
+		const laneStep = (layouts[1]?.bottom ?? 0) - (layouts[0]?.bottom ?? 0)
+		expect(laneStep).toBeLessThan(cardHeight + peekGap)
 	})
 
 	test("does not compress unrelated groups when another group has a deep stack", () => {

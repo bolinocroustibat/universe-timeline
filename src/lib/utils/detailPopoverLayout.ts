@@ -8,11 +8,15 @@ export type DetailPopoverLayout = {
 	placement: DetailPopoverPlacement
 	arrowOffsetX: number
 	popoverWidth: number
+	/** Room between the anchor and the zone edge on the chosen side (px), when the zone bottom is known. */
+	availableHeight?: number
 }
 
 export const DETAIL_POPOVER_MAX_WIDTH = 280
 export const DETAIL_POPOVER_SCREEN_PADDING = 16
 export const DETAIL_POPOVER_GAP = 8
+/** Notices sit above cards and the pan arrows (z-index 1001). */
+export const DETAIL_POPOVER_Z_INDEX = 1100
 /**
  * Max height of a popover description before it scrolls. Used as-is: estimating it
  * from the text undercounted the visible space and cut short descriptions.
@@ -47,6 +51,11 @@ type TopAnchoredPopoverParams = {
 	anchorTop: number
 	anchorBottom: number
 	zoneTop: number
+	/**
+	 * Bottom of the zone the popover must stay in. When given and the popover fits on
+	 * neither side, it goes on the side with more room instead of always below.
+	 */
+	zoneBottom?: number
 	popoverWidth: number
 	viewportWidth: number
 	estimatedPopoverHeight: number
@@ -61,14 +70,20 @@ export function getTopAnchoredDetailPopoverLayout(
 		anchorTop,
 		anchorBottom,
 		zoneTop,
+		zoneBottom,
 		popoverWidth,
 		viewportWidth,
 		estimatedPopoverHeight,
 	} = params
 
+	const needed = estimatedPopoverHeight + DETAIL_POPOVER_GAP
 	const spaceAbove = anchorTop - zoneTop
+	const spaceBelow =
+		zoneBottom === undefined
+			? Number.POSITIVE_INFINITY
+			: zoneBottom - anchorBottom
 	const placement: DetailPopoverPlacement =
-		spaceAbove >= estimatedPopoverHeight + DETAIL_POPOVER_GAP
+		spaceAbove >= needed || (spaceBelow < needed && spaceAbove > spaceBelow)
 			? "above"
 			: "below"
 
@@ -85,6 +100,14 @@ export function getTopAnchoredDetailPopoverLayout(
 		placement,
 		arrowOffsetX: anchorX - popoverLeft,
 		popoverWidth,
+		availableHeight:
+			zoneBottom === undefined
+				? undefined
+				: Math.max(
+						0,
+						(placement === "above" ? spaceAbove : spaceBelow) -
+							DETAIL_POPOVER_GAP,
+					),
 	}
 }
 
@@ -117,6 +140,7 @@ export function getBottomAnchoredDetailPopoverLayout(
 		anchorTop: zoneHeight - anchorTopFromBottom,
 		anchorBottom: zoneHeight - anchorBottomFromBottom,
 		zoneTop: 0,
+		zoneBottom: zoneHeight,
 		popoverWidth,
 		viewportWidth,
 		estimatedPopoverHeight,

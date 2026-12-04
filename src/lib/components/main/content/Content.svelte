@@ -7,6 +7,7 @@ import GeologicalPeriodPopover from "#lib/components/main/content/GeologicalPeri
 import TimelineGrid from "#lib/components/main/content/TimelineGrid.svelte"
 import {
 	EVENT_CARD_MIN_BOTTOM_OFFSET_PX,
+	EVENT_INK_COUNT,
 	GEOLOGICAL_PERIODS_ZONE_HEIGHT_RATIO,
 	TIMELINE_AXIS_BOTTOM_PX,
 } from "#lib/constants/index.js"
@@ -105,16 +106,23 @@ $effect(() => {
 	return () => observer.disconnect()
 })
 
-// The zones stop just under the time axis, so event markers centred on it are not clipped
+// The zones stop just under the time axis, so talons end exactly on it
 const zonesBottomPx = TIMELINE_AXIS_BOTTOM_PX - EVENT_CARD_MIN_BOTTOM_OFFSET_PX
 
-/** Stable chronological number shown on each event marker (1 = oldest). */
-const eventNumberById = $derived(
+/**
+ * Stable ink per event, cycled in chronological order so that neighbouring events
+ * never share a color (inks are defined in app.css).
+ */
+const eventInkById = $derived(
 	new Map(
 		[...events]
 			.sort((a, b) => a.date - b.date || a.id - b.id)
-			.map((event, index) => [event.id, index + 1]),
+			.map((event, index) => [event.id, index % EVENT_INK_COUNT]),
 	),
+)
+
+const selectedEventId = $derived(
+	topCardType === "event" ? topCardEventId : null,
 )
 
 const visibleEvents = $derived(
@@ -150,7 +158,12 @@ const selectedGeologicalPeriodLayout = $derived(
 		: null,
 )
 
+// Clicking the selected card again puts it back in the pile
 function handleEventClick(eventId: number) {
+	if (topCardType === "event" && topCardEventId === eventId) {
+		deselectCards()
+		return
+	}
 	topCardType = "event"
 	topCardEventId = eventId
 }
@@ -234,11 +247,12 @@ const messages = {
 					{#each eventLayouts as layout (layout.event.id)}
 						<EventCard
 							{layout}
-							number={eventNumberById.get(layout.event.id) ?? 0}
+							ink={eventInkById.get(layout.event.id) ?? 0}
 							zoneHeight={eventsZoneHeight}
 							{viewportWidth}
-							isTopCard={topCardType === "event" &&
-								topCardEventId === layout.event.id}
+							isTopCard={selectedEventId === layout.event.id}
+							isDimmed={selectedEventId !== null &&
+								selectedEventId !== layout.event.id}
 							isHovered={hoveredCardEventId === layout.event.id}
 							onCardClick={handleEventClick}
 							onCardHover={handleEventHover}

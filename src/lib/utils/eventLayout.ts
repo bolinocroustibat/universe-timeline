@@ -12,12 +12,15 @@ import {
 } from "#lib/utils/spanPosition.js"
 
 export const EVENT_CARD_WIDTH = 200
-/** Event label (or interval band) height: up to 2 title lines + date line. Matches EventCard. */
-export const EVENT_CARD_HEIGHT = 58
-/** Vertical gap between stacked labels of overlapping events. */
-export const EVENT_LANE_PEEK_GAP_PX = 10
-/** Minimum leader line length under a lane-0 label, so the numbered marker on the axis stays clear. */
-export const EVENT_CONNECTOR_MIN_HEIGHT_PX = 36
+/** Event card height: one title line + one date line. Matches EventCard. */
+export const EVENT_CARD_HEIGHT = 50
+/**
+ * Gap between stacked cards of overlapping events. Negative: the cards overlap like
+ * a deck, each one showing only its top 26px (the title line) above the card below.
+ */
+export const EVENT_LANE_PEEK_GAP_PX = -24
+/** Minimum talon length under a lane-0 card, so every event keeps a visible talon down to the axis. */
+export const EVENT_CONNECTOR_MIN_HEIGHT_PX = 44
 export const EVENT_CARD_SCREEN_PADDING = 0
 export const EVENT_Z_INDEX_BASE = 980
 export const EVENT_Z_INDEX_HOVERED = 999
@@ -301,10 +304,6 @@ function assignLanesForGroup(
 	return laneByIndex
 }
 
-function eventUsesFunnel(draft: EventLayoutDraft): boolean {
-	return draft.card.width <= EVENT_CARD_WIDTH
-}
-
 function computeGroupLaneStep(
 	groupIndices: number[],
 	laneByIndex: Map<number, number>,
@@ -353,27 +352,21 @@ export function buildEventLayouts(
 
 	const laneByIndex = new Map<number, number>()
 	const laneStepByIndex = new Map<number, number>()
-	const groupHasFunnelByIndex = new Map<number, boolean>()
 
 	for (const groupIndices of collisionGroups) {
 		const groupLanes = assignLanesForGroup(drafts, groupIndices)
-		const hasFunnel = groupIndices.some((index) => {
-			const draft = drafts[index]
-			return draft != null && eventUsesFunnel(draft)
-		})
 		const laneStep = computeGroupLaneStep(
 			groupIndices,
 			groupLanes,
 			zoneHeight,
 			cardHeight,
 			peekGap,
-			hasFunnel ? EVENT_CONNECTOR_MIN_HEIGHT_PX : 0,
+			EVENT_CONNECTOR_MIN_HEIGHT_PX,
 		)
 
 		for (const index of groupIndices) {
 			laneByIndex.set(index, groupLanes.get(index) ?? 0)
 			laneStepByIndex.set(index, laneStep)
-			groupHasFunnelByIndex.set(index, hasFunnel)
 		}
 	}
 
@@ -382,15 +375,8 @@ export function buildEventLayouts(
 		const laneStep =
 			laneStepByIndex.get(index) ??
 			computeLaneStep(zoneHeight, 0, cardHeight, peekGap)
-		const usesFunnel = eventUsesFunnel(draft)
-		// A spanning event stacked above funnel events (lane > 0) gets the same base
-		// offset as them; otherwise its lane would start one connector height lower
-		// and overlap the labels of the lanes below.
-		const liftedAboveFunnels =
-			!usesFunnel && lane > 0 && (groupHasFunnelByIndex.get(index) ?? false)
-		const markerHeight =
-			(usesFunnel || liftedAboveFunnels ? EVENT_CONNECTOR_MIN_HEIGHT_PX : 0) +
-			lane * laneStep
+		// Every event (point, range or interval) hangs on a talon down to the axis
+		const markerHeight = EVENT_CONNECTOR_MIN_HEIGHT_PX + lane * laneStep
 		const bottom = EVENT_CARD_MIN_BOTTOM_OFFSET_PX + markerHeight
 
 		return {
