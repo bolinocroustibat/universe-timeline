@@ -33,7 +33,7 @@ let {
 	onCardClick,
 }: Props = $props()
 
-const spanPosition = $derived(() =>
+const spanPosition = $derived(
 	getClampedSpanPosition({
 		start: layout.start,
 		end: layout.end,
@@ -43,7 +43,7 @@ const spanPosition = $derived(() =>
 	}),
 )
 
-const gradientBackground = $derived(() => {
+const gradientBackground = $derived.by(() => {
 	const currentColor = layout.color || "#3d4558"
 
 	return getSpanBandBackgroundStyle({
@@ -77,7 +77,7 @@ const selectionTransform = $derived(
 	}),
 )
 
-const cardWidth = $derived(spanPosition().width)
+const cardWidth = $derived(spanPosition.width)
 const cardHeight = $derived(cardGeometry.height)
 const label = $derived(layout.name[$currentLocale])
 const description = $derived(layout.description[$currentLocale])
@@ -107,7 +107,7 @@ const titleFits = $derived(
 	<div
 		data-geological-period-card
 		class="absolute overflow-visible cursor-pointer"
-		style="left: {spanPosition().x}px; width: {spanPosition().width}px; bottom: {cardGeometry.bottom}px; height: {cardHeight}px; z-index: {cardGeometry.zIndex};"
+		style="left: {spanPosition.x}px; width: {spanPosition.width}px; bottom: {cardGeometry.bottom}px; height: {cardHeight}px; z-index: {cardGeometry.zIndex};"
 		title="{layout.name[$currentLocale]}"
 		use:bindPointerClick={() => onCardClick(layout.id)}
 		tabindex="0"
@@ -122,7 +122,7 @@ const titleFits = $derived(
 			style="transform: translateY({selectionTransform.translateY}px) scale({selectionTransform.scaleX}, {selectionTransform.scaleY}); color: var(--theme-on-media);"
 		>
 			<SpanBand
-				backgroundStyle={gradientBackground()}
+				backgroundStyle={gradientBackground}
 				class="flex h-full w-full items-center justify-center px-2 font-medium"
 			>
 				{#if inlineDetail && detailParts}
