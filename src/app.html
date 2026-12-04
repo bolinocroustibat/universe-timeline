@@ -23,6 +23,10 @@
 				if (scheme === "light" || scheme === "dark") {
 					document.documentElement.setAttribute("data-theme", scheme);
 				}
+				const locale = localStorage.getItem("locale");
+				if (locale === "fr" || locale === "en") {
+					document.documentElement.lang = locale;
+				}
 			} catch {}
 		</script>
 		<div style="display: contents">%sveltekit.body%</div>

@@ -20,6 +20,8 @@ export const currentLocale = writable<SupportedLocales>(getInitialLocale())
 if (typeof window !== "undefined") {
 	currentLocale.subscribe((selectedLocale) => {
 		safeSetItem("locale", selectedLocale)
+		// Keep <html lang> in sync for screen readers, hyphenation and translation tools
+		document.documentElement.lang = selectedLocale
 	})
 }
 
