@@ -33,6 +33,12 @@ jobs:
       - name: Checkout repo
         uses: actions/checkout@v6
 
+      # The checkout above is the tag commit, which predates the bump commit pushed by
+      # the bump-version job. Apply the same bump here so the image (and the Sentry
+      # release name, both read from package.json) matches the tag.
+      - name: Set version in package.json to ${{ github.ref_name }}
+        run: sed -E -i 's/"version":[[:space:]]"[0-9]+.[0-9]+.[0-9]+"/"version":\ "${{ github.ref_name }}"/g' ./package.json
+
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v4
 
