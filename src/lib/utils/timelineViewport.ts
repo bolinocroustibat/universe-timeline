@@ -11,6 +11,12 @@ export function clampLeftEdgeOffset(
 	offset: number,
 	viewportYearSpan: number,
 ): number {
+	// Guard against NaN/Infinity (e.g. a zoom computed with a zero-width viewport),
+	// which would otherwise propagate to every position and freeze the timeline.
+	if (!Number.isFinite(offset)) {
+		return 0
+	}
+
 	if (viewportYearSpan <= 0) {
 		return Math.max(0, offset)
 	}

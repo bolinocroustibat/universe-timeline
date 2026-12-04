@@ -295,6 +295,16 @@ function performCenteredZoom(newZoomLevel: number, targetCenterYear?: number) {
 	const newScale =
 		ZOOM_SCALES.find((scale) => scale.level === newZoomLevel) ?? ZOOM_SCALES[4]
 	const newViewportYearSpan = newScale.viewportYearSpan
+
+	// Viewport not laid out yet: keep the current position, clamped to the new span
+	if (viewportWidth <= 0) {
+		leftEdgeYearOffset = clampLeftEdgeOffset(
+			leftEdgeYearOffset,
+			newViewportYearSpan,
+		)
+		return
+	}
+
 	const newYearsPerPixel = newViewportYearSpan / viewportWidth
 
 	leftEdgeYearOffset = computeCenteredLeftEdgeOffset(
