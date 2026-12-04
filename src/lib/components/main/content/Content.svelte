@@ -5,7 +5,11 @@ import EventCard from "#lib/components/main/content/events/EventCard.svelte"
 import GeologicalPeriodCard from "#lib/components/main/content/GeologicalPeriodCard.svelte"
 import GeologicalPeriodPopover from "#lib/components/main/content/GeologicalPeriodPopover.svelte"
 import TimelineGrid from "#lib/components/main/content/TimelineGrid.svelte"
-import { GEOLOGICAL_PERIODS_ZONE_HEIGHT_RATIO } from "#lib/constants/index.js"
+import {
+	EVENT_CARD_MIN_BOTTOM_OFFSET_PX,
+	GEOLOGICAL_PERIODS_ZONE_HEIGHT_RATIO,
+	TIMELINE_AXIS_BOTTOM_PX,
+} from "#lib/constants/index.js"
 import { displaySettings } from "#lib/stores/displayStore.js"
 import { currentLocale } from "#lib/stores/localeStore.js"
 import type { Event, GeologicalPeriod } from "#lib/types/index.js"
@@ -101,6 +105,18 @@ $effect(() => {
 	return () => observer.disconnect()
 })
 
+// The zones stop just under the time axis, so event markers centred on it are not clipped
+const zonesBottomPx = TIMELINE_AXIS_BOTTOM_PX - EVENT_CARD_MIN_BOTTOM_OFFSET_PX
+
+/** Stable chronological number shown on each event marker (1 = oldest). */
+const eventNumberById = $derived(
+	new Map(
+		[...events]
+			.sort((a, b) => a.date - b.date || a.id - b.id)
+			.map((event, index) => [event.id, index + 1]),
+	),
+)
+
 const visibleEvents = $derived(
 	events.filter((event) =>
 		isEventRangeVisible(getEventDateRange(event), leftEdgeYear, rightEdgeYear),
@@ -179,12 +195,16 @@ const messages = {
 
 	{#if isLoading}
 		<div
-			class="absolute inset-x-0 top-0 bottom-[1em] flex items-center justify-center"
+			class="absolute inset-x-0 top-0 flex items-center justify-center"
+			style="bottom: {zonesBottomPx}px"
 		>
-			<div class="text-muted">{messages[$currentLocale].loading}</div>
+			<div class="font-serif italic text-sm text-muted">{messages[$currentLocale].loading}</div>
 		</div>
 	{:else}
-		<div class="absolute inset-x-0 top-0 bottom-[1em] flex flex-col">
+		<div
+			class="absolute inset-x-0 top-4 flex flex-col"
+			style="bottom: {zonesBottomPx}px"
+		>
 			{#if $displaySettings.showGeologicalPeriods}
 				<div
 					bind:this={geologicalPeriodsZoneElement}
@@ -214,6 +234,7 @@ const messages = {
 					{#each eventLayouts as layout (layout.event.id)}
 						<EventCard
 							{layout}
+							number={eventNumberById.get(layout.event.id) ?? 0}
 							zoneHeight={eventsZoneHeight}
 							{viewportWidth}
 							isTopCard={topCardType === "event" &&

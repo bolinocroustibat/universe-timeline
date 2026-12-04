@@ -144,6 +144,27 @@ describe("buildEventLayouts", () => {
 		)
 	})
 
+	test("lifts a wide span stacked above a point label so they don't overlap", () => {
+		// Point event at 4000 (lane 0), wide span starting after it (lane 1)
+		const layouts = buildEventLayouts({
+			events: [
+				createEvent({ id: 1, date: 4000 }),
+				createEvent({ id: 2, date: 6500, dateUncertainty: 5000 }),
+			],
+			...baseParams,
+			zoneHeight: 1000,
+		})
+
+		const point = layouts[0]
+		const span = layouts[1]
+		expect(point?.lane).toBe(0)
+		expect(span?.lane).toBe(1)
+		expect(span?.card.width).toBeGreaterThan(EVENT_CARD_WIDTH)
+
+		const pointLabelTop = (point?.bottom ?? 0) + EVENT_CARD_HEIGHT
+		expect(span?.bottom ?? 0).toBeGreaterThanOrEqual(pointLabelTop)
+	})
+
 	test("assigns overlapping cards to separate lanes", () => {
 		const layouts = buildEventLayouts({
 			events: [

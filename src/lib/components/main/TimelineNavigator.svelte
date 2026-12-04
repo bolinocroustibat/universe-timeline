@@ -1,7 +1,7 @@
 <script lang="ts">
 import {
 	NAVIGATOR_MILESTONE_ICON_SIZE_PX,
-	TIMELINE_MINOR_TICK_BOTTOM_GAP_PX,
+	TIME_CONSTANTS,
 	TIMELINE_NAVIGATOR_HEIGHT_PX,
 	TIMELINE_NAVIGATOR_MAJOR_TICK_INTERVAL,
 	TIMELINE_NAVIGATOR_MINOR_TICK_INTERVAL,
@@ -59,6 +59,19 @@ let navigatorTicks = $derived(
 	),
 )
 let navigatorMilestones = $derived(buildNavigatorMilestonePositions(trackWidth))
+
+/** Minimum horizontal room for one navigator date label (px). */
+const MIN_NAV_LABEL_SPACING_PX = 80
+// On narrow screens, label every 2nd or 5th major tick so labels don't collide
+let navLabelEvery = $derived.by(() => {
+	const spacing =
+		navigatorTicks.major.length > 1
+			? navigatorTicks.major[1].position - navigatorTicks.major[0].position
+			: trackWidth
+	if (spacing >= MIN_NAV_LABEL_SPACING_PX) return 1
+	if (spacing * 2 >= MIN_NAV_LABEL_SPACING_PX) return 2
+	return 5
+})
 
 function updateTrackWidth() {
 	if (!trackElement) return
@@ -182,46 +195,54 @@ $effect(() => {
 <!-- svelte-ignore a11y_no_static_element_interactions -->
 <div
 	bind:this={trackElement}
-	class="timeline-navigator relative flex-shrink-0 w-full overflow-hidden border-t border-border bg-surface touch-none"
+	class="timeline-navigator relative flex-shrink-0 w-full overflow-hidden border-t border-foreground bg-surface touch-none"
 	style:height="{TIMELINE_NAVIGATOR_HEIGHT_PX}px"
 	onpointerdown={handleTrackPointerDown}
 >
-	<div
-		class="pointer-events-none absolute inset-0 overflow-hidden text-xs"
-		style="--label-band-height: calc(1em + 4px)"
-	>
+	<!-- Ruler: line under the thumb area, ticks hanging below, labels at the bottom -->
+	<div class="pointer-events-none absolute inset-0 overflow-hidden">
+		<div
+			class="absolute inset-x-0 h-px bg-foreground"
+			style:top="{thumbHeightPx}px"
+		></div>
 		{#each navigatorTicks.minor as tick (tick.year)}
 			<div
-				class="absolute top-0 w-px bg-tick/70"
-				style="transform: translateX({tick.position}px); height: calc(100% - var(--label-band-height) - {TIMELINE_MINOR_TICK_BOTTOM_GAP_PX}px);"
+				class="absolute w-px h-[3px] bg-foreground/60"
+				style="transform: translateX({tick.position}px); top: {thumbHeightPx}px;"
 			></div>
 		{/each}
 
 		{#each navigatorTicks.major as tick (tick.year)}
 			<div
-				class="absolute top-0 w-px bg-tick"
-				style="transform: translateX({tick.position}px); bottom: var(--label-band-height);"
+				class="absolute w-px h-1.5 bg-foreground"
+				style="transform: translateX({tick.position}px); top: {thumbHeightPx}px;"
 			></div>
-			<div
-				class="absolute -translate-x-1/2 text-xs leading-none text-muted text-center whitespace-nowrap"
-				style:left="{tick.position}px"
-				style:bottom="0"
-			>
-				{formatDate(tick.year, $currentLocale, false)}
-			</div>
+			{#if Math.round(tick.year / TIMELINE_NAVIGATOR_MAJOR_TICK_INTERVAL) % navLabelEvery === 0}
+				<div
+					class="absolute -translate-x-1/2 font-serif text-[11px] leading-none text-muted text-center whitespace-nowrap"
+					style:left="{tick.position}px"
+					style:bottom="3px"
+				>
+					{formatDate(tick.year, $currentLocale, false)}
+				</div>
+			{/if}
 		{/each}
 	</div>
 
+	<!-- Visible window: a vermilion bracket resting on the ruler -->
 	<div
 		data-navigator-thumb
-		class="absolute top-0 z-10 rounded border border-accent bg-black/25 cursor-grab"
+		class="absolute top-0 z-10 border-x-2 border-b-2 border-accent bg-accent/10 cursor-grab focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
 		style:left="{thumbGeometry.leftX}px"
 		style:width="{thumbGeometry.width}px"
 		style:height="{thumbHeightPx}px"
 		role="slider"
 		tabindex="0"
 		aria-label="Timeline position"
-		aria-valuenow={centerYear}
+		aria-valuemin={TIME_CONSTANTS.START_YEAR}
+		aria-valuemax={TIME_CONSTANTS.END_YEAR}
+		aria-valuenow={Math.round(centerYear)}
+		aria-valuetext={formatDate(Math.round(centerYear), $currentLocale)}
 		onpointerdown={handleThumbPointerDown}
 	></div>
 
@@ -230,7 +251,8 @@ $effect(() => {
 			<img
 				src={milestone.icon}
 				alt={milestone.label[$currentLocale]}
-				class="absolute object-contain"
+				title={milestone.label[$currentLocale]}
+				class="absolute object-contain saturate-[.7]"
 				style:left="{centerX}px"
 				style:top="{milestoneCenterYPx}px"
 				style:width="{NAVIGATOR_MILESTONE_ICON_SIZE_PX}px"

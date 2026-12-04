@@ -3,9 +3,9 @@ export const DETAIL_CHAR_WIDTH = 7.5
 export const DETAIL_HORIZONTAL_PADDING = 32
 export const DETAIL_VERTICAL_PADDING = 32
 export const DETAIL_SECTION_GAP = 8
-export const DETAIL_TITLE_LINE_HEIGHT = 20
+export const DETAIL_TITLE_LINE_HEIGHT = 22
 export const DETAIL_TITLE_MAX_LINES = 2
-export const DETAIL_SUBTITLE_HEIGHT = 16
+export const DETAIL_SUBTITLE_HEIGHT = 18
 export const DETAIL_DESCRIPTION_LINE_HEIGHT = 18
 
 export type DetailContentParts = {

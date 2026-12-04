@@ -1,6 +1,5 @@
 <script lang="ts">
 import DetailPanel from "#lib/components/main/content/DetailPanel.svelte"
-import SpanBand from "#lib/components/main/content/SpanBand.svelte"
 import { currentLocale } from "#lib/stores/localeStore.js"
 import { detailTitleFitsInContainer } from "#lib/utils/detailContentFit.js"
 import {
@@ -10,7 +9,6 @@ import {
 	getGeologicalPeriodSelectionTransform,
 } from "#lib/utils/geologicalPeriodLayout.js"
 import { bindPointerClick } from "#lib/utils/pointerClickOrDrag.js"
-import { getSpanBandBackgroundStyle } from "#lib/utils/spanBandStyle.js"
 import { getClampedSpanPosition } from "#lib/utils/spanPosition.js"
 
 interface Props {
@@ -43,15 +41,10 @@ const spanPosition = $derived(
 	}),
 )
 
-const gradientBackground = $derived.by(() => {
-	const currentColor = layout.color || "#3d4558"
-
-	return getSpanBandBackgroundStyle({
-		color: currentColor,
-		leftNeighborColor: layout.leftGeologicalPeriod?.color ?? null,
-		rightNeighborColor: layout.rightGeologicalPeriod?.color ?? null,
-	})
-})
+// Flat tint of the period's color on the paper (strength set per theme in app.css)
+const tintedBackground = $derived(
+	`color-mix(in srgb, ${layout.color || "#3d4558"} var(--theme-period-tint), var(--theme-background))`,
+)
 
 const isVisible = $derived(
 	layout.end >= leftEdgeYear && layout.start <= rightEdgeYear,
@@ -100,45 +93,51 @@ const inlineDetail = $derived(
 const titleFits = $derived(
 	detailTitleFitsInContainer(label, cardWidth, cardHeight),
 )
+
+function handleKeydown(e: KeyboardEvent) {
+	if (e.key === "Enter" || e.key === " ") {
+		e.preventDefault()
+		onCardClick(layout.id)
+	}
+}
 </script>
 
 {#if isVisible && cardHeight > 0}
-	<!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_noninteractive_tabindex, a11y_no_static_element_interactions -->
 	<div
 		data-geological-period-card
-		class="absolute overflow-visible cursor-pointer"
+		class="absolute overflow-visible cursor-pointer focus:outline-none focus-visible:z-[1001]"
 		style="left: {spanPosition.x}px; width: {spanPosition.width}px; bottom: {cardGeometry.bottom}px; height: {cardHeight}px; z-index: {cardGeometry.zIndex};"
-		title="{layout.name[$currentLocale]}"
-		use:bindPointerClick={() => onCardClick(layout.id)}
+		title={label}
+		role="button"
+		aria-label={label}
+		aria-pressed={isSelected}
 		tabindex="0"
+		use:bindPointerClick={() => onCardClick(layout.id)}
+		onkeydown={handleKeydown}
 	>
+		<!-- -1px offsets let neighbouring borders overlap into a single ink line -->
 		<div
-			class="h-full w-full origin-center transition-transform duration-200 ease-out motion-reduce:transition-none shadow-sm overflow-hidden"
-			class:shadow-lg={isSelected}
-			class:shadow-md={!isSelected}
-			class:rounded-[5px]={isSelected}
-			class:border-2={isSelected}
-			class:border-selection-outline={isSelected}
-			style="transform: translateY({selectionTransform.translateY}px) scale({selectionTransform.scaleX}, {selectionTransform.scaleY}); color: var(--theme-on-media);"
+			class="absolute top-0 right-0 -left-px -bottom-px flex items-center justify-center overflow-hidden text-foreground origin-center transition-transform duration-200 ease-out motion-reduce:transition-none {isSelected
+				? 'border-2 border-accent shadow-[5px_5px_0_var(--theme-offset-shadow)]'
+				: 'border border-foreground'}"
+			style="background-color: {tintedBackground}; transform: translateY({selectionTransform.translateY}px) scale({selectionTransform.scaleX}, {selectionTransform.scaleY});"
 		>
-			<SpanBand
-				backgroundStyle={gradientBackground}
-				class="flex h-full w-full items-center justify-center px-2 font-medium"
-			>
-				{#if inlineDetail && detailParts}
-					<DetailPanel
-						parts={detailParts}
-						variant="on-media"
-						class="h-full w-full overflow-y-auto"
-					/>
-				{:else if titleFits}
-					<div class="flex flex-col items-center justify-center w-full h-full p-2 min-w-0 min-h-0 overflow-hidden">
-						<span class="w-full min-w-0 text-sm font-semibold shrink-0 text-center whitespace-nowrap">
-							{label}
-						</span>
-					</div>
-				{/if}
-			</SpanBand>
+			{#if inlineDetail && detailParts}
+				<DetailPanel
+					parts={detailParts}
+					variant="on-media"
+					class="h-full w-full overflow-y-auto p-4"
+				/>
+			{:else if titleFits}
+				<span
+					class="block w-full min-w-0 px-2 font-serif text-center whitespace-nowrap overflow-hidden text-ellipsis {layout.depth ===
+					0
+						? 'text-[15px] font-semibold'
+						: 'text-[13px] italic'}"
+				>
+					{label}
+				</span>
+			{/if}
 		</div>
 	</div>
 {/if}

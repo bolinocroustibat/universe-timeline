@@ -5,41 +5,41 @@
 */
 :root,
 [data-theme="dark"] {
-	--theme-background: #0b0d14;
-	--theme-surface: #12151f;
-	--theme-surface-raised: #1a1f2e;
-	--theme-border: #1e2433;
-	--theme-muted: #8b93a8;
-	--theme-foreground: #e8ecf4;
-	--theme-accent: #22d3ee;
-	--theme-accent-secondary: #a855f7;
-	--theme-accent-warm: #f472b6;
-	--theme-tick: #3d4558;
-	--theme-on-media: #ffffff;
-	--theme-selection-outline: color-mix(
-		in srgb,
-		var(--theme-on-media) 82%,
-		var(--theme-accent) 18%
-	);
+	/* Atlas — night: ink-blue paper, cream ink, light vermilion */
+	--theme-background: #15181f;
+	--theme-surface: #1b1f27;
+	--theme-surface-raised: #1e222b;
+	--theme-border: #3c4150;
+	--theme-muted: #a8a092;
+	--theme-foreground: #ebe4d6;
+	--theme-accent: #e8775a;
+	--theme-accent-secondary: #8fb3c9;
+	--theme-accent-warm: #d9a441;
+	--theme-tick: #4a5060;
+	--theme-on-media: #f6f1e7;
+	--theme-selection-outline: var(--theme-accent);
+	/* Offset "print" shadow under notices */
+	--theme-offset-shadow: #0c0e13;
+	/* How much of a geological period's own color shows through the paper */
+	--theme-period-tint: 50%;
 }
 
 [data-theme="light"] {
-	--theme-background: #e8ebf0;
-	--theme-surface: #f3f5f9;
-	--theme-surface-raised: #fafbfe;
-	--theme-border: #c5cdd9;
-	--theme-muted: #5b6578;
-	--theme-foreground: #0f172a;
-	--theme-accent: #0284c7;
-	--theme-accent-secondary: #7c3aed;
-	--theme-accent-warm: #db2777;
-	--theme-tick: #94a3b8;
-	--theme-on-media: #f8fafc;
-	--theme-selection-outline: color-mix(
-		in srgb,
-		var(--theme-on-media) 88%,
-		var(--theme-accent) 12%
-	);
+	/* Atlas — day: cream paper, brown-black ink, vermilion */
+	--theme-background: #f4efe6;
+	--theme-surface: #ebe4d7;
+	--theme-surface-raised: #fbf8f2;
+	--theme-border: #d6ccba;
+	--theme-muted: #5c5349;
+	--theme-foreground: #1f1b16;
+	--theme-accent: #b4361c;
+	--theme-accent-secondary: #2f5d7c;
+	--theme-accent-warm: #9a6a12;
+	--theme-tick: #b9ad9b;
+	--theme-on-media: #1f1b16;
+	--theme-selection-outline: var(--theme-accent);
+	--theme-offset-shadow: #e4dccd;
+	--theme-period-tint: 45%;
 }
 
 /* Registers Tailwind utilities (bg-background, text-accent, …) */
@@ -56,6 +56,10 @@
 	--color-tick: var(--theme-tick);
 	--color-on-media: var(--theme-on-media);
 	--color-selection-outline: var(--theme-selection-outline);
+	--color-offset-shadow: var(--theme-offset-shadow);
+	--font-sans:
+		"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+	--font-serif: "Fraunces", Georgia, "Times New Roman", serif;
 }
 
 /*
@@ -66,42 +70,6 @@
   If we ever want to remove these styles, we need to add an explicit border
   color utility to any element that depends on these defaults.
 */
-@layer components {
-	.span-band {
-		position: relative;
-	}
-
-	.span-band::after {
-		content: "";
-		position: absolute;
-		inset: 0;
-		z-index: 0;
-		pointer-events: none;
-		background: radial-gradient(
-			ellipse 130% 110% at 50% 45%,
-			transparent 32%,
-			rgb(0 0 0 / 0.18) 100%
-		);
-	}
-
-	[data-theme="light"] .span-band::after {
-		background: radial-gradient(
-			ellipse 130% 110% at 50% 45%,
-			transparent 36%,
-			rgb(0 0 0 / 0.12) 100%
-		);
-	}
-
-	.span-band > * {
-		position: relative;
-		z-index: 1;
-	}
-
-	[data-theme="light"] [data-geological-period-card] {
-		backdrop-filter: none;
-	}
-}
-
 @layer base {
 	*,
 	::after,
@@ -113,10 +81,9 @@
 
 	html,
 	body {
-		font-family:
-			"Outfit", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-		font-feature-settings: "cv02", "cv03", "cv04", "cv11";
-		font-variation-settings: normal;
+		font-family: var(--font-sans);
+		background-color: var(--theme-background);
+		color: var(--theme-foreground);
 	}
 }
 

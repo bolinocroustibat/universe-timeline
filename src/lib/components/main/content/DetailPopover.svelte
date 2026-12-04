@@ -36,6 +36,7 @@ let {
 	data-event-card={dataEventCard || undefined}
 	data-geological-period-popover={dataGeologicalPeriodPopover || undefined}
 	role="dialog"
+	tabindex="-1"
 	aria-label={ariaLabel}
 	class="popover-surface absolute pointer-events-auto outline-none"
 	class:popover-above={layout.placement === "above"}
@@ -46,7 +47,7 @@ let {
 	onpointerleave={onPointerLeave}
 >
 	<div
-		class="detail-popover-panel overflow-hidden rounded-xl border-2 border-accent/35 bg-surface-raised shadow-lg ring-1 ring-accent/30"
+		class="detail-popover-panel overflow-hidden border border-foreground bg-surface-raised shadow-[6px_6px_0_var(--theme-offset-shadow)]"
 	>
 		<DetailPanel
 			{parts}
@@ -82,16 +83,12 @@ let {
 	.popover-surface.popover-above > .detail-popover-panel::after {
 		top: 100%;
 		border-top-color: var(--theme-surface-raised);
-		filter: drop-shadow(
-			0 1px 0 color-mix(in srgb, var(--theme-accent) 35%, transparent)
-		);
+		filter: drop-shadow(0 1px 0 var(--theme-foreground));
 	}
 
 	.popover-surface.popover-below > .detail-popover-panel::after {
 		bottom: 100%;
 		border-bottom-color: var(--theme-surface-raised);
-		filter: drop-shadow(
-			0 -1px 0 color-mix(in srgb, var(--theme-accent) 35%, transparent)
-		);
+		filter: drop-shadow(0 -1px 0 var(--theme-foreground));
 	}
 </style>

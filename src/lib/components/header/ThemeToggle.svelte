@@ -4,13 +4,15 @@ import { colorScheme, toggleColorScheme } from "#lib/stores/themeStore.js"
 
 const labels = {
 	switchToDark: {
-		en: "Switch to dark mode",
-		fr: "Passer en mode sombre",
+		en: "Switch to night mode",
+		fr: "Passer en mode nuit",
 	},
 	switchToLight: {
-		en: "Switch to light mode",
-		fr: "Passer en mode clair",
+		en: "Switch to day mode",
+		fr: "Passer en mode jour",
 	},
+	day: { en: "Day", fr: "Jour" },
+	night: { en: "Night", fr: "Nuit" },
 }
 
 const isDark = $derived($colorScheme === "dark")
@@ -19,12 +21,16 @@ const ariaLabel = $derived(
 		? labels.switchToLight[$currentLocale]
 		: labels.switchToDark[$currentLocale],
 )
+// Shows the mode you switch to, like a link
+const buttonText = $derived(
+	isDark ? labels.day[$currentLocale] : labels.night[$currentLocale],
+)
 </script>
 
 <button
 	onclick={toggleColorScheme}
-	class="flex h-7 w-7 items-center justify-center rounded-full border border-border bg-surface-raised text-base leading-none cursor-pointer transition-colors duration-200 hover:bg-border focus:outline-none focus:ring-1 focus:ring-accent focus:ring-offset-1 focus:ring-offset-surface"
+	class="text-sm text-muted hover:text-foreground cursor-pointer whitespace-nowrap transition-colors duration-200 focus:outline-none focus-visible:ring-1 focus-visible:ring-accent"
 	aria-label={ariaLabel}
 >
-	{isDark ? "🌙" : "☀️"}
+	{buttonText}
 </button>

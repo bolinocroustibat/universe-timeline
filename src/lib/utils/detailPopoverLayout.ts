@@ -1,10 +1,4 @@
-import {
-	DETAIL_SECTION_GAP,
-	DETAIL_SUBTITLE_HEIGHT,
-	DETAIL_TITLE_LINE_HEIGHT,
-	DETAIL_VERTICAL_PADDING,
-	estimateDetailContentHeight,
-} from "#lib/utils/detailContentFit.js"
+import { estimateDetailContentHeight } from "#lib/utils/detailContentFit.js"
 
 export type DetailPopoverPlacement = "above" | "below"
 
@@ -19,6 +13,10 @@ export type DetailPopoverLayout = {
 export const DETAIL_POPOVER_MAX_WIDTH = 280
 export const DETAIL_POPOVER_SCREEN_PADDING = 16
 export const DETAIL_POPOVER_GAP = 8
+/**
+ * Max height of a popover description before it scrolls. Used as-is: estimating it
+ * from the text undercounted the visible space and cut short descriptions.
+ */
 export const DETAIL_POPOVER_MAX_SCROLL_HEIGHT = 192
 
 export function clampPopoverCenterX(
@@ -134,27 +132,5 @@ export function estimateDetailPopoverHeight(
 	return estimateDetailContentHeight(
 		{ title, subtitle, description },
 		popoverWidth,
-	)
-}
-
-export function getDetailPopoverScrollMaxHeight(
-	title: string,
-	subtitle: string | undefined,
-	description: string,
-	popoverWidth: number,
-): number {
-	const contentHeight = estimateDetailContentHeight(
-		{ title, subtitle, description },
-		popoverWidth,
-	)
-	const chromeHeight =
-		DETAIL_VERTICAL_PADDING +
-		DETAIL_TITLE_LINE_HEIGHT * 2 +
-		(subtitle ? DETAIL_SUBTITLE_HEIGHT + DETAIL_SECTION_GAP : 0) +
-		DETAIL_SECTION_GAP
-
-	return Math.min(
-		DETAIL_POPOVER_MAX_SCROLL_HEIGHT,
-		Math.max(0, contentHeight - chromeHeight),
 	)
 }

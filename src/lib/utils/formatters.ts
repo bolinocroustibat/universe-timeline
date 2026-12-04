@@ -166,3 +166,68 @@ export function formatZoomTierLabel(
 ): string {
 	return ZOOM_TIER_LABELS[tierId]?.[locale] ?? tierId
 }
+
+/** CSS pixels per centimetre (CSS defines 1in = 96px = 2.54cm). */
+export const CSS_PX_PER_CM = 96 / 2.54
+
+const SCALE_UNITS: Record<
+	SupportedLocales,
+	{
+		billion: [string, string]
+		million: [string, string]
+		thousand: [string, string]
+		year: [string, string]
+	}
+> = {
+	en: {
+		billion: ["billion years", "billion years"],
+		million: ["million years", "million years"],
+		thousand: ["thousand years", "thousand years"],
+		year: ["year", "years"],
+	},
+	fr: {
+		billion: ["milliard d'années", "milliards d'années"],
+		million: ["million d'années", "millions d'années"],
+		thousand: ["mille ans", "mille ans"],
+		year: ["an", "ans"],
+	},
+}
+
+function roundToSignificant(value: number, digits: number): number {
+	if (value <= 0 || !Number.isFinite(value)) return 0
+	const magnitude = 10 ** (Math.floor(Math.log10(value)) - digits + 1)
+	return Math.round(value / magnitude) * magnitude
+}
+
+/**
+ * Human-readable map scale for the timeline, e.g. "1 cm ≈ 150 millions d'années".
+ * @param yearsPerPixel - Years represented by one CSS pixel
+ * @param locale - Display locale
+ * @returns The scale label, or an empty string when the scale is unknown
+ */
+export function formatTimelineScale(
+	yearsPerPixel: number,
+	locale: SupportedLocales = "en",
+): string {
+	const yearsPerCm = roundToSignificant(yearsPerPixel * CSS_PX_PER_CM, 2)
+	if (yearsPerCm <= 0) return ""
+
+	const units = SCALE_UNITS[locale]
+	const [divisor, [singular, plural]] =
+		yearsPerCm >= 1_000_000_000
+			? [1_000_000_000, units.billion]
+			: yearsPerCm >= 1_000_000
+				? [1_000_000, units.million]
+				: yearsPerCm >= 1_000
+					? [1_000, units.thousand]
+					: [1, units.year]
+
+	const amount = yearsPerCm / divisor
+	const formatted = formatLargeNumber(amount, locale, {
+		maximumFractionDigits: 1,
+	})
+	// French uses the singular below 2 ("1,5 milliard"); English below or at 1
+	const isPlural = locale === "fr" ? amount >= 2 : amount !== 1
+
+	return `1 cm ≈ ${formatted} ${isPlural ? plural : singular}`
+}

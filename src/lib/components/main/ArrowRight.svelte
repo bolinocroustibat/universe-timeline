@@ -11,11 +11,11 @@ let { disabled = false, onPointerDown }: Props = $props()
 	data-pan-arrow
 	{disabled}
 	onpointerdown={onPointerDown}
-	class="absolute right-4 top-1/2 transform -translate-y-1/2 w-12 h-12 bg-surface/90 border border-border rounded-full shadow-lg flex items-center justify-center z-[1001] transition-all duration-200 disabled:opacity-40 disabled:cursor-not-allowed disabled:shadow-none disabled:hover:scale-100 hover:bg-border hover:shadow-xl hover:scale-110 hover:cursor-pointer"
+	class="absolute right-4 top-1/2 -translate-y-1/2 w-11 h-11 bg-background/90 border border-foreground flex items-center justify-center z-[1001] text-foreground transition-colors duration-200 disabled:opacity-30 disabled:cursor-not-allowed enabled:hover:bg-surface enabled:hover:cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
 	aria-label="Pan timeline right"
 >
 	<svg 
-		class="w-6 h-6 text-foreground" 
+		class="w-5 h-5" aria-hidden="true" 
 		fill="none" 
 		stroke="currentColor" 
 		viewBox="0 0 24 24"
@@ -23,7 +23,7 @@ let { disabled = false, onPointerDown }: Props = $props()
 		<path 
 			stroke-linecap="round" 
 			stroke-linejoin="round" 
-			stroke-width="2" 
+			stroke-width="1.5" 
 			d="M9 5l7 7-7 7"
 		/>
 	</svg>

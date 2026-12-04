@@ -7,8 +7,8 @@ import { currentLocale } from "#lib/stores/localeStore.js"
 
 const labels = {
 	geologicalPeriods: {
-		en: "Geological periods",
-		fr: "Périodes géologiques",
+		en: "Geological strata",
+		fr: "Strates géologiques",
 	},
 	debug: {
 		en: "Debug",
@@ -22,7 +22,7 @@ function toggleGeologicalPeriods() {
 }
 </script>
 
-<div class="flex items-end gap-3 sm:gap-4">
+<div class="flex items-center gap-4 sm:gap-6">
 	<ToggleSwitch
 		label={labels.geologicalPeriods[$currentLocale]}
 		checked={$displaySettings.showGeologicalPeriods}

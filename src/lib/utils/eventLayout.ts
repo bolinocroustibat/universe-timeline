@@ -12,11 +12,12 @@ import {
 } from "#lib/utils/spanPosition.js"
 
 export const EVENT_CARD_WIDTH = 200
-/** Collapsed card height (padding + 2-line title + date). Measured from rendered EventCard. */
-export const EVENT_CARD_HEIGHT = 128
-export const EVENT_LANE_PEEK_GAP_PX = 25
-/** Funnel height under a lane-0 card, so the date anchor stays visible on the scale. */
-export const EVENT_CONNECTOR_MIN_HEIGHT_PX = 80
+/** Event label (or interval band) height: up to 2 title lines + date line. Matches EventCard. */
+export const EVENT_CARD_HEIGHT = 58
+/** Vertical gap between stacked labels of overlapping events. */
+export const EVENT_LANE_PEEK_GAP_PX = 10
+/** Minimum leader line length under a lane-0 label, so the numbered marker on the axis stays clear. */
+export const EVENT_CONNECTOR_MIN_HEIGHT_PX = 36
 export const EVENT_CARD_SCREEN_PADDING = 0
 export const EVENT_Z_INDEX_BASE = 980
 export const EVENT_Z_INDEX_HOVERED = 999
@@ -352,6 +353,7 @@ export function buildEventLayouts(
 
 	const laneByIndex = new Map<number, number>()
 	const laneStepByIndex = new Map<number, number>()
+	const groupHasFunnelByIndex = new Map<number, boolean>()
 
 	for (const groupIndices of collisionGroups) {
 		const groupLanes = assignLanesForGroup(drafts, groupIndices)
@@ -371,6 +373,7 @@ export function buildEventLayouts(
 		for (const index of groupIndices) {
 			laneByIndex.set(index, groupLanes.get(index) ?? 0)
 			laneStepByIndex.set(index, laneStep)
+			groupHasFunnelByIndex.set(index, hasFunnel)
 		}
 	}
 
@@ -380,8 +383,14 @@ export function buildEventLayouts(
 			laneStepByIndex.get(index) ??
 			computeLaneStep(zoneHeight, 0, cardHeight, peekGap)
 		const usesFunnel = eventUsesFunnel(draft)
+		// A spanning event stacked above funnel events (lane > 0) gets the same base
+		// offset as them; otherwise its lane would start one connector height lower
+		// and overlap the labels of the lanes below.
+		const liftedAboveFunnels =
+			!usesFunnel && lane > 0 && (groupHasFunnelByIndex.get(index) ?? false)
 		const markerHeight =
-			(usesFunnel ? EVENT_CONNECTOR_MIN_HEIGHT_PX : 0) + lane * laneStep
+			(usesFunnel || liftedAboveFunnels ? EVENT_CONNECTOR_MIN_HEIGHT_PX : 0) +
+			lane * laneStep
 		const bottom = EVENT_CARD_MIN_BOTTOM_OFFSET_PX + markerHeight
 
 		return {

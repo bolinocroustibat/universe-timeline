@@ -1,0 +1,36 @@
+import { describe, expect, test } from "bun:test"
+import { CSS_PX_PER_CM, formatTimelineScale } from "#lib/utils/formatters.js"
+
+const perPixel = (yearsPerCm: number) => yearsPerCm / CSS_PX_PER_CM
+
+describe("formatTimelineScale", () => {
+	test("uses the largest fitting unit, rounded to 2 significant digits", () => {
+		expect(formatTimelineScale(perPixel(147_600_000), "fr")).toBe(
+			"1 cm ≈ 150 millions d'années",
+		)
+		expect(formatTimelineScale(perPixel(147_600_000), "en")).toBe(
+			"1 cm ≈ 150 million years",
+		)
+	})
+
+	test("handles French singular below 2", () => {
+		expect(formatTimelineScale(perPixel(1_500_000_000), "fr")).toBe(
+			"1 cm ≈ 1,5 milliard d'années",
+		)
+		expect(formatTimelineScale(perPixel(1_000_000), "fr")).toBe(
+			"1 cm ≈ 1 million d'années",
+		)
+	})
+
+	test("formats thousands and plain years", () => {
+		expect(formatTimelineScale(perPixel(21_000), "fr")).toBe(
+			"1 cm ≈ 21 mille ans",
+		)
+		expect(formatTimelineScale(perPixel(29.5), "en")).toBe("1 cm ≈ 30 years")
+	})
+
+	test("returns an empty string for an unknown scale", () => {
+		expect(formatTimelineScale(0, "fr")).toBe("")
+		expect(formatTimelineScale(Number.NaN, "fr")).toBe("")
+	})
+})

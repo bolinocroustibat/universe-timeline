@@ -2,7 +2,8 @@
 import {
 	MIN_MINOR_LABEL_SPACING_PX,
 	TIME_CONSTANTS,
-	TIMELINE_MINOR_TICK_BOTTOM_GAP_PX,
+	TIMELINE_AXIS_BOTTOM_PX,
+	TIMELINE_MAJOR_TICK_HEIGHT_PX,
 	TIMELINE_MINOR_TICK_HEIGHT_PX,
 	ZOOM_SCALES,
 } from "#lib/constants/index.js"
@@ -107,34 +108,46 @@ const visibleMinorTicks: TimelineTick[] = $derived(
 )
 </script>
 
-<div
-	class="absolute inset-0 pointer-events-none overflow-hidden z-0 text-xs"
-	style="--label-band-height: calc(1em + 4px)"
->
-	<!-- Minor ticks (rendered first, behind major ticks) -->
-	{#each visibleMinorTicks as tick}
+<div class="absolute inset-0 pointer-events-none overflow-hidden z-0">
+	<!-- Dotted major guide lines, from the top down to the axis -->
+	{#each visibleMajorTicks as tick (tick.year)}
 		<div
-			class="absolute w-px bg-tick/70"
-			style="transform: translateX({tick.position}px); bottom: calc(var(--label-band-height) + {TIMELINE_MINOR_TICK_BOTTOM_GAP_PX}px); height: {TIMELINE_MINOR_TICK_HEIGHT_PX}px;"
+			class="absolute top-0 w-0 border-l border-dotted border-tick"
+			style="transform: translateX({tick.position}px); bottom: {TIMELINE_AXIS_BOTTOM_PX}px;"
+		></div>
+	{/each}
+
+	<!-- Time axis -->
+	<div
+		class="absolute inset-x-0 h-px bg-foreground"
+		style="bottom: {TIMELINE_AXIS_BOTTOM_PX}px;"
+	></div>
+
+	<!-- Minor ticks hang below the axis -->
+	{#each visibleMinorTicks as tick (tick.year)}
+		<div
+			class="absolute w-px bg-foreground"
+			style="transform: translateX({tick.position}px); bottom: {TIMELINE_AXIS_BOTTOM_PX - TIMELINE_MINOR_TICK_HEIGHT_PX}px; height: {TIMELINE_MINOR_TICK_HEIGHT_PX}px;"
 		></div>
 		{#if showMinorLabels}
 			<div
-				class="absolute -translate-x-1/2 text-[10px] leading-none text-muted/50 text-center whitespace-nowrap"
-				style="left: {tick.position}px; bottom: 0;"
+				class="absolute -translate-x-1/2 font-serif text-[11px] leading-none text-muted text-center whitespace-nowrap"
+				style="left: {tick.position}px; bottom: 4px;"
 			>
 				{formatDate(tick.year, $currentLocale, false)}
 			</div>
 		{/if}
 	{/each}
-	<!-- Major ticks (rendered second, on top) -->
-	{#each visibleMajorTicks as tick}
+
+	<!-- Major ticks and labels -->
+	{#each visibleMajorTicks as tick (tick.year)}
 		<div
-			class="absolute top-0 w-px bg-tick"
-			style="transform: translateX({tick.position}px); bottom: var(--label-band-height);"
+			class="absolute w-px bg-foreground"
+			style="transform: translateX({tick.position}px); bottom: {TIMELINE_AXIS_BOTTOM_PX - TIMELINE_MAJOR_TICK_HEIGHT_PX}px; height: {TIMELINE_MAJOR_TICK_HEIGHT_PX}px;"
 		></div>
 		<div
-			class="absolute -translate-x-1/2 text-xs leading-none text-muted text-center whitespace-nowrap"
-			style="left: {tick.position}px; bottom: 0;"
+			class="absolute -translate-x-1/2 font-serif text-[13px] leading-none text-foreground text-center whitespace-nowrap"
+			style="left: {tick.position}px; bottom: 4px;"
 		>
 			{formatDate(tick.year, $currentLocale, false)}
 		</div>

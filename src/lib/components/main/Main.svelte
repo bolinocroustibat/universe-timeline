@@ -11,6 +11,7 @@ import {
 	ZOOM_SCALES,
 } from "#lib/constants/index.js"
 import { debugEnabled } from "#lib/stores/debugStore.js"
+import { yearsPerPixel as yearsPerPixelStore } from "#lib/stores/viewportStore.js"
 import { zoomLevel } from "#lib/stores/zoomStore.js"
 import { POINTER_DRAG_THRESHOLD_PX } from "#lib/utils/pointerClickOrDrag.js"
 import {
@@ -155,6 +156,11 @@ let viewportYearSpan = $derived(currentScale.viewportYearSpan)
 let yearsPerPixel: number = $derived(
 	viewportWidth > 0 ? viewportYearSpan / viewportWidth : 0,
 )
+
+// Share the current scale with the footer (scale label)
+$effect(() => {
+	yearsPerPixelStore.set(yearsPerPixel)
+})
 
 // Calculate the year at the center of the viewport
 let centerYear = $derived(

@@ -1,10 +1,7 @@
 <script lang="ts">
 import DetailPopover from "#lib/components/main/content/DetailPopover.svelte"
 import { currentLocale } from "#lib/stores/localeStore.js"
-import {
-	getDetailPopoverScrollMaxHeight,
-	getDetailPopoverWidth,
-} from "#lib/utils/detailPopoverLayout.js"
+import { DETAIL_POPOVER_MAX_SCROLL_HEIGHT } from "#lib/utils/detailPopoverLayout.js"
 import {
 	type GeologicalPeriodWithLayout,
 	getGeologicalPeriodPopoverLayout,
@@ -58,16 +55,7 @@ const popoverLayout = $derived(
 	}),
 )
 
-const descriptionMaxHeight = $derived(
-	popoverLayout && detailParts
-		? getDetailPopoverScrollMaxHeight(
-				detailParts.title,
-				undefined,
-				detailParts.description,
-				getDetailPopoverWidth(viewportWidth),
-			)
-		: undefined,
-)
+const descriptionMaxHeight = DETAIL_POPOVER_MAX_SCROLL_HEIGHT
 </script>
 
 {#if popoverLayout && detailParts}

@@ -38,12 +38,13 @@ onMount(() => {
 	<!-- Locale Button -->
 	<button
 		onclick={toggleDropdown}
-		class="flex items-center space-x-2 px-3 py-2 text-sm font-medium cursor-pointer text-muted hover:text-foreground hover:bg-border rounded-md transition-colors duration-200"
+		class="flex items-center gap-1 py-0.5 text-sm cursor-pointer text-foreground border-b border-foreground transition-colors duration-200 hover:text-accent hover:border-accent"
 		aria-label="Select locale"
 	>
 		<span>{getLocaleName($currentLocale)}</span>
 		<svg
-			class="w-4 h-4 transition-transform duration-200 {isOpen ? 'rotate-180' : ''}"
+			class="w-3.5 h-3.5 transition-transform duration-200 {isOpen ? 'rotate-180' : ''}"
+			aria-hidden="true"
 			fill="none"
 			stroke="currentColor"
 			viewBox="0 0 24 24"
@@ -55,13 +56,13 @@ onMount(() => {
 	<!-- Dropdown Menu -->
 	{#if isOpen}
 		<div
-			class="absolute right-0 mt-2 min-w-36 bg-surface border border-border rounded-md shadow-lg z-[9999]"
+			class="absolute right-0 mt-2 min-w-36 bg-surface-raised border border-foreground shadow-[4px_4px_0_var(--theme-offset-shadow)] z-[9999]"
 		>
 			<div class="py-1">
 				{#each locales as locale}
 					<button
 						onclick={() => selectLocale(locale)}
-						class="w-full flex items-center justify-between px-4 py-2 text-sm cursor-pointer text-muted hover:text-foreground hover:bg-border transition-colors duration-200 {locale === $currentLocale ? 'bg-border text-foreground' : ''}"
+						class="w-full flex items-center justify-between px-4 py-2 text-sm cursor-pointer text-muted hover:text-foreground hover:bg-surface transition-colors duration-200 {locale === $currentLocale ? 'text-foreground font-medium' : ''}"
 						aria-label="Switch to {getLocaleName(locale)}"
 					>
 						<span>{getLocaleName(locale)}</span>

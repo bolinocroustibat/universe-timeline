@@ -1,22 +1,28 @@
 <script lang="ts">
 import Zoom from "#lib/components/footer/Zoom.svelte"
+import { currentLocale } from "#lib/stores/localeStore.js"
+
+const labels = {
+	by: { en: "Drawn up by", fr: "Établi par" },
+	edition: { en: "edition", fr: "édition" },
+	source: { en: "source code", fr: "code source" },
+	issue: { en: "report an issue", fr: "signaler un problème" },
+}
 </script>
 
-<footer class="h-12 bg-background border-t border-border flex-shrink-0">
-	<div class="h-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
-		<div class="flex items-center space-x-4 text-sm text-muted">
+<footer class="h-12 bg-background border-t border-foreground flex-shrink-0">
+	<div class="h-full px-4 sm:px-6 lg:px-7 flex items-center justify-between gap-4">
+		<div class="flex items-center gap-3 sm:gap-4 font-serif italic text-[13px] text-muted whitespace-nowrap min-w-0 overflow-hidden">
 			<span>
-				By <a href="https://adriencarpentier.com" target="_blank" rel="noopener noreferrer" class="hover:text-accent transition-colors">bolino</a>
+				{labels.by[$currentLocale]}
+				<a href="https://adriencarpentier.com" target="_blank" rel="noopener noreferrer" class="underline-offset-2 hover:underline hover:text-accent transition-colors">bolino</a>
 			</span>
-			<span>•</span>
-			<span class="text-muted/80">v{__APP_VERSION__}</span>
-			<span>•</span>
-			<a href="https://github.com/bolinocroustibat/universe-timeline" target="_blank" rel="noopener noreferrer" class="hover:text-accent transition-colors">
-				Source code
+			<span>{labels.edition[$currentLocale]} {__APP_VERSION__}</span>
+			<a href="https://github.com/bolinocroustibat/universe-timeline" target="_blank" rel="noopener noreferrer" class="underline-offset-2 hover:underline hover:text-accent transition-colors">
+				{labels.source[$currentLocale]}
 			</a>
-			<span>•</span>
-			<a href="https://github.com/bolinocroustibat/universe-timeline/issues" target="_blank" rel="noopener noreferrer" class="hover:text-accent transition-colors">
-				Report an issue
+			<a href="https://github.com/bolinocroustibat/universe-timeline/issues" target="_blank" rel="noopener noreferrer" class="hidden sm:inline underline-offset-2 hover:underline hover:text-accent transition-colors">
+				{labels.issue[$currentLocale]}
 			</a>
 		</div>
 		<Zoom />

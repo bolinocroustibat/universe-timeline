@@ -1,13 +1,38 @@
 <script lang="ts">
-import { MAX_ZOOM_LEVEL } from "#lib/constants/index.js"
+import { MAX_ZOOM_LEVEL, ZOOM_SCALES } from "#lib/constants/index.js"
+import { currentLocale } from "#lib/stores/localeStore.js"
+import { yearsPerPixel } from "#lib/stores/viewportStore.js"
 import { zoomLevel } from "#lib/stores/zoomStore.js"
+import {
+	formatTimelineScale,
+	formatZoomTierLabel,
+} from "#lib/utils/formatters.js"
 
-const SLIDER_TICK_STEP = 2
+const RULER_WIDTH_PX = 150
 
-const sliderTickLevels = Array.from(
-	{ length: Math.floor((MAX_ZOOM_LEVEL - 1) / SLIDER_TICK_STEP) + 1 },
-	(_, i) => i * SLIDER_TICK_STEP + 1,
+const labels = {
+	zoomIn: { en: "Zoom in", fr: "Zoomer" },
+	zoomOut: { en: "Zoom out", fr: "Dézoomer" },
+	zoomLevel: { en: "Zoom level", fr: "Niveau de zoom" },
+}
+
+// One tick per level; the first level of each tick tier (universe, 100 Ma, …) is longer
+const rulerTicks = ZOOM_SCALES.map((scale, index) => ({
+	level: scale.level,
+	x: ((scale.level - 1) / (MAX_ZOOM_LEVEL - 1)) * (RULER_WIDTH_PX - 1),
+	isTierStart: index === 0 || ZOOM_SCALES[index - 1].tierId !== scale.tierId,
+}))
+
+const markerX = $derived(
+	(($zoomLevel - 1) / (MAX_ZOOM_LEVEL - 1)) * (RULER_WIDTH_PX - 1),
 )
+const tierLabel = $derived(
+	formatZoomTierLabel(
+		ZOOM_SCALES.find((scale) => scale.level === $zoomLevel)?.tierId ?? "",
+		$currentLocale,
+	),
+)
+const scaleLabel = $derived(formatTimelineScale($yearsPerPixel, $currentLocale))
 
 function dispatchZoomRequest(newZoomLevel: number) {
 	window.dispatchEvent(
@@ -18,48 +43,45 @@ function dispatchZoomRequest(newZoomLevel: number) {
 }
 
 function decreaseZoom() {
-	const newLevel = Math.max(1, $zoomLevel - 1)
-	dispatchZoomRequest(newLevel)
+	dispatchZoomRequest(Math.max(1, $zoomLevel - 1))
 }
 
 function increaseZoom() {
-	const newLevel = Math.min(MAX_ZOOM_LEVEL, $zoomLevel + 1)
-	dispatchZoomRequest(newLevel)
+	dispatchZoomRequest(Math.min(MAX_ZOOM_LEVEL, $zoomLevel + 1))
 }
 
 function handleSliderInput(e: Event) {
 	const value = Number((e.currentTarget as HTMLInputElement).value)
 	dispatchZoomRequest(value)
 }
-
-function sliderTickPosition(level: number): string {
-	return `${((level - 1) / (MAX_ZOOM_LEVEL - 1)) * 100}%`
-}
 </script>
 
 <div class="flex items-center gap-3">
+	{#if scaleLabel}
+		<span class="hidden md:inline font-serif text-[13px] text-foreground whitespace-nowrap">
+			{scaleLabel}
+		</span>
+		<span class="hidden md:inline w-px h-5 bg-border" aria-hidden="true"></span>
+	{/if}
+
 	<button
 		onclick={decreaseZoom}
-		class="w-8 h-8 flex items-center justify-center rounded-full cursor-pointer hover:bg-border text-muted hover:text-foreground disabled:opacity-50 disabled:cursor-not-allowed"
+		class="w-7 h-7 flex items-center justify-center border border-foreground text-foreground cursor-pointer transition-colors enabled:hover:bg-surface disabled:opacity-30 disabled:cursor-not-allowed focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
 		disabled={$zoomLevel <= 1}
-		aria-label="Zoom out"
+		aria-label={labels.zoomOut[$currentLocale]}
 	>
-		<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-			<path
-				stroke-linecap="round"
-				stroke-linejoin="round"
-				stroke-width="2"
-				d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM13 10H7"
-			/>
-		</svg>
+		−
 	</button>
 
-	<div class="relative w-36 sm:w-44 h-5 flex items-center">
-		<div class="absolute inset-x-0 h-px bg-border pointer-events-none" aria-hidden="true"></div>
-		{#each sliderTickLevels as tickLevel}
+	<!-- Graduated ruler; a transparent native range input on top keeps drag + keyboard support -->
+	<div class="relative h-[22px]" style:width="{RULER_WIDTH_PX}px" title={tierLabel}>
+		<div class="absolute left-0 top-[6px] h-px w-full bg-foreground" aria-hidden="true"></div>
+		{#each rulerTicks as tick (tick.level)}
 			<div
-				class="absolute w-px h-2 bg-tick pointer-events-none -translate-x-1/2"
-				style="left: {sliderTickPosition(tickLevel)}"
+				class="absolute top-[6px] w-px bg-foreground"
+				class:h-[9px]={tick.isTierStart}
+				class:h-1={!tick.isTierStart}
+				style:left="{tick.x}px"
 				aria-hidden="true"
 			></div>
 		{/each}
@@ -70,58 +92,27 @@ function sliderTickPosition(level: number): string {
 			step={1}
 			value={$zoomLevel}
 			oninput={handleSliderInput}
-			aria-label="Zoom level"
-			class="zoom-slider relative z-10 w-full appearance-none bg-transparent cursor-pointer"
+			aria-label={labels.zoomLevel[$currentLocale]}
+			aria-valuetext="{$zoomLevel} / {MAX_ZOOM_LEVEL} — {tierLabel}"
+			class="peer absolute inset-0 z-10 h-full w-full cursor-pointer opacity-0"
 		/>
+		<div
+			class="absolute top-0 h-[18px] w-[3px] -translate-x-px bg-accent pointer-events-none peer-focus-visible:ring-2 peer-focus-visible:ring-accent peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-background"
+			style:left="{markerX}px"
+			aria-hidden="true"
+		></div>
 	</div>
 
 	<button
 		onclick={increaseZoom}
-		class="w-8 h-8 flex items-center justify-center rounded-full cursor-pointer hover:bg-border text-muted hover:text-foreground disabled:opacity-50 disabled:cursor-not-allowed"
+		class="w-7 h-7 flex items-center justify-center border border-foreground text-foreground cursor-pointer transition-colors enabled:hover:bg-surface disabled:opacity-30 disabled:cursor-not-allowed focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
 		disabled={$zoomLevel >= MAX_ZOOM_LEVEL}
-		aria-label="Zoom in"
+		aria-label={labels.zoomIn[$currentLocale]}
 	>
-		<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-			<path
-				stroke-linecap="round"
-				stroke-linejoin="round"
-				stroke-width="2"
-				d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"
-			/>
-		</svg>
+		+
 	</button>
+
+	<span class="font-serif text-[13px] text-foreground whitespace-nowrap tabular-nums" aria-hidden="true">
+		zoom <b class="font-semibold">{$zoomLevel}</b> / {MAX_ZOOM_LEVEL}
+	</span>
 </div>
-
-<style>
-	.zoom-slider::-webkit-slider-runnable-track {
-		height: 4px;
-		border-radius: 2px;
-		background: transparent;
-	}
-
-	.zoom-slider::-webkit-slider-thumb {
-		appearance: none;
-		width: 14px;
-		height: 14px;
-		border-radius: 50%;
-		background: var(--theme-accent);
-		border: 2px solid var(--theme-background);
-		margin-top: -5px;
-		cursor: pointer;
-	}
-
-	.zoom-slider::-moz-range-track {
-		height: 4px;
-		border-radius: 2px;
-		background: transparent;
-	}
-
-	.zoom-slider::-moz-range-thumb {
-		width: 14px;
-		height: 14px;
-		border-radius: 50%;
-		background: var(--theme-accent);
-		border: 2px solid var(--theme-background);
-		cursor: pointer;
-	}
-</style>

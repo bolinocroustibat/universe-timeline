@@ -25,7 +25,7 @@ const isOnMedia = $derived(variant === "on-media")
 
 <div class="box-border {className}">
 	<div
-		class="font-semibold mb-2 text-sm line-clamp-2 {isOnMedia
+		class="font-serif font-semibold mb-2 text-[17px] leading-[1.3] line-clamp-2 {isOnMedia
 			? 'text-on-media'
 			: 'text-foreground'}"
 	>
@@ -33,9 +33,9 @@ const isOnMedia = $derived(variant === "on-media")
 	</div>
 	{#if parts.subtitle}
 		<div
-			class="font-medium mb-2 text-xs {isOnMedia
+			class="font-serif italic mb-2 text-[13px] leading-[1.4] {isOnMedia
 				? 'text-on-media/80'
-				: 'text-foreground/70'}"
+				: 'text-muted'}"
 		>
 			{parts.subtitle}
 		</div>
