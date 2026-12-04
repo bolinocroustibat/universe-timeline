@@ -4,7 +4,6 @@ import { currentLocale } from "#lib/stores/localeStore.js"
 
 const labels = {
 	by: { en: "Drawn up by", fr: "Établi par" },
-	edition: { en: "edition", fr: "édition" },
 	source: { en: "source code", fr: "code source" },
 	issue: { en: "report an issue", fr: "signaler un problème" },
 }
@@ -17,7 +16,7 @@ const labels = {
 				{labels.by[$currentLocale]}
 				<a href="https://adriencarpentier.com" target="_blank" rel="noopener noreferrer" class="underline-offset-2 hover:underline hover:text-accent transition-colors">bolino</a>
 			</span>
-			<span>{labels.edition[$currentLocale]} {__APP_VERSION__}</span>
+			<span>v{__APP_VERSION__}</span>
 			<a href="https://github.com/bolinocroustibat/universe-timeline" target="_blank" rel="noopener noreferrer" class="underline-offset-2 hover:underline hover:text-accent transition-colors">
 				{labels.source[$currentLocale]}
 			</a>
