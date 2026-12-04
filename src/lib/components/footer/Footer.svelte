@@ -3,7 +3,6 @@ import Zoom from "#lib/components/footer/Zoom.svelte"
 import { currentLocale } from "#lib/stores/localeStore.js"
 
 const labels = {
-	by: { en: "Drawn up by", fr: "Établi par" },
 	source: { en: "source code", fr: "code source" },
 	issue: { en: "report an issue", fr: "signaler un problème" },
 }
@@ -13,7 +12,7 @@ const labels = {
 	<div class="h-full px-4 sm:px-6 lg:px-7 flex items-center justify-between gap-4">
 		<div class="flex items-center gap-3 sm:gap-4 font-serif italic text-[13px] text-muted whitespace-nowrap min-w-0 overflow-hidden">
 			<span>
-				{labels.by[$currentLocale]}
+				By
 				<a href="https://adriencarpentier.com" target="_blank" rel="noopener noreferrer" class="underline-offset-2 hover:underline hover:text-accent transition-colors">bolino</a>
 			</span>
 			<span>v{__APP_VERSION__}</span>
