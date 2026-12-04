@@ -24,7 +24,8 @@ export async function fetchEvents(): Promise<Event[]> {
 		if (!response.ok) {
 			throw new Error("Failed to fetch events")
 		}
-		return response.json()
+		// `await` so a JSON parse error is caught below instead of rejecting the caller
+		return (await response.json()) as Event[]
 	} catch (error) {
 		console.error("Error loading events:", error)
 		return []
