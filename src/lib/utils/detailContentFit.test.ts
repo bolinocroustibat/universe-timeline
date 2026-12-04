@@ -45,11 +45,7 @@ describe("detailContentFitsInContainer", () => {
 			"A very long description that should wrap over many lines when the container is narrow and definitely exceed a small vertical budget for inline rendering."
 
 		expect(
-			detailContentFitsInContainer(
-				{ title: "Event", description },
-				120,
-				48,
-			),
+			detailContentFitsInContainer({ title: "Event", description }, 120, 48),
 		).toBe(false)
 	})
 })

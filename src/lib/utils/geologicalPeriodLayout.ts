@@ -1,8 +1,8 @@
 import { GEOLOGICAL_PERIOD_CHILD_HEIGHT_RATIO } from "#lib/constants/index.js"
 import type { GeologicalPeriod } from "#lib/types/index.js"
 import {
-	detailContentFitsInContainer,
 	type DetailContentParts,
+	detailContentFitsInContainer,
 } from "#lib/utils/detailContentFit.js"
 import {
 	type DetailPopoverLayout,

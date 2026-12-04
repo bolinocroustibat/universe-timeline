@@ -34,10 +34,7 @@ export function estimateDetailContentHeight(
 		DETAIL_TITLE_MAX_LINES,
 		estimateLineCount(parts.title, containerWidth),
 	)
-	const descriptionLines = estimateLineCount(
-		parts.description,
-		containerWidth,
-	)
+	const descriptionLines = estimateLineCount(parts.description, containerWidth)
 
 	let height = DETAIL_VERTICAL_PADDING
 	height += titleLines * DETAIL_TITLE_LINE_HEIGHT
@@ -67,9 +64,7 @@ export function detailContentFitsInContainer(
 		return true
 	}
 
-	return (
-		estimateDetailContentHeight(parts, containerWidth) <= containerHeight
-	)
+	return estimateDetailContentHeight(parts, containerWidth) <= containerHeight
 }
 
 /** Title-only fit check (band/card header without description). */
@@ -82,12 +77,8 @@ export function detailTitleFitsInContainer(
 		return false
 	}
 
-	const titleLines = Math.min(
-		1,
-		estimateLineCount(title, containerWidth),
-	)
-	const height =
-		DETAIL_VERTICAL_PADDING + titleLines * DETAIL_TITLE_LINE_HEIGHT
+	const titleLines = Math.min(1, estimateLineCount(title, containerWidth))
+	const height = DETAIL_VERTICAL_PADDING + titleLines * DETAIL_TITLE_LINE_HEIGHT
 
 	return height <= containerHeight
 }
