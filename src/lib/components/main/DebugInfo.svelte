@@ -4,7 +4,7 @@ import {
 	MAX_ZOOM_LEVEL,
 	MIN_MINOR_LABEL_SPACING_PX,
 } from "#lib/constants/index.js"
-import { contentDebug } from "#lib/stores/debugStore.js"
+import { contentDebug, debugEnabled } from "#lib/stores/debugStore.js"
 import { currentLocale } from "#lib/stores/localeStore.js"
 import { colorScheme } from "#lib/stores/themeStore.js"
 import {
@@ -136,48 +136,44 @@ async function copyState(): Promise<void> {
 	}
 }
 
-// State to control visibility
-let isVisible = $state(true)
-
-function closeDebugInfo() {
-	isVisible = false
+// Closing the panel turns debug mode off, like the header toggle
+function closeDebugInfo(): void {
+	debugEnabled.set(false)
 }
 </script>
 
 <svelte:window bind:innerWidth={windowWidth} bind:innerHeight={windowHeight} />
 
-{#if isVisible}
-	<div class="absolute top-20 left-4 bottom-4 overflow-y-auto bg-surface/95 text-foreground border border-border p-4 rounded-lg space-y-3 font-mono text-xs w-80 max-w-[calc(100vw-2rem)] z-[9999]">
-		<div class="flex items-center gap-2 pr-6">
-			<button
-				onclick={copyState}
-				class="px-2 py-1 rounded border border-border text-muted hover:text-foreground hover:bg-border transition-colors"
-			>
-				{copied ? "Copied ✓" : "Copy state"}
-			</button>
-		</div>
-
-		<!-- Close button -->
+<div class="absolute top-20 left-4 bottom-4 overflow-y-auto bg-surface/95 text-foreground border border-border p-4 rounded-lg space-y-3 font-mono text-xs w-80 max-w-[calc(100vw-2rem)] z-[9999]">
+	<div class="flex items-center gap-2 pr-6">
 		<button
-			onclick={closeDebugInfo}
-			class="absolute top-2 right-2 w-6 h-6 flex items-center justify-center text-muted hover:text-foreground hover:bg-border rounded transition-colors"
-			aria-label="Close debug info"
+			onclick={copyState}
+			class="px-2 py-1 rounded border border-border text-muted hover:text-foreground hover:bg-border transition-colors"
 		>
-			<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-				<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-			</svg>
+			{copied ? "Copied ✓" : "Copy state"}
 		</button>
-
-		{#each Object.entries(sections) as [title, values] (title)}
-			<div class="space-y-0.5">
-				<div class="text-accent font-semibold border-b border-border pb-1 mb-1">{title}</div>
-				{#each Object.entries(values) as [key, value] (key)}
-					<div class="flex justify-between gap-3">
-						<span class="text-muted shrink-0">{key}</span>
-						<span class="text-right break-all">{formatValue(value)}</span>
-					</div>
-				{/each}
-			</div>
-		{/each}
 	</div>
-{/if}
+
+	<!-- Close button -->
+	<button
+		onclick={closeDebugInfo}
+		class="absolute top-2 right-2 w-6 h-6 flex items-center justify-center text-muted hover:text-foreground hover:bg-border rounded transition-colors"
+		aria-label="Close debug info"
+	>
+		<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+			<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+		</svg>
+	</button>
+
+	{#each Object.entries(sections) as [title, values] (title)}
+		<div class="space-y-0.5">
+			<div class="text-accent font-semibold border-b border-border pb-1 mb-1">{title}</div>
+			{#each Object.entries(values) as [key, value] (key)}
+				<div class="flex justify-between gap-3">
+					<span class="text-muted shrink-0">{key}</span>
+					<span class="text-right break-all">{formatValue(value)}</span>
+				</div>
+			{/each}
+		</div>
+	{/each}
+</div>
