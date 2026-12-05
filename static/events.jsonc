@@ -1742,5 +1742,85 @@
 			"fr": "Edwin Hubble montre que les galaxies s'éloignent de nous à une vitesse proportionnelle à leur distance. Il mesure ces distances grâce aux céphéides, des étoiles pulsantes dont la période donne la luminosité réelle, une loi découverte en 1912 par Henrietta Swan Leavitt. Les vitesses viennent en grande partie des mesures de Vesto Slipher, et Georges Lemaître avait établi cette loi deux ans plus tôt, en 1927. L'expansion de l'univers conduit à la théorie du Big-bang."
 		},
 		"image": ""
+	},
+	{
+		"id": 120,
+		"parentPeriodId": null,
+		"ink": "ochre",
+		"date": -12700000000,
+		"dateUncertainty": 1000000000,
+		"name": {
+			"en": "PSR B1620-26 b, one of the oldest known planets",
+			"fr": "PSR B1620-26 b, l'une des plus anciennes planètes connues"
+		},
+		"description": {
+			"en": "Nicknamed Methuselah, this gas giant of about 2.5 Jupiter masses is some 12.7 billion years old, about three times the age of Earth. It orbits a pulsar and a white dwarf in the globular cluster M4, about 12,400 light-years away, showing that planets formed even when the universe held very few heavy elements.",
+			"fr": "Surnommée Mathusalem, cette géante gazeuse d'environ 2,5 fois la masse de Jupiter a quelque 12,7 milliards d'années, environ trois fois l'âge de la Terre. Elle tourne autour d'un pulsar et d'une naine blanche dans l'amas globulaire M4, à environ 12 400 années-lumière, preuve que des planètes se formaient déjà quand l'univers contenait très peu d'éléments lourds."
+		},
+		"image": ""
+	},
+	{
+		"id": 121,
+		"parentPeriodId": null,
+		"ink": "vermilion",
+		"date": -11200000000,
+		"dateUncertainty": 2000000000,
+		"name": {
+			"en": "Kepler-444, an ancient system of rocky planets",
+			"fr": "Kepler-444, un très ancien système de planètes rocheuses"
+		},
+		"description": {
+			"en": "Around the star Kepler-444, 119 light-years away, five rocky planets smaller than Venus formed about 11.2 billion years ago. When it was discovered in 2015, it was the oldest known planetary system: worlds of Earth's size already existed 6.5 billion years before Earth.",
+			"fr": "Autour de l'étoile Kepler-444, à 119 années-lumière, cinq planètes rocheuses plus petites que Vénus se sont formées il y a environ 11,2 milliards d'années. À sa découverte en 2015, c'était le plus ancien système planétaire connu : des mondes de la taille de la Terre existaient déjà 6,5 milliards d'années avant elle."
+		},
+		"image": ""
+	},
+	{
+		"id": 122,
+		"parentPeriodId": null,
+		"ink": "bistre",
+		"date": -10300000000,
+		"dateUncertainty": 2000000000,
+		"name": {
+			"en": "Cosmic noon",
+			"fr": "Midi cosmique"
+		},
+		"description": {
+			"en": "About 3.5 billion years after the Big Bang, the universe forms stars faster than at any other time, and quasars, fed by supermassive black holes, are at their most active. More than half of the stars that exist today formed in this era; star formation has been slowing down ever since.",
+			"fr": "Environ 3,5 milliards d'années après le Big-bang, l'univers forme des étoiles plus vite qu'à aucune autre époque, et les quasars, alimentés par des trous noirs supermassifs, sont au sommet de leur activité. Plus de la moitié des étoiles qui existent aujourd'hui se sont formées à cette époque ; depuis, la formation d'étoiles ralentit."
+		},
+		"image": ""
+	},
+	{
+		"id": 123,
+		"parentPeriodId": null,
+		"ink": "verdigris",
+		"date": -5700000000,
+		"dateUncertainty": 1000000000,
+		"name": {
+			"en": "Sagittarius dwarf galaxy crosses the Milky Way",
+			"fr": "La galaxie naine du Sagittaire traverse la Voie lactée"
+		},
+		"description": {
+			"en": "The Sagittarius dwarf galaxy, a satellite of the Milky Way, plunges through our galaxy's disc for the first known time. Data from the Gaia telescope show bursts of star formation near the Sun at each of its passages, about 5.7, 1.9 and 1 billion years ago. Whether it helped trigger the birth of the Sun remains a hypothesis.",
+			"fr": "La galaxie naine du Sagittaire, satellite de la Voie lactée, traverse le disque de notre galaxie pour la première fois connue. Les données du télescope Gaia montrent des flambées de formation d'étoiles près du Soleil à chacun de ses passages, il y a environ 5,7, 1,9 et 1 milliard d'années. Qu'elle ait contribué à la naissance du Soleil reste une hypothèse."
+		},
+		"image": ""
+	},
+	{
+		"id": 124,
+		"parentPeriodId": null,
+		"ink": "madder",
+		"date": -5500000000,
+		"dateUncertainty": 2000000000,
+		"name": {
+			"en": "The expansion of the universe starts accelerating",
+			"fr": "L'expansion de l'univers commence à accélérer"
+		},
+		"description": {
+			"en": "Until then, the gravity of matter slowed the expansion of the universe. About 5 to 6 billion years ago, as matter thins out, dark energy takes over and the expansion speeds up. This acceleration was discovered in 1998 by observing distant supernovae, and earned the 2011 Nobel Prize in Physics.",
+			"fr": "Jusque-là, la gravité de la matière freinait l'expansion de l'univers. Il y a environ 5 à 6 milliards d'années, à mesure que la matière se dilue, l'énergie sombre prend le dessus et l'expansion s'accélère. Cette accélération a été découverte en 1998 grâce à l'observation de supernovae lointaines, et récompensée par le prix Nobel de physique 2011."
+		},
+		"image": ""
 	}
 ]
