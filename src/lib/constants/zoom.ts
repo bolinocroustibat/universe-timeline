@@ -104,6 +104,18 @@ export const ZOOM_SCALES = buildZoomScales()
 export const MAX_ZOOM_LEVEL = ZOOM_SCALES.length
 
 /**
+ * The scale of a zoom level, falling back to the default level's scale for a level
+ * that doesn't exist (the app starts at DEFAULT_ZOOM_LEVEL, so that is the safe one).
+ */
+export function getZoomScale(level: number): ZoomScale {
+	const scale =
+		ZOOM_SCALES.find((candidate) => candidate.level === level) ??
+		ZOOM_SCALES.find((candidate) => candidate.level === DEFAULT_ZOOM_LEVEL)
+	if (!scale) throw new Error(`No scale for zoom level ${DEFAULT_ZOOM_LEVEL}`)
+	return scale
+}
+
+/**
  * Wheel/trackpad zoom pacing (see `src/lib/utils/wheelZoom.ts`).
  * The first wheel event of a gesture zooms one level right away (a mouse notch);
  * the rest of the gesture (trackpad swipe and its momentum) must add up this many

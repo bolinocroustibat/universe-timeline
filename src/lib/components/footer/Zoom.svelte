@@ -1,5 +1,9 @@
 <script lang="ts">
-import { MAX_ZOOM_LEVEL, ZOOM_SCALES } from "#lib/constants/index.js"
+import {
+	getZoomScale,
+	MAX_ZOOM_LEVEL,
+	ZOOM_SCALES,
+} from "#lib/constants/index.js"
 import { currentLocale } from "#lib/stores/localeStore.js"
 import { yearsPerPixel } from "#lib/stores/viewportStore.js"
 import { zoomLevel } from "#lib/stores/zoomStore.js"
@@ -50,10 +54,7 @@ const lensX = $derived(levelToX($zoomLevel))
 // Keep the tier name under the lens without running past the wedge ends
 const tierLabelX = $derived(Math.min(Math.max(lensX, 60), WEDGE_WIDTH_PX - 60))
 const tierLabel = $derived(
-	formatZoomTierLabel(
-		ZOOM_SCALES.find((scale) => scale.level === $zoomLevel)?.tierId ?? "",
-		$currentLocale,
-	),
+	formatZoomTierLabel(getZoomScale($zoomLevel).tierId, $currentLocale),
 )
 const scaleLabel = $derived(formatTimelineScale($yearsPerPixel, $currentLocale))
 

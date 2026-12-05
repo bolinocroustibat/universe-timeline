@@ -1,11 +1,11 @@
 <script lang="ts">
 import {
+	getZoomScale,
 	MIN_MINOR_LABEL_SPACING_PX,
 	TIME_CONSTANTS,
 	TIMELINE_AXIS_BOTTOM_PX,
 	TIMELINE_MAJOR_TICK_HEIGHT_PX,
 	TIMELINE_MINOR_TICK_HEIGHT_PX,
-	ZOOM_SCALES,
 } from "#lib/constants/index.js"
 import { currentLocale } from "#lib/stores/localeStore.js"
 import type { TimelineTick } from "#lib/types/index.js"
@@ -30,9 +30,7 @@ let {
 }: Props = $props()
 
 // Calculate years per major tick based on zoom level
-const currentScale = $derived(
-	ZOOM_SCALES.find((scale) => scale.level === zoomLevel) ?? ZOOM_SCALES[4],
-)
+const currentScale = $derived(getZoomScale(zoomLevel))
 const majorTickInterval: number = $derived(currentScale.majorTickInterval)
 const minorTickInterval: number = $derived(currentScale.minorTickInterval)
 const minorLabelSpacingPx = $derived(

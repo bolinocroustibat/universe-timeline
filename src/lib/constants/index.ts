@@ -44,6 +44,7 @@ export { SITE_DESCRIPTION, SITE_TITLE } from "./site"
 export { TIME_CONSTANTS } from "./timeline"
 export {
 	DEFAULT_ZOOM_LEVEL,
+	getZoomScale,
 	MAX_ZOOM_LEVEL,
 	MIN_MINOR_LABEL_SPACING_PX,
 	PINCH_ZOOM_STEP_PX,

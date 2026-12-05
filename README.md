@@ -86,7 +86,7 @@ Future UX improvements to tackle (in priority order):
 - [x] **13 — Keyboard access to events and geological periods** — Cards and period bands are focusable and open with Enter/Space; Escape closes the unfolded event or the period popover.
 - [ ] **14 — Locale detection and first paint** — Detect the default locale from `navigator.language`, and avoid briefly rendering English before hydration for French users.
 - [ ] **15 — Loading error message** — If the data files fail to load, the timeline renders empty with no message; show an error state.
-- [ ] **16 — Consistent zoom fallback** — `ZOOM_SCALES[4]` is used as a fallback scale in `Main.svelte` and `TimelineGrid.svelte`, which doesn't match `DEFAULT_ZOOM_LEVEL` (1).
+- [x] **16 — Consistent zoom fallback** — `getZoomScale(level)` (`src/lib/constants/zoom.ts`) falls back to the `DEFAULT_ZOOM_LEVEL` scale everywhere, instead of `ZOOM_SCALES[4]` or `ZOOM_SCALES[0]`.
 - [ ] **17 — Cache the geological period index** — `buildVisibleGeologicalPeriodLayouts` rebuilds the period index and re-sorts bands on every frame while panning; build the index once when data loads.
 - [ ] **18 — Readability of dense event clusters** — Zoomed out over recent history, dozens of events share a few pixels and their cards/labels stack too tightly to read (e.g. group or summarise them at low zoom).
 - [ ] **19 — Official stratigraphic colors** — Optionally use the International Commission on Stratigraphy chart colors for geological periods (as in the "Atlas" design mockups) instead of the colors in `geologicalPeriods.jsonc`.

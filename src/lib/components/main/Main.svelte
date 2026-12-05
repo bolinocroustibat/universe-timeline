@@ -6,11 +6,11 @@ import Content from "#lib/components/main/content/Content.svelte"
 import DebugInfo from "#lib/components/main/DebugInfo.svelte"
 import TimelineNavigator from "#lib/components/main/TimelineNavigator.svelte"
 import {
+	getZoomScale,
 	MAX_ZOOM_LEVEL,
 	PINCH_ZOOM_STEP_PX,
 	TIME_CONSTANTS,
 	WHEEL_ZOOM_STEP_PX,
-	ZOOM_SCALES,
 } from "#lib/constants/index.js"
 import { debugEnabled } from "#lib/stores/debugStore.js"
 import { yearsPerPixel as yearsPerPixelStore } from "#lib/stores/viewportStore.js"
@@ -51,10 +51,7 @@ let panStartLeftEdgeYearOffset = $state(0)
 // Current position (left edge of viewport)
 // Starts at the beginning of the timeline, a margin inside the screen
 let leftEdgeYearOffset = $state(
-	clampLeftEdgeOffset(
-		0,
-		(ZOOM_SCALES[$zoomLevel - 1] ?? ZOOM_SCALES[0]).viewportYearSpan,
-	),
+	clampLeftEdgeOffset(0, getZoomScale($zoomLevel).viewportYearSpan),
 )
 // Wheel zoom pacing; not reactive, only read by the wheel handler
 let wheelZoomState: WheelZoomState = createWheelZoomState()
@@ -204,9 +201,7 @@ onMount(() => {
 })
 
 // Calculate base measurements based on viewport
-let currentScale = $derived(
-	ZOOM_SCALES.find((scale) => scale.level === $zoomLevel) ?? ZOOM_SCALES[4],
-)
+let currentScale = $derived(getZoomScale($zoomLevel))
 let viewportYearSpan = $derived(currentScale.viewportYearSpan)
 let yearsPerPixel: number = $derived(
 	viewportWidth > 0 ? viewportYearSpan / viewportWidth : 0,
@@ -389,8 +384,7 @@ function performCenteredZoom(newZoomLevel: number, targetCenterYear?: number) {
 	$zoomLevel = newZoomLevel
 
 	// Calculate new viewport span and years per pixel
-	const newScale =
-		ZOOM_SCALES.find((scale) => scale.level === newZoomLevel) ?? ZOOM_SCALES[4]
+	const newScale = getZoomScale(newZoomLevel)
 	const newViewportYearSpan = newScale.viewportYearSpan
 
 	// Viewport not laid out yet: keep the current position, clamped to the new span
