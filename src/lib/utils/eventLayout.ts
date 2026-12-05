@@ -15,10 +15,12 @@ export const EVENT_CARD_WIDTH = 200
 /** Event card height: one title line + one date line. Matches EventCard. */
 export const EVENT_CARD_HEIGHT = 50
 /**
- * Gap between stacked cards of overlapping events. Negative: the cards overlap like
- * a deck, each one showing only its top 26px (the title line) above the card below.
+ * Gap between stacked cards of overlapping events when there is room: each card stays
+ * whole, and the talons of the cards above show in the gaps. When the pile doesn't fit
+ * the available height, computeLaneStep shrinks the step until the cards overlap like
+ * a deck, just as much as needed.
  */
-export const EVENT_LANE_PEEK_GAP_PX = -24
+export const EVENT_LANE_PEEK_GAP_PX = 8
 /**
  * Minimum talon length under a lane-0 card. In a pile, the band it leaves under the
  * cards is where each talon is seen reaching its date; for points and ranges, the talon

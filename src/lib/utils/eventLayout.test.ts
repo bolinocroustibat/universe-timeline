@@ -190,7 +190,7 @@ describe("buildEventLayouts", () => {
 		)
 	})
 
-	test("stacks a wide span over a point card like a deck, both keeping a talon", () => {
+	test("keeps stacked cards apart when there is room", () => {
 		// Point event at 4000 (lane 0), wide span starting after it (lane 1)
 		const layouts = buildEventLayouts({
 			events: [
@@ -207,11 +207,33 @@ describe("buildEventLayouts", () => {
 		expect(span?.lane).toBe(1)
 		expect(span?.card.width).toBeGreaterThan(EVENT_CARD_WIDTH)
 		expect(point?.markerHeight).toBe(EVENT_CONNECTOR_MIN_HEIGHT_PX)
+		expect(span?.markerHeight).toBeGreaterThan(EVENT_CONNECTOR_MIN_HEIGHT_PX)
 
-		// The upper card overlaps the lower one, leaving its title line visible
+		// Whole cards, one gap apart: the upper one starts above the lower one's top
 		const laneStep = (span?.bottom ?? 0) - (point?.bottom ?? 0)
 		expect(laneStep).toBe(EVENT_CARD_HEIGHT + EVENT_LANE_PEEK_GAP_PX)
+		expect(laneStep).toBeGreaterThan(EVENT_CARD_HEIGHT)
+	})
+
+	test("overlaps cards like a deck only when the pile doesn't fit", () => {
+		// Five cards on nearly the same date: one collision group, lanes 0 to 4
+		const events = [0, 10, 20, 30, 40].map((offset, i) =>
+			createEvent({ id: i + 1, date: 5000 + offset }),
+		)
+		// Room for the talon plus 150px: too little for 4 natural steps + one card
+		const usable = 150
+		const zoneHeight =
+			EVENT_CARD_MIN_BOTTOM_OFFSET_PX + EVENT_CONNECTOR_MIN_HEIGHT_PX + usable
+
+		const layouts = buildEventLayouts({ events, ...baseParams, zoneHeight })
+		const byLane = [...layouts].sort((a, b) => a.lane - b.lane)
+		const top = byLane[byLane.length - 1]
+		const laneStep = (byLane[1]?.bottom ?? 0) - (byLane[0]?.bottom ?? 0)
+
+		expect(top?.lane).toBe(4)
 		expect(laneStep).toBeLessThan(EVENT_CARD_HEIGHT)
+		// The pile fits exactly: the top card ends at the zone's top
+		expect((top?.bottom ?? 0) + EVENT_CARD_HEIGHT).toBeCloseTo(zoneHeight, 5)
 	})
 
 	test("assigns overlapping cards to separate lanes", () => {
