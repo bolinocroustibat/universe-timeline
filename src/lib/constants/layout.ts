@@ -31,6 +31,12 @@ export const TIMELINE_NAVIGATOR_HEIGHT_PX = 80
 /** Share of navigator height used by the draggable thumb (0–1). */
 export const TIMELINE_NAVIGATOR_THUMB_HEIGHT_RATIO = 2 / 3
 
+/**
+ * Minimum width of the navigator's visible-window frame (px): zoomed in, the real
+ * window is a fraction of a pixel wide, and the frame must stay visible and grabbable.
+ */
+export const TIMELINE_NAVIGATOR_THUMB_MIN_WIDTH_PX = 12
+
 /** Major tick interval on the navigator track — billions of years. */
 export const TIMELINE_NAVIGATOR_MAJOR_TICK_INTERVAL = 1_000_000_000
 

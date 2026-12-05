@@ -15,6 +15,7 @@ import {
 	buildNavigatorMilestonePositions,
 	buildNavigatorTickPositions,
 	computeNavigatorThumb,
+	thumbLeftXToLeftEdgeYear,
 	trackXToYear,
 } from "#lib/utils/timelineNavigator.js"
 
@@ -120,7 +121,12 @@ function handleThumbPointerMove(e: PointerEvent) {
 
 	const pointerTrackX = getPointerTrackX(e.clientX, e.clientY)
 	const targetLeftX = clampThumbLeftX(pointerTrackX - grabOffsetX)
-	const year = trackXToYear(targetLeftX, trackWidth)
+	const year = thumbLeftXToLeftEdgeYear(
+		targetLeftX,
+		thumbGeometry.width,
+		trackWidth,
+		rightEdgeYear - leftEdgeYear,
+	)
 	onNavigateToLeftEdgeYear(year)
 }
 

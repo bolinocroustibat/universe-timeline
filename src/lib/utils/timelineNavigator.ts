@@ -1,4 +1,8 @@
-import { NAVIGATOR_MILESTONES, TIME_CONSTANTS } from "#lib/constants/index.js"
+import {
+	NAVIGATOR_MILESTONES,
+	TIME_CONSTANTS,
+	TIMELINE_NAVIGATOR_THUMB_MIN_WIDTH_PX,
+} from "#lib/constants/index.js"
 import type { NavigatorMilestone } from "#lib/constants/navigatorMilestones.js"
 import type { TimelineTick } from "#lib/types/index.js"
 
@@ -26,11 +30,19 @@ export function trackXToYear(trackX: number, trackWidth: number): number {
 	return TIME_CONSTANTS.START_YEAR + (trackX / trackWidth) * totalSpan
 }
 
+/**
+ * Where the navigator's frame sits for the visible window [leftEdgeYear, rightEdgeYear].
+ *
+ * Zoomed in, the frame is wider than the real window (`minWidthPx`). It then travels
+ * along the track as the view travels along the timeline: at the far right when the
+ * view reaches the present day, at the far left at the Big Bang
+ * (see `thumbLeftXToLeftEdgeYear`, its inverse).
+ */
 export function computeNavigatorThumb(
 	leftEdgeYear: number,
 	rightEdgeYear: number,
 	trackWidth: number,
-	minWidthPx: number = 1,
+	minWidthPx: number = TIMELINE_NAVIGATOR_THUMB_MIN_WIDTH_PX,
 ): NavigatorThumbGeometry {
 	if (trackWidth <= 0) {
 		return { leftX: 0, width: 0, centerX: 0 }
@@ -38,38 +50,47 @@ export function computeNavigatorThumb(
 
 	const totalSpan = getTimelineTotalSpan()
 	const visibleSpan = rightEdgeYear - leftEdgeYear
-	let leftX = yearToTrackX(leftEdgeYear, trackWidth)
-	let rightX = yearToTrackX(rightEdgeYear, trackWidth)
 
-	if (leftEdgeYear <= TIME_CONSTANTS.START_YEAR) {
-		leftX = 0
-	}
-	if (rightEdgeYear >= TIME_CONSTANTS.END_YEAR) {
-		rightX = trackWidth
+	if (visibleSpan >= totalSpan * 0.999) {
+		return { leftX: 0, width: trackWidth, centerX: trackWidth / 2 }
 	}
 
-	if (visibleSpan >= totalSpan * 0.999 && leftX === 0) {
-		return {
-			leftX: 0,
-			width: trackWidth,
-			centerX: trackWidth / 2,
-		}
-	}
+	const width = Math.min(
+		trackWidth,
+		Math.max(minWidthPx, (visibleSpan / totalSpan) * trackWidth),
+	)
+	// Share of the way travelled from the Big Bang to the present day
+	const progress = clamp01(
+		(leftEdgeYear - TIME_CONSTANTS.START_YEAR) / (totalSpan - visibleSpan),
+	)
+	const leftX = progress * (trackWidth - width)
 
-	let width = Math.max(minWidthPx, rightX - leftX)
-	width = Math.min(trackWidth, width)
+	return { leftX, width, centerX: leftX + width / 2 }
+}
 
-	let clampedLeftX = leftX
-	if (clampedLeftX + width > trackWidth) {
-		clampedLeftX = trackWidth - width
-	}
-	clampedLeftX = Math.max(0, clampedLeftX)
+/**
+ * Left edge of the view for a navigator frame at `thumbLeftX`: the inverse of
+ * `computeNavigatorThumb`, so the frame at the end of the track shows the end of the
+ * timeline even when it is wider than the real window.
+ */
+export function thumbLeftXToLeftEdgeYear(
+	thumbLeftX: number,
+	thumbWidth: number,
+	trackWidth: number,
+	visibleSpan: number,
+): number {
+	const travel = trackWidth - thumbWidth
+	const progress = travel > 0 ? clamp01(thumbLeftX / travel) : 0
+	const totalSpan = getTimelineTotalSpan()
 
-	return {
-		leftX: clampedLeftX,
-		width,
-		centerX: clampedLeftX + width / 2,
-	}
+	return (
+		TIME_CONSTANTS.START_YEAR + progress * Math.max(0, totalSpan - visibleSpan)
+	)
+}
+
+function clamp01(value: number): number {
+	if (!Number.isFinite(value)) return 0
+	return Math.min(1, Math.max(0, value))
 }
 
 export function buildNavigatorTickPositions(
