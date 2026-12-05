@@ -199,8 +199,8 @@
 		"id": 7,
 		"parentPeriodId": null,
 		"ink": "vermilion",
-		"date": -251000000,
-		"dateUncertainty": 1000000,
+		"date": -251900000,
+		"dateUncertainty": 100000,
 		"name": {
 			"en": "Permian-Triassic Extinction",
 			"fr": "Extinction du Permien-Trias"
@@ -427,8 +427,8 @@
 		"id": 26,
 		"parentPeriodId": null,
 		"ink": "ochre",
-		"date": -440000000,
-		"dateUncertainty": 5000000,
+		"date": -380000000,
+		"dateUncertainty": 20000000,
 		"name": {
 			"en": "First terrestrial vertebrates",
 			"fr": "Premiers vertébrés terrestres"
@@ -461,7 +461,7 @@
 		"id": 28,
 		"parentPeriodId": null,
 		"ink": "ochre",
-		"date": -200000000,
+		"date": -225000000,
 		"dateUncertainty": 10000000,
 		"name": {
 			"en": "First mammals",
@@ -478,14 +478,14 @@
 		"parentPeriodId": null,
 		"ink": "indigo",
 		"date": -150000000,
-		"dateUncertainty": 5000000,
+		"dateUncertainty": 3000000,
 		"name": {
-			"en": "First birds",
-			"fr": "Premiers oiseaux"
+			"en": "Archaeopteryx",
+			"fr": "Archaeopteryx"
 		},
 		"description": {
-			"en": "Archaeopteryx, the first known bird, appears during the Jurassic",
-			"fr": "Archaeopteryx, le premier oiseau connu, apparaît pendant le Jurassique"
+			"en": "Archaeopteryx, long considered the first bird, lives in the Late Jurassic. Older bird-like dinosaurs have since been found.",
+			"fr": "Archaeopteryx, longtemps considéré comme le premier oiseau, vit à la fin du Jurassique. Des dinosaures plus anciens proches des oiseaux ont depuis été découverts."
 		},
 		"image": ""
 	},
@@ -493,15 +493,15 @@
 		"id": 30,
 		"parentPeriodId": null,
 		"ink": "ochre",
-		"date": -55000000,
-		"dateUncertainty": 5000000,
+		"date": -69000000,
+		"dateUncertainty": 12000000,
 		"name": {
-			"en": "First primates",
-			"fr": "Premiers primates"
+			"en": "Origin of primates",
+			"fr": "Origine des primates"
 		},
 		"description": {
-			"en": "Appearance of the first primates, ancestors of humans",
-			"fr": "Apparition des premiers primates, ancêtres des humains"
+			"en": "Primates, the group that will include humans, arise from small mammals. Their oldest known fossils are about 57 million years old.",
+			"fr": "Les primates, le groupe auquel appartiendront les humains, apparaissent à partir de petits mammifères. Leurs plus anciens fossiles connus ont environ 57 millions d'années."
 		},
 		"image": ""
 	},
@@ -785,15 +785,17 @@
 		"id": 48,
 		"parentPeriodId": null,
 		"ink": "vermilion",
-		"date": -252000000,
-		"dateUncertainty": 2000000,
+		"startDate": -252900000,
+		"startUncertainty": 1000000,
+		"endDate": -250900000,
+		"endUncertainty": 1000000,
 		"name": {
-			"en": "Siberian Traps eruption",
-			"fr": "Éruption des trapps de Sibérie"
+			"en": "Siberian Traps eruptions",
+			"fr": "Éruptions des trapps de Sibérie"
 		},
 		"description": {
-			"en": "Massive volcanic eruption that causes the Permian-Triassic extinction",
-			"fr": "Éruption volcanique massive qui cause l'extinction du Permien-Trias"
+			"en": "About two million years of massive volcanic eruptions, spanning the Permian–Triassic boundary, which cause the Permian–Triassic extinction.",
+			"fr": "Environ deux millions d'années d'éruptions volcaniques massives, de part et d'autre de la limite Permien-Trias, qui causent l'extinction du Permien-Trias."
 		},
 		"image": ""
 	},
@@ -801,15 +803,17 @@
 		"id": 49,
 		"parentPeriodId": null,
 		"ink": "vermilion",
-		"date": -201000000,
-		"dateUncertainty": 1000000,
+		"startDate": -201570000,
+		"startUncertainty": 60000,
+		"endDate": -201360000,
+		"endUncertainty": 40000,
 		"name": {
-			"en": "Central Atlantic Magmatic Province eruption",
-			"fr": "Éruption des trapps de l'Atlantique central"
+			"en": "Central Atlantic Magmatic Province eruptions",
+			"fr": "Éruptions de la province magmatique centre-atlantique"
 		},
 		"description": {
-			"en": "Massive volcanic eruption that causes the Triassic-Jurassic extinction",
-			"fr": "Éruption volcanique massive qui cause l'extinction du Trias-Jurassique"
+			"en": "Massive volcanic eruptions, in pulses over about 200,000 years, which cause the Triassic–Jurassic extinction.",
+			"fr": "Éruptions volcaniques massives, par impulsions sur environ 200 000 ans, qui causent l'extinction du Trias-Jurassique."
 		},
 		"image": ""
 	},
@@ -817,15 +821,15 @@
 		"id": 51,
 		"parentPeriodId": null,
 		"ink": "indigo",
-		"date": -135000000,
-		"dateUncertainty": 5000000,
+		"date": -185000000,
+		"dateUncertainty": 30000000,
 		"name": {
-			"en": "Opening of the Atlantic Ocean",
-			"fr": "Ouverture de l'océan Atlantique"
+			"en": "Opening of the Central Atlantic",
+			"fr": "Ouverture de l'Atlantique central"
 		},
 		"description": {
-			"en": "The Atlantic Ocean begins to open between America and Africa",
-			"fr": "L'océan Atlantique commence à s'ouvrir entre l'Amérique et l'Afrique"
+			"en": "The Atlantic Ocean begins to open between North America and Africa. The exact timing is debated.",
+			"fr": "L'océan Atlantique commence à s'ouvrir entre l'Amérique du Nord et l'Afrique. La date exacte est débattue."
 		},
 		"image": ""
 	},
@@ -833,7 +837,7 @@
 		"id": 52,
 		"parentPeriodId": null,
 		"ink": "indigo",
-		"date": -100000000,
+		"date": -130000000,
 		"dateUncertainty": 10000000,
 		"name": {
 			"en": "Formation of the Indian Ocean",
@@ -849,8 +853,8 @@
 		"id": 53,
 		"parentPeriodId": null,
 		"ink": "graphite",
-		"date": -50000000,
-		"dateUncertainty": 5000000,
+		"date": -55000000,
+		"dateUncertainty": 10000000,
 		"name": {
 			"en": "India's collision with Asia",
 			"fr": "Collision de l'Inde avec l'Asie"
@@ -865,15 +869,17 @@
 		"id": 54,
 		"parentPeriodId": null,
 		"ink": "indigo",
-		"date": -34000000,
-		"dateUncertainty": 2000000,
+		"startDate": -53000000,
+		"startUncertainty": 2000000,
+		"endDate": -30000000,
+		"endUncertainty": 2000000,
 		"name": {
-			"en": "Formation of Antarctica",
-			"fr": "Formation de l'Antarctique"
+			"en": "Isolation of Antarctica",
+			"fr": "Isolement de l'Antarctique"
 		},
 		"description": {
-			"en": "Antarctica separates from Australia and becomes an isolated continent",
-			"fr": "L'Antarctique se sépare de l'Australie et devient un continent isolé"
+			"en": "Antarctica separates from Australia, then from South America with the opening of the Drake Passage, and becomes an isolated continent surrounded by a circumpolar current.",
+			"fr": "L'Antarctique se sépare de l'Australie, puis de l'Amérique du Sud avec l'ouverture du passage de Drake, et devient un continent isolé entouré d'un courant circumpolaire."
 		},
 		"image": ""
 	},
@@ -899,15 +905,17 @@
 		"id": 56,
 		"parentPeriodId": null,
 		"ink": "vermilion",
-		"date": -2000000,
-		"dateUncertainty": 500000,
+		"startDate": -5500000,
+		"startUncertainty": 1000000,
+		"endDate": -1200000,
+		"endUncertainty": 200000,
 		"name": {
-			"en": "Formation of the Grand Canyon",
-			"fr": "Formation du Grand Canyon"
+			"en": "Carving of the Grand Canyon",
+			"fr": "Creusement du Grand Canyon"
 		},
 		"description": {
-			"en": "Beginning of Grand Canyon erosion by the Colorado River",
-			"fr": "Début de l'érosion du Grand Canyon par le fleuve Colorado"
+			"en": "The Colorado River settles into its course and cuts nearly all of the Grand Canyon's current depth.",
+			"fr": "Le Colorado s'installe dans son lit et creuse presque toute la profondeur actuelle du Grand Canyon."
 		},
 		"image": ""
 	},
