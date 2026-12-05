@@ -94,6 +94,9 @@ const titleFits = $derived(
 	detailTitleFitsInContainer(label, cardWidth, cardHeight),
 )
 
+// Bands at the bottom of the periods zone (no row below to share a border with)
+const restsOnZoneFloor = $derived(cardGeometry.bottom <= 0)
+
 function handleKeydown(e: KeyboardEvent) {
 	if (e.key === "Enter" || e.key === " ") {
 		e.preventDefault()
@@ -115,9 +118,12 @@ function handleKeydown(e: KeyboardEvent) {
 		use:bindPointerClick={() => onCardClick(layout.id)}
 		onkeydown={handleKeydown}
 	>
-		<!-- -1px offsets let neighbouring borders overlap into a single ink line -->
+		<!-- -1px offsets let neighbouring borders overlap into a single ink line. The
+		     bottom row keeps its own bottom border: the zone clips anything below it. -->
 		<div
-			class="absolute top-0 right-0 -left-px -bottom-px flex items-center justify-center overflow-hidden text-foreground origin-center transition-transform duration-200 ease-out motion-reduce:transition-none {isSelected
+			class="absolute top-0 right-0 -left-px {restsOnZoneFloor
+				? 'bottom-0'
+				: '-bottom-px'} flex items-center justify-center overflow-hidden text-foreground origin-center transition-transform duration-200 ease-out motion-reduce:transition-none {isSelected
 				? 'border-2 border-accent shadow-[5px_5px_0_var(--theme-offset-shadow)]'
 				: 'border border-foreground'}"
 			style="background-color: {tintedBackground}; transform: translateY({selectionTransform.translateY}px) scale({selectionTransform.scaleX}, {selectionTransform.scaleY});"
