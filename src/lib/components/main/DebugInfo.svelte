@@ -1,5 +1,8 @@
 <script lang="ts">
-import { MIN_MINOR_LABEL_SPACING_PX } from "#lib/constants/index.js"
+import {
+	MAX_ZOOM_LEVEL,
+	MIN_MINOR_LABEL_SPACING_PX,
+} from "#lib/constants/index.js"
 import { currentLocale } from "#lib/stores/localeStore.js"
 import { formatDate, formatLargeNumber } from "#lib/utils/formatters.js"
 
@@ -72,7 +75,7 @@ function closeDebugInfo() {
 		<!-- Zoom & Scale Information -->
 		<div class="space-y-1">
 			<div class="text-accent font-semibold border-b border-border pb-1">Zoom & Scale</div>
-			<div>Level: {zoomLevel}</div>
+			<div>Level: {zoomLevel} / {MAX_ZOOM_LEVEL}</div>
 			<div>Viewport span: {formatLargeNumber(viewportYearSpan, $currentLocale)} years</div>
 			<div>Years/px: {yearsPerPixel.toFixed(2)}</div>
 		</div>
