@@ -1,6 +1,7 @@
 import {
-	EVENT_CARD_MIN_BOTTOM_OFFSET_PX,
 	EVENT_HILL_HEIGHT_PX,
+	EVENT_HILL_VIEW_MARGIN_PX,
+	EVENTS_ZONE_AXIS_PX,
 } from "#lib/constants/index.js"
 import { buildEventHillPath } from "#lib/utils/eventHill.js"
 import type { EventHill, EventShape } from "#lib/utils/eventLayout.js"
@@ -10,15 +11,6 @@ import type { EventHill, EventShape } from "#lib/utils/eventLayout.js"
  * hill under its date margin, the stroke joining them near the viewport edges, and the
  * card-side details that follow the talon (text alignment, open sides).
  */
-
-/** Height of the time axis above the events zone floor (px). */
-const AXIS_PX = EVENT_CARD_MIN_BOTTOM_OFFSET_PX
-
-/**
- * Part of a hill drawn beyond each viewport side (px): a hill can be far wider than
- * the screen, so only its visible part (plus this margin) is drawn.
- */
-const HILL_VIEW_MARGIN_PX = 40
 
 /** Visible part of a hill: its box on screen, and its path in its own coordinates. */
 export type VisibleHill = {
@@ -34,8 +26,8 @@ export function getVisibleHill(
 	viewportWidth: number,
 ): VisibleHill | null {
 	if (!hill) return null
-	const left = Math.max(hill.x0, -HILL_VIEW_MARGIN_PX)
-	const right = Math.min(hill.x1, viewportWidth + HILL_VIEW_MARGIN_PX)
+	const left = Math.max(hill.x0, -EVENT_HILL_VIEW_MARGIN_PX)
+	const right = Math.min(hill.x1, viewportWidth + EVENT_HILL_VIEW_MARGIN_PX)
 	if (right <= left) return null
 
 	return {
@@ -63,8 +55,11 @@ export function getTalonHeights(cardBottom: number): {
 	fromHill: number
 } {
 	return {
-		fromAxis: Math.max(0, cardBottom - AXIS_PX),
-		fromHill: Math.max(0, cardBottom - AXIS_PX - EVENT_HILL_HEIGHT_PX),
+		fromAxis: Math.max(0, cardBottom - EVENTS_ZONE_AXIS_PX),
+		fromHill: Math.max(
+			0,
+			cardBottom - EVENTS_ZONE_AXIS_PX - EVENT_HILL_HEIGHT_PX,
+		),
 	}
 }
 

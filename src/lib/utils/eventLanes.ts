@@ -1,7 +1,7 @@
 import {
-	EVENT_CARD_MIN_BOTTOM_OFFSET_PX,
 	EVENT_CONNECTOR_MIN_HEIGHT_PX,
 	EVENT_HILL_HEIGHT_PX,
+	EVENTS_ZONE_AXIS_PX,
 } from "#lib/constants/index.js"
 import type { EventShape } from "#lib/utils/eventLayout.js"
 
@@ -106,7 +106,7 @@ function computeLaneStep(
 	maxLane: number,
 	cardHeight: number,
 	peekGap: number,
-	minBottomOffset = EVENT_CARD_MIN_BOTTOM_OFFSET_PX,
+	minBottomOffset = EVENTS_ZONE_AXIS_PX,
 	minConnectorHeight = EVENT_CONNECTOR_MIN_HEIGHT_PX,
 ): number {
 	const naturalLaneStep = cardHeight + peekGap
@@ -230,7 +230,7 @@ function computeGroupMarkerHeights(
 	const lane = (index: number): number => laneByIndex.get(index) ?? 0
 	const maxHeight = Math.max(
 		EVENT_CONNECTOR_MIN_HEIGHT_PX,
-		zoneHeight - EVENT_CARD_MIN_BOTTOM_OFFSET_PX - cardHeight,
+		zoneHeight - EVENTS_ZONE_AXIS_PX - cardHeight,
 	)
 
 	// Bottom lanes first, so each card can be placed above those it overlaps
@@ -261,7 +261,7 @@ function computeGroupMarkerHeights(
 			localMaxLane,
 			cardHeight,
 			peekGap,
-			EVENT_CARD_MIN_BOTTOM_OFFSET_PX,
+			EVENTS_ZONE_AXIS_PX,
 			EVENT_CONNECTOR_MIN_HEIGHT_PX,
 		)
 

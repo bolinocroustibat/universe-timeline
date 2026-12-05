@@ -1,12 +1,12 @@
 import {
 	EVENT_CARD_HEIGHT,
-	EVENT_CARD_MIN_BOTTOM_OFFSET_PX,
 	EVENT_CARD_WIDTH,
 	EVENT_CONNECTOR_MIN_HEIGHT_PX,
 	EVENT_HILL_MIN_WIDTH_PX,
 	EVENT_LANE_PEEK_GAP_PX,
 	EVENT_Z_INDEX_BASE,
 	EVENT_Z_INDEX_MAX_DEFAULT,
+	EVENTS_ZONE_AXIS_PX,
 } from "#lib/constants/index.js"
 import type { Event } from "#lib/types/index.js"
 import { isRestingInterval, placeEventsInLanes } from "#lib/utils/eventLanes.js"
@@ -218,7 +218,7 @@ export function buildEventLayouts(
 			markerHeightByIndex.get(index) ?? EVENT_CONNECTOR_MIN_HEIGHT_PX
 		// Every event hangs on a talon above its date, except an interval resting on its hill
 		const resting = isRestingInterval(draft.shape, lane)
-		const bottom = EVENT_CARD_MIN_BOTTOM_OFFSET_PX + markerHeight
+		const bottom = EVENTS_ZONE_AXIS_PX + markerHeight
 
 		return {
 			...draft,

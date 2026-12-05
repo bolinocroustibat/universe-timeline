@@ -6,7 +6,7 @@ import GeologicalPeriodCard from "#lib/components/main/content/GeologicalPeriodC
 import GeologicalPeriodPopover from "#lib/components/main/content/GeologicalPeriodPopover.svelte"
 import TimelineGrid from "#lib/components/main/content/TimelineGrid.svelte"
 import {
-	EVENT_CARD_MIN_BOTTOM_OFFSET_PX,
+	EVENTS_ZONE_AXIS_PX,
 	GEOLOGICAL_PERIODS_ZONE_HEIGHT_RATIO,
 	TIMELINE_AXIS_BOTTOM_PX,
 } from "#lib/constants/index.js"
@@ -107,7 +107,7 @@ $effect(() => {
 })
 
 // The zones stop just under the time axis, so talons end exactly on it
-const zonesBottomPx = TIMELINE_AXIS_BOTTOM_PX - EVENT_CARD_MIN_BOTTOM_OFFSET_PX
+const zonesBottomPx = TIMELINE_AXIS_BOTTOM_PX - EVENTS_ZONE_AXIS_PX
 /**
  * Gap above the geological periods band (from the top of the content area) and,
  * symmetrically, between that band and the events below it, so even a full pile of

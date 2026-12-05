@@ -1,7 +1,6 @@
 import { describe, expect, test } from "bun:test"
 import {
 	EVENT_CARD_HEIGHT,
-	EVENT_CARD_MIN_BOTTOM_OFFSET_PX,
 	EVENT_CARD_WIDTH,
 	EVENT_CONNECTOR_MIN_HEIGHT_PX,
 	EVENT_HILL_HEIGHT_PX,
@@ -9,6 +8,7 @@ import {
 	EVENT_LANE_PEEK_GAP_PX,
 	EVENT_Z_INDEX_MAX_DEFAULT,
 	EVENT_Z_INDEX_SELECTED,
+	EVENTS_ZONE_AXIS_PX,
 } from "#lib/constants/index.js"
 import type { LastingEvent, PointEvent } from "#lib/types/index.js"
 import {
@@ -141,9 +141,7 @@ describe("buildEventLayouts", () => {
 		expect(layouts[0]?.hill).not.toBeNull()
 		expect(layouts[0]?.resting).toBe(true)
 		expect(layouts[0]?.markerHeight).toBe(EVENT_HILL_HEIGHT_PX)
-		expect(layouts[0]?.bottom).toBe(
-			EVENT_CARD_MIN_BOTTOM_OFFSET_PX + EVENT_HILL_HEIGHT_PX,
-		)
+		expect(layouts[0]?.bottom).toBe(EVENTS_ZONE_AXIS_PX + EVENT_HILL_HEIGHT_PX)
 	})
 
 	test("rests an interval exactly as wide as the card on its hill", () => {
@@ -230,7 +228,7 @@ describe("buildEventLayouts", () => {
 		const zoneHeight =
 			naturalLaneStep +
 			EVENT_CARD_HEIGHT +
-			EVENT_CARD_MIN_BOTTOM_OFFSET_PX +
+			EVENTS_ZONE_AXIS_PX +
 			EVENT_CONNECTOR_MIN_HEIGHT_PX
 
 		const layouts = buildEventLayouts({
@@ -253,9 +251,7 @@ describe("buildEventLayouts", () => {
 			EVENT_CONNECTOR_MIN_HEIGHT_PX + naturalLaneStep,
 		)
 		expect(layouts[1]?.bottom).toBe(
-			EVENT_CARD_MIN_BOTTOM_OFFSET_PX +
-				EVENT_CONNECTOR_MIN_HEIGHT_PX +
-				naturalLaneStep,
+			EVENTS_ZONE_AXIS_PX + EVENT_CONNECTOR_MIN_HEIGHT_PX + naturalLaneStep,
 		)
 	})
 
@@ -292,7 +288,7 @@ describe("buildEventLayouts", () => {
 		// Room for the talon plus 150px: too little for 4 natural steps + one card
 		const usable = 150
 		const zoneHeight =
-			EVENT_CARD_MIN_BOTTOM_OFFSET_PX + EVENT_CONNECTOR_MIN_HEIGHT_PX + usable
+			EVENTS_ZONE_AXIS_PX + EVENT_CONNECTOR_MIN_HEIGHT_PX + usable
 
 		const layouts = buildEventLayouts({ events, ...baseParams, zoneHeight })
 		const byLane = [...layouts].sort((a, b) => a.lane - b.lane)
@@ -327,7 +323,7 @@ describe("buildEventLayouts", () => {
 		})
 
 		expect(layouts[0]?.bottom).toBe(
-			EVENT_CARD_MIN_BOTTOM_OFFSET_PX + EVENT_CONNECTOR_MIN_HEIGHT_PX,
+			EVENTS_ZONE_AXIS_PX + EVENT_CONNECTOR_MIN_HEIGHT_PX,
 		)
 		expect(layouts[0]?.markerHeight).toBe(EVENT_CONNECTOR_MIN_HEIGHT_PX)
 		expect(layouts[0]?.anchor.width).toBe(1)
@@ -339,7 +335,7 @@ describe("buildEventLayouts", () => {
 		const zoneHeight =
 			naturalLaneStep +
 			EVENT_CARD_HEIGHT +
-			EVENT_CARD_MIN_BOTTOM_OFFSET_PX +
+			EVENTS_ZONE_AXIS_PX +
 			EVENT_CONNECTOR_MIN_HEIGHT_PX
 
 		const layouts = buildEventLayouts({
@@ -355,12 +351,10 @@ describe("buildEventLayouts", () => {
 		})
 
 		expect(layouts[0]?.bottom).toBe(
-			EVENT_CARD_MIN_BOTTOM_OFFSET_PX + EVENT_CONNECTOR_MIN_HEIGHT_PX,
+			EVENTS_ZONE_AXIS_PX + EVENT_CONNECTOR_MIN_HEIGHT_PX,
 		)
 		expect(layouts[1]?.bottom).toBe(
-			EVENT_CARD_MIN_BOTTOM_OFFSET_PX +
-				EVENT_CONNECTOR_MIN_HEIGHT_PX +
-				naturalLaneStep,
+			EVENTS_ZONE_AXIS_PX + EVENT_CONNECTOR_MIN_HEIGHT_PX + naturalLaneStep,
 		)
 	})
 
@@ -369,10 +363,7 @@ describe("buildEventLayouts", () => {
 		const peekGap = EVENT_LANE_PEEK_GAP_PX
 		// Room for the talon and one card plus 10px: too little for a second card at natural spacing
 		const zoneHeight =
-			EVENT_CARD_MIN_BOTTOM_OFFSET_PX +
-			EVENT_CONNECTOR_MIN_HEIGHT_PX +
-			cardHeight +
-			10
+			EVENTS_ZONE_AXIS_PX + EVENT_CONNECTOR_MIN_HEIGHT_PX + cardHeight + 10
 
 		const layouts = buildEventLayouts({
 			events: [
@@ -401,7 +392,7 @@ describe("buildEventLayouts", () => {
 			naturalLaneStep +
 			cardHeight +
 			1 +
-			EVENT_CARD_MIN_BOTTOM_OFFSET_PX +
+			EVENTS_ZONE_AXIS_PX +
 			EVENT_CONNECTOR_MIN_HEIGHT_PX
 
 		const layouts = buildEventLayouts({
@@ -434,9 +425,7 @@ describe("buildEventLayouts", () => {
 		expect(rightGroup).toHaveLength(3)
 
 		const naturalRaisedBottom =
-			EVENT_CARD_MIN_BOTTOM_OFFSET_PX +
-			EVENT_CONNECTOR_MIN_HEIGHT_PX +
-			naturalLaneStep
+			EVENTS_ZONE_AXIS_PX + EVENT_CONNECTOR_MIN_HEIGHT_PX + naturalLaneStep
 
 		// Left group keeps natural spacing because it only needs two lanes.
 		expect(leftGroup[1]?.bottom).toBe(naturalRaisedBottom)
@@ -444,9 +433,7 @@ describe("buildEventLayouts", () => {
 		// Right group is compressed to fit three lanes in the same zone height.
 		expect(rightGroup[1]?.bottom ?? 0).toBeLessThan(naturalRaisedBottom)
 		expect(rightGroup[2]?.bottom ?? 0).toBeLessThan(
-			EVENT_CARD_MIN_BOTTOM_OFFSET_PX +
-				EVENT_CONNECTOR_MIN_HEIGHT_PX +
-				naturalLaneStep * 2,
+			EVENTS_ZONE_AXIS_PX + EVENT_CONNECTOR_MIN_HEIGHT_PX + naturalLaneStep * 2,
 		)
 	})
 
@@ -455,7 +442,7 @@ describe("buildEventLayouts", () => {
 		const naturalLaneStep = cardHeight + EVENT_LANE_PEEK_GAP_PX
 		// Room for three lanes at natural spacing, not for the seven of the deep pile
 		const zoneHeight =
-			EVENT_CARD_MIN_BOTTOM_OFFSET_PX +
+			EVENTS_ZONE_AXIS_PX +
 			EVENT_CONNECTOR_MIN_HEIGHT_PX +
 			2 * naturalLaneStep +
 			cardHeight +

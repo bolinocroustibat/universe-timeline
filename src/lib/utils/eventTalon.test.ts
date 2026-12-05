@@ -1,7 +1,7 @@
 import { describe, expect, test } from "bun:test"
 import {
-	EVENT_CARD_MIN_BOTTOM_OFFSET_PX,
 	EVENT_HILL_HEIGHT_PX,
+	EVENTS_ZONE_AXIS_PX,
 } from "#lib/constants/index.js"
 import {
 	getCardTextAlign,
@@ -37,7 +37,7 @@ describe("getVisibleHill", () => {
 
 describe("getTalonHeights", () => {
 	test("from the axis, and from the top of the hill", () => {
-		const bottom = EVENT_CARD_MIN_BOTTOM_OFFSET_PX + 100
+		const bottom = EVENTS_ZONE_AXIS_PX + 100
 		expect(getTalonHeights(bottom)).toEqual({
 			fromAxis: 100,
 			fromHill: 100 - EVENT_HILL_HEIGHT_PX,
@@ -45,7 +45,7 @@ describe("getTalonHeights", () => {
 	})
 
 	test("never negative for a card resting on its hill", () => {
-		const bottom = EVENT_CARD_MIN_BOTTOM_OFFSET_PX + EVENT_HILL_HEIGHT_PX
+		const bottom = EVENTS_ZONE_AXIS_PX + EVENT_HILL_HEIGHT_PX
 		expect(getTalonHeights(bottom).fromHill).toBe(0)
 	})
 })

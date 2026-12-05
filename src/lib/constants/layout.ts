@@ -15,15 +15,12 @@ export const TIMELINE_MINOR_TICK_HEIGHT_PX = 4
 /** Length of major tick marks hanging below the time axis (px). */
 export const TIMELINE_MAJOR_TICK_HEIGHT_PX = 8
 
-/** Gap between event marker tips and the top of the label band (px). */
-export const EVENT_MARKER_LABEL_BAND_GAP_PX = 8
-
 /**
  * Height of the time axis above the events zone floor (px): event markers sit on it,
  * labels and interval bands start from it. The zones end this far below the axis so
  * markers centred on the axis are not clipped.
  */
-export const EVENT_CARD_MIN_BOTTOM_OFFSET_PX = 14
+export const EVENTS_ZONE_AXIS_PX = 14
 
 /** Total height of the timeline navigator strip below the content area (px). */
 export const TIMELINE_NAVIGATOR_HEIGHT_PX = 80
@@ -106,3 +103,20 @@ export const EVENT_Z_INDEX_HOVERED = 999
 export const EVENT_Z_INDEX_SELECTED = 1000
 /** Default z-index ceiling — keeps selected cards above any deep stack. */
 export const EVENT_Z_INDEX_MAX_DEFAULT = EVENT_Z_INDEX_HOVERED - 1
+
+/** Thickness of an event's talon line, and of the stroke joining it to its card (px). */
+export const EVENT_TALON_WIDTH_PX = 2.5
+
+/**
+ * Hatch angle of each event's hill, cycled in chronological order (see eventInks.ts),
+ * so two overlapping margins never hatch the same way.
+ */
+export const EVENT_HATCH_ANGLES_DEG = [
+	45, -45, 15, 90, -15, 0, 60, -60,
+] as const
+
+/**
+ * Part of a hill drawn beyond each viewport side (px): a hill can be far wider than the
+ * screen, so only its visible part (plus this margin) is drawn.
+ */
+export const EVENT_HILL_VIEW_MARGIN_PX = 40

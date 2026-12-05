@@ -2,13 +2,15 @@
 import {
 	EVENT_CARD_HEIGHT,
 	EVENT_CARD_HOVER_LIFT_PX,
-	EVENT_CARD_MIN_BOTTOM_OFFSET_PX,
 	EVENT_CARD_WIDTH,
+	EVENT_HATCH_ANGLES_DEG,
 	EVENT_HILL_HEIGHT_PX,
+	EVENT_TALON_WIDTH_PX,
 	EVENT_Z_INDEX_BASE,
 	EVENT_Z_INDEX_HOVERED,
 	EVENT_Z_INDEX_MAX_DEFAULT,
 	EVENT_Z_INDEX_SELECTED,
+	EVENTS_ZONE_AXIS_PX,
 } from "#lib/constants/index.js"
 import { currentLocale } from "#lib/stores/localeStore.js"
 import { DETAIL_POPOVER_Z_INDEX } from "#lib/utils/detailPopoverLayout.js"
@@ -74,10 +76,7 @@ let {
 	onCardHover,
 }: Props = $props()
 
-const AXIS = EVENT_CARD_MIN_BOTTOM_OFFSET_PX
 /** Hatch angle per pattern index, so two overlapping margins never hatch the same way. */
-const HATCH_ANGLES_DEG = [45, -45, 15, 90, -15, 0, 60, -60]
-const POINT_TALON_WIDTH = 2.5
 
 const isSelected = $derived(isTopCard)
 const label = $derived(layout.event.name[$currentLocale])
@@ -89,7 +88,9 @@ const inkColor = $derived(
 		? `color-mix(in oklab, var(--ink-${ink}) var(--theme-faded-ink), var(--theme-background))`
 		: `var(--ink-${ink})`,
 )
-const hatchAngle = $derived(HATCH_ANGLES_DEG[hatch % HATCH_ANGLES_DEG.length])
+const hatchAngle = $derived(
+	EVENT_HATCH_ANGLES_DEG[hatch % EVENT_HATCH_ANGLES_DEG.length],
+)
 
 // Card and talon share this lift: the card rises, the talon stretches by as much
 const lift = $derived(isHovered || isSelected ? EVENT_CARD_HOVER_LIFT_PX : 0)
@@ -179,7 +180,7 @@ const cardWidth = $derived(expandedGeometry?.width ?? layout.card.width)
 const talonElbow = $derived(
 	getTalonElbow({
 		talonX: markerX,
-		talonWidth: POINT_TALON_WIDTH,
+		talonWidth: EVENT_TALON_WIDTH_PX,
 		cardX,
 		cardWidth,
 		viewportWidth,
@@ -244,7 +245,7 @@ function handlePointerLeave(): void {
 {#if hillView}
 	<svg
 		class="absolute pointer-events-none overflow-visible"
-		style="left: {hillView.left}px; bottom: {AXIS}px; width: {hillView.width}px; height: {EVENT_HILL_HEIGHT_PX}px; z-index: {talonZIndex};"
+		style="left: {hillView.left}px; bottom: {EVENTS_ZONE_AXIS_PX}px; width: {hillView.width}px; height: {EVENT_HILL_HEIGHT_PX}px; z-index: {talonZIndex};"
 		viewBox="0 0 {hillView.width} {EVENT_HILL_HEIGHT_PX}"
 		aria-hidden="true"
 	>
@@ -273,14 +274,14 @@ function handlePointerLeave(): void {
 	</svg>
 	<div
 		class="event-talon-line absolute pointer-events-none"
-		style="--lift: {lift}px; left: {markerX - POINT_TALON_WIDTH / 2}px; width: {POINT_TALON_WIDTH}px; bottom: {AXIS +
+		style="--lift: {lift}px; left: {markerX - EVENT_TALON_WIDTH_PX / 2}px; width: {EVENT_TALON_WIDTH_PX}px; bottom: {EVENTS_ZONE_AXIS_PX +
 			EVENT_HILL_HEIGHT_PX}px; height: calc({hangHeight}px + var(--lift)); background: {inkColor}; z-index: {talonZIndex};"
 		aria-hidden="true"
 	></div>
 {:else}
 	<div
 		class="event-talon-line absolute pointer-events-none"
-		style="--lift: {lift}px; left: {markerX - POINT_TALON_WIDTH / 2}px; width: {POINT_TALON_WIDTH}px; bottom: {AXIS}px; height: calc({talonHeight}px + var(--lift)); background: {inkColor}; z-index: {talonZIndex};"
+		style="--lift: {lift}px; left: {markerX - EVENT_TALON_WIDTH_PX / 2}px; width: {EVENT_TALON_WIDTH_PX}px; bottom: {EVENTS_ZONE_AXIS_PX}px; height: calc({talonHeight}px + var(--lift)); background: {inkColor}; z-index: {talonZIndex};"
 		aria-hidden="true"
 	></div>
 {/if}
@@ -288,7 +289,7 @@ function handlePointerLeave(): void {
 	<div
 		class="event-talon-elbow absolute pointer-events-none"
 		style="--lift: {lift}px; left: {talonElbow.x0}px; width: {talonElbow.x1 -
-			talonElbow.x0}px; bottom: {layout.bottom}px; height: {POINT_TALON_WIDTH}px; background: {inkColor}; z-index: {talonZIndex};"
+			talonElbow.x0}px; bottom: {layout.bottom}px; height: {EVENT_TALON_WIDTH_PX}px; background: {inkColor}; z-index: {talonZIndex};"
 		aria-hidden="true"
 	></div>
 {/if}
