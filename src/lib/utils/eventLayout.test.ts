@@ -105,24 +105,24 @@ describe("buildEventLayouts", () => {
 		zoneHeight: 300,
 	}
 
-	test("uses point tier when uncertainty span is below 1px", () => {
+	test("draws a margin narrower than 1px as a point", () => {
 		const layouts = buildEventLayouts({
 			events: [createEvent({ dateUncertainty: 5 })],
 			...baseParams,
 		})
 
 		expect(layouts).toHaveLength(1)
-		expect(layouts[0]?.tier).toBe("point")
+		expect(layouts[0]?.shape).toBe("point")
 		expect(layouts[0]?.anchor.width).toBe(1)
 	})
 
-	test("uses range tier when span is at least 1px but narrower than card width", () => {
+	test("draws a margin narrower than the card as a range", () => {
 		const layouts = buildEventLayouts({
 			events: [createEvent({ date: 5000, dateUncertainty: 1000 })],
 			...baseParams,
 		})
 
-		expect(layouts[0]?.tier).toBe("range")
+		expect(layouts[0]?.shape).toBe("range")
 		expect(layouts[0]?.card.width).toBe(EVENT_CARD_WIDTH)
 		expect(layouts[0]?.anchor.width).toBeGreaterThanOrEqual(1)
 		expect(layouts[0]?.anchor.width).toBeLessThan(EVENT_CARD_WIDTH)
@@ -135,7 +135,7 @@ describe("buildEventLayouts", () => {
 			...baseParams,
 		})
 
-		expect(layouts[0]?.tier).toBe("range")
+		expect(layouts[0]?.shape).toBe("interval")
 		expect(layouts[0]?.anchor.width).toBeGreaterThan(EVENT_CARD_WIDTH)
 		expect(layouts[0]?.card.width).toBe(layouts[0]?.anchor.width)
 		expect(layouts[0]?.card.x).toBe(layouts[0]?.anchor.x)

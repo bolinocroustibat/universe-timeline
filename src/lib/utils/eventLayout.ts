@@ -43,7 +43,14 @@ export function computeEventZIndexBase(lane: number): number {
 	return Math.min(EVENT_Z_INDEX_BASE + lane, EVENT_Z_INDEX_MAX_DEFAULT)
 }
 
-export type EventDisplayTier = "point" | "range"
+/**
+ * How an event is drawn at the current zoom:
+ * - point: no visible margin (under EVENT_HILL_MIN_WIDTH_PX), a single talon line
+ * - range: a hill narrower than the card, which hangs above it on a talon
+ * - interval: a hill at least as wide as the card, which spans it (and rests on it in
+ *   the bottom lane)
+ */
+export type EventShape = "point" | "range" | "interval"
 
 /**
  * The hill drawn on the axis under an event's date margin, in layout pixels (not
@@ -61,7 +68,7 @@ export type EventHill = {
 
 export type EventLayout = {
 	event: Event
-	tier: EventDisplayTier
+	shape: EventShape
 	anchor: { x: number; width: number; centerX: number }
 	dateMarkerX: number
 	card: { x: number; width: number }
@@ -159,19 +166,6 @@ export function getTalonElbow({
 	return x1 - x0 >= 1 ? { x0, x1 } : null
 }
 
-/** An interval: a range at least as wide as the card, which then spans the whole duration. */
-function isSpanningRange(
-	tier: EventDisplayTier,
-	anchorWidth: number,
-	cardWidth: number,
-): boolean {
-	return tier === "range" && anchorWidth >= cardWidth
-}
-
-function resolveEventDisplayTier(spanWidthPx: number): EventDisplayTier {
-	return spanWidthPx < 1 ? "point" : "range"
-}
-
 function buildEventLayoutDraft(
 	event: Event,
 	params: BuildEventLayoutsParams,
@@ -186,7 +180,6 @@ function buildEventLayoutDraft(
 
 	const range = getEventDateRange(event)
 	const spanWidthPx = getEventSpanWidthPx(range, yearsPerPixel)
-	const tier = resolveEventDisplayTier(spanWidthPx)
 
 	const bounds = getEventBounds(event)
 	const toX = (year: number): number =>
@@ -215,7 +208,7 @@ function buildEventLayoutDraft(
 	const snappedDateX = snapLayoutX(dateMarkerX)
 
 	const anchor: EventLayout["anchor"] =
-		tier === "point"
+		spanWidthPx < 1
 			? {
 					x: snappedDateX,
 					width: 1,
@@ -233,14 +226,16 @@ function buildEventLayoutDraft(
 		cardWidth,
 	})
 
-	const cardSpansEvent = isSpanningRange(tier, anchor.width, cardWidth)
-	const card = cardSpansEvent
-		? { x: anchor.x, width: anchor.width }
-		: { x: cardX, width: cardWidth }
+	const shape: EventShape =
+		hill === null ? "point" : anchor.width >= cardWidth ? "interval" : "range"
+	const card =
+		shape === "interval"
+			? { x: anchor.x, width: anchor.width }
+			: { x: cardX, width: cardWidth }
 
 	return {
 		event,
-		tier,
+		shape,
 		anchor,
 		dateMarkerX,
 		card,
@@ -392,16 +387,8 @@ function assignLanesForGroup(
 }
 
 /** An interval (card spanning its duration) in the bottom lane rests on its hill. */
-function isRestingInterval(
-	draft: EventLayoutDraft,
-	lane: number,
-	cardWidth: number,
-): boolean {
-	return (
-		lane === 0 &&
-		draft.hill !== null &&
-		isSpanningRange(draft.tier, draft.anchor.width, cardWidth)
-	)
+function isRestingInterval(draft: EventLayoutDraft, lane: number): boolean {
+	return lane === 0 && draft.shape === "interval"
 }
 
 /** Whether two collision boxes overlap (touching edges don't, as in assignLanes). */
@@ -426,12 +413,11 @@ function computeGroupMarkerHeights(
 	laneByIndex: Map<number, number>,
 	params: {
 		zoneHeight: number
-		cardWidth: number
 		cardHeight: number
 		peekGap: number
 	},
 ): Map<number, number> {
-	const { zoneHeight, cardWidth, cardHeight, peekGap } = params
+	const { zoneHeight, cardHeight, peekGap } = params
 	const lane = (index: number): number => laneByIndex.get(index) ?? 0
 	const maxHeight = Math.max(
 		EVENT_CONNECTOR_MIN_HEIGHT_PX,
@@ -449,7 +435,7 @@ function computeGroupMarkerHeights(
 
 		// An interval (card spanning its duration) in the bottom lane rests on top of
 		// its hill, lone or not, so its fixed/uncertain bounds always show.
-		if (isRestingInterval(draft, cardLane, cardWidth)) {
+		if (isRestingInterval(draft, cardLane)) {
 			heights.set(index, EVENT_HILL_HEIGHT_PX)
 			continue
 		}
@@ -502,7 +488,6 @@ export function buildEventLayouts(
 	const {
 		events,
 		zoneHeight,
-		cardWidth = EVENT_CARD_WIDTH,
 		cardHeight = EVENT_CARD_HEIGHT,
 		peekGap = EVENT_LANE_PEEK_GAP_PX,
 	} = params
@@ -525,7 +510,6 @@ export function buildEventLayouts(
 			groupLanes,
 			{
 				zoneHeight,
-				cardWidth,
 				cardHeight,
 				peekGap,
 			},
@@ -545,7 +529,7 @@ export function buildEventLayouts(
 		const markerHeight =
 			markerHeightByIndex.get(index) ?? EVENT_CONNECTOR_MIN_HEIGHT_PX
 		// Every event hangs on a talon above its date, except an interval resting on its hill
-		const resting = isRestingInterval(draft, lane, cardWidth)
+		const resting = isRestingInterval(draft, lane)
 		const bottom = EVENT_CARD_MIN_BOTTOM_OFFSET_PX + markerHeight
 
 		return {

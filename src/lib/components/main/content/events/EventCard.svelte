@@ -40,7 +40,6 @@ import { bindPointerClick } from "#lib/utils/pointerClickOrDrag.js"
  * Each ink has its own hatch angle, so overlapping margins cross-hatch instead of
  * hiding one another.
  */
-type EventShape = "point" | "range" | "interval"
 
 interface Props {
 	layout: EventLayout
@@ -120,13 +119,7 @@ const cardFilter = $derived(
 		: `brightness(${(1 - Math.min(layout.lane, 12) * 0.012).toFixed(3)})`,
 )
 
-const shape: EventShape = $derived(
-	layout.tier === "point" || !layout.hill
-		? "point"
-		: layout.anchor.width >= EVENT_CARD_WIDTH
-			? "interval"
-			: "range",
-)
+const shape = $derived(layout.shape)
 
 const bounds = $derived(getEventBounds(layout.event))
 const halfUncertainty = $derived(
