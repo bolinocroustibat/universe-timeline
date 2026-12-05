@@ -1,3 +1,5 @@
+import type { EventInk } from "#lib/types/index.js"
+
 /** Each child geological period occupies this fraction of its parent's height (0–1). */
 export const GEOLOGICAL_PERIOD_CHILD_HEIGHT_RATIO = 0.5
 
@@ -41,8 +43,20 @@ export const TIMELINE_NAVIGATOR_MINOR_TICK_INTERVAL = 100_000_000
 /** Display size of milestone icons on the navigator track (px). */
 export const NAVIGATOR_MILESTONE_ICON_SIZE_PX = 34
 
-/** Number of event inks (`--ink-0` … `--ink-5` in app.css), cycled in chronological order. */
-export const EVENT_INK_COUNT = 6
+/**
+ * Event inks, in the order of `--ink-0` … `--ink-5` in app.css. An event names its ink
+ * in events.jsonc (`ink`); events without one cycle through them in chronological order.
+ */
+export const EVENT_INKS: readonly EventInk[] = [
+	"vermilion",
+	"indigo",
+	"ochre",
+	"verdigris",
+	"violet",
+	"madder",
+]
+
+export const EVENT_INK_COUNT = EVENT_INKS.length
 
 /** How far a hovered (or selected) event card lifts; its talon stretches by the same amount. */
 export const EVENT_CARD_HOVER_LIFT_PX = 6

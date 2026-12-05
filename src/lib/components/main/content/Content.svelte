@@ -7,13 +7,13 @@ import GeologicalPeriodPopover from "#lib/components/main/content/GeologicalPeri
 import TimelineGrid from "#lib/components/main/content/TimelineGrid.svelte"
 import {
 	EVENT_CARD_MIN_BOTTOM_OFFSET_PX,
-	EVENT_INK_COUNT,
 	GEOLOGICAL_PERIODS_ZONE_HEIGHT_RATIO,
 	TIMELINE_AXIS_BOTTOM_PX,
 } from "#lib/constants/index.js"
 import { displaySettings } from "#lib/stores/displayStore.js"
 import { currentLocale } from "#lib/stores/localeStore.js"
 import type { Event, GeologicalPeriod } from "#lib/types/index.js"
+import { assignEventInks } from "#lib/utils/eventInks.js"
 import { buildEventLayouts } from "#lib/utils/eventLayout.js"
 import { getEventDateRange, isEventRangeVisible } from "#lib/utils/eventSpan.js"
 import { buildVisibleGeologicalPeriodLayouts } from "#lib/utils/geologicalPeriodLayout.js"
@@ -123,17 +123,8 @@ const eventExpansionRoomPx = $derived(
 	Math.max(0, contentHeight - zonesBottomPx - ZONE_GAP_PX),
 )
 
-/**
- * Stable ink per event, cycled in chronological order so that neighbouring events
- * never share a color (inks are defined in app.css).
- */
-const eventInkById = $derived(
-	new Map(
-		[...events]
-			.sort((a, b) => a.date - b.date || a.id - b.id)
-			.map((event, index) => [event.id, index % EVENT_INK_COUNT]),
-	),
-)
+/** Ink (named in the data or cycled) and hatch pattern of every event */
+const eventInkById = $derived(assignEventInks(events))
 
 const selectedEventId = $derived(
 	topCardType === "event" ? topCardEventId : null,
@@ -261,7 +252,8 @@ const messages = {
 					{#each eventLayouts as layout (layout.event.id)}
 						<EventCard
 							{layout}
-							ink={eventInkById.get(layout.event.id) ?? 0}
+							ink={eventInkById.get(layout.event.id)?.ink ?? 0}
+							hatch={eventInkById.get(layout.event.id)?.hatch ?? 0}
 							roomHeight={eventExpansionRoomPx}
 							{viewportWidth}
 							isTopCard={selectedEventId === layout.event.id}

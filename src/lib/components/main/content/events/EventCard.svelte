@@ -45,6 +45,8 @@ interface Props {
 	layout: EventLayout
 	/** Index of the event's ink (`--ink-N` in app.css) */
 	ink: number
+	/** Index of the event's hatch pattern (angle), so neighbours cross-hatch */
+	hatch: number
 	/** Room above the events zone floor for an unfolded card (up to the top of the zones) */
 	roomHeight: number
 	viewportWidth: number
@@ -59,6 +61,7 @@ interface Props {
 let {
 	layout,
 	ink,
+	hatch,
 	roomHeight,
 	viewportWidth,
 	isTopCard,
@@ -69,7 +72,7 @@ let {
 }: Props = $props()
 
 const AXIS = EVENT_CARD_MIN_BOTTOM_OFFSET_PX
-/** Hatch angle per ink, so two overlapping margins never hatch the same way. */
+/** Hatch angle per pattern index, so two overlapping margins never hatch the same way. */
 const HATCH_ANGLES_DEG = [45, -45, 15, 90, -15, 0]
 const POINT_TALON_WIDTH = 2.5
 
@@ -83,7 +86,7 @@ const inkColor = $derived(
 		? `color-mix(in oklab, var(--ink-${ink}) var(--theme-faded-ink), var(--theme-background))`
 		: `var(--ink-${ink})`,
 )
-const hatchAngle = $derived(HATCH_ANGLES_DEG[ink % HATCH_ANGLES_DEG.length])
+const hatchAngle = $derived(HATCH_ANGLES_DEG[hatch % HATCH_ANGLES_DEG.length])
 
 // Card and talon share this lift: the card rises, the talon stretches by as much
 const lift = $derived(isHovered || isSelected ? EVENT_CARD_HOVER_LIFT_PX : 0)

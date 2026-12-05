@@ -22,7 +22,7 @@
 	--theme-offset-shadow: #0c0e13;
 	/* How much of a geological period's own color shows through the paper */
 	--theme-period-tint: 50%;
-	/* Event inks, cycled in chronological order (see EVENT_INK_COUNT) */
+	/* Event inks, named in events.jsonc or cycled in chronological order (see EVENT_INKS) */
 	--ink-0: #e8775a;
 	--ink-1: #8fb0e8;
 	--ink-2: #d9a441;

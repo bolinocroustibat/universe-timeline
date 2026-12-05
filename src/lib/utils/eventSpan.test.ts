@@ -6,7 +6,6 @@ function event(overrides: Partial<Event>): Event {
 	return {
 		id: 1,
 		parentPeriodId: null,
-		color: "#000",
 		date: 1000,
 		dateUncertainty: null,
 		name: { en: "", fr: "" },
