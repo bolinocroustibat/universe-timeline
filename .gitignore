@@ -29,3 +29,6 @@ vite.config.ts.timestamp-*
 .cursor/
 .kilo
 .vscode
+
+# Python tooling caches
+.ruff_cache/
