@@ -350,12 +350,12 @@
 		"date": 1492,
 		"dateUncertainty": null,
 		"name": {
-			"en": "Discovery of America by Christopher Columbus",
-			"fr": "Découverte de l'Amérique par Christophe Colomb"
+			"en": "Christopher Columbus reaches the Americas",
+			"fr": "Christophe Colomb atteint les Amériques"
 		},
 		"description": {
-			"en": "Christopher Columbus reaches the Caribbean islands, believing he has found a route to Asia. This voyage initiates the European colonization of the Americas and the Columbian Exchange, which transforms global ecosystems and societies.",
-			"fr": "Christophe Colomb atteint les îles des Caraïbes, croyant avoir trouvé une route vers l'Asie. Ce voyage initie la colonisation européenne des Amériques et l'échange colombien, qui transforme les écosystèmes et les sociétés mondiales."
+			"en": "Christopher Columbus lands in the Bahamas, on an island its Taíno inhabitants call Guanahani, believing he has found a route to Asia. The Americas had been inhabited for at least 15,000 years, and Norse sailors had already reached Newfoundland around the year 1000. The voyage begins the lasting contact between the two hemispheres: European colonisation, epidemics that devastate Indigenous peoples, and the Columbian exchange of plants, animals and diseases that transforms societies worldwide.",
+			"fr": "Christophe Colomb accoste aux Bahamas, sur une île que ses habitants taïnos nomment Guanahani, croyant avoir trouvé une route vers l'Asie. Les Amériques étaient peuplées depuis au moins 15 000 ans, et des navigateurs scandinaves avaient déjà atteint Terre-Neuve vers l'an mille. Ce voyage ouvre le contact durable entre les deux hémisphères : colonisation européenne, épidémies qui déciment les peuples autochtones, et échange colombien de plantes, d'animaux et de maladies qui transforme les sociétés du monde entier."
 		},
 		"image": ""
 	},
@@ -1324,6 +1324,484 @@
 		"description": {
 			"en": "The universe is transparent but there is no star yet: only the fading glow of the cosmic microwave background. They end as the first stars light up, a few hundred million years after the Big Bang. Its date is given relative to the Big Bang, whose own date is known to ± 20 million years.",
 			"fr": "L'univers est transparent mais aucune étoile ne brille encore : seule la lueur déclinante du fond diffus cosmologique. Ils s'achèvent quand s'allument les premières étoiles, quelques centaines de millions d'années après le Big Bang. Sa date est donnée par rapport au Big Bang, lui-même daté à ± 20 millions d'années près."
+		},
+		"image": ""
+	},
+	{
+		"id": 92,
+		"parentPeriodId": null,
+		"ink": "indigo",
+		"date": -9500000000,
+		"dateUncertainty": 3000000000,
+		"name": {
+			"en": "Milky Way merges with Gaia-Enceladus",
+			"fr": "Fusion de la Voie lactée avec Gaia-Enceladus"
+		},
+		"description": {
+			"en": "A dwarf galaxy, Gaia-Enceladus (or Gaia Sausage), collides with the young Milky Way between 8 and 11 billion years ago. Its stars, still moving on very elongated orbits, make up much of our galaxy's inner halo. The merger was identified in 2018 from the Gaia space telescope's data.",
+			"fr": "Une galaxie naine, Gaia-Enceladus (ou « saucisse de Gaia »), entre en collision avec la jeune Voie lactée il y a 8 à 11 milliards d'années. Ses étoiles, qui suivent encore des orbites très allongées, forment une grande partie du halo interne de notre galaxie. Cette fusion a été mise en évidence en 2018 grâce aux données du télescope spatial Gaia."
+		},
+		"image": ""
+	},
+	{
+		"id": 93,
+		"parentPeriodId": null,
+		"ink": "madder",
+		"date": -4404000000,
+		"dateUncertainty": 16000000,
+		"name": {
+			"en": "Jack Hills zircons, oldest known minerals on Earth",
+			"fr": "Zircons de Jack Hills, plus vieux minéraux terrestres connus"
+		},
+		"description": {
+			"en": "A zircon crystal found in the Jack Hills of Western Australia is dated 4.404 billion years, ± 8 million years. Its chemistry suggests that a solid crust, and perhaps liquid water, already existed only 150 million years after Earth formed.",
+			"fr": "Un cristal de zircon découvert dans les Jack Hills, en Australie-Occidentale, est daté de 4,404 milliards d'années, à ± 8 millions d'années près. Sa composition suggère qu'une croûte solide, et peut-être de l'eau liquide, existaient déjà 150 millions d'années seulement après la formation de la Terre."
+		},
+		"image": ""
+	},
+	{
+		"id": 94,
+		"parentPeriodId": null,
+		"ink": "ochre",
+		"date": -3480000000,
+		"dateUncertainty": 10000000,
+		"name": {
+			"en": "Oldest fossil stromatolites",
+			"fr": "Plus anciens stromatolithes fossiles"
+		},
+		"description": {
+			"en": "In the Dresser Formation of the Pilbara, in Western Australia, layered mounds built by microbial mats are about 3.48 billion years old. Most scientists accept them as the oldest well-established traces of life.",
+			"fr": "Dans la formation de Dresser, dans le Pilbara en Australie-Occidentale, des dômes stratifiés construits par des tapis microbiens ont environ 3,48 milliards d'années. La plupart des scientifiques y voient les plus anciennes traces de vie bien établies."
+		},
+		"image": ""
+	},
+	{
+		"id": 95,
+		"parentPeriodId": null,
+		"ink": "vermilion",
+		"date": -1700000000,
+		"dateUncertainty": 200000000,
+		"name": {
+			"en": "First eukaryotes",
+			"fr": "Premiers eucaryotes"
+		},
+		"description": {
+			"en": "Cells with a nucleus, the ancestors of all animals, plants and fungi, appear in the fossil record between 1.8 and 1.6 billion years ago, as in the Ruyang Group of China. Older claims, up to 2.1 billion years, are disputed.",
+			"fr": "Les cellules à noyau, ancêtres de tous les animaux, plantes et champignons, apparaissent dans les archives fossiles il y a 1,8 à 1,6 milliard d'années, par exemple dans le groupe de Ruyang en Chine. Des traces plus anciennes, jusqu'à 2,1 milliards d'années, restent débattues."
+		},
+		"image": ""
+	},
+	{
+		"id": 96,
+		"parentPeriodId": null,
+		"ink": "verdigris",
+		"date": -1047000000,
+		"dateUncertainty": 30000000,
+		"name": {
+			"en": "First sexual reproduction (Bangiomorpha)",
+			"fr": "Première reproduction sexuée (Bangiomorpha)"
+		},
+		"description": {
+			"en": "Bangiomorpha pubescens, a red alga found in Arctic Canada, is the oldest known organism to reproduce sexually and the oldest known multicellular organism with specialised cells. It is dated about 1.05 billion years.",
+			"fr": "Bangiomorpha pubescens, une algue rouge découverte dans l'Arctique canadien, est le plus ancien organisme connu à se reproduire de façon sexuée, et le plus ancien organisme multicellulaire connu aux cellules spécialisées. Elle est datée d'environ 1,05 milliard d'années."
+		},
+		"image": ""
+	},
+	{
+		"id": 97,
+		"parentPeriodId": null,
+		"ink": "indigo",
+		"startDate": -717000000,
+		"startUncertainty": 4000000,
+		"endDate": -635000000,
+		"endUncertainty": 5000000,
+		"name": {
+			"en": "Snowball Earth",
+			"fr": "Terre boule de neige"
+		},
+		"description": {
+			"en": "During the Cryogenian, ice reaches the tropics in two great glaciations, the Sturtian (about 717 to 660 million years ago) and the Marinoan (ending about 635 million years ago). Earth may then have been almost entirely covered in ice.",
+			"fr": "Au Cryogénien, la glace atteint les tropiques lors de deux grandes glaciations, le Sturtien (il y a environ 717 à 660 millions d'années) et le Marinoen (qui s'achève il y a environ 635 millions d'années). La Terre a peut-être alors été presque entièrement couverte de glace."
+		},
+		"image": ""
+	},
+	{
+		"id": 98,
+		"parentPeriodId": null,
+		"ink": "ochre",
+		"startDate": -575000000,
+		"startUncertainty": 30000000,
+		"endDate": -538800000,
+		"endUncertainty": 600000,
+		"name": {
+			"en": "Ediacaran biota",
+			"fr": "Faune de l'Édiacarien"
+		},
+		"description": {
+			"en": "The first large, complex multicellular organisms: soft, often frond- or disc-shaped creatures, without shells or skeletons. The oldest well-dated assemblages, in Newfoundland, are about 575 million years old. They vanish at the start of the Cambrian.",
+			"fr": "Les premiers grands organismes multicellulaires complexes : des créatures molles, souvent en forme de fronde ou de disque, sans coquille ni squelette. Les plus anciens assemblages bien datés, à Terre-Neuve, ont environ 575 millions d'années. Ils disparaissent au début du Cambrien."
+		},
+		"image": ""
+	},
+	{
+		"id": 99,
+		"parentPeriodId": null,
+		"ink": "graphite",
+		"date": -518000000,
+		"dateUncertainty": 4000000,
+		"name": {
+			"en": "First vertebrates",
+			"fr": "Premiers vertébrés"
+		},
+		"description": {
+			"en": "Haikouichthys and Myllokunmingia, small jawless fish a few centimetres long found in the Chengjiang beds of China, are about 518 million years old. They are among the oldest known animals with a skull and a backbone-like structure.",
+			"fr": "Haikouichthys et Myllokunmingia, de petits poissons sans mâchoires de quelques centimètres découverts dans les schistes de Chengjiang en Chine, ont environ 518 millions d'années. Ils comptent parmi les plus anciens animaux connus dotés d'un crâne et d'une ébauche de colonne vertébrale."
+		},
+		"image": ""
+	},
+	{
+		"id": 100,
+		"parentPeriodId": null,
+		"ink": "verdigris",
+		"date": -470000000,
+		"dateUncertainty": 10000000,
+		"name": {
+			"en": "First land plants",
+			"fr": "Premières plantes terrestres"
+		},
+		"description": {
+			"en": "Spores of the first land plants, close to today's liverworts and mosses, appear in rocks about 470 million years old. Plants then begin to turn bare continents green and to build soils.",
+			"fr": "Les spores des premières plantes terrestres, proches des hépatiques et des mousses actuelles, apparaissent dans des roches d'environ 470 millions d'années. Les plantes commencent alors à verdir les continents nus et à former des sols."
+		},
+		"image": ""
+	},
+	{
+		"id": 101,
+		"parentPeriodId": null,
+		"ink": "bistre",
+		"date": -444000000,
+		"dateUncertainty": 4000000,
+		"name": {
+			"en": "Ordovician-Silurian Extinction",
+			"fr": "Extinction de l'Ordovicien-Silurien"
+		},
+		"description": {
+			"en": "The first of the five great mass extinctions strikes in two pulses, about 445 to 443 million years ago, as a glaciation cools the climate and lowers the sea. About 85% of marine species disappear.",
+			"fr": "La première des cinq grandes extinctions de masse frappe en deux vagues, il y a environ 445 à 443 millions d'années, quand une glaciation refroidit le climat et fait baisser le niveau des mers. Environ 85 % des espèces marines disparaissent."
+		},
+		"image": ""
+	},
+	{
+		"id": 102,
+		"parentPeriodId": null,
+		"ink": "madder",
+		"date": -400000000,
+		"dateUncertainty": 10000000,
+		"name": {
+			"en": "First insects",
+			"fr": "Premiers insectes"
+		},
+		"description": {
+			"en": "Rhyniognatha, found in the Rhynie chert of Scotland and about 400 million years old, has long been regarded as the oldest known insect, although a 2017 study suggests it may be a centipede. Molecular clocks place the origin of insects even earlier.",
+			"fr": "Rhyniognatha, découvert dans le chert de Rhynie en Écosse et âgé d'environ 400 millions d'années, est longtemps considéré comme le plus ancien insecte connu, même si une étude de 2017 suggère qu'il pourrait s'agir d'un mille-pattes. Les horloges moléculaires placent l'origine des insectes encore plus tôt."
+		},
+		"image": ""
+	},
+	{
+		"id": 103,
+		"parentPeriodId": null,
+		"ink": "vermilion",
+		"date": -372200000,
+		"dateUncertainty": 3200000,
+		"name": {
+			"en": "Late Devonian Extinction",
+			"fr": "Extinction du Dévonien tardif"
+		},
+		"description": {
+			"en": "The second great mass extinction, centred on the Kellwasser event about 372 million years ago, devastates reef-building organisms and marine life. It is part of a longer series of crises that ends with the Hangenberg event, 359 million years ago.",
+			"fr": "La deuxième grande extinction de masse, centrée sur l'événement de Kellwasser il y a environ 372 millions d'années, dévaste les organismes bâtisseurs de récifs et la vie marine. Elle s'inscrit dans une série de crises plus longue qui s'achève avec l'événement de Hangenberg, il y a 359 millions d'années."
+		},
+		"image": ""
+	},
+	{
+		"id": 104,
+		"parentPeriodId": null,
+		"ink": "graphite",
+		"date": -201400000,
+		"dateUncertainty": 860000,
+		"name": {
+			"en": "Triassic-Jurassic Extinction",
+			"fr": "Extinction du Trias-Jurassique"
+		},
+		"description": {
+			"en": "The fourth great mass extinction, 201.4 million years ago, is linked to the eruptions of the Central Atlantic Magmatic Province. It wipes out many marine species and large land reptiles, leaving dinosaurs to dominate the Jurassic.",
+			"fr": "La quatrième grande extinction de masse, il y a 201,4 millions d'années, est liée aux éruptions de la province magmatique centre-atlantique. Elle anéantit de nombreuses espèces marines et de grands reptiles terrestres, laissant les dinosaures dominer le Jurassique."
+		},
+		"image": ""
+	},
+	{
+		"id": 105,
+		"parentPeriodId": null,
+		"ink": "violet",
+		"date": -136500000,
+		"dateUncertainty": 7000000,
+		"name": {
+			"en": "First flowering plants",
+			"fr": "Premières plantes à fleurs"
+		},
+		"description": {
+			"en": "The oldest accepted traces of flowering plants (angiosperms) are pollen grains from Italy and Israel, about 140 to 133 million years old. Flowering plants then spread quickly and today make up most of the plant species on Earth.",
+			"fr": "Les plus anciennes traces reconnues de plantes à fleurs (angiospermes) sont des grains de pollen découverts en Italie et en Israël, âgés d'environ 140 à 133 millions d'années. Les plantes à fleurs se répandent ensuite rapidement et forment aujourd'hui la majorité des espèces végétales sur Terre."
+		},
+		"image": ""
+	},
+	{
+		"id": 106,
+		"parentPeriodId": null,
+		"ink": "vermilion",
+		"startDate": -56000000,
+		"startUncertainty": 200000,
+		"endDate": -55800000,
+		"endUncertainty": 100000,
+		"name": {
+			"en": "Paleocene-Eocene Thermal Maximum",
+			"fr": "Maximum thermique du passage Paléocène-Éocène"
+		},
+		"description": {
+			"en": "A massive release of carbon warms the planet by 5 to 8 °C in a few thousand years, about 56 million years ago. The warm period lasts about 200,000 years and is often studied as a natural counterpart of today's global warming.",
+			"fr": "Un rejet massif de carbone réchauffe la planète de 5 à 8 °C en quelques milliers d'années, il y a environ 56 millions d'années. Cette période chaude dure environ 200 000 ans et sert souvent de point de comparaison naturel au réchauffement climatique actuel."
+		},
+		"image": ""
+	},
+	{
+		"id": 107,
+		"parentPeriodId": null,
+		"ink": "indigo",
+		"startDate": -428050,
+		"startUncertainty": 50000,
+		"endDate": -38050,
+		"endUncertainty": 10000,
+		"name": {
+			"en": "Neanderthals",
+			"fr": "Néandertaliens"
+		},
+		"description": {
+			"en": "Neanderthals live in Europe and western Asia. The first fossils of their lineage, at Sima de los Huesos in Spain, are about 430,000 years old. They disappear about 40,000 years ago, after interbreeding with Homo sapiens, whose genomes still carry some Neanderthal DNA outside Africa.",
+			"fr": "Les Néandertaliens peuplent l'Europe et l'Asie occidentale. Les premiers fossiles de leur lignée, à la Sima de los Huesos en Espagne, ont environ 430 000 ans. Ils disparaissent il y a environ 40 000 ans, après s'être croisés avec Homo sapiens, dont le génome conserve encore un peu d'ADN néandertalien hors d'Afrique."
+		},
+		"image": ""
+	},
+	{
+		"id": 108,
+		"parentPeriodId": null,
+		"ink": "bistre",
+		"date": -58050,
+		"dateUncertainty": 20000,
+		"name": {
+			"en": "Homo sapiens leaves Africa",
+			"fr": "Homo sapiens sort d'Afrique"
+		},
+		"description": {
+			"en": "Between 70,000 and 50,000 years ago, a group of Homo sapiens leaves Africa and spreads across Asia, then Australia and Europe. All non-African populations today descend from this dispersal.",
+			"fr": "Il y a 70 000 à 50 000 ans, un groupe d'Homo sapiens quitte l'Afrique et se répand en Asie, puis en Australie et en Europe. Toutes les populations non africaines actuelles descendent de cette dispersion."
+		},
+		"image": ""
+	},
+	{
+		"id": 109,
+		"parentPeriodId": null,
+		"ink": "ochre",
+		"date": -20550,
+		"dateUncertainty": 15000,
+		"name": {
+			"en": "Domestication of the dog",
+			"fr": "Domestication du chien"
+		},
+		"description": {
+			"en": "Dogs, descended from wolves, are the first animals domesticated by humans, between about 30,000 and 15,000 years ago, well before agriculture. Where and when exactly remains debated.",
+			"fr": "Le chien, descendant du loup, est le premier animal domestiqué par l'humain, il y a environ 30 000 à 15 000 ans, bien avant l'agriculture. Le lieu et la date exacts restent débattus."
+		},
+		"image": ""
+	},
+	{
+		"id": 110,
+		"parentPeriodId": null,
+		"ink": "verdigris",
+		"date": -17550,
+		"dateUncertainty": 5000,
+		"name": {
+			"en": "Lascaux Cave paintings",
+			"fr": "Peintures de la grotte de Lascaux"
+		},
+		"description": {
+			"en": "In the Dordogne, in France, hundreds of paintings and engravings of horses, aurochs and deer cover the walls of the Lascaux cave. They are usually dated 17,000 to 22,000 years ago; a 2019 study places them about 21,000 years ago.",
+			"fr": "En Dordogne, des centaines de peintures et de gravures de chevaux, d'aurochs et de cerfs couvrent les parois de la grotte de Lascaux. Elles sont généralement datées de 17 000 à 22 000 ans ; une étude de 2019 les situe vers 21 000 ans."
+		},
+		"image": ""
+	},
+	{
+		"id": 111,
+		"parentPeriodId": null,
+		"ink": "madder",
+		"date": -13050,
+		"dateUncertainty": 2000,
+		"name": {
+			"en": "Peopling of the Americas",
+			"fr": "Peuplement des Amériques"
+		},
+		"description": {
+			"en": "Humans coming from Siberia reach the Americas. The oldest widely accepted sites, such as Monte Verde in Chile, are about 15,000 years old. Older traces, such as the footprints of White Sands in New Mexico (about 23,000 to 21,000 years), are still debated.",
+			"fr": "Des humains venus de Sibérie atteignent les Amériques. Les plus anciens sites largement reconnus, comme Monte Verde au Chili, ont environ 15 000 ans. Des traces plus anciennes, comme les empreintes de pas de White Sands au Nouveau-Mexique (environ 23 000 à 21 000 ans), restent débattues."
+		},
+		"image": ""
+	},
+	{
+		"id": 112,
+		"parentPeriodId": null,
+		"ink": "violet",
+		"startDate": -9500,
+		"startUncertainty": 500,
+		"endDate": -8000,
+		"endUncertainty": 500,
+		"name": {
+			"en": "Göbekli Tepe",
+			"fr": "Göbekli Tepe"
+		},
+		"description": {
+			"en": "In south-eastern Turkey, hunter-gatherers raise circles of carved stone pillars, up to 5.5 metres high, decorated with animals. Built from about 9500 BC, the site is among the oldest known monumental constructions, older than farming in the region.",
+			"fr": "Dans le sud-est de la Turquie, des chasseurs-cueilleurs dressent des cercles de piliers de pierre sculptés, hauts jusqu'à 5,5 mètres et ornés d'animaux. Bâti à partir de 9500 av. J.-C. environ, le site compte parmi les plus anciennes constructions monumentales connues, antérieures à l'agriculture dans la région."
+		},
+		"image": ""
+	},
+	{
+		"id": 113,
+		"parentPeriodId": null,
+		"ink": "graphite",
+		"date": -3500,
+		"dateUncertainty": 300,
+		"name": {
+			"en": "Invention of the wheel",
+			"fr": "Invention de la roue"
+		},
+		"description": {
+			"en": "The first wheeled vehicles appear around 3500 BC, almost at the same time in Mesopotamia, the Caucasus and central Europe. The Bronocice pot, in Poland, bears one of the oldest known images of a wagon.",
+			"fr": "Les premiers véhicules à roues apparaissent vers 3500 av. J.-C., presque en même temps en Mésopotamie, dans le Caucase et en Europe centrale. Le vase de Bronocice, en Pologne, porte l'une des plus anciennes représentations connues d'un chariot."
+		},
+		"image": ""
+	},
+	{
+		"id": 114,
+		"parentPeriodId": null,
+		"ink": "bistre",
+		"date": -1753,
+		"dateUncertainty": 120,
+		"name": {
+			"en": "Code of Hammurabi",
+			"fr": "Code de Hammurabi"
+		},
+		"description": {
+			"en": "Hammurabi, king of Babylon, has 282 laws engraved on a basalt stele, around 1754 BC. It is one of the oldest and most complete legal codes known. The stele is now in the Louvre. Its date depends on which Mesopotamian chronology is used.",
+			"fr": "Hammurabi, roi de Babylone, fait graver 282 lois sur une stèle de basalte, vers 1754 av. J.-C. C'est l'un des codes de lois les plus anciens et les plus complets connus. La stèle est aujourd'hui au Louvre. Sa date dépend de la chronologie mésopotamienne retenue."
+		},
+		"image": ""
+	},
+	{
+		"id": 115,
+		"parentPeriodId": null,
+		"ink": "graphite",
+		"startDate": 1346,
+		"startUncertainty": 0,
+		"endDate": 1353,
+		"endUncertainty": 0,
+		"name": {
+			"en": "Black Death",
+			"fr": "Peste noire"
+		},
+		"description": {
+			"en": "The plague, carried from Central Asia, sweeps across Europe, the Middle East and North Africa. It kills between a third and a half of Europe's population, the deadliest pandemic in recorded history.",
+			"fr": "La peste, venue d'Asie centrale, ravage l'Europe, le Moyen-Orient et l'Afrique du Nord. Elle tue entre un tiers et la moitié de la population européenne : c'est la pandémie la plus meurtrière de l'histoire connue."
+		},
+		"image": ""
+	},
+	{
+		"id": 116,
+		"parentPeriodId": null,
+		"ink": "ochre",
+		"date": 1543,
+		"dateUncertainty": null,
+		"name": {
+			"en": "Copernicus puts the Sun at the centre",
+			"fr": "Copernic place le Soleil au centre"
+		},
+		"description": {
+			"en": "Nicolaus Copernicus publishes De revolutionibus orbium coelestium in Nuremberg, the year of his death. By placing the Sun, rather than Earth, at the centre of the planets' orbits, it launches the Scientific Revolution.",
+			"fr": "Nicolas Copernic publie De revolutionibus orbium coelestium à Nuremberg, l'année de sa mort. En plaçant le Soleil, et non la Terre, au centre des orbites des planètes, il lance la révolution scientifique."
+		},
+		"image": ""
+	},
+	{
+		"id": 117,
+		"parentPeriodId": null,
+		"ink": "verdigris",
+		"startDate": 1760,
+		"startUncertainty": 20,
+		"endDate": 1840,
+		"endUncertainty": 40,
+		"name": {
+			"en": "Industrial Revolution",
+			"fr": "Révolution industrielle"
+		},
+		"description": {
+			"en": "Starting in Great Britain, machines driven by water and then steam, factories and coal transform production, then spread to Europe and North America. Its start and end dates are debated.",
+			"fr": "Partie de Grande-Bretagne, la mécanisation, mue par l'eau puis par la vapeur, les usines et le charbon transforment la production, puis gagnent l'Europe et l'Amérique du Nord. Ses dates de début et de fin sont débattues."
+		},
+		"image": ""
+	},
+	{
+		"id": 118,
+		"parentPeriodId": null,
+		"ink": "madder",
+		"date": 1859,
+		"dateUncertainty": null,
+		"name": {
+			"en": "Darwin publishes On the Origin of Species",
+			"fr": "Darwin publie L'Origine des espèces"
+		},
+		"description": {
+			"en": "On 24 November 1859, Charles Darwin publishes On the Origin of Species, which explains the diversity of life by evolution through natural selection.",
+			"fr": "Le 24 novembre 1859, Charles Darwin publie L'Origine des espèces, qui explique la diversité du vivant par l'évolution au moyen de la sélection naturelle."
+		},
+		"image": ""
+	},
+	{
+		"id": 119,
+		"parentPeriodId": null,
+		"ink": "violet",
+		"date": 1929,
+		"dateUncertainty": null,
+		"name": {
+			"en": "Discovery of the expansion of the universe",
+			"fr": "Découverte de l'expansion de l'univers"
+		},
+		"description": {
+			"en": "Edwin Hubble shows that galaxies move away from us at a speed proportional to their distance. He measures those distances with Cepheids, pulsating stars whose period gives their true brightness, a law discovered in 1912 by Henrietta Swan Leavitt. The speeds come largely from Vesto Slipher's measurements, and Georges Lemaître had derived the law two years earlier, in 1927. The expansion of the universe leads to the Big Bang theory.",
+			"fr": "Edwin Hubble montre que les galaxies s'éloignent de nous à une vitesse proportionnelle à leur distance. Il mesure ces distances grâce aux céphéides, des étoiles pulsantes dont la période donne la luminosité réelle, une loi découverte en 1912 par Henrietta Swan Leavitt. Les vitesses viennent en grande partie des mesures de Vesto Slipher, et Georges Lemaître avait établi cette loi deux ans plus tôt, en 1927. L'expansion de l'univers conduit à la théorie du Big-bang."
+		},
+		"image": ""
+	},
+	{
+		"id": 120,
+		"parentPeriodId": null,
+		"ink": "bistre",
+		"date": 1957,
+		"dateUncertainty": null,
+		"name": {
+			"en": "Launch of Sputnik 1",
+			"fr": "Lancement de Spoutnik 1"
+		},
+		"description": {
+			"en": "On 4 October 1957, the Soviet Union launches Sputnik 1, the first artificial satellite, opening the space age and the space race.",
+			"fr": "Le 4 octobre 1957, l'Union soviétique lance Spoutnik 1, le premier satellite artificiel, ouvrant l'ère spatiale et la course à l'espace."
 		},
 		"image": ""
 	}
