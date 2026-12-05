@@ -148,14 +148,39 @@ onMount(() => {
 
 	window.addEventListener("zoom-request", handleZoomRequest as EventListener)
 
-	// Escape closes the unfolded event (or selected period)
+	// Escape closes the unfolded event (or selected period). Left/right arrows pan
+	// like the on-screen arrows held down: from keydown until the key is released.
 	const handleKeydown = (event: KeyboardEvent) => {
 		if (event.key === "Escape") {
 			contentInstance?.deselectCards()
+			return
 		}
+		if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return
+		// Leave arrows to text fields and to browser shortcuts (Alt/Cmd + arrow: history)
+		if (
+			event.altKey ||
+			event.metaKey ||
+			event.ctrlKey ||
+			isTextInput(event.target)
+		) {
+			return
+		}
+		event.preventDefault()
+		// Held key: the pan interval already runs, ignore the key's auto-repeat
+		if (event.repeat && keyboardPanKey === event.key) return
+		keyboardPanKey = event.key
+		if (event.key === "ArrowLeft") startPanEarlier()
+		else startPanLater()
+	}
+
+	const handleKeyup = (event: KeyboardEvent) => {
+		if (event.key === keyboardPanKey) stopKeyboardPan()
 	}
 
 	window.addEventListener("keydown", handleKeydown)
+	window.addEventListener("keyup", handleKeyup)
+	// A key released while the window is in the background never sends keyup
+	window.addEventListener("blur", stopKeyboardPan)
 
 	return () => {
 		window.removeEventListener("pointermove", handleDragMove)
@@ -171,6 +196,9 @@ onMount(() => {
 			handleZoomRequest as EventListener,
 		)
 		window.removeEventListener("keydown", handleKeydown)
+		window.removeEventListener("keyup", handleKeyup)
+		window.removeEventListener("blur", stopKeyboardPan)
+		stopPanning()
 	}
 })
 
@@ -426,6 +454,25 @@ function startPanLater() {
 	panInterval = setInterval(panLater, 16) // ~60fps for smooth movement
 	window.addEventListener("pointerup", stopPanning)
 	window.addEventListener("pointercancel", stopPanning)
+}
+
+// Arrow key currently panning the timeline (keyboard hold-pan), if any
+let keyboardPanKey: string | null = null
+
+function stopKeyboardPan() {
+	if (keyboardPanKey === null) return
+	keyboardPanKey = null
+	stopPanning()
+}
+
+function isTextInput(target: EventTarget | null): boolean {
+	if (!(target instanceof HTMLElement)) return false
+	return (
+		target.isContentEditable ||
+		target instanceof HTMLInputElement ||
+		target instanceof HTMLTextAreaElement ||
+		target instanceof HTMLSelectElement
+	)
 }
 
 function stopPanning() {
