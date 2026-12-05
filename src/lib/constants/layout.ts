@@ -43,3 +43,9 @@ export const NAVIGATOR_MILESTONE_ICON_SIZE_PX = 26
 
 /** Number of event inks (`--ink-0` … `--ink-5` in app.css), cycled in chronological order. */
 export const EVENT_INK_COUNT = 6
+
+/** How far a hovered (or selected) event card lifts; its talon stretches by the same amount. */
+export const EVENT_CARD_HOVER_LIFT_PX = 6
+
+/** Minimum width of an event card unfolded to show its description (px). */
+export const EVENT_CARD_EXPANDED_WIDTH = 300

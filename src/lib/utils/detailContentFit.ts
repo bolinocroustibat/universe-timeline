@@ -14,7 +14,11 @@ export type DetailContentParts = {
 	description: string
 }
 
-function estimateLineCount(text: string, containerWidth: number): number {
+/** Estimated number of wrapped lines for `text` in a container of this width. */
+export function estimateLineCount(
+	text: string,
+	containerWidth: number,
+): number {
 	if (!text) {
 		return 0
 	}

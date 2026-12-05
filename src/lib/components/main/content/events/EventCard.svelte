@@ -1,16 +1,11 @@
 <script lang="ts">
-import DetailPopover from "#lib/components/main/content/DetailPopover.svelte"
-import { EVENT_CARD_MIN_BOTTOM_OFFSET_PX } from "#lib/constants/index.js"
-import { currentLocale } from "#lib/stores/localeStore.js"
-import type { DetailContentParts } from "#lib/utils/detailContentFit.js"
 import {
-	DETAIL_POPOVER_GAP,
-	DETAIL_POPOVER_MAX_SCROLL_HEIGHT,
-	DETAIL_POPOVER_Z_INDEX,
-	estimateDetailPopoverHeight,
-	getBottomAnchoredDetailPopoverLayout,
-	getDetailPopoverWidth,
-} from "#lib/utils/detailPopoverLayout.js"
+	EVENT_CARD_HOVER_LIFT_PX,
+	EVENT_CARD_MIN_BOTTOM_OFFSET_PX,
+} from "#lib/constants/index.js"
+import { currentLocale } from "#lib/stores/localeStore.js"
+import { DETAIL_POPOVER_Z_INDEX } from "#lib/utils/detailPopoverLayout.js"
+import { getExpandedEventCardGeometry } from "#lib/utils/eventCardExpansion.js"
 import type { EventLayout } from "#lib/utils/eventLayout.js"
 import {
 	EVENT_CARD_HEIGHT,
@@ -30,8 +25,13 @@ import { bindPointerClick } from "#lib/utils/pointerClickOrDrag.js"
  * - point (no visible uncertainty): the talon is a single ink line on the date
  * - range (uncertainty narrower than the card): a hatched column as wide as the margin
  * - interval (uncertainty at least as wide as the card): the same column, carrying a
- *   card as wide. A lone interval (overlapping nothing) needs no talon: its card sits
- *   right on the axis (`layout.grounded`).
+ *   card as wide. A lone interval (overlapping nothing) sits right on the axis
+ *   (`layout.grounded`): its talon only shows, as a thin hatched edge, while lifted.
+ *
+ * Hovering (or selecting) lifts the card and stretches its talon by the same amount,
+ * so the two never come apart. Selecting unfolds the card in place: its bottom edge
+ * stays on the talon, title and date stay in the footer, and the description opens
+ * above a dotted fold line, keeping the event's ink.
  *
  * Each ink has its own hatch angle, so overlapping margins cross-hatch instead of
  * hiding one another.
@@ -42,7 +42,8 @@ interface Props {
 	layout: EventLayout
 	/** Index of the event's ink (`--ink-N` in app.css) */
 	ink: number
-	zoneHeight: number
+	/** Room above the events zone floor for an unfolded card (up to the top of the zones) */
+	roomHeight: number
 	viewportWidth: number
 	isTopCard: boolean
 	isHovered: boolean
@@ -55,7 +56,7 @@ interface Props {
 let {
 	layout,
 	ink,
-	zoneHeight,
+	roomHeight,
 	viewportWidth,
 	isTopCard,
 	isHovered,
@@ -70,20 +71,28 @@ const HATCH_ANGLES_DEG = [45, -45, 15, 90, -15, 0]
 const POINT_TALON_WIDTH = 2.5
 
 const isSelected = $derived(isTopCard)
+const label = $derived(layout.event.name[$currentLocale])
+const description = $derived(layout.event.description[$currentLocale])
 const inkColor = $derived(`var(--ink-${ink})`)
 const hatchAngle = $derived(HATCH_ANGLES_DEG[ink % HATCH_ANGLES_DEG.length])
+
+// Card and talon share this lift: the card rises, the talon stretches by as much
+const lift = $derived(isHovered || isSelected ? EVENT_CARD_HOVER_LIFT_PX : 0)
 
 // Cards overlap like a deck: lower lanes sit on top, so each card higher up still
 // shows its title line above the one below.
 const restingZIndex = $derived(
 	Math.max(EVENT_Z_INDEX_BASE, EVENT_Z_INDEX_MAX_DEFAULT - layout.lane),
 )
+// An unfolded card is read like a notice: above the pan arrows (z-index 1001) too
 const zIndex = $derived(
-	isSelected
-		? EVENT_Z_INDEX_SELECTED
-		: isHovered
-			? EVENT_Z_INDEX_HOVERED
-			: restingZIndex,
+	isSelected && description
+		? DETAIL_POPOVER_Z_INDEX
+		: isSelected
+			? EVENT_Z_INDEX_SELECTED
+			: isHovered
+				? EVENT_Z_INDEX_HOVERED
+				: restingZIndex,
 )
 // Talons stay behind every resting card; a hovered/selected one comes to the front
 // with its card, so you can follow it down to the axis.
@@ -110,9 +119,6 @@ const shape: EventShape = $derived(
 			: "range",
 )
 
-const label = $derived(layout.event.name[$currentLocale])
-const description = $derived(layout.event.description[$currentLocale])
-
 const halfUncertainty = $derived((layout.event.dateUncertainty ?? 0) / 2)
 const marginText = $derived(
 	halfUncertainty > 0
@@ -126,16 +132,33 @@ const cardDate = $derived.by(() => {
 	const range = getEventDateRange(layout.event)
 	return `${formatDate(Math.round(range.start), $currentLocale)} – ${formatDate(Math.round(range.end), $currentLocale)}`
 })
-const noticeDate = $derived(
-	`${formatDate(layout.event.date, $currentLocale)}${marginText ? ` ·${marginText}` : ""}`,
-)
 
 const markerX = $derived(layout.dateMarkerX)
 const talonHeight = $derived(Math.max(0, layout.bottom - AXIS))
 
+// Unfolded card: grows upwards from its bottom edge, which stays on the talon
+const expanded = $derived(isSelected && !!description && roomHeight > 0)
+const expandedGeometry = $derived(
+	expanded
+		? getExpandedEventCardGeometry({
+				cardX: layout.card.x,
+				cardWidth: layout.card.width,
+				isInterval: shape === "interval",
+				bottom: layout.bottom,
+				roomHeight,
+				viewportWidth,
+				title: label,
+				description,
+			})
+		: null,
+)
+const cardX = $derived(expandedGeometry?.x ?? layout.card.x)
+const cardWidth = $derived(expandedGeometry?.width ?? layout.card.width)
+const cardHeight = $derived(expandedGeometry?.height ?? EVENT_CARD_HEIGHT)
+
 // Card text follows the talon: left-aligned when it hangs near the card's left edge, etc.
 const cardAlign = $derived.by(() => {
-	if (shape === "interval") return "text-left"
+	if (expanded || shape === "interval") return "text-left"
 	const ratio = (markerX - layout.card.x) / Math.max(1, layout.card.width)
 	if (ratio < 0.3) return "text-left"
 	if (ratio > 0.7) return "text-right"
@@ -147,64 +170,6 @@ const clippedLeft = $derived(layout.anchor.x <= 0.5)
 const clippedRight = $derived(
 	layout.anchor.x + layout.anchor.width >= viewportWidth - 0.5,
 )
-
-const detailParts = $derived.by((): DetailContentParts | null => {
-	if (!description) {
-		return null
-	}
-
-	return {
-		title: label,
-		subtitle: noticeDate,
-		description,
-	}
-})
-
-const detailPopoverLayout = $derived.by(() => {
-	if (!isSelected || !detailParts || zoneHeight <= 0) {
-		return null
-	}
-
-	const popoverWidth = getDetailPopoverWidth(viewportWidth)
-	const estimatedHeight = estimateDetailPopoverHeight(
-		detailParts.title,
-		detailParts.subtitle,
-		detailParts.description,
-		popoverWidth,
-	)
-
-	return getBottomAnchoredDetailPopoverLayout({
-		anchorX: layout.card.x + layout.card.width / 2,
-		anchorTopFromBottom: layout.bottom + EVENT_CARD_HEIGHT,
-		anchorBottomFromBottom: layout.bottom,
-		zoneHeight,
-		popoverWidth,
-		viewportWidth,
-		estimatedPopoverHeight: estimatedHeight,
-	})
-})
-
-/** Smallest description height worth showing before it scrolls (px). */
-const MIN_DESCRIPTION_HEIGHT = 48
-
-// Fit the notice in the room left on its side: the description scrolls if needed
-const descriptionMaxHeight = $derived.by(() => {
-	if (!detailPopoverLayout || !detailParts)
-		return DETAIL_POPOVER_MAX_SCROLL_HEIGHT
-	const available = detailPopoverLayout.availableHeight
-	if (available === undefined) return DETAIL_POPOVER_MAX_SCROLL_HEIGHT
-	const chrome =
-		estimateDetailPopoverHeight(
-			detailParts.title,
-			detailParts.subtitle,
-			"",
-			detailPopoverLayout.popoverWidth,
-		) + DETAIL_POPOVER_GAP
-	return Math.max(
-		MIN_DESCRIPTION_HEIGHT,
-		Math.min(DETAIL_POPOVER_MAX_SCROLL_HEIGHT, available - chrome),
-	)
-})
 
 function select(): void {
 	onCardClick(layout.event.id)
@@ -227,69 +192,75 @@ function handlePointerLeave(): void {
 }
 </script>
 
-<!-- Talon -->
+<!-- Talon: its height includes the card's lift, so it stretches as the card rises -->
 {#if shape === "point"}
 	<div
-		class="absolute pointer-events-none transition-opacity duration-200"
-		style="left: {markerX - POINT_TALON_WIDTH / 2}px; width: {POINT_TALON_WIDTH}px; bottom: {AXIS}px; height: {talonHeight}px; background: {inkColor}; z-index: {talonZIndex}; opacity: {isDimmed
+		class="event-talon-line absolute pointer-events-none"
+		style="--lift: {lift}px; left: {markerX - POINT_TALON_WIDTH / 2}px; width: {POINT_TALON_WIDTH}px; bottom: {AXIS}px; height: calc({talonHeight}px + var(--lift)); background: {inkColor}; z-index: {talonZIndex}; opacity: {isDimmed
 			? 0.3
 			: 1};"
 		aria-hidden="true"
 	></div>
-{:else if !layout.grounded}
+{:else}
 	<div
-		class="event-talon absolute pointer-events-none box-border transition-opacity duration-200"
+		class="event-talon absolute pointer-events-none box-border"
 		class:border-l-dashed={clippedLeft}
 		class:border-r-dashed={clippedRight}
-		style="--ink: {inkColor}; --hatch-angle: {hatchAngle}deg; --talon-edge: {isSelected
+		style="--ink: {inkColor}; --hatch-angle: {hatchAngle}deg; --lift: {lift}px; --talon-edge: {isSelected
 			? 3
-			: 2.5}px; left: {layout.anchor.x}px; width: {layout.anchor.width}px; bottom: {AXIS}px; height: {talonHeight}px; z-index: {talonZIndex}; opacity: {isDimmed
+			: 2.5}px; left: {layout.anchor.x}px; width: {layout.anchor.width}px; bottom: {AXIS}px; height: calc({talonHeight}px + var(--lift)); z-index: {talonZIndex}; opacity: {isDimmed
 			? 0.3
 			: 1};"
 		aria-hidden="true"
 	></div>
 {/if}
 
-<!-- Card -->
-<button
-	type="button"
+<!-- Card: an optional description above a footer (title + date), which is the clickable part -->
+<div
 	data-event-card
-	class="event-card absolute flex flex-col justify-start overflow-hidden pl-3 pr-2.5 py-1.5 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-foreground {cardAlign}"
-	class:is-hovered={isHovered && !isSelected}
-	class:is-selected={isSelected}
-	class:border-l-dashed={shape === "interval" && clippedLeft}
-	class:border-r-dashed={shape === "interval" && clippedRight}
-	style="--ink: {inkColor}; left: {layout.card.x}px; width: {layout.card.width}px; bottom: {layout.bottom}px; height: {EVENT_CARD_HEIGHT}px; z-index: {zIndex}; filter: {cardFilter};"
+	role="group"
 	aria-label={label}
-	aria-pressed={isSelected}
-	use:bindPointerClick={select}
-	onclick={handleKeyboardClick}
+	class="event-card absolute flex flex-col justify-end overflow-hidden"
+	class:is-lifted={lift > 0}
+	class:is-selected={isSelected}
+	class:border-l-dashed={shape === "interval" && clippedLeft && !expanded}
+	class:border-r-dashed={shape === "interval" && clippedRight && !expanded}
+	style="--ink: {inkColor}; --lift: {lift}px; left: {cardX}px; width: {cardWidth}px; bottom: {layout.bottom}px; height: {cardHeight}px; z-index: {zIndex}; filter: {cardFilter};"
 	onpointerenter={handlePointerEnter}
 	onpointerleave={handlePointerLeave}
 >
-	<span class="block font-serif text-[14px] leading-[1.25] text-foreground whitespace-nowrap overflow-hidden text-ellipsis">
-		{label}
-	</span>
-	<span class="block mt-0.5 font-serif whitespace-nowrap overflow-hidden text-ellipsis">
-		<span class="text-[13px] font-semibold" style="color: {inkColor}">{cardDate}</span>
-		{#if shape !== "interval" && marginText}
-			<span class="text-[12px] italic text-muted">{marginText}</span>
-		{/if}
-	</span>
-</button>
+	{#if expanded}
+		<div
+			data-scrollable
+			class="min-h-0 flex-1 overflow-y-auto px-3 pt-3 pb-2 text-[12.5px] leading-relaxed text-foreground/90"
+		>
+			{description}
+		</div>
+	{/if}
 
-{#if detailPopoverLayout && detailParts}
-	<DetailPopover
-		parts={detailParts}
-		layout={detailPopoverLayout}
-		zIndex={DETAIL_POPOVER_Z_INDEX}
-		ariaLabel={label}
-		dataEventCard
-		onPointerEnter={handlePointerEnter}
-		onPointerLeave={handlePointerLeave}
-		{descriptionMaxHeight}
-	/>
-{/if}
+	<button
+		type="button"
+		class="event-card-footer w-full shrink-0 pl-3 pr-2.5 py-1.5 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-foreground {cardAlign}"
+		class:is-folded-open={expanded}
+		aria-expanded={isSelected}
+		use:bindPointerClick={select}
+		onclick={handleKeyboardClick}
+	>
+		<span
+			class="block font-serif text-[14px] leading-[1.25] text-foreground {expanded
+				? 'line-clamp-2'
+				: 'whitespace-nowrap overflow-hidden text-ellipsis'}"
+		>
+			{label}
+		</span>
+		<span class="block mt-0.5 font-serif whitespace-nowrap overflow-hidden text-ellipsis">
+			<span class="text-[13px] font-semibold" style="color: {inkColor}">{cardDate}</span>
+			{#if shape !== "interval" && marginText}
+				<span class="text-[12px] italic text-muted">{marginText}</span>
+			{/if}
+		</span>
+	</button>
+</div>
 
 <style>
 	/* Ink wash + ink hatching at this ink's own angle; transparent between the
@@ -306,30 +277,45 @@ function handlePointerLeave(): void {
 		border-right: var(--talon-edge) solid var(--ink);
 	}
 
+	/* Same timing as the card's lift, so the talon's top follows the card's bottom */
+	.event-talon,
+	.event-talon-line {
+		transition:
+			height 0.18s ease,
+			opacity 0.2s ease;
+	}
+
 	/* Paper card washed with its ink, floating on a soft shadow */
 	.event-card {
 		background: color-mix(in srgb, var(--ink) 16%, var(--theme-surface-raised));
 		border: 1px solid var(--ink);
 		box-shadow: var(--theme-card-shadow);
+		transform: translateY(calc(-1 * var(--lift)));
 		transition:
 			transform 0.18s ease,
 			box-shadow 0.18s ease,
-			opacity 0.2s ease;
+			left 0.22s ease,
+			width 0.22s ease,
+			height 0.22s ease;
 	}
 
-	.event-card.is-hovered {
-		transform: translateY(-4px);
+	.event-card.is-lifted {
 		box-shadow: var(--theme-card-shadow-raised);
 	}
 
 	.event-card.is-selected {
 		border-width: 2px;
-		transform: translateY(-6px) scale(1.03);
-		box-shadow: var(--theme-card-shadow-raised);
+	}
+
+	/* The fold: a dotted ink line where the folded card used to end */
+	.event-card-footer.is-folded-open {
+		border-top: 1px dashed color-mix(in srgb, var(--ink) 60%, transparent);
 	}
 
 	@media (prefers-reduced-motion: reduce) {
-		.event-card {
+		.event-card,
+		.event-talon,
+		.event-talon-line {
 			transition: none;
 		}
 	}

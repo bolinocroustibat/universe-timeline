@@ -8,8 +8,6 @@ export type DetailPopoverLayout = {
 	placement: DetailPopoverPlacement
 	arrowOffsetX: number
 	popoverWidth: number
-	/** Room between the anchor and the zone edge on the chosen side (px), when the zone bottom is known. */
-	availableHeight?: number
 }
 
 export const DETAIL_POPOVER_MAX_WIDTH = 280
@@ -51,11 +49,6 @@ type TopAnchoredPopoverParams = {
 	anchorTop: number
 	anchorBottom: number
 	zoneTop: number
-	/**
-	 * Bottom of the zone the popover must stay in. When given and the popover fits on
-	 * neither side, it goes on the side with more room instead of always below.
-	 */
-	zoneBottom?: number
 	popoverWidth: number
 	viewportWidth: number
 	estimatedPopoverHeight: number
@@ -70,20 +63,14 @@ export function getTopAnchoredDetailPopoverLayout(
 		anchorTop,
 		anchorBottom,
 		zoneTop,
-		zoneBottom,
 		popoverWidth,
 		viewportWidth,
 		estimatedPopoverHeight,
 	} = params
 
-	const needed = estimatedPopoverHeight + DETAIL_POPOVER_GAP
 	const spaceAbove = anchorTop - zoneTop
-	const spaceBelow =
-		zoneBottom === undefined
-			? Number.POSITIVE_INFINITY
-			: zoneBottom - anchorBottom
 	const placement: DetailPopoverPlacement =
-		spaceAbove >= needed || (spaceBelow < needed && spaceAbove > spaceBelow)
+		spaceAbove >= estimatedPopoverHeight + DETAIL_POPOVER_GAP
 			? "above"
 			: "below"
 
@@ -100,51 +87,7 @@ export function getTopAnchoredDetailPopoverLayout(
 		placement,
 		arrowOffsetX: anchorX - popoverLeft,
 		popoverWidth,
-		availableHeight:
-			zoneBottom === undefined
-				? undefined
-				: Math.max(
-						0,
-						(placement === "above" ? spaceAbove : spaceBelow) -
-							DETAIL_POPOVER_GAP,
-					),
 	}
-}
-
-type BottomAnchoredPopoverParams = {
-	anchorX: number
-	anchorTopFromBottom: number
-	anchorBottomFromBottom: number
-	zoneHeight: number
-	popoverWidth: number
-	viewportWidth: number
-	estimatedPopoverHeight: number
-}
-
-/** Converts bottom-based anchor coords to top-based popover layout (events zone). */
-export function getBottomAnchoredDetailPopoverLayout(
-	params: BottomAnchoredPopoverParams,
-): DetailPopoverLayout {
-	const {
-		anchorX,
-		anchorTopFromBottom,
-		anchorBottomFromBottom,
-		zoneHeight,
-		popoverWidth,
-		viewportWidth,
-		estimatedPopoverHeight,
-	} = params
-
-	return getTopAnchoredDetailPopoverLayout({
-		anchorX,
-		anchorTop: zoneHeight - anchorTopFromBottom,
-		anchorBottom: zoneHeight - anchorBottomFromBottom,
-		zoneTop: 0,
-		zoneBottom: zoneHeight,
-		popoverWidth,
-		viewportWidth,
-		estimatedPopoverHeight,
-	})
 }
 
 export function estimateDetailPopoverHeight(

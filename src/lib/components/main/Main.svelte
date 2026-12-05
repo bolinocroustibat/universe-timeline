@@ -220,8 +220,25 @@ function handlePointerCancel(e: PointerEvent) {
 	stopDragging(e)
 }
 
+/** Can this element still scroll vertically in the wheel's direction? */
+function canScrollVertically(element: HTMLElement, deltaY: number): boolean {
+	if (deltaY > 0) {
+		return element.scrollTop + element.clientHeight < element.scrollHeight - 1
+	}
+	if (deltaY < 0) {
+		return element.scrollTop > 0
+	}
+	return false
+}
+
 // WheelEvent: mouse wheel, trackpad swipe, and pinch
 function handleWheel(e: WheelEvent) {
+	// Let an unfolded card's long description scroll instead of zooming the timeline
+	const scrollable = (e.target as Element | null)?.closest<HTMLElement>(
+		"[data-scrollable]",
+	)
+	if (scrollable && canScrollVertically(scrollable, e.deltaY)) return
+
 	e.preventDefault()
 	if (!containerElement) return
 

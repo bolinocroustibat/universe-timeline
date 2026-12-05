@@ -108,6 +108,16 @@ $effect(() => {
 
 // The zones stop just under the time axis, so talons end exactly on it
 const zonesBottomPx = TIMELINE_AXIS_BOTTOM_PX - EVENT_CARD_MIN_BOTTOM_OFFSET_PX
+/** Gap between the top of the content area and the zones (px). */
+const ZONES_TOP_PX = 16
+
+/**
+ * Room above the events zone floor, up to the top of the zones: an unfolded event
+ * card may grow over the geological periods band, not just within the events zone.
+ */
+const eventExpansionRoomPx = $derived(
+	Math.max(0, contentHeight - zonesBottomPx - ZONES_TOP_PX),
+)
 
 /**
  * Stable ink per event, cycled in chronological order so that neighbouring events
@@ -215,8 +225,8 @@ const messages = {
 		</div>
 	{:else}
 		<div
-			class="absolute inset-x-0 top-4 flex flex-col"
-			style="bottom: {zonesBottomPx}px"
+			class="absolute inset-x-0 flex flex-col"
+			style="top: {ZONES_TOP_PX}px; bottom: {zonesBottomPx}px"
 		>
 			{#if $displaySettings.showGeologicalPeriods}
 				<div
@@ -241,14 +251,14 @@ const messages = {
 
 			<div
 				bind:this={eventsZoneElement}
-				class="relative min-h-0 w-full flex-1 overflow-hidden"
+				class="relative min-h-0 w-full flex-1"
 			>
 				<div class="absolute inset-0">
 					{#each eventLayouts as layout (layout.event.id)}
 						<EventCard
 							{layout}
 							ink={eventInkById.get(layout.event.id) ?? 0}
-							zoneHeight={eventsZoneHeight}
+							roomHeight={eventExpansionRoomPx}
 							{viewportWidth}
 							isTopCard={selectedEventId === layout.event.id}
 							isDimmed={selectedEventId !== null &&
