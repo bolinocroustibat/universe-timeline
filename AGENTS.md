@@ -21,6 +21,11 @@ This is a single self-contained **SvelteKit 5 + Bun** static-data web app ("The 
 - `bun run dev` serves on **5173**; only the Docker/production run (`docker compose up --build`) uses **3000**.
 - Lint (`bunx biome check src`) may report pre-existing import-ordering violations in the current tree; these are not caused by environment setup.
 
+### Releases
+- Release by pushing a bare semver tag only (`git tag -a 0.3.1 -m 0.3.1 && git push origin 0.3.1`). Never edit `version` in `package.json` or commit a version bump by hand.
+- `.github/workflows/deploy.yaml` runs on every tag. It bumps `package.json` and commits "chore: bump version to <tag>" on `main`, builds the Docker image, deploys to production, and creates the GitHub and Sentry releases.
+- Pushing a tag deploys to production, so confirm the version number with the maintainer first.
+
 ## Code conventions
 
 ### Svelte 5
