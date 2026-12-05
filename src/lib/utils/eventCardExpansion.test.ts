@@ -1,10 +1,12 @@
 import { describe, expect, test } from "bun:test"
-import { EVENT_CARD_EXPANDED_WIDTH } from "#lib/constants/index.js"
+import {
+	EVENT_CARD_EXPANDED_WIDTH,
+	EVENT_CARD_HEIGHT,
+} from "#lib/constants/index.js"
 import {
 	EXPANDED_CARD_MARGIN_PX,
 	getExpandedEventCardGeometry,
 } from "#lib/utils/eventCardExpansion.js"
-import { EVENT_CARD_HEIGHT } from "#lib/utils/eventLayout.js"
 
 const SHORT = "Sudden appearance of most modern animal phyla."
 const LONG = Array.from(

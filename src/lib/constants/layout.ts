@@ -81,3 +81,28 @@ export const EVENT_HILL_MIN_WIDTH_PX = 8
  * the talons of the Big Bang and of the latest events are never cut by the screen edge.
  */
 export const TIMELINE_EDGE_PADDING_RATIO = 0.005
+
+/** Width of a folded event card (px). */
+export const EVENT_CARD_WIDTH = 200
+/** Event card height: one title line + one date line. Matches EventCard. */
+export const EVENT_CARD_HEIGHT = 50
+/**
+ * Gap between stacked cards of overlapping events when there is room: each card stays
+ * whole, and the talons of the cards above show in the gaps. When the pile doesn't fit
+ * the available height, the lane step shrinks the step until the cards overlap like
+ * a deck, just as much as needed.
+ */
+export const EVENT_LANE_PEEK_GAP_PX = 8
+/**
+ * Minimum talon length under a lane-0 card. In a pile, the band it leaves under the
+ * cards is where each talon is seen reaching its date; for points and ranges, the talon
+ * is what locates the date under a 200px card. An interval in the bottom lane rests on
+ * its hill instead (EVENT_HILL_HEIGHT_PX).
+ */
+export const EVENT_CONNECTOR_MIN_HEIGHT_PX = 44
+/** Stacking of event cards: resting, hovered and selected. */
+export const EVENT_Z_INDEX_BASE = 980
+export const EVENT_Z_INDEX_HOVERED = 999
+export const EVENT_Z_INDEX_SELECTED = 1000
+/** Default z-index ceiling — keeps selected cards above any deep stack. */
+export const EVENT_Z_INDEX_MAX_DEFAULT = EVENT_Z_INDEX_HOVERED - 1

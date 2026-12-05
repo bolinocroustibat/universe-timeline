@@ -1,18 +1,18 @@
 import { describe, expect, test } from "bun:test"
 import {
+	EVENT_CARD_HEIGHT,
 	EVENT_CARD_MIN_BOTTOM_OFFSET_PX,
+	EVENT_CARD_WIDTH,
+	EVENT_CONNECTOR_MIN_HEIGHT_PX,
 	EVENT_HILL_HEIGHT_PX,
 	EVENT_HILL_MIN_WIDTH_PX,
+	EVENT_LANE_PEEK_GAP_PX,
+	EVENT_Z_INDEX_MAX_DEFAULT,
+	EVENT_Z_INDEX_SELECTED,
 } from "#lib/constants/index.js"
 import type { LastingEvent, PointEvent } from "#lib/types/index.js"
 import {
 	buildEventLayouts,
-	EVENT_CARD_HEIGHT,
-	EVENT_CARD_WIDTH,
-	EVENT_CONNECTOR_MIN_HEIGHT_PX,
-	EVENT_LANE_PEEK_GAP_PX,
-	EVENT_Z_INDEX_MAX_DEFAULT,
-	EVENT_Z_INDEX_SELECTED,
 	type EventLayout,
 	getEventCardXPosition,
 	getTalonElbow,

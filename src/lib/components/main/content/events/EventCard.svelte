@@ -1,23 +1,21 @@
 <script lang="ts">
 import {
+	EVENT_CARD_HEIGHT,
 	EVENT_CARD_HOVER_LIFT_PX,
 	EVENT_CARD_MIN_BOTTOM_OFFSET_PX,
+	EVENT_CARD_WIDTH,
 	EVENT_HILL_HEIGHT_PX,
+	EVENT_Z_INDEX_BASE,
+	EVENT_Z_INDEX_HOVERED,
+	EVENT_Z_INDEX_MAX_DEFAULT,
+	EVENT_Z_INDEX_SELECTED,
 } from "#lib/constants/index.js"
 import { currentLocale } from "#lib/stores/localeStore.js"
 import { DETAIL_POPOVER_Z_INDEX } from "#lib/utils/detailPopoverLayout.js"
 import { getExpandedEventCardGeometry } from "#lib/utils/eventCardExpansion.js"
 import { buildEventHillPath } from "#lib/utils/eventHill.js"
 import type { EventLayout } from "#lib/utils/eventLayout.js"
-import {
-	EVENT_CARD_HEIGHT,
-	EVENT_CARD_WIDTH,
-	EVENT_Z_INDEX_BASE,
-	EVENT_Z_INDEX_HOVERED,
-	EVENT_Z_INDEX_MAX_DEFAULT,
-	EVENT_Z_INDEX_SELECTED,
-	getTalonElbow,
-} from "#lib/utils/eventLayout.js"
+import { getTalonElbow } from "#lib/utils/eventLayout.js"
 import { getEventBounds, isLastingEvent } from "#lib/utils/eventSpan.js"
 import { formatDate, formatUncertaintyMargin } from "#lib/utils/formatters.js"
 import { bindPointerClick } from "#lib/utils/pointerClickOrDrag.js"
