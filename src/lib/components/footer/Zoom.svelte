@@ -8,7 +8,10 @@ import {
 	formatZoomTierLabel,
 } from "#lib/utils/formatters.js"
 
-const RULER_WIDTH_PX = 150
+// Engraved wedge: thin at "Universe", thick at "Centuries" (more detail to the right)
+const WEDGE_WIDTH_PX = 220
+const WEDGE_HEIGHT_PX = 16
+const WEDGE_HATCH_STEP_PX = 4
 
 const labels = {
 	zoomIn: { en: "Zoom in", fr: "Zoomer" },
@@ -16,16 +19,36 @@ const labels = {
 	zoomLevel: { en: "Zoom level", fr: "Niveau de zoom" },
 }
 
-// One tick per level; the first level of each tick tier (universe, 100 Ma, …) is longer
-const rulerTicks = ZOOM_SCALES.map((scale, index) => ({
+function levelToX(level: number): number {
+	return ((level - 1) / (MAX_ZOOM_LEVEL - 1)) * WEDGE_WIDTH_PX
+}
+
+/** Height of the wedge's slanted top edge at `x`, measured from its base. */
+function wedgeTopY(x: number): number {
+	return WEDGE_HEIGHT_PX - ((WEDGE_HEIGHT_PX - 1) * x) / WEDGE_WIDTH_PX
+}
+
+const wedgePath = `M0 ${WEDGE_HEIGHT_PX} L${WEDGE_WIDTH_PX} ${WEDGE_HEIGHT_PX} L${WEDGE_WIDTH_PX} 1 Z`
+
+// Vertical engraving lines filling the wedge
+const hatchLines = Array.from(
+	{ length: Math.floor(WEDGE_WIDTH_PX / WEDGE_HATCH_STEP_PX) - 1 },
+	(_, index) => {
+		const x = (index + 1) * WEDGE_HATCH_STEP_PX
+		return { x, topY: wedgeTopY(x) }
+	},
+)
+
+// One tick per level under the wedge; the first level of each tier is longer
+const levelTicks = ZOOM_SCALES.map((scale, index) => ({
 	level: scale.level,
-	x: ((scale.level - 1) / (MAX_ZOOM_LEVEL - 1)) * (RULER_WIDTH_PX - 1),
+	x: levelToX(scale.level),
 	isTierStart: index === 0 || ZOOM_SCALES[index - 1].tierId !== scale.tierId,
 }))
 
-const markerX = $derived(
-	(($zoomLevel - 1) / (MAX_ZOOM_LEVEL - 1)) * (RULER_WIDTH_PX - 1),
-)
+const lensX = $derived(levelToX($zoomLevel))
+// Keep the tier name under the lens without running past the wedge ends
+const tierLabelX = $derived(Math.min(Math.max(lensX, 60), WEDGE_WIDTH_PX - 60))
 const tierLabel = $derived(
 	formatZoomTierLabel(
 		ZOOM_SCALES.find((scale) => scale.level === $zoomLevel)?.tierId ?? "",
@@ -64,27 +87,62 @@ function handleSliderInput(e: Event) {
 		<span class="hidden md:inline w-px h-5 bg-border" aria-hidden="true"></span>
 	{/if}
 
+	<!-- Zoom out: an engraved magnifying glass with a minus -->
 	<button
 		onclick={decreaseZoom}
-		class="w-7 h-7 flex items-center justify-center border border-foreground text-foreground cursor-pointer transition-colors enabled:hover:bg-surface disabled:opacity-30 disabled:cursor-not-allowed focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+		class="zoom-end-button"
 		disabled={$zoomLevel <= 1}
 		aria-label={labels.zoomOut[$currentLocale]}
+		title={labels.zoomOut[$currentLocale]}
 	>
-		−
+		<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" aria-hidden="true">
+			<circle cx="10" cy="10" r="7" stroke-width="1.3" />
+			<path d="M5.6 8.2 A4.8 4.8 0 0 1 8.2 5.6" stroke-width="0.8" />
+			<path d="M15.2 15.2 L20.5 20.5" stroke-width="2.8" />
+			<path d="M7 10 H13" stroke-width="1.4" />
+		</svg>
 	</button>
 
-	<!-- Graduated ruler; a transparent native range input on top keeps drag + keyboard support -->
-	<div class="relative h-[22px]" style:width="{RULER_WIDTH_PX}px" title={tierLabel}>
-		<div class="absolute left-0 top-[6px] h-px w-full bg-foreground" aria-hidden="true"></div>
-		{#each rulerTicks as tick (tick.level)}
-			<div
-				class="absolute top-[6px] w-px bg-foreground"
-				class:h-[9px]={tick.isTierStart}
-				class:h-1={!tick.isTierStart}
-				style:left="{tick.x}px"
-				aria-hidden="true"
-			></div>
-		{/each}
+	<!-- Engraved wedge with a vermilion lens; a transparent native range input on top keeps drag + keyboard support -->
+	<div class="relative h-[42px]" style:width="{WEDGE_WIDTH_PX}px">
+		<svg
+			class="absolute left-0 top-[5px] overflow-visible text-foreground"
+			width={WEDGE_WIDTH_PX}
+			height={WEDGE_HEIGHT_PX + 6}
+			aria-hidden="true"
+		>
+			<defs>
+				<clipPath id="zoom-wedge-travelled">
+					<rect x="0" y="0" width={lensX} height={WEDGE_HEIGHT_PX} />
+				</clipPath>
+			</defs>
+			<path d={wedgePath} class="fill-surface-raised" />
+			<g class="opacity-35" stroke="currentColor" stroke-width="0.9">
+				{#each hatchLines as line (line.x)}
+					<line x1={line.x} y1={WEDGE_HEIGHT_PX} x2={line.x} y2={line.topY} />
+				{/each}
+			</g>
+			<!-- The way travelled so far, inked in vermilion -->
+			<g clip-path="url(#zoom-wedge-travelled)" class="text-accent">
+				<path d={wedgePath} fill="currentColor" fill-opacity="0.18" />
+				<g stroke="currentColor" stroke-width="0.9">
+					{#each hatchLines as line (line.x)}
+						<line x1={line.x} y1={WEDGE_HEIGHT_PX} x2={line.x} y2={line.topY} />
+					{/each}
+				</g>
+			</g>
+			<path d={wedgePath} fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" />
+			{#each levelTicks as tick (tick.level)}
+				<line
+					x1={tick.x}
+					y1={WEDGE_HEIGHT_PX + 1}
+					x2={tick.x}
+					y2={WEDGE_HEIGHT_PX + (tick.isTierStart ? 5 : 3)}
+					stroke="currentColor"
+					stroke-width="1"
+				/>
+			{/each}
+		</svg>
 		<input
 			type="range"
 			min={1}
@@ -94,25 +152,82 @@ function handleSliderInput(e: Event) {
 			oninput={handleSliderInput}
 			aria-label={labels.zoomLevel[$currentLocale]}
 			aria-valuetext="{$zoomLevel} / {MAX_ZOOM_LEVEL} — {tierLabel}"
-			class="peer absolute inset-0 z-10 h-full w-full cursor-pointer opacity-0"
+			class="peer absolute inset-x-0 top-0 z-10 h-[28px] w-full cursor-grab active:cursor-grabbing opacity-0"
 		/>
 		<div
-			class="absolute top-0 h-[18px] w-[3px] -translate-x-px bg-accent pointer-events-none peer-focus-visible:ring-2 peer-focus-visible:ring-accent peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-background"
-			style:left="{markerX}px"
+			class="zoom-lens pointer-events-none absolute top-px flex h-6 w-6 -translate-x-1/2 items-center justify-center rounded-full border-2 border-accent bg-surface-raised font-serif text-[11px] font-semibold text-accent tabular-nums peer-focus-visible:ring-2 peer-focus-visible:ring-accent peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-background"
+			style:left="{lensX}px"
 			aria-hidden="true"
-		></div>
+		>
+			{$zoomLevel}
+		</div>
+		<div
+			class="pointer-events-none absolute top-[28px] -translate-x-1/2 font-serif italic text-[11px] leading-none text-accent whitespace-nowrap"
+			style:left="{tierLabelX}px"
+			aria-hidden="true"
+		>
+			{tierLabel}
+		</div>
 	</div>
 
+	<!-- Zoom in: an engraved magnifying glass with a plus -->
 	<button
 		onclick={increaseZoom}
-		class="w-7 h-7 flex items-center justify-center border border-foreground text-foreground cursor-pointer transition-colors enabled:hover:bg-surface disabled:opacity-30 disabled:cursor-not-allowed focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+		class="zoom-end-button"
 		disabled={$zoomLevel >= MAX_ZOOM_LEVEL}
 		aria-label={labels.zoomIn[$currentLocale]}
+		title={labels.zoomIn[$currentLocale]}
 	>
-		+
+		<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" aria-hidden="true">
+			<circle cx="10" cy="10" r="7" stroke-width="1.3" />
+			<path d="M5.6 8.2 A4.8 4.8 0 0 1 8.2 5.6" stroke-width="0.8" />
+			<path d="M15.2 15.2 L20.5 20.5" stroke-width="2.8" />
+			<path d="M7 10 H13 M10 7 V13" stroke-width="1.4" />
+		</svg>
 	</button>
-
-	<span class="font-serif text-[13px] text-foreground whitespace-nowrap tabular-nums" aria-hidden="true">
-		zoom <b class="font-semibold">{$zoomLevel}</b> / {MAX_ZOOM_LEVEL}
-	</span>
 </div>
+
+<style>
+	.zoom-end-button {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 28px;
+		height: 28px;
+		color: var(--theme-foreground);
+		cursor: pointer;
+		transition:
+			color 0.15s ease,
+			transform 0.15s ease;
+	}
+
+	.zoom-end-button:enabled:hover {
+		color: var(--theme-accent);
+		transform: scale(1.12);
+	}
+
+	.zoom-end-button:disabled {
+		opacity: 0.3;
+		cursor: not-allowed;
+	}
+
+	.zoom-end-button:focus {
+		outline: none;
+	}
+
+	.zoom-end-button:focus-visible {
+		box-shadow: 0 0 0 2px var(--theme-accent);
+	}
+
+	.zoom-lens {
+		box-shadow: var(--theme-card-shadow);
+		transition: left 0.15s ease;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.zoom-end-button,
+		.zoom-lens {
+			transition: none;
+		}
+	}
+</style>

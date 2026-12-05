@@ -122,43 +122,27 @@ export function formatDate(
 	return baseString
 }
 
+// Name of each zoom tier as a duration (the spacing of the timeline's major ticks),
+// so it holds wherever the view is on the timeline
 const ZOOM_TIER_LABELS: Record<string, Record<SupportedLocales, string>> = {
-	universe: {
-		en: "Universe scale",
-		fr: "Échelle univers",
-	},
+	universe: { en: "Billions of years", fr: "Milliards d'années" },
 	"hundred-million": {
-		en: "100 million years",
-		fr: "100 millions d'années",
+		en: "Hundreds of millions",
+		fr: "Centaines de millions",
 	},
-	"ten-million": {
-		en: "10 million years",
-		fr: "10 millions d'années",
-	},
-	million: {
-		en: "1 million years",
-		fr: "1 million d'années",
-	},
+	"ten-million": { en: "Tens of millions", fr: "Dizaines de millions" },
+	million: { en: "Millions of years", fr: "Millions d'années" },
 	"hundred-thousand": {
-		en: "100 thousand years",
-		fr: "100 mille ans",
+		en: "Hundreds of thousands",
+		fr: "Centaines de milliers",
 	},
-	"ten-thousand": {
-		en: "10 thousand years",
-		fr: "10 mille ans",
-	},
-	thousand: {
-		en: "1 thousand years",
-		fr: "1 mille ans",
-	},
-	century: {
-		en: "Century scale",
-		fr: "Échelle centenaire",
-	},
+	"ten-thousand": { en: "Tens of thousands", fr: "Dizaines de milliers" },
+	thousand: { en: "Millennia", fr: "Millénaires" },
+	century: { en: "Centuries", fr: "Siècles" },
 }
 
 /**
- * Returns a localized human-readable label for a zoom tier id.
+ * Returns the localized name of a zoom tier, as a duration (Billions of years, Millennia…).
  */
 export function formatZoomTierLabel(
 	tierId: string,
