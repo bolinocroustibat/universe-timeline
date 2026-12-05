@@ -67,15 +67,17 @@
 		"id": 78,
 		"parentPeriodId": null,
 		"ink": "verdigris",
-		"date": -10000000000,
-		"dateUncertainty": 2000000000,
+		"startDate": -13650000000,
+		"startUncertainty": 100000000,
+		"endDate": -12800000000,
+		"endUncertainty": 100000000,
 		"name": {
 			"en": "Reionization of the universe",
 			"fr": "Réionisation de l'univers"
 		},
 		"description": {
-			"en": "The intense radiation from the first stars and galaxies ionizes the neutral hydrogen gas that fills the universe. This process transforms the universe from opaque to transparent, allowing light to travel freely through space.",
-			"fr": "Le rayonnement intense des premières étoiles et galaxies ionise le gaz d'hydrogène neutre qui remplit l'univers. Ce processus transforme l'univers d'opaque à transparent, permettant à la lumière de voyager librement dans l'espace."
+			"en": "The intense radiation from the first stars and galaxies ionizes the neutral hydrogen gas that fills the universe. This process transforms the universe from opaque to transparent, allowing light to travel freely through space. It runs from about 150 million to 1 billion years after the Big Bang.",
+			"fr": "Le rayonnement intense des premières étoiles et galaxies ionise le gaz d'hydrogène neutre qui remplit l'univers. Ce processus transforme l'univers d'opaque à transparent, permettant à la lumière de voyager librement dans l'espace. Elle s'étend d'environ 150 millions à 1 milliard d'années après le Big Bang."
 		},
 		"image": ""
 	},
@@ -179,15 +181,17 @@
 		"id": 6,
 		"parentPeriodId": null,
 		"ink": "verdigris",
-		"date": -542000000,
-		"dateUncertainty": 1000000,
+		"startDate": -539000000,
+		"startUncertainty": 1000000,
+		"endDate": -520000000,
+		"endUncertainty": 12000000,
 		"name": {
 			"en": "Cambrian Explosion",
 			"fr": "Explosion cambrienne"
 		},
 		"description": {
-			"en": "Sudden appearance of most modern animal phyla",
-			"fr": "Apparition soudaine de la plupart des phylums animaux modernes"
+			"en": "Sudden appearance of most modern animal phyla, over 13 to 25 million years",
+			"fr": "Apparition soudaine de la plupart des phylums animaux modernes, en 13 à 25 millions d'années"
 		},
 		"image": ""
 	},
@@ -291,15 +295,17 @@
 		"id": 14,
 		"parentPeriodId": null,
 		"ink": "violet",
-		"date": 476,
-		"dateUncertainty": 10,
+		"startDate": -27,
+		"startUncertainty": 0,
+		"endDate": 476,
+		"endUncertainty": 0,
 		"name": {
-			"en": "Fall of the Roman Empire",
-			"fr": "Chute de l'Empire Romain"
+			"en": "Roman Empire",
+			"fr": "Empire romain"
 		},
 		"description": {
-			"en": "The Western Roman Empire officially ends as Romulus Augustulus is deposed by Odoacer. This event marks the beginning of the Middle Ages in Europe and the fragmentation of the Mediterranean world into smaller kingdoms.",
-			"fr": "L'Empire romain d'Occident se termine officiellement alors que Romulus Augustule est déposé par Odoacre. Cet événement marque le début du Moyen Âge en Europe et la fragmentation du monde méditerranéen en royaumes plus petits."
+			"en": "From Augustus, the first emperor, to the deposition of Romulus Augustulus by Odoacer, which ends the Western Roman Empire and marks the beginning of the Middle Ages in Europe.",
+			"fr": "D'Auguste, premier empereur, à la déposition de Romulus Augustule par Odoacre, qui met fin à l'Empire romain d'Occident et marque le début du Moyen Âge en Europe."
 		},
 		"image": ""
 	},
@@ -403,31 +409,17 @@
 		"id": 24,
 		"parentPeriodId": null,
 		"ink": "vermilion",
-		"date": -600000000,
-		"dateUncertainty": 50000000,
+		"startDate": -565000000,
+		"startUncertainty": 70000000,
+		"endDate": -180000000,
+		"endUncertainty": 10000000,
 		"name": {
-			"en": "Formation of the lost paleocontinent Gondwana",
-			"fr": "Formation du paléocontinent disparu Gondwana"
+			"en": "Gondwana, the lost paleocontinent",
+			"fr": "Gondwana, le paléocontinent disparu"
 		},
 		"description": {
-			"en": "Gondwana was a supercontinent formed at the very end of the Neoproterozoic. We distinguish between Paleozoic Gondwana and Mesozoic Gondwana. Between the two, Gondwana was part of the supercontinent Pangaea.",
-			"fr": "Le Gondwana est un supercontinent formé tout à la fin du Néoprotérozoïque. On distingue le Gondwana du Paléozoïque et celui du Mésozoïque. Entre les deux, le Gondwana a fait partie du supercontinent Pangée."
-		},
-		"image": ""
-	},
-	{
-		"id": 25,
-		"parentPeriodId": null,
-		"ink": "ochre",
-		"date": -160000000,
-		"dateUncertainty": 10000000,
-		"name": {
-			"en": "Beginning of the breakup of the lost paleocontinent Gondwana",
-			"fr": "Début de la fracturation du paléocontinent disparu Gondwana"
-		},
-		"description": {
-			"en": "Gondwana was a supercontinent formed at the very end of the Neoproterozoic. We distinguish between Paleozoic Gondwana and Mesozoic Gondwana. Between the two, Gondwana was part of the supercontinent Pangaea.",
-			"fr": "Le Gondwana est un supercontinent formé tout à la fin du Néoprotérozoïque. On distingue le Gondwana du Paléozoïque et celui du Mésozoïque. Entre les deux, le Gondwana a fait partie du supercontinent Pangée."
+			"en": "Gondwana was a supercontinent formed at the very end of the Neoproterozoic. We distinguish between Paleozoic Gondwana and Mesozoic Gondwana. Between the two, Gondwana was part of the supercontinent Pangaea. It starts to break up in the Early Jurassic.",
+			"fr": "Le Gondwana est un supercontinent formé tout à la fin du Néoprotérozoïque. On distingue le Gondwana du Paléozoïque et celui du Mésozoïque. Entre les deux, le Gondwana a fait partie du supercontinent Pangée. Il commence à se fracturer au Jurassique inférieur."
 		},
 		"image": ""
 	},
@@ -451,15 +443,17 @@
 		"id": 27,
 		"parentPeriodId": null,
 		"ink": "vermilion",
-		"date": -300000000,
-		"dateUncertainty": 10000000,
+		"startDate": -335000000,
+		"startUncertainty": 30000000,
+		"endDate": -175000000,
+		"endUncertainty": 10000000,
 		"name": {
-			"en": "Formation of Pangaea",
-			"fr": "Formation de la Pangée"
+			"en": "Pangaea",
+			"fr": "Pangée"
 		},
 		"description": {
-			"en": "Formation of the supercontinent Pangaea that brought together almost all landmasses",
-			"fr": "Formation du supercontinent Pangée qui rassemble presque toutes les terres émergées"
+			"en": "The supercontinent Pangaea brings together almost all landmasses, from its assembly in the Carboniferous until it starts to break up at the beginning of the Jurassic, separating Laurasia and Gondwana.",
+			"fr": "Le supercontinent Pangée rassemble presque toutes les terres émergées, de son assemblage au Carbonifère jusqu'au début de sa fragmentation au début du Jurassique, qui sépare la Laurasie et le Gondwana."
 		},
 		"image": ""
 	},
@@ -611,15 +605,17 @@
 		"id": 37,
 		"parentPeriodId": null,
 		"ink": "indigo",
-		"date": -12000,
-		"dateUncertainty": 1000,
+		"startDate": -113000,
+		"startUncertainty": 10000,
+		"endDate": -9750,
+		"endUncertainty": 200,
 		"name": {
-			"en": "End of the last ice age",
-			"fr": "Fin de la dernière glaciation"
+			"en": "Last Glacial Period",
+			"fr": "Dernière période glaciaire"
 		},
 		"description": {
-			"en": "Retreat of glaciers and climate warming",
-			"fr": "Retrait des glaciers et réchauffement climatique"
+			"en": "Ice sheets cover much of the northern hemisphere. It ends with the retreat of glaciers and climate warming at the close of the Younger Dryas.",
+			"fr": "Des calottes glaciaires couvrent une grande partie de l'hémisphère nord. Elle s'achève avec le retrait des glaciers et le réchauffement, à la fin du Dryas récent."
 		},
 		"image": ""
 	},
@@ -643,15 +639,17 @@
 		"id": 39,
 		"parentPeriodId": null,
 		"ink": "ochre",
-		"date": -3000,
-		"dateUncertainty": 500,
+		"startDate": -2600,
+		"startUncertainty": 60,
+		"endDate": -2510,
+		"endUncertainty": 60,
 		"name": {
-			"en": "Construction of Egyptian pyramids",
-			"fr": "Construction des pyramides d'Égypte"
+			"en": "Construction of the pyramids of Giza",
+			"fr": "Construction des pyramides de Gizeh"
 		},
 		"description": {
-			"en": "Construction of the great pyramids of Giza",
-			"fr": "Édification des grandes pyramides de Gizeh"
+			"en": "The three great pyramids of Giza are built during the Fourth Dynasty, for the pharaohs Khufu, Khafre and Menkaure.",
+			"fr": "Les trois grandes pyramides de Gizeh sont édifiées sous la IVe dynastie, pour les pharaons Khéops, Khéphren et Mykérinos."
 		},
 		"image": ""
 	},
@@ -816,22 +814,6 @@
 		"image": ""
 	},
 	{
-		"id": 50,
-		"parentPeriodId": null,
-		"ink": "ochre",
-		"date": -180000000,
-		"dateUncertainty": 10000000,
-		"name": {
-			"en": "Beginning of Pangaea's breakup",
-			"fr": "Début de la fragmentation de la Pangée"
-		},
-		"description": {
-			"en": "Pangaea begins to break up, separating Laurasia and Gondwana",
-			"fr": "La Pangée commence à se fragmenter, séparant la Laurasie et le Gondwana"
-		},
-		"image": ""
-	},
-	{
 		"id": 51,
 		"parentPeriodId": null,
 		"ink": "indigo",
@@ -899,15 +881,17 @@
 		"id": 55,
 		"parentPeriodId": null,
 		"ink": "verdigris",
-		"date": -25000000,
-		"dateUncertainty": 5000000,
+		"startDate": -15000000,
+		"startUncertainty": 4000000,
+		"endDate": -3000000,
+		"endUncertainty": 1000000,
 		"name": {
 			"en": "Formation of the Isthmus of Panama",
 			"fr": "Formation de l'isthme de Panama"
 		},
 		"description": {
-			"en": "North and South America join, modifying ocean currents",
-			"fr": "L'Amérique du Nord et du Sud se rejoignent, modifiant les courants océaniques"
+			"en": "Volcanic islands and plate movements slowly close the seaway between the Pacific and the Atlantic, until North and South America join, modifying ocean currents.",
+			"fr": "Des îles volcaniques et le mouvement des plaques ferment lentement le passage entre le Pacifique et l'Atlantique, jusqu'à ce que l'Amérique du Nord et du Sud se rejoignent, modifiant les courants océaniques."
 		},
 		"image": ""
 	},
@@ -963,31 +947,17 @@
 		"id": 59,
 		"parentPeriodId": null,
 		"ink": "indigo",
-		"date": -12800,
-		"dateUncertainty": 300,
+		"startDate": -10920,
+		"startUncertainty": 60,
+		"endDate": -9750,
+		"endUncertainty": 200,
 		"name": {
-			"en": "Beginning of Younger Dryas",
-			"fr": "Début du Dryas récent"
+			"en": "Younger Dryas",
+			"fr": "Dryas récent"
 		},
 		"description": {
-			"en": "Temporary return to glacial conditions after warming",
-			"fr": "Retour temporaire à des conditions glaciaires après le réchauffement"
-		},
-		"image": ""
-	},
-	{
-		"id": 60,
-		"parentPeriodId": null,
-		"ink": "ochre",
-		"date": -11600,
-		"dateUncertainty": 100,
-		"name": {
-			"en": "End of Younger Dryas",
-			"fr": "Fin du Dryas récent"
-		},
-		"description": {
-			"en": "Rapid warming that marks the beginning of the Holocene",
-			"fr": "Réchauffement rapide qui marque le début de l'Holocène"
+			"en": "Temporary return to glacial conditions after warming. Its rapid end marks the beginning of the Holocene.",
+			"fr": "Retour temporaire à des conditions glaciaires après le réchauffement. Sa fin rapide marque le début de l'Holocène."
 		},
 		"image": ""
 	},
@@ -1180,6 +1150,132 @@
 		"description": {
 			"en": "First modern supernova observed in detail, in the Large Magellanic Cloud",
 			"fr": "Première supernova moderne observée en détail, dans le Grand Nuage de Magellan"
+		},
+		"image": ""
+	},
+	{
+		"id": 82,
+		"parentPeriodId": null,
+		"ink": "bistre",
+		"startDate": -4100000000,
+		"startUncertainty": 100000000,
+		"endDate": -3800000000,
+		"endUncertainty": 100000000,
+		"name": {
+			"en": "Late Heavy Bombardment",
+			"fr": "Grand bombardement tardif"
+		},
+		"description": {
+			"en": "A rain of asteroids and comets strikes the Moon and the young Earth. Its existence and duration are now debated.",
+			"fr": "Une pluie d'astéroïdes et de comètes frappe la Lune et la jeune Terre. Son existence et sa durée sont aujourd'hui débattues."
+		},
+		"image": ""
+	},
+	{
+		"id": 83,
+		"parentPeriodId": null,
+		"ink": "verdigris",
+		"startDate": -2443000000,
+		"startUncertainty": 40000000,
+		"endDate": -2060000000,
+		"endUncertainty": 50000000,
+		"name": {
+			"en": "Great Oxidation Event",
+			"fr": "Grande Oxydation"
+		},
+		"description": {
+			"en": "Oxygen produced by cyanobacteria builds up in the atmosphere for the first time, changing the chemistry of the planet.",
+			"fr": "L'oxygène produit par les cyanobactéries s'accumule pour la première fois dans l'atmosphère et change la chimie de la planète."
+		},
+		"image": ""
+	},
+	{
+		"id": 84,
+		"parentPeriodId": null,
+		"ink": "ochre",
+		"startDate": -3300,
+		"startUncertainty": 200,
+		"endDate": -1200,
+		"endUncertainty": 100,
+		"name": {
+			"en": "Bronze Age in the Near East",
+			"fr": "Âge du bronze au Proche-Orient"
+		},
+		"description": {
+			"en": "Bronze tools and weapons spread, alongside the first cities, states and writing. It ends with the collapse of the Late Bronze Age.",
+			"fr": "Les outils et les armes en bronze se diffusent, avec les premières villes, les premiers États et l'écriture. Il s'achève avec l'effondrement de l'âge du bronze récent."
+		},
+		"image": ""
+	},
+	{
+		"id": 85,
+		"parentPeriodId": null,
+		"ink": "graphite",
+		"startDate": -1200,
+		"startUncertainty": 100,
+		"endDate": -550,
+		"endUncertainty": 50,
+		"name": {
+			"en": "Iron Age in the Near East",
+			"fr": "Âge du fer au Proche-Orient"
+		},
+		"description": {
+			"en": "Iron replaces bronze for tools and weapons after the Late Bronze Age collapse. It traditionally ends with the founding of the Achaemenid Empire.",
+			"fr": "Le fer remplace le bronze pour les outils et les armes après l'effondrement de l'âge du bronze. Il s'achève traditionnellement avec la fondation de l'Empire achéménide."
+		},
+		"image": ""
+	},
+	{
+		"id": 86,
+		"parentPeriodId": null,
+		"ink": "verdigris",
+		"startDate": 1206,
+		"startUncertainty": 0,
+		"endDate": 1368,
+		"endUncertainty": 0,
+		"name": {
+			"en": "Mongol Empire",
+			"fr": "Empire mongol"
+		},
+		"description": {
+			"en": "Genghis Khan unites the Mongol tribes and founds the largest contiguous land empire in history, which splits into khanates before the fall of the Yuan dynasty.",
+			"fr": "Gengis Khan unit les tribus mongoles et fonde le plus grand empire continu de l'histoire, qui se divise en khanats avant la chute de la dynastie Yuan."
+		},
+		"image": ""
+	},
+	{
+		"id": 87,
+		"parentPeriodId": null,
+		"ink": "vermilion",
+		"startDate": 1914,
+		"startUncertainty": 0,
+		"endDate": 1918,
+		"endUncertainty": 0,
+		"name": {
+			"en": "World War I",
+			"fr": "Première Guerre mondiale"
+		},
+		"description": {
+			"en": "From the declaration of war on Serbia, on 28 July 1914, to the Armistice of 11 November 1918.",
+			"fr": "De la déclaration de guerre à la Serbie, le 28 juillet 1914, à l'armistice du 11 novembre 1918."
+		},
+		"image": ""
+	},
+	{
+		"id": 88,
+		"parentPeriodId": null,
+		"ink": "madder",
+		"startDate": 1939,
+		"startUncertainty": 0,
+		"endDate": 1945,
+		"endUncertainty": 0,
+		"name": {
+			"en": "World War II",
+			"fr": "Seconde Guerre mondiale"
+		},
+		"description": {
+			"en": "From the German invasion of Poland, on 1 September 1939, to the surrender of Japan on 2 September 1945.",
+			"fr": "De l'invasion de la Pologne par l'Allemagne, le 1er septembre 1939, à la capitulation du Japon, le 2 septembre 1945."
 		},
 		"image": ""
 	}
