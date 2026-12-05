@@ -69,15 +69,32 @@ export function formatLargeNumber(
 }
 
 /**
+ * A year as a number: like other numbers, except that years under 10,000 take no
+ * thousands separator, in English as in French ("1929", "3300 BCE", but "10,000 BCE").
+ */
+function formatYearNumber(year: number, locale: SupportedLocales): string {
+	return Math.abs(year) < 10_000
+		? formatLargeNumber(year, locale, {
+				...DEFAULT_NUMBER_FORMAT_OPTIONS,
+				useGrouping: false,
+			})
+		: formatLargeNumber(year, locale)
+}
+
+/**
  * Formats the half-width of a date's uncertainty, shown as "± …" on event cards.
+ * It is a duration, not a year: it keeps its thousands separator ("± 1,500").
  * Keeps one decimal for small odd margins (an uncertainty of 5 years is ± 2.5, not ± 3).
  */
 export function formatUncertaintyMargin(
 	halfUncertainty: number,
 	locale: SupportedLocales = "en",
 ): string {
-	if (Number.isInteger(halfUncertainty)) {
+	if (Number.isInteger(halfUncertainty) && halfUncertainty >= 10_000) {
 		return formatDate(halfUncertainty, locale, false)
+	}
+	if (Number.isInteger(halfUncertainty)) {
+		return formatLargeNumber(halfUncertainty, locale)
 	}
 	return formatLargeNumber(halfUncertainty, locale, {
 		maximumFractionDigits: 1,
@@ -123,9 +140,7 @@ export function formatDate(
 	} else {
 		// Default format for years
 		// Add "-" sign if not using era suffix (to indicate negative years)
-		baseString = withEra
-			? formatLargeNumber(absYear, locale)
-			: formatLargeNumber(year, locale)
+		baseString = formatYearNumber(withEra ? absYear : year, locale)
 	}
 
 	// Add era suffix if requested

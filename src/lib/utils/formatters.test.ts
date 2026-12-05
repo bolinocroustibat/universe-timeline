@@ -1,6 +1,7 @@
 import { describe, expect, test } from "bun:test"
 import {
 	CSS_PX_PER_CM,
+	formatDate,
 	formatTimelineScale,
 	formatUncertaintyMargin,
 } from "#lib/utils/formatters.js"
@@ -52,5 +53,23 @@ describe("formatUncertaintyMargin", () => {
 	test("formats whole margins like dates, without era", () => {
 		expect(formatUncertaintyMargin(5, "en")).toBe("5")
 		expect(formatUncertaintyMargin(250_000_000, "en")).toBe("250 million")
+	})
+
+	test("keeps the thousands separator of a duration under 10,000", () => {
+		expect(formatUncertaintyMargin(1_500, "en")).toBe("1,500")
+	})
+})
+
+describe("formatDate", () => {
+	test("writes years under 10,000 without thousands separator", () => {
+		expect(formatDate(1929, "en")).toBe("1929 CE")
+		expect(formatDate(1929, "fr")).toBe("1929 ap. J.-C.")
+		expect(formatDate(-3300, "en")).toBe("3300 BCE")
+		expect(formatDate(-5000, "en", false)).toBe("-5000")
+	})
+
+	test("groups longer years", () => {
+		expect(formatDate(-30_500, "en")).toBe("30,500 BCE")
+		expect(formatDate(-30_500, "fr")).toBe("30 500 av. J.-C.")
 	})
 })
