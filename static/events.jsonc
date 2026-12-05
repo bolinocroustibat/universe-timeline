@@ -510,7 +510,7 @@
 		"parentPeriodId": null,
 		"ink": "ochre",
 		"date": -7000000,
-		"dateUncertainty": 500000,
+		"dateUncertainty": 4000000,
 		"name": {
 			"en": "Separation of hominids and chimpanzees",
 			"fr": "Séparation des hominidés et des chimpanzés"
@@ -541,15 +541,15 @@
 		"id": 33,
 		"parentPeriodId": null,
 		"ink": "bistre",
-		"date": -2500000,
+		"date": -2900000,
 		"dateUncertainty": 200000,
 		"name": {
-			"en": "First stone tools",
-			"fr": "Premiers outils en pierre"
+			"en": "First stone tools (Oldowan)",
+			"fr": "Premiers outils en pierre (Oldowayen)"
 		},
 		"description": {
-			"en": "Invention of the first stone tools by Homo habilis",
-			"fr": "Invention des premiers outils en pierre taillée par Homo habilis"
+			"en": "The oldest known Oldowan stone tools, found at Nyayanga in Kenya.",
+			"fr": "Les plus anciens outils en pierre oldowayens connus, découverts à Nyayanga au Kenya."
 		},
 		"image": ""
 	},
@@ -589,15 +589,15 @@
 		"id": 36,
 		"parentPeriodId": null,
 		"ink": "vermilion",
-		"date": -40000,
+		"date": -30500,
 		"dateUncertainty": 5000,
 		"name": {
-			"en": "First cave paintings",
-			"fr": "Premières peintures rupestres"
+			"en": "Chauvet Cave paintings",
+			"fr": "Peintures de la grotte Chauvet"
 		},
 		"description": {
-			"en": "Cave art in Lascaux and Chauvet caves",
-			"fr": "Art pariétal dans les grottes de Lascaux et Chauvet"
+			"en": "Some of the oldest and best-preserved figurative cave paintings in Europe, made in two periods. Older cave art has since been found in Indonesia.",
+			"fr": "Parmi les plus anciennes et les mieux conservées des peintures rupestres figuratives d'Europe, réalisées en deux périodes. Un art pariétal plus ancien a depuis été découvert en Indonésie."
 		},
 		"image": ""
 	},
@@ -923,8 +923,8 @@
 		"id": 57,
 		"parentPeriodId": null,
 		"ink": "bistre",
-		"date": -750000,
-		"dateUncertainty": 100000,
+		"date": -71900,
+		"dateUncertainty": 600,
 		"name": {
 			"en": "Toba supervolcano eruption",
 			"fr": "Éruption du supervolcan Toba"
@@ -939,8 +939,8 @@
 		"id": 58,
 		"parentPeriodId": null,
 		"ink": "vermilion",
-		"date": -39000,
-		"dateUncertainty": 2000,
+		"date": -37900,
+		"dateUncertainty": 300,
 		"name": {
 			"en": "Campi Flegrei volcano eruption",
 			"fr": "Éruption du volcan Campi Flegrei"
@@ -1053,8 +1053,8 @@
 		"id": 68,
 		"parentPeriodId": null,
 		"ink": "vermilion",
-		"date": -110000,
-		"dateUncertainty": 5000,
+		"date": -9700,
+		"dateUncertainty": 1300,
 		"name": {
 			"en": "Vela Supernova",
 			"fr": "Supernova Vela"
