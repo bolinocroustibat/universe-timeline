@@ -20,7 +20,6 @@ import { getEventBounds, isLastingEvent } from "#lib/utils/eventSpan.js"
 import {
 	getCardTextAlign,
 	getClippedSides,
-	getTalonElbow,
 	getTalonHeights,
 	getVisibleHill,
 } from "#lib/utils/eventTalon.js"
@@ -164,6 +163,7 @@ const expandedGeometry = $derived(
 				cardX: layout.card.x,
 				cardWidth: layout.card.width,
 				isInterval: shape === "interval",
+				talonX: layout.dateMarkerX,
 				bottom: layout.bottom,
 				roomHeight,
 				viewportWidth,
@@ -175,17 +175,6 @@ const expandedGeometry = $derived(
 const cardX = $derived(expandedGeometry?.x ?? layout.card.x)
 const cardWidth = $derived(expandedGeometry?.width ?? layout.card.width)
 
-// Near the viewport edges the talon (at the true date) can end beside the card, kept
-// on screen: a horizontal stroke at the card's bottom edge joins them.
-const talonElbow = $derived(
-	getTalonElbow({
-		talonX: markerX,
-		talonWidth: EVENT_TALON_WIDTH_PX,
-		cardX,
-		cardWidth,
-		viewportWidth,
-	}),
-)
 const cardHeight = $derived(expandedGeometry?.height ?? EVENT_CARD_HEIGHT)
 
 /** Duration of the unfold/fold animation (ms); matches the `.is-folding` transition. */
@@ -285,14 +274,6 @@ function handlePointerLeave(): void {
 		aria-hidden="true"
 	></div>
 {/if}
-{#if talonElbow}
-	<div
-		class="event-talon-elbow absolute pointer-events-none"
-		style="--lift: {lift}px; left: {talonElbow.x0}px; width: {talonElbow.x1 -
-			talonElbow.x0}px; bottom: {layout.bottom}px; height: {EVENT_TALON_WIDTH_PX}px; background: {inkColor}; z-index: {talonZIndex};"
-		aria-hidden="true"
-	></div>
-{/if}
 
 <!-- Card: an optional description above a footer (title + date), which is the clickable part -->
 <div
@@ -346,12 +327,6 @@ function handlePointerLeave(): void {
 </div>
 
 <style>
-	/* Joins a talon to a card kept on screen beside it; rises with the card */
-	.event-talon-elbow {
-		transform: translateY(calc(-1 * var(--lift)));
-		transition: transform 0.18s ease;
-	}
-
 	/* Same timing as the card's lift, so the talon's top follows the card's bottom */
 	.event-talon-line {
 		transition: height 0.18s ease;
@@ -397,8 +372,7 @@ function handlePointerLeave(): void {
 	@media (prefers-reduced-motion: reduce) {
 		.event-card,
 		.event-card.is-folding,
-		.event-talon-line,
-		.event-talon-elbow {
+		.event-talon-line {
 			transition: none;
 		}
 	}

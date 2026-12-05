@@ -3,6 +3,8 @@ export {
 	isForcedLandscape,
 } from "./display"
 export {
+	EVENT_CARD_BORDER_PX,
+	EVENT_CARD_EDGE_MARGIN_PX,
 	EVENT_CARD_EXPANDED_WIDTH,
 	EVENT_CARD_HEIGHT,
 	EVENT_CARD_HOVER_LIFT_PX,

@@ -8,8 +8,8 @@ import type { EventHill, EventShape } from "#lib/utils/eventLayout.js"
 
 /**
  * What links an event card to the time axis, in layout pixels: the talon line, the
- * hill under its date margin, the stroke joining them near the viewport edges, and the
- * card-side details that follow the talon (text alignment, open sides).
+ * hill under its date margin, and the card-side details that follow the talon (text
+ * alignment, open sides). The talon always ends inside its card (see clampCardToViewport).
  */
 
 /** Visible part of a hill: its box on screen, and its path in its own coordinates. */
@@ -61,47 +61,6 @@ export function getTalonHeights(cardBottom: number): {
 			cardBottom - EVENTS_ZONE_AXIS_PX - EVENT_HILL_HEIGHT_PX,
 		),
 	}
-}
-
-/**
- * Horizontal stroke joining a talon to its card when the talon doesn't end under it,
- * at the height of the card's bottom edge. The talon itself always stays at the true
- * date; this happens near the viewport edges, where the card is kept on screen (folded
- * flush with the edge, unfolded a margin away from it) while the date is beside it or
- * off-screen. Off-screen, the stroke runs from the card to the viewport edge, towards
- * the date.
- *
- * @returns the stroke's left and right x, or null when the talon meets the card
- */
-export function getTalonElbow({
-	talonX,
-	talonWidth,
-	cardX,
-	cardWidth,
-	viewportWidth,
-}: {
-	talonX: number
-	talonWidth: number
-	cardX: number
-	cardWidth: number
-	viewportWidth: number
-}): { x0: number; x1: number } | null {
-	const half = talonWidth / 2
-	const cardRight = cardX + cardWidth
-
-	let x0: number
-	let x1: number
-	if (talonX + half <= cardX) {
-		x0 = Math.max(0, talonX - half)
-		x1 = cardX
-	} else if (talonX - half >= cardRight) {
-		x0 = cardRight
-		x1 = Math.min(viewportWidth, talonX + half)
-	} else {
-		return null
-	}
-
-	return x1 - x0 >= 1 ? { x0, x1 } : null
 }
 
 /**

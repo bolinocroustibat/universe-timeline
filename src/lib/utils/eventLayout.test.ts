@@ -1,11 +1,14 @@
 import { describe, expect, test } from "bun:test"
 import {
+	EVENT_CARD_BORDER_PX,
+	EVENT_CARD_EDGE_MARGIN_PX,
 	EVENT_CARD_HEIGHT,
 	EVENT_CARD_WIDTH,
 	EVENT_CONNECTOR_MIN_HEIGHT_PX,
 	EVENT_HILL_HEIGHT_PX,
 	EVENT_HILL_MIN_WIDTH_PX,
 	EVENT_LANE_PEEK_GAP_PX,
+	EVENT_TALON_WIDTH_PX,
 	EVENT_Z_INDEX_MAX_DEFAULT,
 	EVENT_Z_INDEX_SELECTED,
 	EVENTS_ZONE_AXIS_PX,
@@ -13,6 +16,7 @@ import {
 import type { LastingEvent, PointEvent } from "#lib/types/index.js"
 import {
 	buildEventLayouts,
+	clampCardToViewport,
 	type EventLayout,
 	getEventCardXPosition,
 } from "#lib/utils/eventLayout.js"
@@ -37,29 +41,63 @@ describe("getClampedSpanPosition", () => {
 })
 
 describe("getEventCardXPosition", () => {
+	// The talon reaches this far from its centre, border included
+	const reach = EVENT_TALON_WIDTH_PX / 2 + EVENT_CARD_BORDER_PX
+
 	test("centers card on marker when there is room", () => {
 		expect(
 			getEventCardXPosition({
-				centerX: 500,
+				talonX: 500,
 				viewportWidth: 1000,
 			}),
 		).toBe(400)
 	})
 
-	test("clamps card to viewport edges", () => {
-		expect(
-			getEventCardXPosition({
-				centerX: 50,
-				viewportWidth: 1000,
-			}),
-		).toBe(0)
+	test("keeps a small margin from the viewport edges, so the border shows", () => {
+		expect(getEventCardXPosition({ talonX: 50, viewportWidth: 1000 })).toBe(
+			EVENT_CARD_EDGE_MARGIN_PX,
+		)
+		expect(getEventCardXPosition({ talonX: 980, viewportWidth: 1000 })).toBe(
+			800 - EVENT_CARD_EDGE_MARGIN_PX,
+		)
+	})
 
-		expect(
-			getEventCardXPosition({
-				centerX: 980,
+	test("shrinks the margin so a talon near the edge stays inside the card", () => {
+		const left = getEventCardXPosition({ talonX: 4, viewportWidth: 1000 })
+		expect(left).toBeLessThanOrEqual(4 - reach)
+		expect(left).toBeGreaterThanOrEqual(0)
+
+		const right = getEventCardXPosition({ talonX: 996, viewportWidth: 1000 })
+		expect(right + EVENT_CARD_WIDTH).toBeGreaterThanOrEqual(996 + reach)
+		expect(right + EVENT_CARD_WIDTH).toBeLessThanOrEqual(1000)
+	})
+
+	test("comes flush with the edge when the date is off-screen", () => {
+		expect(getEventCardXPosition({ talonX: -300, viewportWidth: 1000 })).toBe(0)
+		expect(getEventCardXPosition({ talonX: 1300, viewportWidth: 1000 })).toBe(
+			800,
+		)
+	})
+})
+
+describe("clampCardToViewport", () => {
+	test("moves continuously as the talon crosses the edge", () => {
+		const at = (talonX: number): number =>
+			clampCardToViewport({
+				centeredX: talonX - 100,
+				width: 200,
+				talonX,
 				viewportWidth: 1000,
-			}),
-		).toBe(800)
+				margin: 8,
+			})
+		let previous = at(20)
+		for (let talonX = 20; talonX >= -10; talonX -= 0.5) {
+			const x = at(talonX)
+			expect(Math.abs(x - previous)).toBeLessThanOrEqual(0.5)
+			previous = x
+		}
+		expect(at(20)).toBe(8)
+		expect(at(-10)).toBe(0)
 	})
 })
 
@@ -453,8 +491,9 @@ describe("buildEventLayouts", () => {
 				// Small cluster on the left
 				createEvent({ id: 1, date: 1000 }),
 				createEvent({ id: 2, date: 1100 }),
-				// A card that bridges the cluster and the pile
-				createEvent({ id: 3, date: 3000 }),
+				// A card that bridges the cluster (through id 2 only: id 1's card, kept
+				// EVENT_CARD_EDGE_MARGIN_PX off the edge, ends at 202) and the pile
+				createEvent({ id: 3, date: 3020 }),
 				// Deep pile further right, out of the cluster's reach
 				...Array.from({ length: 7 }, (_, i) =>
 					createEvent({ id: 10 + i, date: 4800 + i * 10 }),

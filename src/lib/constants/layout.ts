@@ -81,6 +81,14 @@ export const TIMELINE_EDGE_PADDING_RATIO = 0.005
 
 /** Width of a folded event card (px). */
 export const EVENT_CARD_WIDTH = 200
+/**
+ * Gap kept between a folded event card and the viewport sides (px), so its border is
+ * not lost against the screen edge. It shrinks when the card's talon is closer to the
+ * edge than that: the talon always ends inside its card.
+ */
+export const EVENT_CARD_EDGE_MARGIN_PX = 2
+/** Thickest event card border (a selected card's), kept clear of the talon inside it (px). */
+export const EVENT_CARD_BORDER_PX = 2
 /** Event card height: one title line + one date line. Matches EventCard. */
 export const EVENT_CARD_HEIGHT = 50
 /**
@@ -104,7 +112,7 @@ export const EVENT_Z_INDEX_SELECTED = 1000
 /** Default z-index ceiling — keeps selected cards above any deep stack. */
 export const EVENT_Z_INDEX_MAX_DEFAULT = EVENT_Z_INDEX_HOVERED - 1
 
-/** Thickness of an event's talon line, and of the stroke joining it to its card (px). */
+/** Thickness of an event's talon line (px). */
 export const EVENT_TALON_WIDTH_PX = 2.5
 
 /**

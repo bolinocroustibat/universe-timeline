@@ -1,7 +1,9 @@
 import { describe, expect, test } from "bun:test"
 import {
+	EVENT_CARD_BORDER_PX,
 	EVENT_CARD_EXPANDED_WIDTH,
 	EVENT_CARD_HEIGHT,
+	EVENT_TALON_WIDTH_PX,
 } from "#lib/constants/index.js"
 import {
 	EXPANDED_CARD_MARGIN_PX,
@@ -18,6 +20,7 @@ const base = {
 	cardX: 400,
 	cardWidth: 200,
 	isInterval: false,
+	talonX: 500,
 	bottom: 60,
 	roomHeight: 500,
 	viewportWidth: 1200,
@@ -34,16 +37,41 @@ describe("getExpandedEventCardGeometry", () => {
 	})
 
 	test("stays inside the viewport near an edge", () => {
-		const g = getExpandedEventCardGeometry({ ...base, cardX: 1000 })
+		const g = getExpandedEventCardGeometry({
+			...base,
+			cardX: 1000,
+			talonX: 1100,
+		})
 		expect(g.x + g.width).toBe(1200 - EXPANDED_CARD_MARGIN_PX)
-		const left = getExpandedEventCardGeometry({ ...base, cardX: 0 })
+		const left = getExpandedEventCardGeometry({
+			...base,
+			cardX: 0,
+			talonX: 100,
+		})
 		expect(left.x).toBe(EXPANDED_CARD_MARGIN_PX)
+	})
+
+	test("keeps a talon close to the edge inside the card", () => {
+		const reach = EVENT_TALON_WIDTH_PX / 2 + EVENT_CARD_BORDER_PX
+		const g = getExpandedEventCardGeometry({ ...base, cardX: 0, talonX: 7 })
+		expect(g.x).toBeLessThanOrEqual(7 - reach)
+		expect(g.x).toBeGreaterThanOrEqual(0)
+	})
+
+	test("comes flush with the edge when the date is off-screen", () => {
+		const g = getExpandedEventCardGeometry({
+			...base,
+			cardX: 0,
+			talonX: -50,
+		})
+		expect(g.x).toBe(0)
 	})
 
 	test("never gets wider than the viewport allows", () => {
 		const g = getExpandedEventCardGeometry({
 			...base,
 			cardX: 20,
+			talonX: 120,
 			viewportWidth: 260,
 		})
 		expect(g.width).toBe(260 - EXPANDED_CARD_MARGIN_PX * 2)

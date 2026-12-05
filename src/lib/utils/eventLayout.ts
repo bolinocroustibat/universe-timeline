@@ -1,9 +1,12 @@
 import {
+	EVENT_CARD_BORDER_PX,
+	EVENT_CARD_EDGE_MARGIN_PX,
 	EVENT_CARD_HEIGHT,
 	EVENT_CARD_WIDTH,
 	EVENT_CONNECTOR_MIN_HEIGHT_PX,
 	EVENT_HILL_MIN_WIDTH_PX,
 	EVENT_LANE_PEEK_GAP_PX,
+	EVENT_TALON_WIDTH_PX,
 	EVENT_Z_INDEX_BASE,
 	EVENT_Z_INDEX_MAX_DEFAULT,
 	EVENTS_ZONE_AXIS_PX,
@@ -83,18 +86,51 @@ export type EventLayoutDraft = Omit<
 	"lane" | "bottom" | "markerHeight" | "resting" | "zIndexBase"
 >
 
-/** A folded card, centred on its date and kept inside the viewport. */
+/**
+ * Keeps a card `margin` away from the viewport sides, except that the gap shrinks as
+ * needed for the talon at `talonX` to end inside the card, clear of its border. When the
+ * date is off-screen the card comes flush with that edge, which it reads as cut by.
+ * The result varies continuously with `talonX`, so the card never jumps while panning.
+ */
+export function clampCardToViewport({
+	centeredX,
+	width,
+	talonX,
+	viewportWidth,
+	margin,
+}: {
+	centeredX: number
+	width: number
+	talonX: number
+	viewportWidth: number
+	margin: number
+}): number {
+	const reach = EVENT_TALON_WIDTH_PX / 2 + EVENT_CARD_BORDER_PX
+	const clampInset = (room: number): number =>
+		Math.min(margin, Math.max(0, room))
+	const leftInset = clampInset(talonX - reach)
+	const rightInset = clampInset(viewportWidth - (talonX + reach))
+	const maxX = viewportWidth - width - rightInset
+	return Math.max(leftInset, Math.min(maxX, centeredX))
+}
+
+/** A folded card, centred on its date (where its talon is) and kept inside the viewport. */
 export function getEventCardXPosition({
-	centerX,
+	talonX,
 	viewportWidth,
 	cardWidth = EVENT_CARD_WIDTH,
 }: {
-	centerX: number
+	talonX: number
 	viewportWidth: number
 	cardWidth?: number
 }): number {
-	const centred = centerX - cardWidth / 2
-	return Math.min(Math.max(centred, 0), viewportWidth - cardWidth)
+	return clampCardToViewport({
+		centeredX: talonX - cardWidth / 2,
+		width: cardWidth,
+		talonX,
+		viewportWidth,
+		margin: EVENT_CARD_EDGE_MARGIN_PX,
+	})
 }
 
 function buildEventLayoutDraft(
@@ -144,7 +180,7 @@ function buildEventLayoutDraft(
 			: { x: clampedSpan.x, width: Math.max(1, clampedSpan.width) }
 
 	const cardX = getEventCardXPosition({
-		centerX: dateMarkerX,
+		talonX: dateMarkerX,
 		viewportWidth,
 		cardWidth,
 	})

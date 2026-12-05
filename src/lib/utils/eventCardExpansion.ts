@@ -1,7 +1,11 @@
 import { EVENT_CARD_EXPANDED_WIDTH } from "#lib/constants/index.js"
 import { estimateLineCount } from "#lib/utils/detailContentFit.js"
+import { clampCardToViewport } from "#lib/utils/eventLayout.js"
 
-/** Gap kept between an unfolded card and the viewport sides / zone top (px). */
+/**
+ * Gap kept between an unfolded card and the viewport sides / zone top (px). On the
+ * sides, it shrinks when the card's talon is closer to the edge (see clampCardToViewport).
+ */
 export const EXPANDED_CARD_MARGIN_PX = 8
 
 /** Card footer: vertical padding, title line and date line heights (px). Matches EventCard. */
@@ -29,6 +33,8 @@ type ExpandedEventCardParams = {
 	cardWidth: number
 	/** The card spans the event's duration: keep its width and position when wide enough */
 	isInterval: boolean
+	/** X of the card's talon (its date): the card always keeps it inside */
+	talonX: number
 	/** Distance from the events zone floor to the card's bottom edge (px) */
 	bottom: number
 	/** Room above the events zone floor the card may grow into (px) */
@@ -43,7 +49,8 @@ type ExpandedEventCardParams = {
  *
  * The card keeps its bottom edge (on its talon) and grows upwards: title and date stay
  * in a footer at the bottom, the description opens above it. It widens to at least
- * EVENT_CARD_EXPANDED_WIDTH, centred on the folded card and kept inside the viewport;
+ * EVENT_CARD_EXPANDED_WIDTH, centred on the folded card and kept inside the viewport
+ * with its talon inside it;
  * an interval already wider keeps its width and position, still spanning its duration.
  * The height is capped by the room above the card; past that, the description scrolls.
  */
@@ -54,6 +61,7 @@ export function getExpandedEventCardGeometry(
 		cardX,
 		cardWidth,
 		isInterval,
+		talonX,
 		bottom,
 		roomHeight,
 		viewportWidth,
@@ -70,9 +78,13 @@ export function getExpandedEventCardGeometry(
 
 	if (!(isInterval && cardWidth >= EVENT_CARD_EXPANDED_WIDTH)) {
 		width = Math.min(Math.max(cardWidth, EVENT_CARD_EXPANDED_WIDTH), maxWidth)
-		const centred = cardX + cardWidth / 2 - width / 2
-		const maxX = viewportWidth - EXPANDED_CARD_MARGIN_PX - width
-		x = Math.max(EXPANDED_CARD_MARGIN_PX, Math.min(maxX, centred))
+		x = clampCardToViewport({
+			centeredX: cardX + cardWidth / 2 - width / 2,
+			width,
+			talonX,
+			viewportWidth,
+			margin: EXPANDED_CARD_MARGIN_PX,
+		})
 	}
 
 	const titleLines = Math.max(
