@@ -19,8 +19,8 @@
 		"id": 2,
 		"parentPeriodId": null,
 		"ink": "ochre",
-		"date": -13700000000,
-		"dateUncertainty": 500000000,
+		"date": -13537000000,
+		"dateUncertainty": 300000000,
 		"name": {
 			"en": "Formation of the first stars",
 			"fr": "Formation des premières étoiles"
