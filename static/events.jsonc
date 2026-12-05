@@ -315,31 +315,17 @@
 		"id": 15,
 		"parentPeriodId": null,
 		"ink": "ochre",
-		"date": 570,
-		"dateUncertainty": 10,
+		"startDate": 570,
+		"startUncertainty": 10,
+		"endDate": 632,
+		"endUncertainty": 0,
 		"name": {
-			"en": "Birth of Muhammad in Mecca",
-			"fr": "Naissance de Mahomet à La Mecque"
+			"en": "Life of Muhammad",
+			"fr": "Vie de Mahomet"
 		},
 		"description": {
-			"en": "Muhammad is born in Mecca. His revelations, recorded in the Quran, will establish Islam as one of the world's major religions and create a new civilization that will spread across three continents.",
-			"fr": "Muhammad naît à La Mecque. Ses révélations, enregistrées dans le Coran, établiront l'islam comme l'une des principales religions du monde et créeront une nouvelle civilisation qui s'étendra sur trois continents."
-		},
-		"image": ""
-	},
-	{
-		"id": 16,
-		"parentPeriodId": null,
-		"ink": "verdigris",
-		"date": 632,
-		"dateUncertainty": 0,
-		"name": {
-			"en": "Death of Muhammad in Medina",
-			"fr": "Mort de Mahomet à Médine"
-		},
-		"description": {
-			"en": "Muhammad dies in Medina after completing the unification of Arabia under Islam. His death marks the beginning of the Rashidun Caliphate and the rapid expansion of Islamic civilization across the Middle East, North Africa, and beyond.",
-			"fr": "Muhammad meurt à Médine après avoir achevé l'unification de l'Arabie sous l'islam. Sa mort marque le début du califat rashidun et l'expansion rapide de la civilisation islamique à travers le Moyen-Orient, l'Afrique du Nord et au-delà."
+			"en": "Muhammad is born in Mecca around 570. His revelations, gathered in the Quran, found Islam, which becomes one of the world's major religions. He dies in Medina in 632, after uniting Arabia under Islam, and his successors, the caliphs, spread the new civilisation across the Middle East, North Africa and beyond.",
+			"fr": "Mahomet naît à La Mecque vers 570. Ses révélations, rassemblées dans le Coran, fondent l'islam, qui devient l'une des grandes religions du monde. Il meurt à Médine en 632, après avoir uni l'Arabie sous l'islam, et ses successeurs, les califes, étendent la nouvelle civilisation au Moyen-Orient, à l'Afrique du Nord et au-delà."
 		},
 		"image": ""
 	},
@@ -402,8 +388,8 @@
 			"fr": "Extinction Crétacé-Tertiaire"
 		},
 		"description": {
-			"en": "Extinction of dinosaurs",
-			"fr": "Extinction des dinosaures"
+			"en": "About 66 million years ago, an asteroid roughly 10 km wide strikes Chicxulub, in the Yucatán, while the Deccan Traps erupt in India. About three quarters of species disappear, including all non-avian dinosaurs. Birds, the descendants of dinosaurs, survive, and mammals diversify in the space left free.",
+			"fr": "Il y a environ 66 millions d'années, un astéroïde d'une dizaine de kilomètres percute Chicxulub, dans le Yucatán, tandis que les trapps du Deccan entrent en éruption en Inde. Environ trois quarts des espèces disparaissent, dont tous les dinosaures non aviens. Les oiseaux, descendants des dinosaures, survivent, et les mammifères se diversifient dans l'espace laissé libre."
 		},
 		"image": ""
 	},
@@ -436,8 +422,8 @@
 			"fr": "Premiers vertébrés terrestres"
 		},
 		"description": {
-			"en": "The first tetrapods emerge from water and colonize land",
-			"fr": "Les premiers tétrapodes sortent de l'eau et colonisent la terre ferme"
+			"en": "Lobe-finned fish evolve into tetrapods, four-limbed vertebrates. Tiktaalik, about 375 million years old, is halfway between fish and tetrapod, and early tetrapods such as Acanthostega and Ichthyostega still live mostly in water. Their descendants, amphibians, reptiles and mammals, colonise dry land.",
+			"fr": "Des poissons à nageoires charnues évoluent en tétrapodes, des vertébrés à quatre membres. Tiktaalik, vieux d'environ 375 millions d'années, est à mi-chemin entre poisson et tétrapode, et les premiers tétrapodes comme Acanthostega et Ichthyostega vivent encore surtout dans l'eau. Leurs descendants, amphibiens, reptiles et mammifères, colonisent la terre ferme."
 		},
 		"image": ""
 	},
@@ -470,8 +456,8 @@
 			"fr": "Premiers mammifères"
 		},
 		"description": {
-			"en": "Appearance of the first mammals during the Triassic",
-			"fr": "Apparition des premiers mammifères pendant le Trias"
+			"en": "The first mammals, or their closest relatives, appear in the Late Triassic, descended from cynodonts, mammal-like reptiles. Small, furry and probably nocturnal, they live in the shadow of dinosaurs for more than 150 million years.",
+			"fr": "Les premiers mammifères, ou leurs plus proches parents, apparaissent à la fin du Trias, descendants des cynodontes, des reptiles mammaliens. Petits, couverts de poils et probablement nocturnes, ils vivent dans l'ombre des dinosaures pendant plus de 150 millions d'années."
 		},
 		"image": ""
 	},
@@ -518,8 +504,8 @@
 			"fr": "Séparation des hominidés et des chimpanzés"
 		},
 		"description": {
-			"en": "Evolutionary divergence between ancestors of humans and chimpanzees",
-			"fr": "Divergence évolutive entre les ancêtres des humains et des chimpanzés"
+			"en": "The lineages leading to humans and to chimpanzees split from a common ancestor. Genetics places the split between about 9 and 5 million years ago. Sahelanthropus tchadensis (Toumaï), found in Chad and about 7 million years old, may be one of the first representatives of the human lineage.",
+			"fr": "Les lignées menant aux humains et aux chimpanzés se séparent d'un ancêtre commun. La génétique situe cette séparation entre 9 et 5 millions d'années environ. Sahelanthropus tchadensis (Toumaï), découvert au Tchad et âgé d'environ 7 millions d'années, pourrait être l'un des premiers représentants de la lignée humaine."
 		},
 		"image": ""
 	},
@@ -534,8 +520,8 @@
 			"fr": "Premiers hominidés bipèdes"
 		},
 		"description": {
-			"en": "Australopithecus, the first hominids to walk upright",
-			"fr": "Australopithecus, les premiers hominidés à marcher debout"
+			"en": "Australopithecines, which appear about 4.2 million years ago in East Africa, walk upright on a regular basis while still climbing trees. Lucy, an Australopithecus afarensis found in Ethiopia, lived about 3.2 million years ago. Earlier hominins such as Ardipithecus may already have walked on two legs at times.",
+			"fr": "Les australopithèques, apparus il y a environ 4,2 millions d'années en Afrique de l'Est, marchent debout de façon régulière tout en grimpant encore aux arbres. Lucy, une Australopithecus afarensis découverte en Éthiopie, a vécu il y a environ 3,2 millions d'années. Des hominines plus anciens comme Ardipithecus marchaient peut-être déjà parfois sur deux jambes."
 		},
 		"image": ""
 	},
@@ -566,8 +552,8 @@
 			"fr": "Apparition d'Homo erectus"
 		},
 		"description": {
-			"en": "First hominid to leave Africa and master fire",
-			"fr": "Premier hominidé à quitter l'Afrique et à maîtriser le feu"
+			"en": "Homo erectus, with a body close to ours, appears in Africa about 2 million years ago. It is the first hominin known outside Africa, at Dmanisi in Georgia 1.8 million years ago, then as far as China and Java. It makes Acheulean hand axes, and some of its sites show the earliest likely use of fire, about a million years ago.",
+			"fr": "Homo erectus, au corps proche du nôtre, apparaît en Afrique il y a environ 2 millions d'années. C'est le premier hominine connu hors d'Afrique, à Dmanissi en Géorgie il y a 1,8 million d'années, puis jusqu'en Chine et à Java. Il taille des bifaces acheuléens, et certains de ses sites montrent le plus ancien usage probable du feu, il y a environ un million d'années."
 		},
 		"image": ""
 	},
@@ -582,8 +568,8 @@
 			"fr": "Apparition d'Homo sapiens"
 		},
 		"description": {
-			"en": "Emergence of our species in Africa",
-			"fr": "Émergence de notre espèce en Afrique"
+			"en": "Our species emerges in Africa. The oldest known fossils attributed to Homo sapiens, at Jebel Irhoud in Morocco, are about 300,000 years old. It probably evolved across the whole continent, among populations that exchanged genes, before spreading to the rest of the world.",
+			"fr": "Notre espèce émerge en Afrique. Les plus anciens fossiles connus attribués à Homo sapiens, à Djebel Irhoud au Maroc, ont environ 300 000 ans. Elle s'est probablement formée à l'échelle du continent, parmi des populations qui échangeaient leurs gènes, avant de se répandre dans le reste du monde."
 		},
 		"image": ""
 	},
@@ -650,8 +636,8 @@
 			"fr": "Premiers Jeux Olympiques"
 		},
 		"description": {
-			"en": "First ancient Olympic Games at Olympia",
-			"fr": "Premiers Jeux Olympiques antiques à Olympie"
+			"en": "According to tradition, the first Olympic Games are held in 776 BC at Olympia, in honour of Zeus, with a single footrace, the stadion. Every four years, Greek cities declare a truce to take part. The ancient Games last more than a thousand years, until the end of the 4th century AD.",
+			"fr": "Selon la tradition, les premiers Jeux olympiques se tiennent en 776 av. J.-C. à Olympie, en l'honneur de Zeus, avec une seule épreuve de course, le stade. Tous les quatre ans, les cités grecques observent une trêve pour y participer. Les Jeux antiques durent plus de mille ans, jusqu'à la fin du IVe siècle apr. J.-C."
 		},
 		"image": ""
 	},
@@ -666,8 +652,8 @@
 			"fr": "Fondation de Rome"
 		},
 		"description": {
-			"en": "Legendary foundation of the city of Rome by Romulus",
-			"fr": "Fondation légendaire de la ville de Rome par Romulus"
+			"en": "According to legend, Romulus founds Rome on the Palatine Hill on 21 April 753 BC, a date set by Roman scholars centuries later. Archaeology shows that villages already occupied the hills of Rome before then and gradually merged into a city.",
+			"fr": "Selon la légende, Romulus fonde Rome sur le mont Palatin le 21 avril 753 av. J.-C., une date fixée par des érudits romains des siècles plus tard. L'archéologie montre que des villages occupaient déjà les collines de Rome auparavant et se sont peu à peu réunis en une ville."
 		},
 		"image": ""
 	},
@@ -682,8 +668,8 @@
 			"fr": "Unification de la Chine"
 		},
 		"description": {
-			"en": "Qin Shi Huang unifies China and becomes the first emperor",
-			"fr": "Qin Shi Huang unifie la Chine et devient le premier empereur"
+			"en": "The king of Qin conquers the last rival Warring States and takes the title of Qin Shi Huang, First Emperor. He standardises writing, coins, weights and measures, and links up border walls, forerunners of the Great Wall. His tomb is guarded by the Terracotta Army.",
+			"fr": "Le roi de Qin conquiert les derniers Royaumes combattants rivaux et prend le titre de Qin Shi Huang, Premier Empereur. Il unifie l'écriture, la monnaie, les poids et mesures, et relie des murailles frontalières, ancêtres de la Grande Muraille. Son tombeau est gardé par l'armée de terre cuite."
 		},
 		"image": ""
 	},
@@ -698,8 +684,8 @@
 			"fr": "Invention du papier en Chine"
 		},
 		"description": {
-			"en": "Cai Lun invents modern paper",
-			"fr": "Cai Lun invente le papier moderne"
+			"en": "Cai Lun, an official of the Han court, presents the emperor with paper made from bark, hemp, rags and fishing nets. Cruder paper existed in China at least two centuries earlier, but his process makes it cheap and widespread. Paper reaches the Islamic world in the 8th century, then Europe.",
+			"fr": "Cai Lun, fonctionnaire de la cour des Han, présente à l'empereur un papier fait d'écorce, de chanvre, de chiffons et de filets de pêche. Un papier plus grossier existait en Chine au moins deux siècles plus tôt, mais son procédé le rend bon marché et répandu. Le papier gagne le monde islamique au VIIIe siècle, puis l'Europe."
 		},
 		"image": ""
 	},
@@ -732,8 +718,8 @@
 			"fr": "Révolution française"
 		},
 		"description": {
-			"en": "Storming of the Bastille and beginning of the French Revolution",
-			"fr": "Prise de la Bastille et début de la Révolution française"
+			"en": "On 14 July 1789, the people of Paris storm the Bastille. Within weeks, the National Assembly abolishes feudal privileges and adopts the Declaration of the Rights of Man and of the Citizen. The Revolution ends absolute monarchy in France and spreads the ideas of popular sovereignty and equality before the law.",
+			"fr": "Le 14 juillet 1789, le peuple de Paris prend la Bastille. En quelques semaines, l'Assemblée nationale abolit les privilèges et adopte la Déclaration des droits de l'homme et du citoyen. La Révolution met fin à la monarchie absolue en France et diffuse les idées de souveraineté populaire et d'égalité devant la loi."
 		},
 		"image": ""
 	},
@@ -748,8 +734,8 @@
 			"fr": "Premier vol motorisé"
 		},
 		"description": {
-			"en": "The Wright brothers make the first controlled powered flight",
-			"fr": "Les frères Wright effectuent le premier vol motorisé contrôlé"
+			"en": "On 17 December 1903, near Kitty Hawk, in North Carolina, Orville and Wilbur Wright make the first controlled, sustained flight of a powered aircraft heavier than air. The first flight lasts 12 seconds and covers 37 metres.",
+			"fr": "Le 17 décembre 1903, près de Kitty Hawk, en Caroline du Nord, Orville et Wilbur Wright réalisent le premier vol contrôlé et soutenu d'un avion motorisé plus lourd que l'air. Le premier vol dure 12 secondes et couvre 37 mètres."
 		},
 		"image": ""
 	},
@@ -764,8 +750,8 @@
 			"fr": "Premier homme sur la Lune"
 		},
 		"description": {
-			"en": "Neil Armstrong walks on the Moon during the Apollo 11 mission",
-			"fr": "Neil Armstrong marche sur la Lune lors de la mission Apollo 11"
+			"en": "On 20 July 1969, the Apollo 11 lunar module lands in the Sea of Tranquillity. Neil Armstrong, then Buzz Aldrin, walk on the Moon while Michael Collins stays in orbit. About 600 million people watch the first steps live on television.",
+			"fr": "Le 20 juillet 1969, le module lunaire d'Apollo 11 se pose sur la mer de la Tranquillité. Neil Armstrong, puis Buzz Aldrin, marchent sur la Lune, tandis que Michael Collins reste en orbite. Environ 600 millions de personnes suivent les premiers pas en direct à la télévision."
 		},
 		"image": ""
 	},
@@ -832,8 +818,8 @@
 			"fr": "Formation de l'océan Indien"
 		},
 		"description": {
-			"en": "India separates from Antarctica and begins its northward drift",
-			"fr": "L'Inde se sépare de l'Antarctique et commence sa dérive vers le nord"
+			"en": "As Gondwana breaks up, India, still joined to Madagascar, separates from Antarctica and Australia. The ocean opening between them becomes the Indian Ocean. India then drifts north, at times by more than 15 cm a year, one of the fastest plate movements known.",
+			"fr": "Lors de la dislocation du Gondwana, l'Inde, encore soudée à Madagascar, se sépare de l'Antarctique et de l'Australie. L'océan qui s'ouvre entre elles devient l'océan Indien. L'Inde dérive ensuite vers le nord, parfois à plus de 15 cm par an, l'un des mouvements de plaque les plus rapides connus."
 		},
 		"image": ""
 	},
@@ -848,8 +834,8 @@
 			"fr": "Collision de l'Inde avec l'Asie"
 		},
 		"description": {
-			"en": "India collides with Asia, forming the Himalayas",
-			"fr": "L'Inde entre en collision avec l'Asie, formant l'Himalaya"
+			"en": "After crossing the ocean, the Indian plate meets Asia around 55 to 50 million years ago. The collision, still going on at about 4 to 5 cm a year, raises the Himalayas and the Tibetan Plateau. It also changes atmospheric circulation and creates the Asian monsoon.",
+			"fr": "Après avoir traversé l'océan, la plaque indienne rencontre l'Asie il y a environ 55 à 50 millions d'années. La collision, qui se poursuit encore à 4 ou 5 cm par an, soulève l'Himalaya et le plateau tibétain. Elle modifie aussi la circulation atmosphérique et donne naissance à la mousson asiatique."
 		},
 		"image": ""
 	},
@@ -918,8 +904,8 @@
 			"fr": "Éruption du supervolcan Toba"
 		},
 		"description": {
-			"en": "One of the largest volcanic eruptions in history, causing a volcanic winter",
-			"fr": "Une des plus grandes éruptions volcaniques de l'histoire, cause un hiver volcanique"
+			"en": "In Sumatra, the Toba supervolcano ejects about 2,800 km³ of material, the largest known eruption of the last two million years, leaving a caldera now filled by Lake Toba. It may have caused a volcanic winter, but the idea that it nearly wiped out humanity is now disputed: sites in India and South Africa show human groups living through it.",
+			"fr": "À Sumatra, le supervolcan Toba projette environ 2 800 km³ de matériaux, la plus grande éruption connue des deux derniers millions d'années, et laisse une caldeira aujourd'hui occupée par le lac Toba. Elle a peut-être provoqué un hiver volcanique, mais l'idée qu'elle aurait failli anéantir l'humanité est aujourd'hui contestée : des sites en Inde et en Afrique du Sud montrent des groupes humains qui l'ont traversée."
 		},
 		"image": ""
 	},
@@ -934,8 +920,8 @@
 			"fr": "Éruption du volcan Campi Flegrei"
 		},
 		"description": {
-			"en": "Major eruption in Italy that affects European climate",
-			"fr": "Éruption majeure en Italie qui affecte le climat européen"
+			"en": "Near Naples, the Campi Flegrei caldera produces the Campanian Ignimbrite eruption, the largest in Europe in the last 200,000 years. Its ash falls as far as Russia. The cooling that followed coincides with the time when Neanderthals were disappearing from Europe.",
+			"fr": "Près de Naples, la caldeira des champs Phlégréens produit l'éruption de l'ignimbrite campanienne, la plus importante d'Europe depuis 200 000 ans. Ses cendres retombent jusqu'en Russie. Le refroidissement qui suit coïncide avec l'époque où les Néandertaliens disparaissent d'Europe."
 		},
 		"image": ""
 	},
@@ -968,8 +954,8 @@
 			"fr": "Éruption Hekla 5"
 		},
 		"description": {
-			"en": "Major eruption in Iceland that affects global climate",
-			"fr": "Éruption majeure en Islande qui affecte le climat global"
+			"en": "One of the largest eruptions of Hekla, in Iceland, about 7,000 years ago. Its ash layer, found across Iceland and beyond, serves geologists as a time marker to date other deposits.",
+			"fr": "L'une des plus grandes éruptions de l'Hekla, en Islande, il y a environ 7 000 ans. Sa couche de cendres, retrouvée dans toute l'Islande et au-delà, sert aux géologues de repère chronologique pour dater d'autres dépôts."
 		},
 		"image": ""
 	},
@@ -984,8 +970,8 @@
 			"fr": "Éruption du volcan Santorin"
 		},
 		"description": {
-			"en": "Cataclysmic eruption that destroys Minoan civilization",
-			"fr": "Éruption cataclysmique qui détruit la civilisation minoenne"
+			"en": "The Minoan eruption of Thera (Santorini), one of the largest of the last 10,000 years, empties the volcano and leaves the island's caldera. It buries the Bronze Age town of Akrotiri under ash, but its inhabitants seem to have fled in time. Its tsunamis strike Crete, yet Minoan civilisation survives for several more generations.",
+			"fr": "L'éruption minoenne de Théra (Santorin), l'une des plus importantes des 10 000 dernières années, vide le volcan et laisse la caldeira de l'île. Elle ensevelit sous les cendres la ville d'Akrotiri, de l'âge du bronze, dont les habitants semblent avoir fui à temps. Ses tsunamis frappent la Crète, mais la civilisation minoenne survit encore plusieurs générations."
 		},
 		"image": ""
 	},
@@ -1000,8 +986,8 @@
 			"fr": "Éruption du Vésuve"
 		},
 		"description": {
-			"en": "Eruption that buries Pompeii and Herculanum",
-			"fr": "Éruption qui ensevelit Pompéi et Herculanum"
+			"en": "In 79 AD, Vesuvius buries the Roman towns of Pompeii and Herculaneum under ash and pyroclastic flows. Pliny the Younger describes the eruption, in which his uncle Pliny the Elder dies. Preserved under the ash, the towns give an exceptional picture of daily life in the Roman Empire.",
+			"fr": "En 79 apr. J.-C., le Vésuve ensevelit les villes romaines de Pompéi et d'Herculanum sous les cendres et les nuées ardentes. Pline le Jeune décrit l'éruption, au cours de laquelle meurt son oncle Pline l'Ancien. Préservées sous les cendres, ces villes offrent une image exceptionnelle de la vie quotidienne dans l'Empire romain."
 		},
 		"image": ""
 	},
@@ -1016,24 +1002,8 @@
 			"fr": "Éruption du Krakatoa"
 		},
 		"description": {
-			"en": "One of the most violent volcanic eruptions in modern history",
-			"fr": "Une des plus violentes éruptions volcaniques de l'histoire moderne"
-		},
-		"image": ""
-	},
-	{
-		"id": 65,
-		"parentPeriodId": null,
-		"ink": "bistre",
-		"date": 1980,
-		"dateUncertainty": null,
-		"name": {
-			"en": "Mount St. Helens eruption",
-			"fr": "Éruption du Mont Saint Helens"
-		},
-		"description": {
-			"en": "Major eruption in the United States, studied by volcanologists",
-			"fr": "Éruption majeure aux États-Unis, étudiée par les volcanologues"
+			"en": "On 26 and 27 August 1883, the Krakatoa volcano, between Java and Sumatra, explodes. Its tsunamis kill about 36,000 people, and the sound is heard almost 4,800 km away, probably the loudest ever recorded. Its ash lowers global temperatures and colours sunsets around the world for months.",
+			"fr": "Les 26 et 27 août 1883, le volcan Krakatoa, entre Java et Sumatra, explose. Ses tsunamis tuent environ 36 000 personnes, et la détonation s'entend à près de 4 800 km, probablement le son le plus fort jamais enregistré. Ses cendres font baisser les températures mondiales et colorent les couchers de soleil du monde entier pendant des mois."
 		},
 		"image": ""
 	},
@@ -1048,8 +1018,8 @@
 			"fr": "Supernova Vela"
 		},
 		"description": {
-			"en": "Explosion of a massive star that forms the Vela remnant",
-			"fr": "Explosion d'une étoile massive qui forme le rémanent de la Vela"
+			"en": "A massive star explodes in the constellation Vela, about 800 light-years away. The explosion leaves the Vela pulsar, a neutron star spinning about 11 times a second, inside a vast expanding cloud of gas, the Vela supernova remnant.",
+			"fr": "Une étoile massive explose dans la constellation des Voiles, à environ 800 années-lumière. L'explosion laisse le pulsar de Vela, une étoile à neutrons qui tourne environ 11 fois par seconde, au cœur d'un vaste nuage de gaz en expansion, le rémanent de la supernova de Vela."
 		},
 		"image": ""
 	},
@@ -1064,8 +1034,8 @@
 			"fr": "Supernova SN 1006"
 		},
 		"description": {
-			"en": "The brightest historical supernova, visible in daylight for 23 days",
-			"fr": "La plus brillante supernova historique, visible en plein jour pendant 23 jours"
+			"en": "In the constellation Lupus, a new star appears, probably the brightest stellar event in recorded history, giving about a quarter of the Moon's light. It is described in China, Japan, Europe, and in Egypt by the astronomer Ali ibn Ridwan.",
+			"fr": "Dans la constellation du Loup apparaît une nouvelle étoile, probablement l'événement stellaire le plus brillant de l'histoire connue, donnant environ un quart de la lumière de la Lune. Elle est décrite en Chine, au Japon, en Europe, et en Égypte par l'astronome Ali ibn Ridwan."
 		},
 		"image": ""
 	},
@@ -1080,24 +1050,8 @@
 			"fr": "Supernova SN 1054"
 		},
 		"description": {
-			"en": "Explosion observed by Chinese and Arabic astronomers, forms the Crab Nebula",
-			"fr": "Explosion observée par les astronomes chinois et arabes, forme la nébuleuse du Crabe"
-		},
-		"image": ""
-	},
-	{
-		"id": 72,
-		"parentPeriodId": null,
-		"ink": "verdigris",
-		"date": 1181,
-		"dateUncertainty": null,
-		"name": {
-			"en": "Supernova SN 1181",
-			"fr": "Supernova SN 1181"
-		},
-		"description": {
-			"en": "Observed by Chinese and Japanese astronomers",
-			"fr": "Observée par les astronomes chinois et japonais"
+			"en": "Chinese astronomers record a guest star in Taurus, visible in daylight for 23 days and at night for almost two years. The physician Ibn Butlan also describes it. Its remnant is the Crab Nebula, with at its centre a pulsar spinning 30 times a second.",
+			"fr": "Les astronomes chinois notent une étoile invitée dans le Taureau, visible en plein jour pendant 23 jours et la nuit pendant près de deux ans. Le médecin Ibn Butlan la décrit aussi. Son rémanent est la nébuleuse du Crabe, avec en son centre un pulsar qui tourne 30 fois par seconde."
 		},
 		"image": ""
 	},
@@ -1112,8 +1066,8 @@
 			"fr": "Supernova de Tycho"
 		},
 		"description": {
-			"en": "Observed by Tycho Brahe, revolutionizes astronomy by showing that stars can change",
-			"fr": "Observée par Tycho Brahe, révolutionne l'astronomie en montrant que les étoiles peuvent changer"
+			"en": "Tycho Brahe observes a new star in Cassiopeia and shows that it does not move against the other stars, so it lies far beyond the Moon. This contradicts the ancient idea, inherited from Aristotle, that the heavens never change. His book De nova stella gives the word nova to astronomy.",
+			"fr": "Tycho Brahe observe une nouvelle étoile dans Cassiopée et montre qu'elle ne se déplace pas par rapport aux autres étoiles : elle se trouve donc bien au-delà de la Lune. Cela contredit l'idée antique, héritée d'Aristote, d'un ciel immuable. Son livre De nova stella donne le mot nova à l'astronomie."
 		},
 		"image": ""
 	},
@@ -1128,8 +1082,8 @@
 			"fr": "Supernova de Kepler"
 		},
 		"description": {
-			"en": "Last supernova observed in our galaxy, studied by Johannes Kepler",
-			"fr": "Dernière supernova observée dans notre galaxie, étudiée par Johannes Kepler"
+			"en": "A new star appears in Ophiuchus, studied by Johannes Kepler, who publishes De stella nova in 1606. It is the last supernova in our galaxy seen with the naked eye. Galileo uses it to argue, like Tycho before him, that the heavens can change.",
+			"fr": "Une nouvelle étoile apparaît dans Ophiuchus, étudiée par Johannes Kepler, qui publie De stella nova en 1606. C'est la dernière supernova de notre galaxie observée à l'œil nu. Galilée s'en sert pour défendre, comme Tycho avant lui, l'idée d'un ciel changeant."
 		},
 		"image": ""
 	},
@@ -1144,8 +1098,8 @@
 			"fr": "Supernova SN 1987A"
 		},
 		"description": {
-			"en": "First modern supernova observed in detail, in the Large Magellanic Cloud",
-			"fr": "Première supernova moderne observée en détail, dans le Grand Nuage de Magellan"
+			"en": "On 23 February 1987, a star explodes in the Large Magellanic Cloud, about 168,000 light-years away, the closest supernova seen since Kepler's. A few hours before its light, detectors in Japan and the United States catch a burst of neutrinos, the first ever detected from outside the solar system.",
+			"fr": "Le 23 février 1987, une étoile explose dans le Grand Nuage de Magellan, à environ 168 000 années-lumière, la supernova la plus proche observée depuis celle de Kepler. Quelques heures avant sa lumière, des détecteurs au Japon et aux États-Unis captent une bouffée de neutrinos, les premiers jamais détectés en dehors du système solaire."
 		},
 		"image": ""
 	},
@@ -1786,22 +1740,6 @@
 		"description": {
 			"en": "Edwin Hubble shows that galaxies move away from us at a speed proportional to their distance. He measures those distances with Cepheids, pulsating stars whose period gives their true brightness, a law discovered in 1912 by Henrietta Swan Leavitt. The speeds come largely from Vesto Slipher's measurements, and Georges Lemaître had derived the law two years earlier, in 1927. The expansion of the universe leads to the Big Bang theory.",
 			"fr": "Edwin Hubble montre que les galaxies s'éloignent de nous à une vitesse proportionnelle à leur distance. Il mesure ces distances grâce aux céphéides, des étoiles pulsantes dont la période donne la luminosité réelle, une loi découverte en 1912 par Henrietta Swan Leavitt. Les vitesses viennent en grande partie des mesures de Vesto Slipher, et Georges Lemaître avait établi cette loi deux ans plus tôt, en 1927. L'expansion de l'univers conduit à la théorie du Big-bang."
-		},
-		"image": ""
-	},
-	{
-		"id": 120,
-		"parentPeriodId": null,
-		"ink": "bistre",
-		"date": 1957,
-		"dateUncertainty": null,
-		"name": {
-			"en": "Launch of Sputnik 1",
-			"fr": "Lancement de Spoutnik 1"
-		},
-		"description": {
-			"en": "On 4 October 1957, the Soviet Union launches Sputnik 1, the first artificial satellite, opening the space age and the space race.",
-			"fr": "Le 4 octobre 1957, l'Union soviétique lance Spoutnik 1, le premier satellite artificiel, ouvrant l'ère spatiale et la course à l'espace."
 		},
 		"image": ""
 	}
