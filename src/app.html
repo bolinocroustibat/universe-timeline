@@ -15,6 +15,12 @@
 		<link rel="preconnect" href="https://fonts.googleapis.com">
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 		<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+		<style>
+			/* Set by the inline script below until the app has switched to a non-English locale */
+			html[data-locale-pending] body {
+				visibility: hidden;
+			}
+		</style>
 		%sveltekit.head%
 	</head>
 	<body data-sveltekit-preload-data="hover">
@@ -24,11 +30,37 @@
 				if (scheme === "light" || scheme === "dark") {
 					document.documentElement.setAttribute("data-theme", scheme);
 				}
-				const locale = localStorage.getItem("locale");
-				if (locale === "fr" || locale === "en") {
-					document.documentElement.lang = locale;
-				}
 			} catch {}
+			// Locale: the one the user picked, else the browser's language (same rule as
+			// detectLocale in localeStore.ts). The page is rendered in English on the
+			// server: in any other locale, hide it until the app has switched its text,
+			// rather than flash English (+layout.svelte clears the flag; a timer is the
+			// fallback if the app never loads).
+			(() => {
+				let locale = null;
+				try {
+					locale = localStorage.getItem("locale");
+				} catch {}
+				if (locale !== "fr" && locale !== "en") {
+					locale = "en";
+					const languages = navigator.languages || [navigator.language || ""];
+					for (const language of languages) {
+						const code = language.slice(0, 2).toLowerCase();
+						if (code === "fr" || code === "en") {
+							locale = code;
+							break;
+						}
+					}
+				}
+				const root = document.documentElement;
+				root.lang = locale;
+				if (locale !== "en") {
+					root.setAttribute("data-locale-pending", "");
+					setTimeout(() => {
+						root.removeAttribute("data-locale-pending");
+					}, 2000);
+				}
+			})();
 		</script>
 		<div style="display: contents">%sveltekit.body%</div>
 	</body>

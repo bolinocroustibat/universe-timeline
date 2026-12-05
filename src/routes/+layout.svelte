@@ -1,9 +1,16 @@
 <script lang="ts">
+import { onMount } from "svelte"
 import Footer from "#lib/components/footer/Footer.svelte"
 import Header from "#lib/components/header/Header.svelte"
 import { SITE_DESCRIPTION, SITE_TITLE } from "#lib/constants/site.js"
 import { currentLocale } from "#lib/stores/localeStore.js"
 import "../app.css"
+
+// The app now shows the right locale: reveal the page app.html hid to avoid a flash
+// of the English server render
+onMount(() => {
+	document.documentElement.removeAttribute("data-locale-pending")
+})
 </script>
 
 <svelte:head>

@@ -1,5 +1,9 @@
 <script lang="ts">
-import { currentLocale, getLocaleName } from "#lib/stores/localeStore.js"
+import {
+	currentLocale,
+	getLocaleName,
+	selectLocale as saveLocale,
+} from "#lib/stores/localeStore.js"
 import type { SupportedLocales } from "#lib/types/index.js"
 
 let isOpen = $state(false)
@@ -12,7 +16,7 @@ function toggleDropdown() {
 }
 
 function selectLocale(locale: SupportedLocales) {
-	$currentLocale = locale
+	saveLocale(locale)
 	isOpen = false
 }
 

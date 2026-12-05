@@ -2,26 +2,49 @@ import { writable } from "svelte/store"
 import type { SupportedLocales } from "#lib/types/index.js"
 import { safeGetItem, safeSetItem } from "#lib/utils/safeStorage.js"
 
-// Get initial locale from localStorage or default to English
-const getInitialLocale = (): SupportedLocales => {
-	if (typeof window !== "undefined") {
-		const savedLocale = safeGetItem("locale")
-		if (savedLocale === "fr" || savedLocale === "en") {
-			return savedLocale
-		}
+const STORAGE_KEY = "locale"
+
+const isSupportedLocale = (value: unknown): value is SupportedLocales =>
+	value === "fr" || value === "en"
+
+/**
+ * First supported language among the browser's preferred ones ("fr-CA" counts as
+ * French), or English. Mirrors the inline script in app.html, which picks the same
+ * locale before the app loads.
+ */
+export function detectLocale(
+	languages: readonly string[] | undefined,
+): SupportedLocales {
+	for (const language of languages ?? []) {
+		const code = language.slice(0, 2).toLowerCase()
+		if (isSupportedLocale(code)) return code
 	}
 	return "en"
 }
 
-// Create the locale store
+// The locale the user picked, if any, else the browser's language
+const getInitialLocale = (): SupportedLocales => {
+	if (typeof window === "undefined") return "en"
+	const saved = safeGetItem(STORAGE_KEY)
+	if (isSupportedLocale(saved)) return saved
+	return detectLocale(navigator.languages ?? [navigator.language])
+}
+
 export const currentLocale = writable<SupportedLocales>(getInitialLocale())
 
-// Subscribe to changes and save to localStorage
+/**
+ * Switch to a locale chosen by the user and remember it. A detected locale is not
+ * saved, so it keeps following the browser until the user picks one.
+ */
+export function selectLocale(locale: SupportedLocales): void {
+	safeSetItem(STORAGE_KEY, locale)
+	currentLocale.set(locale)
+}
+
 if (typeof window !== "undefined") {
-	currentLocale.subscribe((selectedLocale) => {
-		safeSetItem("locale", selectedLocale)
+	currentLocale.subscribe((locale) => {
 		// Keep <html lang> in sync for screen readers, hyphenation and translation tools
-		document.documentElement.lang = selectedLocale
+		document.documentElement.lang = locale
 	})
 }
 
