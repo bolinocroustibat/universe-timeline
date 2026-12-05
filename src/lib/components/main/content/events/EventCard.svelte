@@ -19,7 +19,6 @@ import {
 } from "#lib/utils/eventLayout.js"
 import {
 	getEventBounds,
-	getEventDateRange,
 	isLastingEvent,
 } from "#lib/utils/eventSpan.js"
 import { formatDate, formatUncertaintyMargin } from "#lib/utils/formatters.js"
@@ -148,11 +147,8 @@ const cardDate = $derived.by(() => {
 		const end = formatDate(event.endDate, $currentLocale)
 		return `${bounds.startFixed ? "" : "≈ "}${start} – ${bounds.endFixed ? "" : "≈ "}${end}`
 	}
-	if (shape !== "interval") {
-		return formatDate(event.date, $currentLocale)
-	}
-	const range = getEventDateRange(layout.event)
-	return `${formatDate(Math.round(range.start), $currentLocale)} – ${formatDate(Math.round(range.end), $currentLocale)}`
+	// A single date, even when its card stretches over its margin: date ± margin
+	return formatDate(event.date, $currentLocale)
 })
 
 const markerX = $derived(layout.dateMarkerX)
@@ -350,7 +346,7 @@ function handlePointerLeave(): void {
 		</span>
 		<span class="block mt-0.5 font-serif whitespace-nowrap overflow-hidden text-ellipsis">
 			<span class="text-[13px] font-semibold" style="color: {inkColor}">{cardDate}</span>
-			{#if shape !== "interval" && marginText}
+			{#if marginText}
 				<span class="text-[12px] italic text-muted">{marginText}</span>
 			{/if}
 		</span>
