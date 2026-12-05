@@ -114,6 +114,14 @@ export const EVENT_Z_INDEX_MAX_DEFAULT = EVENT_Z_INDEX_HOVERED - 1
 
 /** Thickness of an event's talon line (px). */
 export const EVENT_TALON_WIDTH_PX = 2.5
+/** Width of the invisible area around a talon that selects its event when clicked (px). */
+export const EVENT_TALON_HIT_WIDTH_PX = 12
+/**
+ * z-index range of the hills' click areas (narrower hills higher, see getHillHitZIndex),
+ * below the talons (EVENT_Z_INDEX_BASE - 100) and the cards.
+ */
+export const EVENT_HILL_HIT_Z_INDEX_MIN = 800
+export const EVENT_HILL_HIT_Z_INDEX_MAX = 879
 
 /**
  * Hatch angle of each event's hill, cycled in chronological order (see eventInks.ts),

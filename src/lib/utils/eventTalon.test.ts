@@ -1,11 +1,14 @@
 import { describe, expect, test } from "bun:test"
 import {
 	EVENT_HILL_HEIGHT_PX,
+	EVENT_HILL_HIT_Z_INDEX_MAX,
+	EVENT_HILL_HIT_Z_INDEX_MIN,
 	EVENTS_ZONE_AXIS_PX,
 } from "#lib/constants/index.js"
 import {
 	getCardTextAlign,
 	getClippedSides,
+	getHillHitZIndex,
 	getTalonHeights,
 	getVisibleHill,
 } from "#lib/utils/eventTalon.js"
@@ -83,5 +86,15 @@ describe("getClippedSides", () => {
 			left: false,
 			right: false,
 		})
+	})
+})
+
+describe("getHillHitZIndex", () => {
+	test("stacks narrower hills above wider ones, within its range", () => {
+		const narrow = getHillHitZIndex(10)
+		const wide = getHillHitZIndex(400)
+		expect(narrow).toBeGreaterThan(wide)
+		expect(getHillHitZIndex(0)).toBe(EVENT_HILL_HIT_Z_INDEX_MAX)
+		expect(getHillHitZIndex(1e12)).toBe(EVENT_HILL_HIT_Z_INDEX_MIN)
 	})
 })

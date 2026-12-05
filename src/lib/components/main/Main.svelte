@@ -92,6 +92,7 @@ function handleDragMove(e: PointerEvent) {
 function isCardTarget(target: Element | null): boolean {
 	return (
 		!!target?.closest("[data-event-card]") ||
+		!!target?.closest("[data-event-talon]") ||
 		!!target?.closest("[data-geological-period-card]") ||
 		!!target?.closest("[data-geological-period-popover]")
 	)

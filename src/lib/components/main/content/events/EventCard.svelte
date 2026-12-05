@@ -5,6 +5,7 @@ import {
 	EVENT_CARD_WIDTH,
 	EVENT_HATCH_ANGLES_DEG,
 	EVENT_HILL_HEIGHT_PX,
+	EVENT_TALON_HIT_WIDTH_PX,
 	EVENT_TALON_WIDTH_PX,
 	EVENT_Z_INDEX_BASE,
 	EVENT_Z_INDEX_HOVERED,
@@ -20,6 +21,7 @@ import { getEventBounds, isLastingEvent } from "#lib/utils/eventSpan.js"
 import {
 	getCardTextAlign,
 	getClippedSides,
+	getHillHitZIndex,
 	getTalonHeights,
 	getVisibleHill,
 } from "#lib/utils/eventTalon.js"
@@ -152,8 +154,16 @@ const talonHeight = $derived(talonHeights.fromAxis)
 // Hill, drawn only over its visible part (it can be far wider than the screen)
 const hillView = $derived(getVisibleHill(layout.hill, viewportWidth))
 const hatchId = $derived(`event-hatch-${layout.event.id}`)
+const hillHitZIndex = $derived(
+	getHillHitZIndex(layout.hill ? layout.hill.x1 - layout.hill.x0 : 0),
+)
 // Line from the card down to the top of its hill (0 when resting on it)
 const hangHeight = $derived(talonHeights.fromHill)
+// The visible talon, from its foot (the axis, or the top of the hill) up to the card
+const talonHitBottom = $derived(
+	hillView ? EVENTS_ZONE_AXIS_PX + EVENT_HILL_HEIGHT_PX : EVENTS_ZONE_AXIS_PX,
+)
+const talonHitLength = $derived(hillView ? hangHeight : talonHeight)
 
 // Unfolded card: grows upwards from its bottom edge, which stays on the talon
 const expanded = $derived(isSelected && !!description && roomHeight > 0)
@@ -272,6 +282,43 @@ function handlePointerLeave(): void {
 		class="event-talon-line absolute pointer-events-none"
 		style="--lift: {lift}px; left: {markerX - EVENT_TALON_WIDTH_PX / 2}px; width: {EVENT_TALON_WIDTH_PX}px; bottom: {EVENTS_ZONE_AXIS_PX}px; height: calc({talonHeight}px + var(--lift)); background: {inkColor}; z-index: {talonZIndex};"
 		aria-hidden="true"
+	></div>
+{/if}
+<!-- Hill hit area: the hatched margin selects its event too. Invisible copy of the hill,
+     clickable on its exact shape and stacked by width (narrower on top), so it does not
+     rise when hovered and hide the smaller margins drawn over it. -->
+{#if hillView}
+	<svg
+		class="absolute pointer-events-none overflow-visible"
+		style="left: {hillView.left}px; bottom: {EVENTS_ZONE_AXIS_PX}px; width: {hillView.width}px; height: {EVENT_HILL_HEIGHT_PX}px; z-index: {hillHitZIndex};"
+		viewBox="0 0 {hillView.width} {EVENT_HILL_HEIGHT_PX}"
+		aria-hidden="true"
+	>
+		<!-- Pointer-only shortcut, hidden from assistive tech: the card is the keyboard target -->
+		<!-- svelte-ignore a11y_no_static_element_interactions -->
+		<path
+			data-event-talon
+			class="cursor-pointer"
+			transform="translate({hillView.offsetX} 0)"
+			d={hillView.path}
+			style="fill: transparent; stroke: transparent; stroke-width: 4px; pointer-events: visible"
+			use:bindPointerClick={select}
+			onpointerenter={handlePointerEnter}
+			onpointerleave={handlePointerLeave}
+		></path>
+	</svg>
+{/if}
+<!-- Talon hit area: wider than the line, clicking it selects (and unfolds) the event like
+     its card. Behind resting cards like the talon, so it only catches the visible part. -->
+{#if talonHitLength > 0}
+	<div
+		data-event-talon
+		class="event-talon-line absolute cursor-pointer"
+		style="--lift: {lift}px; left: {markerX - EVENT_TALON_HIT_WIDTH_PX / 2}px; width: {EVENT_TALON_HIT_WIDTH_PX}px; bottom: {talonHitBottom}px; height: calc({talonHitLength}px + var(--lift)); z-index: {talonZIndex};"
+		aria-hidden="true"
+		use:bindPointerClick={select}
+		onpointerenter={handlePointerEnter}
+		onpointerleave={handlePointerLeave}
 	></div>
 {/if}
 

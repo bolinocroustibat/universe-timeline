@@ -1,5 +1,7 @@
 import {
 	EVENT_HILL_HEIGHT_PX,
+	EVENT_HILL_HIT_Z_INDEX_MAX,
+	EVENT_HILL_HIT_Z_INDEX_MIN,
 	EVENT_HILL_VIEW_MARGIN_PX,
 	EVENTS_ZONE_AXIS_PX,
 } from "#lib/constants/index.js"
@@ -43,6 +45,18 @@ export function getVisibleHill(
 			endFixed: hill.endFixed,
 		}),
 	}
+}
+
+/**
+ * Stacking of a hill's click area: the narrower the hill, the higher, so a small
+ * margin drawn over a wide one can still be clicked (the wide one catches the rest).
+ * Between EVENT_HILL_HIT_Z_INDEX_MIN and _MAX, below talons and cards.
+ */
+export function getHillHitZIndex(hillWidth: number): number {
+	const range = EVENT_HILL_HIT_Z_INDEX_MAX - EVENT_HILL_HIT_Z_INDEX_MIN
+	// 4 steps per doubling of the width: an 8px hill sits 12 above a 1px one
+	const steps = Math.round(Math.log2(Math.max(1, hillWidth)) * 4)
+	return EVENT_HILL_HIT_Z_INDEX_MAX - Math.min(range, steps)
 }
 
 /**
