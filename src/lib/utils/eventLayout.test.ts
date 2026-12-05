@@ -15,7 +15,6 @@ import {
 	buildEventLayouts,
 	type EventLayout,
 	getEventCardXPosition,
-	getTalonElbow,
 } from "#lib/utils/eventLayout.js"
 import { getClampedSpanPosition } from "#lib/utils/spanPosition.js"
 
@@ -536,43 +535,5 @@ describe("buildEventLayouts", () => {
 		).toBe(true)
 		expect(layouts[24]?.zIndexBase).toBe(EVENT_Z_INDEX_MAX_DEFAULT)
 		expect(EVENT_Z_INDEX_SELECTED).toBeGreaterThan(EVENT_Z_INDEX_MAX_DEFAULT)
-	})
-})
-
-describe("getTalonElbow", () => {
-	const base = { talonWidth: 2, cardWidth: 200, viewportWidth: 1000 }
-
-	test("none when the talon ends under its card", () => {
-		expect(getTalonElbow({ ...base, talonX: 100, cardX: 0 })).toBeNull()
-		expect(getTalonElbow({ ...base, talonX: 1, cardX: 0 })).toBeNull()
-	})
-
-	test("joins a talon left of an unfolded card kept off the edge", () => {
-		expect(getTalonElbow({ ...base, talonX: 2, cardX: 8 })).toEqual({
-			x0: 1,
-			x1: 8,
-		})
-	})
-
-	test("joins a talon right of its card", () => {
-		expect(getTalonElbow({ ...base, talonX: 995, cardX: 600 })).toEqual({
-			x0: 800,
-			x1: 996,
-		})
-	})
-
-	test("runs to the viewport edge when the date is off-screen", () => {
-		expect(getTalonElbow({ ...base, talonX: -300, cardX: 8 })).toEqual({
-			x0: 0,
-			x1: 8,
-		})
-		expect(getTalonElbow({ ...base, talonX: 1300, cardX: 792 })).toEqual({
-			x0: 992,
-			x1: 1000,
-		})
-	})
-
-	test("none when the card is flush with the edge the date is beyond", () => {
-		expect(getTalonElbow({ ...base, talonX: -300, cardX: 0 })).toBeNull()
 	})
 })

@@ -13,10 +13,15 @@ import {
 import { currentLocale } from "#lib/stores/localeStore.js"
 import { DETAIL_POPOVER_Z_INDEX } from "#lib/utils/detailPopoverLayout.js"
 import { getExpandedEventCardGeometry } from "#lib/utils/eventCardExpansion.js"
-import { buildEventHillPath } from "#lib/utils/eventHill.js"
 import type { EventLayout } from "#lib/utils/eventLayout.js"
-import { getTalonElbow } from "#lib/utils/eventLayout.js"
 import { getEventBounds, isLastingEvent } from "#lib/utils/eventSpan.js"
+import {
+	getCardTextAlign,
+	getClippedSides,
+	getTalonElbow,
+	getTalonHeights,
+	getVisibleHill,
+} from "#lib/utils/eventTalon.js"
 import { formatDate, formatUncertaintyMargin } from "#lib/utils/formatters.js"
 import { bindPointerClick } from "#lib/utils/pointerClickOrDrag.js"
 
@@ -141,36 +146,14 @@ const cardDate = $derived.by(() => {
 })
 
 const markerX = $derived(layout.dateMarkerX)
-const talonHeight = $derived(Math.max(0, layout.bottom - AXIS))
+const talonHeights = $derived(getTalonHeights(layout.bottom))
+const talonHeight = $derived(talonHeights.fromAxis)
 
-// Hill, drawn only over the visible part of its extent (it can be far wider than
-// the screen); its path stays in the hill's own coordinates, shifted into view.
-const HILL_VIEW_MARGIN = 40
-const hillView = $derived.by(() => {
-	const hill = layout.hill
-	if (!hill) return null
-	const left = Math.max(hill.x0, -HILL_VIEW_MARGIN)
-	const right = Math.min(hill.x1, viewportWidth + HILL_VIEW_MARGIN)
-	if (right <= left) return null
-	return {
-		left,
-		width: right - left,
-		offsetX: hill.x0 - left,
-		path: buildEventHillPath({
-			width: hill.x1 - hill.x0,
-			height: EVENT_HILL_HEIGHT_PX,
-			coreLeft: hill.coreX0 - hill.x0,
-			coreRight: hill.coreX1 - hill.x0,
-			startFixed: hill.startFixed,
-			endFixed: hill.endFixed,
-		}),
-	}
-})
+// Hill, drawn only over its visible part (it can be far wider than the screen)
+const hillView = $derived(getVisibleHill(layout.hill, viewportWidth))
 const hatchId = $derived(`event-hatch-${layout.event.id}`)
 // Line from the card down to the top of its hill (0 when resting on it)
-const hangHeight = $derived(
-	Math.max(0, layout.bottom - AXIS - EVENT_HILL_HEIGHT_PX),
-)
+const hangHeight = $derived(talonHeights.fromHill)
 
 // Unfolded card: grows upwards from its bottom edge, which stays on the talon
 const expanded = $derived(isSelected && !!description && roomHeight > 0)
@@ -222,20 +205,19 @@ $effect(() => {
 	return () => clearTimeout(timer)
 })
 
-// Card text follows the talon: left-aligned when it hangs near the card's left edge, etc.
-const cardAlign = $derived.by(() => {
-	if (expanded || shape === "interval") return "text-left"
-	const ratio = (markerX - layout.card.x) / Math.max(1, layout.card.width)
-	if (ratio < 0.3) return "text-left"
-	if (ratio > 0.7) return "text-right"
-	return "text-center"
-})
+// Card text follows the talon (see getCardTextAlign)
+const cardAlign = $derived(
+	`text-${getCardTextAlign({
+		talonX: markerX,
+		cardX: layout.card.x,
+		cardWidth: layout.card.width,
+		shape,
+		expanded,
+	})}`,
+)
 
 // A margin cut by the viewport edge keeps an open (dashed) side
-const clippedLeft = $derived(layout.anchor.x <= 0.5)
-const clippedRight = $derived(
-	layout.anchor.x + layout.anchor.width >= viewportWidth - 0.5,
-)
+const clipped = $derived(getClippedSides(layout.anchor, viewportWidth))
 
 function select(): void {
 	onCardClick(layout.event.id)
@@ -321,8 +303,8 @@ function handlePointerLeave(): void {
 	class:is-selected={isSelected}
 	class:is-receded={isDimmed}
 	class:is-folding={folding}
-	class:border-l-dashed={shape === "interval" && clippedLeft && !expanded}
-	class:border-r-dashed={shape === "interval" && clippedRight && !expanded}
+	class:border-l-dashed={shape === "interval" && clipped.left && !expanded}
+	class:border-r-dashed={shape === "interval" && clipped.right && !expanded}
 	style="--ink: {inkColor}; --lift: {lift}px; left: {cardX}px; width: {cardWidth}px; bottom: {layout.bottom}px; height: {cardHeight}px; z-index: {zIndex}; filter: {cardFilter};"
 	onpointerenter={handlePointerEnter}
 	onpointerleave={handlePointerLeave}

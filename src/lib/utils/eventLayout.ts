@@ -107,47 +107,6 @@ export function getEventCardXPosition({
 	return cardX
 }
 
-/**
- * Horizontal stroke joining a talon to its card when the talon doesn't end under it,
- * at the height of the card's bottom edge. The talon itself always stays at the true
- * date; this happens near the viewport edges, where the card is kept on screen (folded
- * flush with the edge, unfolded a margin away from it) while the date is beside it or
- * off-screen. Off-screen, the stroke runs from the card to the viewport edge, towards
- * the date.
- *
- * @returns the stroke's left and right x, or null when the talon meets the card
- */
-export function getTalonElbow({
-	talonX,
-	talonWidth,
-	cardX,
-	cardWidth,
-	viewportWidth,
-}: {
-	talonX: number
-	talonWidth: number
-	cardX: number
-	cardWidth: number
-	viewportWidth: number
-}): { x0: number; x1: number } | null {
-	const half = talonWidth / 2
-	const cardRight = cardX + cardWidth
-
-	let x0: number
-	let x1: number
-	if (talonX + half <= cardX) {
-		x0 = Math.max(0, talonX - half)
-		x1 = cardX
-	} else if (talonX - half >= cardRight) {
-		x0 = cardRight
-		x1 = Math.min(viewportWidth, talonX + half)
-	} else {
-		return null
-	}
-
-	return x1 - x0 >= 1 ? { x0, x1 } : null
-}
-
 function buildEventLayoutDraft(
 	event: Event,
 	params: BuildEventLayoutsParams,
