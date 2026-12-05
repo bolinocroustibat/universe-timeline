@@ -19,7 +19,12 @@ export const EVENT_CARD_HEIGHT = 50
  * a deck, each one showing only its top 26px (the title line) above the card below.
  */
 export const EVENT_LANE_PEEK_GAP_PX = -24
-/** Minimum talon length under a lane-0 card, so every event keeps a visible talon down to the axis. */
+/**
+ * Minimum talon length under a lane-0 card. In a pile, the band it leaves under the
+ * cards is where each talon is seen reaching its date; for points and ranges, the talon
+ * is what locates the date under a 200px card. Only a lone interval (whose card already
+ * spans its duration) sits on the axis without one.
+ */
 export const EVENT_CONNECTOR_MIN_HEIGHT_PX = 44
 export const EVENT_CARD_SCREEN_PADDING = 0
 export const EVENT_Z_INDEX_BASE = 980
@@ -45,6 +50,8 @@ export type EventLayout = {
 	lane: number
 	bottom: number
 	markerHeight: number
+	/** Lone interval: the card sits on the axis, with no talon. */
+	grounded: boolean
 	zIndexBase: number
 }
 
@@ -62,7 +69,7 @@ type BuildEventLayoutsParams = {
 
 type EventLayoutDraft = Omit<
 	EventLayout,
-	"lane" | "bottom" | "markerHeight" | "zIndexBase"
+	"lane" | "bottom" | "markerHeight" | "grounded" | "zIndexBase"
 >
 
 export function getEventCardXPosition({
@@ -87,6 +94,15 @@ export function getEventCardXPosition({
 	}
 
 	return cardX
+}
+
+/** An interval: a range at least as wide as the card, which then spans the whole duration. */
+function isSpanningRange(
+	tier: EventDisplayTier,
+	anchorWidth: number,
+	cardWidth: number,
+): boolean {
+	return tier === "range" && anchorWidth >= cardWidth
 }
 
 function resolveEventDisplayTier(
@@ -147,7 +163,7 @@ function buildEventLayoutDraft(
 		cardWidth,
 	})
 
-	const cardSpansEvent = tier === "range" && anchor.width > cardWidth
+	const cardSpansEvent = isSpanningRange(tier, anchor.width, cardWidth)
 	const card = cardSpansEvent
 		? { x: anchor.x, width: anchor.width }
 		: { x: cardX, width: cardWidth }
@@ -339,6 +355,7 @@ export function buildEventLayouts(
 	const {
 		events,
 		zoneHeight,
+		cardWidth = EVENT_CARD_WIDTH,
 		cardHeight = EVENT_CARD_HEIGHT,
 		peekGap = EVENT_LANE_PEEK_GAP_PX,
 	} = params
@@ -352,6 +369,7 @@ export function buildEventLayouts(
 
 	const laneByIndex = new Map<number, number>()
 	const laneStepByIndex = new Map<number, number>()
+	const groupSizeByIndex = new Map<number, number>()
 
 	for (const groupIndices of collisionGroups) {
 		const groupLanes = assignLanesForGroup(drafts, groupIndices)
@@ -367,6 +385,7 @@ export function buildEventLayouts(
 		for (const index of groupIndices) {
 			laneByIndex.set(index, groupLanes.get(index) ?? 0)
 			laneStepByIndex.set(index, laneStep)
+			groupSizeByIndex.set(index, groupIndices.length)
 		}
 	}
 
@@ -375,8 +394,14 @@ export function buildEventLayouts(
 		const laneStep =
 			laneStepByIndex.get(index) ??
 			computeLaneStep(zoneHeight, 0, cardHeight, peekGap)
-		// Every event (point, range or interval) hangs on a talon down to the axis
-		const markerHeight = EVENT_CONNECTOR_MIN_HEIGHT_PX + lane * laneStep
+		// A lone interval sits on the axis: its card already spans the duration.
+		// Every other event hangs on a talon down to the axis.
+		const grounded =
+			isSpanningRange(draft.tier, draft.anchor.width, cardWidth) &&
+			groupSizeByIndex.get(index) === 1
+		const markerHeight = grounded
+			? 0
+			: EVENT_CONNECTOR_MIN_HEIGHT_PX + lane * laneStep
 		const bottom = EVENT_CARD_MIN_BOTTOM_OFFSET_PX + markerHeight
 
 		return {
@@ -384,6 +409,7 @@ export function buildEventLayouts(
 			lane,
 			bottom,
 			markerHeight,
+			grounded,
 			zIndexBase: computeEventZIndexBase(lane),
 		}
 	})

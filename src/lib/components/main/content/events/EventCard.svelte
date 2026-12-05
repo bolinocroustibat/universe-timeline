@@ -29,7 +29,9 @@ import { bindPointerClick } from "#lib/utils/pointerClickOrDrag.js"
  * reaches the time axis over the event's whole extent:
  * - point (no visible uncertainty): the talon is a single ink line on the date
  * - range (uncertainty narrower than the card): a hatched column as wide as the margin
- * - interval (uncertainty wider than the card): the same column, carrying a card as wide
+ * - interval (uncertainty at least as wide as the card): the same column, carrying a
+ *   card as wide. A lone interval (overlapping nothing) needs no talon: its card sits
+ *   right on the axis (`layout.grounded`).
  *
  * Each ink has its own hatch angle, so overlapping margins cross-hatch instead of
  * hiding one another.
@@ -103,7 +105,7 @@ const cardFilter = $derived(
 const shape: EventShape = $derived(
 	layout.tier === "point"
 		? "point"
-		: layout.card.width > EVENT_CARD_WIDTH
+		: layout.anchor.width >= EVENT_CARD_WIDTH
 			? "interval"
 			: "range",
 )
@@ -234,7 +236,7 @@ function handlePointerLeave(): void {
 			: 1};"
 		aria-hidden="true"
 	></div>
-{:else}
+{:else if !layout.grounded}
 	<div
 		class="event-talon absolute pointer-events-none box-border transition-opacity duration-200"
 		class:border-l-dashed={clippedLeft}

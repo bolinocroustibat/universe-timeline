@@ -105,7 +105,7 @@ describe("buildEventLayouts", () => {
 		expect(layouts[0]?.markerHeight).toBe(EVENT_CONNECTOR_MIN_HEIGHT_PX)
 	})
 
-	test("widens the card to the span and keeps its talon when the span is wider", () => {
+	test("grounds a lone interval on the axis, its card spanning the duration", () => {
 		const layouts = buildEventLayouts({
 			events: [createEvent({ date: 5000, dateUncertainty: 5000 })],
 			...baseParams,
@@ -115,10 +115,48 @@ describe("buildEventLayouts", () => {
 		expect(layouts[0]?.anchor.width).toBeGreaterThan(EVENT_CARD_WIDTH)
 		expect(layouts[0]?.card.width).toBe(layouts[0]?.anchor.width)
 		expect(layouts[0]?.card.x).toBe(layouts[0]?.anchor.x)
-		expect(layouts[0]?.markerHeight).toBe(EVENT_CONNECTOR_MIN_HEIGHT_PX)
-		expect(layouts[0]?.bottom).toBe(
-			EVENT_CARD_MIN_BOTTOM_OFFSET_PX + EVENT_CONNECTOR_MIN_HEIGHT_PX,
+		expect(layouts[0]?.grounded).toBe(true)
+		expect(layouts[0]?.markerHeight).toBe(0)
+		expect(layouts[0]?.bottom).toBe(EVENT_CARD_MIN_BOTTOM_OFFSET_PX)
+	})
+
+	test("grounds an interval exactly as wide as the card", () => {
+		// 2000 years at 10 years/px = 200px = EVENT_CARD_WIDTH
+		const layouts = buildEventLayouts({
+			events: [createEvent({ date: 5000, dateUncertainty: 2000 })],
+			...baseParams,
+		})
+
+		expect(layouts[0]?.anchor.width).toBe(EVENT_CARD_WIDTH)
+		expect(layouts[0]?.grounded).toBe(true)
+	})
+
+	test("keeps the talon of an interval that overlaps another event", () => {
+		const layouts = buildEventLayouts({
+			events: [
+				createEvent({ id: 1, date: 5000, dateUncertainty: 5000 }),
+				createEvent({ id: 2, date: 5000 }),
+			],
+			...baseParams,
+		})
+
+		const interval = layouts[0]
+		expect(interval?.card.width).toBeGreaterThan(EVENT_CARD_WIDTH)
+		expect(interval?.grounded).toBe(false)
+		expect(interval?.markerHeight).toBeGreaterThanOrEqual(
+			EVENT_CONNECTOR_MIN_HEIGHT_PX,
 		)
+	})
+
+	test("never grounds a range narrower than its card", () => {
+		const layouts = buildEventLayouts({
+			events: [createEvent({ date: 5000, dateUncertainty: 1000 })],
+			...baseParams,
+		})
+
+		expect(layouts[0]?.card.width).toBe(EVENT_CARD_WIDTH)
+		expect(layouts[0]?.grounded).toBe(false)
+		expect(layouts[0]?.markerHeight).toBe(EVENT_CONNECTOR_MIN_HEIGHT_PX)
 	})
 
 	test("stacks overlapping wide spans like the other cards", () => {
