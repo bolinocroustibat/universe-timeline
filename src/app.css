@@ -34,8 +34,11 @@
 		0 1px 1px rgb(0 0 0 / 0.25), 0 6px 14px -4px rgb(0 0 0 / 0.55);
 	--theme-card-shadow-raised:
 		0 2px 2px rgb(0 0 0 / 0.25), 0 16px 26px -8px rgb(0 0 0 / 0.7);
-	/* Fades event cards back (still opaque) while another one is selected */
-	--theme-dim-filter: grayscale(0.85) contrast(0.7) brightness(0.75);
+	/* While another event is open, the others fade back: their ink is mixed with
+	   the paper (this much ink is kept), on card and talon alike, with a lighter shadow */
+	--theme-faded-ink: 55%;
+	--theme-card-shadow-receded:
+		0 1px 1px rgb(0 0 0 / 0.12), 0 4px 10px -4px rgb(0 0 0 / 0.3);
 }
 
 [data-theme="light"] {
@@ -65,7 +68,9 @@
 		0 1px 1px rgb(31 27 22 / 0.1), 0 6px 14px -4px rgb(31 27 22 / 0.3);
 	--theme-card-shadow-raised:
 		0 2px 2px rgb(31 27 22 / 0.1), 0 16px 26px -8px rgb(31 27 22 / 0.4);
-	--theme-dim-filter: grayscale(0.85) contrast(0.7) brightness(1.06);
+	--theme-faded-ink: 40%;
+	--theme-card-shadow-receded:
+		0 1px 1px rgb(31 27 22 / 0.06), 0 4px 10px -4px rgb(31 27 22 / 0.14);
 }
 
 /* Registers Tailwind utilities (bg-background, text-accent, …) */

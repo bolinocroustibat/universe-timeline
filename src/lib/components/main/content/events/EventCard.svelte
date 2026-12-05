@@ -76,7 +76,13 @@ const POINT_TALON_WIDTH = 2.5
 const isSelected = $derived(isTopCard)
 const label = $derived(layout.event.name[$currentLocale])
 const description = $derived(layout.event.description[$currentLocale])
-const inkColor = $derived(`var(--ink-${ink})`)
+// While another event is open, this one fades back: its ink is mixed with the paper,
+// and the faded ink is used everywhere (card, date, talon, hill), so they still match
+const inkColor = $derived(
+	isDimmed
+		? `color-mix(in oklab, var(--ink-${ink}) var(--theme-faded-ink), var(--theme-background))`
+		: `var(--ink-${ink})`,
+)
 const hatchAngle = $derived(HATCH_ANGLES_DEG[ink % HATCH_ANGLES_DEG.length])
 
 // Card and talon share this lift: the card rises, the talon stretches by as much
@@ -103,15 +109,11 @@ const talonZIndex = $derived(
 	isSelected || isHovered ? zIndex : EVENT_Z_INDEX_BASE - 100,
 )
 
-// Aerial perspective: cards further back in the pile get slightly darker paper.
-// While another event is selected, cards fade back but stay opaque, so the pile
-// below never shows through.
+// Aerial perspective: cards further back in the pile get slightly darker paper
 const cardFilter = $derived(
-	isDimmed
-		? "var(--theme-dim-filter)"
-		: isSelected || isHovered
-			? "none"
-			: `brightness(${(1 - Math.min(layout.lane, 12) * 0.012).toFixed(3)})`,
+	isSelected || isHovered || isDimmed
+		? "none"
+		: `brightness(${(1 - Math.min(layout.lane, 12) * 0.012).toFixed(3)})`,
 )
 
 const shape: EventShape = $derived(
@@ -253,10 +255,8 @@ function handlePointerLeave(): void {
 <!-- Talon: its height includes the card's lift, so it stretches as the card rises -->
 {#if hillView}
 	<svg
-		class="absolute pointer-events-none overflow-visible transition-opacity duration-200"
-		style="left: {hillView.left}px; bottom: {AXIS}px; width: {hillView.width}px; height: {EVENT_HILL_HEIGHT_PX}px; z-index: {talonZIndex}; opacity: {isDimmed
-			? 0.3
-			: 1};"
+		class="absolute pointer-events-none overflow-visible"
+		style="left: {hillView.left}px; bottom: {AXIS}px; width: {hillView.width}px; height: {EVENT_HILL_HEIGHT_PX}px; z-index: {talonZIndex};"
 		viewBox="0 0 {hillView.width} {EVENT_HILL_HEIGHT_PX}"
 		aria-hidden="true"
 	>
@@ -286,17 +286,13 @@ function handlePointerLeave(): void {
 	<div
 		class="event-talon-line absolute pointer-events-none"
 		style="--lift: {lift}px; left: {markerX - POINT_TALON_WIDTH / 2}px; width: {POINT_TALON_WIDTH}px; bottom: {AXIS +
-			EVENT_HILL_HEIGHT_PX}px; height: calc({hangHeight}px + var(--lift)); background: {inkColor}; z-index: {talonZIndex}; opacity: {isDimmed
-			? 0.3
-			: 1};"
+			EVENT_HILL_HEIGHT_PX}px; height: calc({hangHeight}px + var(--lift)); background: {inkColor}; z-index: {talonZIndex};"
 		aria-hidden="true"
 	></div>
 {:else}
 	<div
 		class="event-talon-line absolute pointer-events-none"
-		style="--lift: {lift}px; left: {markerX - POINT_TALON_WIDTH / 2}px; width: {POINT_TALON_WIDTH}px; bottom: {AXIS}px; height: calc({talonHeight}px + var(--lift)); background: {inkColor}; z-index: {talonZIndex}; opacity: {isDimmed
-			? 0.3
-			: 1};"
+		style="--lift: {lift}px; left: {markerX - POINT_TALON_WIDTH / 2}px; width: {POINT_TALON_WIDTH}px; bottom: {AXIS}px; height: calc({talonHeight}px + var(--lift)); background: {inkColor}; z-index: {talonZIndex};"
 		aria-hidden="true"
 	></div>
 {/if}
@@ -309,6 +305,7 @@ function handlePointerLeave(): void {
 	class="event-card absolute flex flex-col justify-end overflow-hidden"
 	class:is-lifted={lift > 0}
 	class:is-selected={isSelected}
+	class:is-receded={isDimmed}
 	class:is-folding={folding}
 	class:border-l-dashed={shape === "interval" && clippedLeft && !expanded}
 	class:border-r-dashed={shape === "interval" && clippedRight && !expanded}
@@ -334,7 +331,9 @@ function handlePointerLeave(): void {
 		onclick={handleKeyboardClick}
 	>
 		<span
-			class="block font-serif text-[14px] leading-[1.25] text-foreground {expanded
+			class="block font-serif text-[14px] leading-[1.25] {isDimmed
+				? 'text-muted'
+				: 'text-foreground'} {expanded
 				? 'line-clamp-2'
 				: 'whitespace-nowrap overflow-hidden text-ellipsis'}"
 		>
@@ -352,9 +351,7 @@ function handlePointerLeave(): void {
 <style>
 	/* Same timing as the card's lift, so the talon's top follows the card's bottom */
 	.event-talon-line {
-		transition:
-			height 0.18s ease,
-			opacity 0.2s ease;
+		transition: height 0.18s ease;
 	}
 
 	/* Paper card washed with its ink, floating on a soft shadow */
@@ -379,6 +376,10 @@ function handlePointerLeave(): void {
 
 	.event-card.is-lifted {
 		box-shadow: var(--theme-card-shadow-raised);
+	}
+
+	.event-card.is-receded {
+		box-shadow: var(--theme-card-shadow-receded);
 	}
 
 	.event-card.is-selected {
