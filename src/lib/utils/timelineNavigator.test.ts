@@ -8,6 +8,7 @@ import {
 	getTimelineTotalSpan,
 	thumbLeftXToLeftEdgeYear,
 } from "#lib/utils/timelineNavigator.js"
+import { getEdgePaddingYears } from "#lib/utils/timelineViewport.js"
 
 const TRACK = 1440
 
@@ -22,9 +23,10 @@ describe("computeNavigatorThumb", () => {
 	})
 
 	test("zoomed in at the present day, stays visible inside the track", () => {
+		const padding = getEdgePaddingYears(1_000)
 		const thumb = computeNavigatorThumb(
-			TIME_CONSTANTS.END_YEAR - 1_000,
-			TIME_CONSTANTS.END_YEAR,
+			TIME_CONSTANTS.END_YEAR - 1_000 + padding,
+			TIME_CONSTANTS.END_YEAR + padding,
 			TRACK,
 		)
 		expect(thumb.width).toBe(TIMELINE_NAVIGATOR_THUMB_MIN_WIDTH_PX)
@@ -32,9 +34,10 @@ describe("computeNavigatorThumb", () => {
 	})
 
 	test("zoomed in at the Big Bang, stays visible inside the track", () => {
+		const padding = getEdgePaddingYears(1_000)
 		const thumb = computeNavigatorThumb(
-			TIME_CONSTANTS.START_YEAR,
-			TIME_CONSTANTS.START_YEAR + 1_000,
+			TIME_CONSTANTS.START_YEAR - padding,
+			TIME_CONSTANTS.START_YEAR - padding + 1_000,
 			TRACK,
 		)
 		expect(thumb.leftX).toBe(0)
@@ -48,13 +51,13 @@ describe("thumbLeftXToLeftEdgeYear", () => {
 	test("the frame at the far right shows the end of the timeline", () => {
 		const width = TIMELINE_NAVIGATOR_THUMB_MIN_WIDTH_PX
 		expect(thumbLeftXToLeftEdgeYear(TRACK - width, width, TRACK, span)).toBe(
-			TIME_CONSTANTS.END_YEAR - span,
+			TIME_CONSTANTS.END_YEAR - span + getEdgePaddingYears(span),
 		)
 	})
 
 	test("the frame at the far left shows the Big Bang", () => {
 		expect(thumbLeftXToLeftEdgeYear(0, 12, TRACK, span)).toBe(
-			TIME_CONSTANTS.START_YEAR,
+			TIME_CONSTANTS.START_YEAR - getEdgePaddingYears(span),
 		)
 	})
 
@@ -66,14 +69,15 @@ describe("thumbLeftXToLeftEdgeYear", () => {
 		).toBeCloseTo(leftEdge, -1)
 	})
 
-	test("matches the plain track scale when the frame is not widened", () => {
+	test("follows the plain track scale when the frame is not widened", () => {
 		const bigSpan = getTimelineTotalSpan() / 4
 		const thumb = computeNavigatorThumb(
 			TIME_CONSTANTS.START_YEAR + bigSpan,
 			TIME_CONSTANTS.START_YEAR + 2 * bigSpan,
 			TRACK,
 		)
-		expect(thumb.leftX).toBeCloseTo(TRACK / 4, 6)
+		// Within a couple of pixels: only the edge margins shift it
+		expect(Math.abs(thumb.leftX - TRACK / 4)).toBeLessThan(2)
 		expect(thumb.width).toBeCloseTo(TRACK / 4, 6)
 	})
 })

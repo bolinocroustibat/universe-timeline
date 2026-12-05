@@ -74,3 +74,10 @@ export const EVENT_HILL_HEIGHT_PX = 36
 
 /** Below this on-screen width, a margin gets no hill: the event is drawn as a point (px). */
 export const EVENT_HILL_MIN_WIDTH_PX = 8
+
+/**
+ * Margin left on screen before the start of the timeline and after the present day, as
+ * a share of the visible span (0.5% ≈ 7px on a 1440px screen, at every zoom level), so
+ * the talons of the Big Bang and of the latest events are never cut by the screen edge.
+ */
+export const TIMELINE_EDGE_PADDING_RATIO = 0.005

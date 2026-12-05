@@ -1,3 +1,4 @@
+import { TIMELINE_EDGE_PADDING_RATIO } from "./layout"
 import { TIME_CONSTANTS } from "./timeline"
 
 // Default zoom level
@@ -90,8 +91,10 @@ function buildZoomScales(): ZoomScale[] {
 		})),
 	)
 
+	// Level 1 shows the whole timeline plus its edge margins on both sides
 	if (scales.length > 0) {
-		scales[0].viewportYearSpan = fullTimelineSpan
+		scales[0].viewportYearSpan =
+			fullTimelineSpan / (1 - 2 * TIMELINE_EDGE_PADDING_RATIO)
 	}
 
 	return scales

@@ -1,9 +1,26 @@
-import { TIME_CONSTANTS } from "#lib/constants/index.js"
+import {
+	TIME_CONSTANTS,
+	TIMELINE_EDGE_PADDING_RATIO,
+} from "#lib/constants/index.js"
 
+/** Years of margin kept before the start and after the present, for a visible span. */
+export function getEdgePaddingYears(viewportYearSpan: number): number {
+	return Math.max(0, viewportYearSpan) * TIMELINE_EDGE_PADDING_RATIO
+}
+
+/** Lowest left-edge offset: the start of the timeline, a margin inside the screen. */
+export function getMinLeftEdgeOffset(viewportYearSpan: number): number {
+	return -getEdgePaddingYears(viewportYearSpan)
+}
+
+/** Highest left-edge offset: the present day, a margin inside the screen. */
 export function getMaxLeftEdgeOffset(viewportYearSpan: number): number {
 	return Math.max(
-		0,
-		TIME_CONSTANTS.END_YEAR - TIME_CONSTANTS.START_YEAR - viewportYearSpan,
+		getMinLeftEdgeOffset(viewportYearSpan),
+		TIME_CONSTANTS.END_YEAR -
+			TIME_CONSTANTS.START_YEAR -
+			viewportYearSpan +
+			getEdgePaddingYears(viewportYearSpan),
 	)
 }
 
@@ -11,10 +28,12 @@ export function clampLeftEdgeOffset(
 	offset: number,
 	viewportYearSpan: number,
 ): number {
+	const minOffset = getMinLeftEdgeOffset(viewportYearSpan)
+
 	// Guard against NaN/Infinity (e.g. a zoom computed with a zero-width viewport),
 	// which would otherwise propagate to every position and freeze the timeline.
 	if (!Number.isFinite(offset)) {
-		return 0
+		return Number.isFinite(minOffset) ? minOffset : 0
 	}
 
 	if (viewportYearSpan <= 0) {
@@ -23,20 +42,32 @@ export function clampLeftEdgeOffset(
 
 	const maxOffset = getMaxLeftEdgeOffset(viewportYearSpan)
 
-	if (offset < 0) return 0
+	if (offset < minOffset) return minOffset
 	if (offset > maxOffset) return maxOffset
 	return offset
 }
 
-export function canPanEarlier(leftEdgeYearOffset: number): boolean {
-	return leftEdgeYearOffset > 0
+/** Below this share of the visible span, a gap left to pan is a rounding error. */
+const PAN_TOLERANCE_RATIO = 1e-9
+
+export function canPanEarlier(
+	leftEdgeYearOffset: number,
+	viewportYearSpan: number,
+): boolean {
+	return (
+		leftEdgeYearOffset - getMinLeftEdgeOffset(viewportYearSpan) >
+		viewportYearSpan * PAN_TOLERANCE_RATIO
+	)
 }
 
 export function canPanLater(
 	leftEdgeYearOffset: number,
 	viewportYearSpan: number,
 ): boolean {
-	return leftEdgeYearOffset < getMaxLeftEdgeOffset(viewportYearSpan)
+	return (
+		getMaxLeftEdgeOffset(viewportYearSpan) - leftEdgeYearOffset >
+		viewportYearSpan * PAN_TOLERANCE_RATIO
+	)
 }
 
 export function computeCenteredLeftEdgeOffset(

@@ -49,7 +49,13 @@ let startClientY = $state(0)
 let pointerDownTarget: Element | null = null
 let panStartLeftEdgeYearOffset = $state(0)
 // Current position (left edge of viewport)
-let leftEdgeYearOffset = $state(0)
+// Starts at the beginning of the timeline, a margin inside the screen
+let leftEdgeYearOffset = $state(
+	clampLeftEdgeOffset(
+		0,
+		(ZOOM_SCALES[$zoomLevel - 1] ?? ZOOM_SCALES[0]).viewportYearSpan,
+	),
+)
 // Wheel zoom pacing; not reactive, only read by the wheel handler
 let wheelZoomState: WheelZoomState = createWheelZoomState()
 
@@ -210,7 +216,9 @@ let centerTimelinePercent = $derived(
 		? ((centerYear - TIME_CONSTANTS.START_YEAR) / navigatorTotalSpan) * 100
 		: 0,
 )
-let canPanEarlier = $derived(canPanEarlierInViewport(leftEdgeYearOffset))
+let canPanEarlier = $derived(
+	canPanEarlierInViewport(leftEdgeYearOffset, viewportYearSpan),
+)
 let canPanLater = $derived(
 	canPanLaterInViewport(leftEdgeYearOffset, viewportYearSpan),
 )

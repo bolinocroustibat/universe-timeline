@@ -5,6 +5,7 @@ import {
 } from "#lib/constants/index.js"
 import type { NavigatorMilestone } from "#lib/constants/navigatorMilestones.js"
 import type { TimelineTick } from "#lib/types/index.js"
+import { getEdgePaddingYears } from "#lib/utils/timelineViewport.js"
 
 export interface NavigatorThumbGeometry {
 	leftX: number
@@ -59,9 +60,12 @@ export function computeNavigatorThumb(
 		trackWidth,
 		Math.max(minWidthPx, (visibleSpan / totalSpan) * trackWidth),
 	)
-	// Share of the way travelled from the Big Bang to the present day
+	// Share of the way travelled from the Big Bang to the present day, both a margin
+	// inside the screen at the ends (see getEdgePaddingYears)
+	const padding = getEdgePaddingYears(visibleSpan)
 	const progress = clamp01(
-		(leftEdgeYear - TIME_CONSTANTS.START_YEAR) / (totalSpan - visibleSpan),
+		(leftEdgeYear - (TIME_CONSTANTS.START_YEAR - padding)) /
+			(totalSpan + 2 * padding - visibleSpan),
 	)
 	const leftX = progress * (trackWidth - width)
 
@@ -83,8 +87,12 @@ export function thumbLeftXToLeftEdgeYear(
 	const progress = travel > 0 ? clamp01(thumbLeftX / travel) : 0
 	const totalSpan = getTimelineTotalSpan()
 
+	const padding = getEdgePaddingYears(visibleSpan)
+
 	return (
-		TIME_CONSTANTS.START_YEAR + progress * Math.max(0, totalSpan - visibleSpan)
+		TIME_CONSTANTS.START_YEAR -
+		padding +
+		progress * Math.max(0, totalSpan + 2 * padding - visibleSpan)
 	)
 }
 
