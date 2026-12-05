@@ -29,7 +29,7 @@ import { bindPointerClick } from "#lib/utils/pointerClickOrDrag.js"
  *   event's ink. Uncertain bounds are rounded slopes, fixed bounds vertical walls, and
  *   the part the event surely covers a flat top. The card hangs on a line down to the
  *   top of its hill, or rests on it (interval at the bottom of a group,
- *   `layout.resting`). A lone interval sits right on the axis (`layout.grounded`).
+ *   `layout.resting`) when it is an interval in the bottom lane, lone or not.
  *
  * Hovering (or selecting) lifts the card and stretches its talon by the same amount,
  * so the two never come apart. Selecting unfolds the card in place: its bottom edge
@@ -115,7 +115,7 @@ const cardFilter = $derived(
 )
 
 const shape: EventShape = $derived(
-	layout.tier === "point" || (!layout.hill && !layout.grounded)
+	layout.tier === "point" || !layout.hill
 		? "point"
 		: layout.anchor.width >= EVENT_CARD_WIDTH
 			? "interval"
@@ -152,7 +152,7 @@ const talonHeight = $derived(Math.max(0, layout.bottom - AXIS))
 const HILL_VIEW_MARGIN = 40
 const hillView = $derived.by(() => {
 	const hill = layout.hill
-	if (!hill || layout.grounded) return null
+	if (!hill) return null
 	const left = Math.max(hill.x0, -HILL_VIEW_MARGIN)
 	const right = Math.min(hill.x1, viewportWidth + HILL_VIEW_MARGIN)
 	if (right <= left) return null
@@ -291,22 +291,10 @@ function handlePointerLeave(): void {
 			: 1};"
 		aria-hidden="true"
 	></div>
-{:else if shape === "point"}
+{:else}
 	<div
 		class="event-talon-line absolute pointer-events-none"
 		style="--lift: {lift}px; left: {markerX - POINT_TALON_WIDTH / 2}px; width: {POINT_TALON_WIDTH}px; bottom: {AXIS}px; height: calc({talonHeight}px + var(--lift)); background: {inkColor}; z-index: {talonZIndex}; opacity: {isDimmed
-			? 0.3
-			: 1};"
-		aria-hidden="true"
-	></div>
-{:else}
-	<div
-		class="event-talon absolute pointer-events-none box-border"
-		class:border-l-dashed={clippedLeft}
-		class:border-r-dashed={clippedRight}
-		style="--ink: {inkColor}; --hatch-angle: {hatchAngle}deg; --lift: {lift}px; --talon-edge: {isSelected
-			? 3
-			: 2.5}px; left: {layout.anchor.x}px; width: {layout.anchor.width}px; bottom: {AXIS}px; height: calc({talonHeight}px + var(--lift)); z-index: {talonZIndex}; opacity: {isDimmed
 			? 0.3
 			: 1};"
 		aria-hidden="true"
@@ -362,22 +350,7 @@ function handlePointerLeave(): void {
 </div>
 
 <style>
-	/* Ink wash + ink hatching at this ink's own angle; transparent between the
-	   hatch lines, so overlapping margins cross-hatch and their washes add up. */
-	.event-talon {
-		background:
-			repeating-linear-gradient(
-				var(--hatch-angle),
-				var(--ink) 0 1.2px,
-				transparent 1.2px 5px
-			),
-			color-mix(in srgb, var(--ink) 22%, transparent);
-		border-left: var(--talon-edge) solid var(--ink);
-		border-right: var(--talon-edge) solid var(--ink);
-	}
-
 	/* Same timing as the card's lift, so the talon's top follows the card's bottom */
-	.event-talon,
 	.event-talon-line {
 		transition:
 			height 0.18s ease,
@@ -420,7 +393,6 @@ function handlePointerLeave(): void {
 	@media (prefers-reduced-motion: reduce) {
 		.event-card,
 		.event-card.is-folding,
-		.event-talon,
 		.event-talon-line {
 			transition: none;
 		}
