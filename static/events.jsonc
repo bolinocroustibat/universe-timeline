@@ -231,11 +231,13 @@
 		"id": 9,
 		"parentPeriodId": null,
 		"ink": "verdigris",
-		"date": -11400,
-		"dateUncertainty": 1000,
+		"startDate": -10000,
+		"startUncertainty": 500,
+		"endDate": -8000,
+		"endUncertainty": 500,
 		"name": {
-			"en": "Invention of Agriculture in the West",
-			"fr": "Invention de l'agriculture en Occident"
+			"en": "Neolithic Revolution in the Fertile Crescent",
+			"fr": "Révolution néolithique au Croissant fertile"
 		},
 		"description": {
 			"en": "The Neolithic Revolution begins in the Fertile Crescent as humans start domesticating plants and animals. This transition from hunting and gathering to farming enables the development of permanent settlements and complex societies.",
@@ -247,8 +249,8 @@
 		"id": 11,
 		"parentPeriodId": null,
 		"ink": "bistre",
-		"date": -3500,
-		"dateUncertainty": 500,
+		"date": -3300,
+		"dateUncertainty": 200,
 		"name": {
 			"en": "Invention of Writing in Mesopotamia",
 			"fr": "Invention de l'écriture en Mésopotamie"
@@ -263,8 +265,8 @@
 		"id": 12,
 		"parentPeriodId": null,
 		"ink": "vermilion",
-		"date": -563,
-		"dateUncertainty": 50,
+		"date": -520,
+		"dateUncertainty": 90,
 		"name": {
 			"en": "Birth of Siddhartha Gautama (Buddha)",
 			"fr": "Naissance de Siddhārtha Gautama (Bouddha)"
@@ -280,7 +282,7 @@
 		"parentPeriodId": null,
 		"ink": "ochre",
 		"date": -5,
-		"dateUncertainty": 5,
+		"dateUncertainty": 2,
 		"name": {
 			"en": "Birth of Jesus Christ",
 			"fr": "Naissance de Jésus Christ"
@@ -330,7 +332,7 @@
 		"parentPeriodId": null,
 		"ink": "verdigris",
 		"date": 632,
-		"dateUncertainty": 10,
+		"dateUncertainty": 0,
 		"name": {
 			"en": "Death of Muhammad in Medina",
 			"fr": "Mort de Mahomet à Médine"
@@ -620,22 +622,6 @@
 		"image": ""
 	},
 	{
-		"id": 38,
-		"parentPeriodId": null,
-		"ink": "ochre",
-		"date": -8000,
-		"dateUncertainty": 1000,
-		"name": {
-			"en": "Beginning of the Neolithic Revolution",
-			"fr": "Début de la révolution néolithique"
-		},
-		"description": {
-			"en": "Transition to agriculture and sedentarization",
-			"fr": "Transition vers l'agriculture et la sédentarisation"
-		},
-		"image": ""
-	},
-	{
 		"id": 39,
 		"parentPeriodId": null,
 		"ink": "ochre",
@@ -721,15 +707,17 @@
 		"id": 44,
 		"parentPeriodId": null,
 		"ink": "indigo",
-		"date": 1455,
-		"dateUncertainty": null,
+		"startDate": 1440,
+		"startUncertainty": 10,
+		"endDate": 1455,
+		"endUncertainty": 0,
 		"name": {
-			"en": "Gutenberg's invention of the printing press",
-			"fr": "Invention de l'imprimerie par Gutenberg"
+			"en": "Gutenberg's printing press",
+			"fr": "Imprimerie de Gutenberg"
 		},
 		"description": {
-			"en": "First Bible printed with movable type",
-			"fr": "Première Bible imprimée avec des caractères mobiles"
+			"en": "Gutenberg develops printing with movable metal type, which leads to the first printed Bible.",
+			"fr": "Gutenberg met au point l'imprimerie à caractères mobiles en métal, qui aboutit à la première Bible imprimée."
 		},
 		"image": ""
 	},
@@ -973,11 +961,11 @@
 		"id": 61,
 		"parentPeriodId": null,
 		"ink": "graphite",
-		"date": -5350,
-		"dateUncertainty": 100,
+		"date": -5100,
+		"dateUncertainty": 520,
 		"name": {
-			"en": "Hekla volcano eruption",
-			"fr": "Éruption du volcan Hekla"
+			"en": "Hekla 5 eruption",
+			"fr": "Éruption Hekla 5"
 		},
 		"description": {
 			"en": "Major eruption in Iceland that affects global climate",
@@ -989,8 +977,8 @@
 		"id": 62,
 		"parentPeriodId": null,
 		"ink": "indigo",
-		"date": -1628,
-		"dateUncertainty": null,
+		"date": -1600,
+		"dateUncertainty": 160,
 		"name": {
 			"en": "Santorini volcano eruption",
 			"fr": "Éruption du volcan Santorin"
