@@ -1,5 +1,9 @@
 import { describe, expect, test } from "bun:test"
-import { CSS_PX_PER_CM, formatTimelineScale } from "#lib/utils/formatters.js"
+import {
+	CSS_PX_PER_CM,
+	formatTimelineScale,
+	formatUncertaintyMargin,
+} from "#lib/utils/formatters.js"
 
 const perPixel = (yearsPerCm: number) => yearsPerCm / CSS_PX_PER_CM
 
@@ -32,5 +36,17 @@ describe("formatTimelineScale", () => {
 	test("returns an empty string for an unknown scale", () => {
 		expect(formatTimelineScale(0, "fr")).toBe("")
 		expect(formatTimelineScale(Number.NaN, "fr")).toBe("")
+	})
+})
+
+describe("formatUncertaintyMargin", () => {
+	test("keeps one decimal for an odd small uncertainty", () => {
+		expect(formatUncertaintyMargin(2.5, "en")).toBe("2.5")
+		expect(formatUncertaintyMargin(2.5, "fr")).toBe("2,5")
+	})
+
+	test("formats whole margins like dates, without era", () => {
+		expect(formatUncertaintyMargin(5, "en")).toBe("5")
+		expect(formatUncertaintyMargin(250_000_000, "en")).toBe("250 million")
 	})
 })

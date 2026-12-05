@@ -69,6 +69,22 @@ export function formatLargeNumber(
 }
 
 /**
+ * Formats the half-width of a date's uncertainty, shown as "± …" on event cards.
+ * Keeps one decimal for small odd margins (an uncertainty of 5 years is ± 2.5, not ± 3).
+ */
+export function formatUncertaintyMargin(
+	halfUncertainty: number,
+	locale: SupportedLocales = "en",
+): string {
+	if (Number.isInteger(halfUncertainty)) {
+		return formatDate(halfUncertainty, locale, false)
+	}
+	return formatLargeNumber(halfUncertainty, locale, {
+		maximumFractionDigits: 1,
+	})
+}
+
+/**
  * Formats a year with abbreviated large numbers (million/billion)
  * @param year - The year to format (negative for BCE/BC)
  * @param locale - The locale to use for formatting (defaults to 'en')

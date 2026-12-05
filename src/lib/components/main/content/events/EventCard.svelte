@@ -22,7 +22,7 @@ import {
 	getEventDateRange,
 	isLastingEvent,
 } from "#lib/utils/eventSpan.js"
-import { formatDate } from "#lib/utils/formatters.js"
+import { formatDate, formatUncertaintyMargin } from "#lib/utils/formatters.js"
 import { bindPointerClick } from "#lib/utils/pointerClickOrDrag.js"
 
 /**
@@ -137,7 +137,7 @@ const halfUncertainty = $derived(
 )
 const marginText = $derived(
 	halfUncertainty > 0
-		? ` ± ${formatDate(halfUncertainty, $currentLocale, false)}`
+		? ` ± ${formatUncertaintyMargin(halfUncertainty, $currentLocale)}`
 		: "",
 )
 const cardDate = $derived.by(() => {
