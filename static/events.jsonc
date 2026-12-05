@@ -10,8 +10,8 @@
 			"fr": "Big-bang"
 		},
 		"description": {
-			"en": "The universe begins expanding from an extremely hot and dense state. This moment marks the birth of space, time, and all matter in the cosmos.",
-			"fr": "L'univers commence à s'étendre à partir d'un état extrêmement chaud et dense. Ce moment marque la naissance de l'espace, du temps et de toute la matière dans le cosmos."
+			"en": "The universe begins expanding from an extremely hot and dense state. This moment marks the birth of space, time, and all matter in the cosmos. The first instants are too short to show on the timeline: the Planck epoch (before 10⁻⁴³ s), cosmic inflation (around 10⁻³⁶ to 10⁻³² s), the quark epoch (up to 10⁻⁵ s), when quarks then bind into protons and neutrons, the lepton epoch (1 to 10 s), and primordial nucleosynthesis, which forms the first hydrogen, helium and lithium nuclei between about 3 and 20 minutes.",
+			"fr": "L'univers commence à s'étendre à partir d'un état extrêmement chaud et dense. Ce moment marque la naissance de l'espace, du temps et de toute la matière dans le cosmos. Les premiers instants sont trop brefs pour apparaître sur la frise : l'ère de Planck (avant 10⁻⁴³ s), l'inflation cosmique (vers 10⁻³⁶ à 10⁻³² s), l'ère des quarks (jusqu'à 10⁻⁵ s), après laquelle les quarks s'assemblent en protons et neutrons, l'ère des leptons (de 1 à 10 s), puis la nucléosynthèse primordiale, qui forme les premiers noyaux d'hydrogène, d'hélium et de lithium entre 3 et 20 minutes environ."
 		},
 		"image": "bigbang.png"
 	},
@@ -1276,6 +1276,58 @@
 		"description": {
 			"en": "From the German invasion of Poland, on 1 September 1939, to the surrender of Japan on 2 September 1945.",
 			"fr": "De l'invasion de la Pologne par l'Allemagne, le 1er septembre 1939, à la capitulation du Japon, le 2 septembre 1945."
+		},
+		"image": ""
+	},
+	{
+		"id": 89,
+		"parentPeriodId": null,
+		"ink": "ochre",
+		"startDate": -13787000000,
+		"startUncertainty": 0,
+		"endDate": -13786630000,
+		"endUncertainty": 20000,
+		"name": {
+			"en": "Photon epoch",
+			"fr": "Ère des photons"
+		},
+		"description": {
+			"en": "After the lepton epoch, the energy of the universe is dominated by light. Matter is an opaque plasma of nuclei and electrons that constantly scatter photons. Its date is given relative to the Big Bang, whose own date is known to ± 20 million years.",
+			"fr": "Après l'ère des leptons, l'énergie de l'univers est dominée par la lumière. La matière est un plasma opaque de noyaux et d'électrons qui diffusent sans cesse les photons. Sa date est donnée par rapport au Big Bang, lui-même daté à ± 20 millions d'années près."
+		},
+		"image": ""
+	},
+	{
+		"id": 90,
+		"parentPeriodId": null,
+		"ink": "vermilion",
+		"date": -13786620000,
+		"dateUncertainty": 20000,
+		"name": {
+			"en": "Cosmic microwave background",
+			"fr": "Fond diffus cosmologique"
+		},
+		"description": {
+			"en": "Electrons and nuclei combine into neutral atoms (recombination) and light travels freely for the first time. This light, emitted about 380,000 years after the Big Bang, is still seen today as the cosmic microwave background. Its date is given relative to the Big Bang, whose own date is known to ± 20 million years.",
+			"fr": "Électrons et noyaux s'assemblent en atomes neutres (recombinaison) et la lumière circule librement pour la première fois. Cette lumière, émise environ 380 000 ans après le Big Bang, s'observe encore aujourd'hui : c'est le fond diffus cosmologique. Sa date est donnée par rapport au Big Bang, lui-même daté à ± 20 millions d'années près."
+		},
+		"image": ""
+	},
+	{
+		"id": 91,
+		"parentPeriodId": null,
+		"ink": "graphite",
+		"startDate": -13786630000,
+		"startUncertainty": 20000,
+		"endDate": -13537000000,
+		"endUncertainty": 300000000,
+		"name": {
+			"en": "Dark Ages",
+			"fr": "Âges sombres"
+		},
+		"description": {
+			"en": "The universe is transparent but there is no star yet: only the fading glow of the cosmic microwave background. They end as the first stars light up, a few hundred million years after the Big Bang. Its date is given relative to the Big Bang, whose own date is known to ± 20 million years.",
+			"fr": "L'univers est transparent mais aucune étoile ne brille encore : seule la lueur déclinante du fond diffus cosmologique. Ils s'achèvent quand s'allument les premières étoiles, quelques centaines de millions d'années après le Big Bang. Sa date est donnée par rapport au Big Bang, lui-même daté à ± 20 millions d'années près."
 		},
 		"image": ""
 	}
