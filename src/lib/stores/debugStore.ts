@@ -1,4 +1,5 @@
 import { writable } from "svelte/store"
+import type { DebugSections } from "#lib/utils/debugSnapshot.js"
 import { safeGetItem, safeSetItem } from "#lib/utils/safeStorage.js"
 import { PUBLIC_DEBUG } from "$app/env/public"
 
@@ -30,3 +31,10 @@ if (typeof window !== "undefined" && debugAvailable) {
 		safeSetItem(STORAGE_KEY, String(enabled))
 	})
 }
+
+/**
+ * Sections published by components that hold their own state (events, geological
+ * periods), shown in the debug panel next to the viewport data. Only filled while
+ * debug mode is on.
+ */
+export const contentDebug = writable<DebugSections>({})

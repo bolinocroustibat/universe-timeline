@@ -1,10 +1,19 @@
 <script lang="ts">
 import {
+	isForcedLandscape,
 	MAX_ZOOM_LEVEL,
 	MIN_MINOR_LABEL_SPACING_PX,
 } from "#lib/constants/index.js"
+import { contentDebug } from "#lib/stores/debugStore.js"
 import { currentLocale } from "#lib/stores/localeStore.js"
+import { colorScheme } from "#lib/stores/themeStore.js"
+import {
+	type DebugSections,
+	type DebugValue,
+	roundForDebug,
+} from "#lib/utils/debugSnapshot.js"
 import { formatDate, formatLargeNumber } from "#lib/utils/formatters.js"
+import { PUBLIC_ENV } from "$app/env/public"
 
 interface Props {
 	zoomLevel: number
@@ -15,7 +24,6 @@ interface Props {
 	viewportWidth: number
 	leftEdgeYear: number
 	rightEdgeYear: number
-	leftEdgeYearOffset: number
 	centerYear: number
 	isPastPresent: boolean
 	isBeforeStart: boolean
@@ -34,7 +42,6 @@ let {
 	viewportWidth,
 	leftEdgeYear,
 	rightEdgeYear,
-	leftEdgeYearOffset,
 	centerYear,
 	isPastPresent,
 	isBeforeStart,
@@ -51,6 +58,84 @@ const showMinorLabels = $derived(
 	minorLabelSpacingPx >= MIN_MINOR_LABEL_SPACING_PX,
 )
 
+let windowWidth = $state(0)
+let windowHeight = $state(0)
+
+// Every section, as plain values: rendered below and copied as JSON
+const sections: DebugSections = $derived({
+	Environment: {
+		version: __APP_VERSION__,
+		env: PUBLIC_ENV,
+		locale: $currentLocale,
+		theme: $colorScheme,
+		window: `${windowWidth}×${windowHeight}`,
+		devicePixelRatio:
+			windowWidth > 0 && typeof window !== "undefined"
+				? window.devicePixelRatio
+				: null,
+		forcedLandscape:
+			windowWidth > 0 && typeof window !== "undefined"
+				? isForcedLandscape()
+				: null,
+	},
+	"Zoom & Scale": {
+		level: `${zoomLevel} / ${MAX_ZOOM_LEVEL}`,
+		viewportSpanYears: viewportYearSpan,
+		yearsPerPx: roundForDebug(yearsPerPixel, 2),
+	},
+	Viewport: {
+		widthPx: viewportWidth,
+		center: formatDate(centerYear, $currentLocale),
+		centerYear: roundForDebug(centerYear),
+		leftEdgeYear: roundForDebug(leftEdgeYear),
+		rightEdgeYear: roundForDebug(rightEdgeYear),
+		pastPresent: isPastPresent,
+		beforeStart: isBeforeStart,
+	},
+	Ticks: {
+		majorYears: majorTickInterval,
+		minorYears: minorTickInterval,
+		minorSpacingPx: roundForDebug(minorLabelSpacingPx),
+		minorLabels: showMinorLabels,
+	},
+	Navigator: {
+		thumbCenterPx: roundForDebug(thumbCenterX),
+		thumbLeftPx: roundForDebug(thumbLeftX),
+		thumbWidthPx: roundForDebug(thumbWidth),
+		centerOnAxisPercent: roundForDebug(centerTimelinePercent),
+	},
+	...$contentDebug,
+})
+
+const formatValue = (value: DebugValue): string =>
+	value === null
+		? "—"
+		: typeof value === "boolean"
+			? value
+				? "yes"
+				: "no"
+			: typeof value === "number"
+				? formatLargeNumber(value, "en", { maximumFractionDigits: 2 })
+				: value
+
+let copied = $state(false)
+
+async function copyState(): Promise<void> {
+	const state = {
+		...sections,
+		userAgent: typeof navigator !== "undefined" ? navigator.userAgent : null,
+	}
+	try {
+		await navigator.clipboard.writeText(JSON.stringify(state, null, 2))
+		copied = true
+		setTimeout(() => {
+			copied = false
+		}, 1500)
+	} catch (error) {
+		console.error("DebugInfo: could not copy the state", error)
+	}
+}
+
 // State to control visibility
 let isVisible = $state(true)
 
@@ -59,8 +144,19 @@ function closeDebugInfo() {
 }
 </script>
 
+<svelte:window bind:innerWidth={windowWidth} bind:innerHeight={windowHeight} />
+
 {#if isVisible}
-	<div class="absolute top-20 left-4 bg-surface/95 text-foreground border border-border p-4 rounded-lg space-y-3 font-mono text-xs max-w-xs z-[9999]">
+	<div class="absolute top-20 left-4 bottom-4 overflow-y-auto bg-surface/95 text-foreground border border-border p-4 rounded-lg space-y-3 font-mono text-xs w-80 max-w-[calc(100vw-2rem)] z-[9999]">
+		<div class="flex items-center gap-2 pr-6">
+			<button
+				onclick={copyState}
+				class="px-2 py-1 rounded border border-border text-muted hover:text-foreground hover:bg-border transition-colors"
+			>
+				{copied ? "Copied ✓" : "Copy state"}
+			</button>
+		</div>
+
 		<!-- Close button -->
 		<button
 			onclick={closeDebugInfo}
@@ -72,56 +168,16 @@ function closeDebugInfo() {
 			</svg>
 		</button>
 
-		<!-- Zoom & Scale Information -->
-		<div class="space-y-1">
-			<div class="text-accent font-semibold border-b border-border pb-1">Zoom & Scale</div>
-			<div>Level: {zoomLevel} / {MAX_ZOOM_LEVEL}</div>
-			<div>Viewport span: {formatLargeNumber(viewportYearSpan, $currentLocale)} years</div>
-			<div>Years/px: {yearsPerPixel.toFixed(2)}</div>
-		</div>
-
-		<!-- Viewport Information -->
-		<div class="space-y-1">
-			<div class="text-accent-warm font-semibold border-b border-border pb-1">Viewport</div>
-			<div>Width: {viewportWidth}px</div>
-			<div>Center: {formatDate(centerYear, $currentLocale)}</div>
-			<div>Left edge: {formatDate(leftEdgeYear, $currentLocale)}</div>
-			<div>Right edge: {formatDate(rightEdgeYear, $currentLocale)}</div>
-		</div>
-
-		<!-- Tick Information -->
-		<div class="space-y-1">
-			<div class="text-accent-secondary font-semibold border-b border-border pb-1">Tick Intervals</div>
-			<div>Major: {formatLargeNumber(majorTickInterval, $currentLocale)} years</div>
-			<div>Minor: {formatLargeNumber(minorTickInterval, $currentLocale)} years</div>
-			<div>Minor spacing: {minorLabelSpacingPx.toFixed(1)}px</div>
-			<div>Minor labels: {showMinorLabels ? "ON" : "OFF"} (min {MIN_MINOR_LABEL_SPACING_PX}px)</div>
-		</div>
-
-		<!-- Navigator Information -->
-		<div class="space-y-1">
-			<div class="text-accent font-semibold border-b border-border pb-1">Navigator</div>
-			<div>Thumb center: {thumbCenterX.toFixed(1)}px</div>
-			<div>Thumb left: {thumbLeftX.toFixed(1)}px</div>
-			<div>Thumb width: {thumbWidth}px</div>
-			<div>Center on axis: {centerTimelinePercent.toFixed(1)}%</div>
-		</div>
-
-		<!-- Technical Details -->
-		<div class="space-y-1">
-			<div class="text-accent-secondary font-semibold border-b border-border pb-1">Technical</div>
-			<div>Left offset: {formatLargeNumber(leftEdgeYearOffset, $currentLocale)} years</div>
-		</div>
-
-		<!-- Boundary Status -->
-		<div class="pt-2 border-t border-border">
-			<div class="text-red-400 font-semibold mb-1">Boundary Status</div>
-			<div class={isPastPresent ? "text-red-400" : "text-green-400"}>
-				Past present: {isPastPresent ? "YES" : "NO"}
+		{#each Object.entries(sections) as [title, values] (title)}
+			<div class="space-y-0.5">
+				<div class="text-accent font-semibold border-b border-border pb-1 mb-1">{title}</div>
+				{#each Object.entries(values) as [key, value] (key)}
+					<div class="flex justify-between gap-3">
+						<span class="text-muted shrink-0">{key}</span>
+						<span class="text-right break-all">{formatValue(value)}</span>
+					</div>
+				{/each}
 			</div>
-			<div class={isBeforeStart ? "text-red-400" : "text-green-400"}>
-				Before start: {isBeforeStart ? "YES" : "NO"}
-			</div>
-		</div>
+		{/each}
 	</div>
 {/if}

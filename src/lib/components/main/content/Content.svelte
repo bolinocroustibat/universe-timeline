@@ -10,9 +10,17 @@ import {
 	GEOLOGICAL_PERIODS_ZONE_HEIGHT_RATIO,
 	TIMELINE_AXIS_BOTTOM_PX,
 } from "#lib/constants/index.js"
+import { contentDebug, debugEnabled } from "#lib/stores/debugStore.js"
 import { displaySettings } from "#lib/stores/displayStore.js"
 import { currentLocale } from "#lib/stores/localeStore.js"
 import type { Event, GeologicalPeriod } from "#lib/types/index.js"
+import {
+	type DebugSection,
+	type DebugSections,
+	describeEventLayout,
+	summarizeEventLayouts,
+} from "#lib/utils/debugSnapshot.js"
+import { getExpandedEventCardGeometry } from "#lib/utils/eventCardExpansion.js"
 import { assignEventInks } from "#lib/utils/eventInks.js"
 import { buildEventLayouts } from "#lib/utils/eventLayout.js"
 import { getEventDateRange, isEventRangeVisible } from "#lib/utils/eventSpan.js"
@@ -162,6 +170,55 @@ const selectedGeologicalPeriodLayout = $derived(
 			) ?? null)
 		: null,
 )
+
+// Debug panel: what is on screen, and the geometry of the selected / hovered event
+$effect(() => {
+	if (!$debugEnabled) return
+	const layoutById = new Map(
+		eventLayouts.map((layout) => [layout.event.id, layout]),
+	)
+	const describe = (eventId: number | null): DebugSection | null => {
+		const layout = eventId != null ? layoutById.get(eventId) : undefined
+		if (!layout) return null
+		const description = layout.event.description[$currentLocale]
+		const expanded =
+			eventId === selectedEventId && description && eventExpansionRoomPx > 0
+				? getExpandedEventCardGeometry({
+						cardX: layout.card.x,
+						cardWidth: layout.card.width,
+						isInterval: layout.shape === "interval",
+						talonX: layout.dateMarkerX,
+						bottom: layout.bottom,
+						roomHeight: eventExpansionRoomPx,
+						viewportWidth,
+						title: layout.event.name[$currentLocale],
+						description,
+					})
+				: null
+		return describeEventLayout(layout, expanded)
+	}
+	const sections: DebugSections = {
+		Events: summarizeEventLayouts(
+			eventLayouts,
+			events.length,
+			eventsZoneHeight,
+		),
+		"Geological periods": {
+			shown: $displaySettings.showGeologicalPeriods,
+			visible: visibleGeologicalPeriodLayouts.length,
+			selected: selectedGeologicalPeriodLayout
+				? `${selectedGeologicalPeriodLayout.id} ${selectedGeologicalPeriodLayout.name.en}`
+				: null,
+		},
+	}
+	const selected = describe(selectedEventId)
+	if (selected) sections["Selected event"] = selected
+	const hovered =
+		hoveredCardEventId !== selectedEventId ? describe(hoveredCardEventId) : null
+	if (hovered) sections["Hovered event"] = hovered
+	contentDebug.set(sections)
+	return () => contentDebug.set({})
+})
 
 // Clicking the selected card again puts it back in the pile
 function handleEventClick(eventId: number) {

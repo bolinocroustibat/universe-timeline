@@ -453,7 +453,6 @@ function handleNavigatorTrackWidthChange(width: number) {
 			{viewportWidth}
 			{leftEdgeYear}
 			{rightEdgeYear}
-			leftEdgeYearOffset={leftEdgeYearOffset}
 			{centerYear}
 			isPastPresent={rightEdgeYear > TIME_CONSTANTS.END_YEAR}
 			isBeforeStart={leftEdgeYear < TIME_CONSTANTS.START_YEAR}

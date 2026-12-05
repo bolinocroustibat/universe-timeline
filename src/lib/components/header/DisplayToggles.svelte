@@ -27,12 +27,6 @@ function toggleGeologicalPeriods() {
 </script>
 
 <div class="flex items-center gap-4 sm:gap-6">
-	<ToggleSwitch
-		label={labels.geologicalPeriods[$currentLocale]}
-		checked={$displaySettings.showGeologicalPeriods}
-		onToggle={toggleGeologicalPeriods}
-		ariaLabel="Toggle geological periods display"
-	/>
 	{#if debugAvailable}
 		<ToggleSwitch
 			label={labels.debug[$currentLocale]}
@@ -41,5 +35,11 @@ function toggleGeologicalPeriods() {
 			ariaLabel="Toggle debug mode"
 		/>
 	{/if}
+	<ToggleSwitch
+		label={labels.geologicalPeriods[$currentLocale]}
+		checked={$displaySettings.showGeologicalPeriods}
+		onToggle={toggleGeologicalPeriods}
+		ariaLabel="Toggle geological periods display"
+	/>
 	<ThemeToggle />
 </div>
