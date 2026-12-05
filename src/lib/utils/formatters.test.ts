@@ -26,10 +26,14 @@ describe("formatTimelineScale", () => {
 		)
 	})
 
-	test("formats thousands and plain years", () => {
+	test("writes years below a million in digits, with the locale's grouping", () => {
 		expect(formatTimelineScale(perPixel(21_000), "fr")).toBe(
-			"1 cm ≈ 21 mille ans",
+			"1 cm ≈ 21 000 ans",
 		)
+		expect(formatTimelineScale(perPixel(450_000), "en")).toBe(
+			"1 cm ≈ 450,000 years",
+		)
+		expect(formatTimelineScale(perPixel(2_500), "fr")).toBe("1 cm ≈ 2 500 ans")
 		expect(formatTimelineScale(perPixel(29.5), "en")).toBe("1 cm ≈ 30 years")
 	})
 

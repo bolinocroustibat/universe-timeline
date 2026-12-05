@@ -175,20 +175,17 @@ const SCALE_UNITS: Record<
 	{
 		billion: [string, string]
 		million: [string, string]
-		thousand: [string, string]
 		year: [string, string]
 	}
 > = {
 	en: {
 		billion: ["billion years", "billion years"],
 		million: ["million years", "million years"],
-		thousand: ["thousand years", "thousand years"],
 		year: ["year", "years"],
 	},
 	fr: {
 		billion: ["milliard d'années", "milliards d'années"],
 		million: ["million d'années", "millions d'années"],
-		thousand: ["mille ans", "mille ans"],
 		year: ["an", "ans"],
 	},
 }
@@ -218,9 +215,8 @@ export function formatTimelineScale(
 			? [1_000_000_000, units.billion]
 			: yearsPerCm >= 1_000_000
 				? [1_000_000, units.million]
-				: yearsPerCm >= 1_000
-					? [1_000, units.thousand]
-					: [1, units.year]
+				: // Below a million, digits with the locale's grouping ("2 500 ans", "450,000 years")
+					[1, units.year]
 
 	const amount = yearsPerCm / divisor
 	const formatted = formatLargeNumber(amount, locale, {
