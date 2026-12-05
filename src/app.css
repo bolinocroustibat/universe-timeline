@@ -29,6 +29,8 @@
 	--ink-3: #6cc4ad;
 	--ink-4: #b893d6;
 	--ink-5: #e08aae;
+	--ink-6: #c79d7c;
+	--ink-7: #a4b2c2;
 	/* Soft shadow under event cards, and a longer one when a card is lifted */
 	--theme-card-shadow:
 		0 1px 1px rgb(0 0 0 / 0.25), 0 6px 14px -4px rgb(0 0 0 / 0.55);
@@ -57,13 +59,15 @@
 	--theme-selection-outline: var(--theme-accent);
 	--theme-offset-shadow: #e4dccd;
 	--theme-period-tint: 45%;
-	/* Event inks: vermilion, indigo, ochre, verdigris, violet, madder */
+	/* Event inks: vermilion, indigo, ochre, verdigris, violet, madder, bistre, graphite */
 	--ink-0: #b4361c;
 	--ink-1: #2f4f8a;
 	--ink-2: #8a5d0c;
 	--ink-3: #2e7d6b;
 	--ink-4: #6b3f86;
 	--ink-5: #9c3d62;
+	--ink-6: #6b4630;
+	--ink-7: #4a5663;
 	--theme-card-shadow:
 		0 1px 1px rgb(31 27 22 / 0.1), 0 6px 14px -4px rgb(31 27 22 / 0.3);
 	--theme-card-shadow-raised:

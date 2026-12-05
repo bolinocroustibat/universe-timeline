@@ -32,7 +32,7 @@ export interface GeologicalPeriod {
 	color: string
 	image: string | null
 }
-/** Names of the six event inks of the Atlas palette (`--ink-0` … `--ink-5` in app.css, in this order). */
+/** Names of the eight event inks of the Atlas palette (`--ink-0` … `--ink-7` in app.css, in this order). */
 export type EventInk =
 	| "vermilion"
 	| "indigo"
@@ -40,6 +40,8 @@ export type EventInk =
 	| "verdigris"
 	| "violet"
 	| "madder"
+	| "bistre"
+	| "graphite"
 
 export interface Event {
 	id: number

@@ -44,7 +44,7 @@ export const TIMELINE_NAVIGATOR_MINOR_TICK_INTERVAL = 100_000_000
 export const NAVIGATOR_MILESTONE_ICON_SIZE_PX = 34
 
 /**
- * Event inks, in the order of `--ink-0` … `--ink-5` in app.css. An event names its ink
+ * Event inks, in the order of `--ink-0` … `--ink-7` in app.css. An event names its ink
  * in events.jsonc (`ink`); events without one cycle through them in chronological order.
  */
 export const EVENT_INKS: readonly EventInk[] = [
@@ -54,6 +54,8 @@ export const EVENT_INKS: readonly EventInk[] = [
 	"verdigris",
 	"violet",
 	"madder",
+	"bistre",
+	"graphite",
 ]
 
 export const EVENT_INK_COUNT = EVENT_INKS.length

@@ -82,6 +82,7 @@
 	{
 		"id": 79,
 		"parentPeriodId": null,
+		"ink": "graphite",
 		"date": -8000000000,
 		"dateUncertainty": 2000000000,
 		"name": {
@@ -145,6 +146,7 @@
 	{
 		"id": 4,
 		"parentPeriodId": null,
+		"ink": "bistre",
 		"date": -4533000000,
 		"dateUncertainty": 100000000,
 		"name": {
@@ -240,6 +242,7 @@
 	{
 		"id": 11,
 		"parentPeriodId": null,
+		"ink": "bistre",
 		"date": -3500,
 		"dateUncertainty": 500,
 		"name": {
@@ -383,6 +386,7 @@
 	{
 		"id": 23,
 		"parentPeriodId": null,
+		"ink": "bistre",
 		"date": -66000000,
 		"dateUncertainty": 1000000,
 		"name": {
@@ -542,6 +546,7 @@
 	{
 		"id": 33,
 		"parentPeriodId": null,
+		"ink": "bistre",
 		"date": -2500000,
 		"dateUncertainty": 200000,
 		"name": {
@@ -701,6 +706,7 @@
 	{
 		"id": 43,
 		"parentPeriodId": null,
+		"ink": "bistre",
 		"date": 105,
 		"dateUncertainty": 10,
 		"name": {
@@ -748,6 +754,7 @@
 	{
 		"id": 46,
 		"parentPeriodId": null,
+		"ink": "graphite",
 		"date": 1903,
 		"dateUncertainty": null,
 		"name": {
@@ -859,6 +866,7 @@
 	{
 		"id": 53,
 		"parentPeriodId": null,
+		"ink": "graphite",
 		"date": -50000000,
 		"dateUncertainty": 5000000,
 		"name": {
@@ -922,6 +930,7 @@
 	{
 		"id": 57,
 		"parentPeriodId": null,
+		"ink": "bistre",
 		"date": -750000,
 		"dateUncertainty": 100000,
 		"name": {
@@ -985,6 +994,7 @@
 	{
 		"id": 61,
 		"parentPeriodId": null,
+		"ink": "graphite",
 		"date": -5350,
 		"dateUncertainty": 100,
 		"name": {
@@ -1032,6 +1042,7 @@
 	{
 		"id": 64,
 		"parentPeriodId": null,
+		"ink": "bistre",
 		"date": 1883,
 		"dateUncertainty": null,
 		"name": {
@@ -1047,6 +1058,7 @@
 	{
 		"id": 65,
 		"parentPeriodId": null,
+		"ink": "bistre",
 		"date": 1980,
 		"dateUncertainty": null,
 		"name": {

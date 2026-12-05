@@ -73,7 +73,7 @@ let {
 
 const AXIS = EVENT_CARD_MIN_BOTTOM_OFFSET_PX
 /** Hatch angle per pattern index, so two overlapping margins never hatch the same way. */
-const HATCH_ANGLES_DEG = [45, -45, 15, 90, -15, 0]
+const HATCH_ANGLES_DEG = [45, -45, 15, 90, -15, 0, 60, -60]
 const POINT_TALON_WIDTH = 2.5
 
 const isSelected = $derived(isTopCard)
