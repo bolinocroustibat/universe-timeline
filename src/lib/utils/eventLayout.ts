@@ -1,9 +1,13 @@
-import { EVENT_CARD_MIN_BOTTOM_OFFSET_PX } from "#lib/constants/index.js"
+import {
+	EVENT_CARD_MIN_BOTTOM_OFFSET_PX,
+	EVENT_HILL_HEIGHT_PX,
+	EVENT_HILL_MIN_WIDTH_PX,
+} from "#lib/constants/index.js"
 import type { Event } from "#lib/types/index.js"
 import {
+	getEventBounds,
 	getEventDateRange,
 	getEventSpanWidthPx,
-	hasEventDateUncertainty,
 } from "#lib/utils/eventSpan.js"
 import {
 	getClampedSpanPosition,
@@ -41,6 +45,20 @@ export function computeEventZIndexBase(lane: number): number {
 
 export type EventDisplayTier = "point" | "range"
 
+/**
+ * The hill drawn on the axis under an event's date margin, in layout pixels (not
+ * clamped to the viewport). `coreX0..coreX1` is the part the event surely covers;
+ * a fixed bound is drawn as a wall, an uncertain one as a slope.
+ */
+export type EventHill = {
+	x0: number
+	x1: number
+	coreX0: number
+	coreX1: number
+	startFixed: boolean
+	endFixed: boolean
+}
+
 export type EventLayout = {
 	event: Event
 	tier: EventDisplayTier
@@ -52,8 +70,12 @@ export type EventLayout = {
 	lane: number
 	bottom: number
 	markerHeight: number
+	/** Hill under the event's margin; null when narrower than EVENT_HILL_MIN_WIDTH_PX */
+	hill: EventHill | null
 	/** Lone interval: the card sits on the axis, with no talon. */
 	grounded: boolean
+	/** Interval at the bottom of a group: the card rests on top of its hill. */
+	resting: boolean
 	zIndexBase: number
 }
 
@@ -71,7 +93,7 @@ type BuildEventLayoutsParams = {
 
 type EventLayoutDraft = Omit<
 	EventLayout,
-	"lane" | "bottom" | "markerHeight" | "grounded" | "zIndexBase"
+	"lane" | "bottom" | "markerHeight" | "grounded" | "resting" | "zIndexBase"
 >
 
 export function getEventCardXPosition({
@@ -107,15 +129,8 @@ function isSpanningRange(
 	return tier === "range" && anchorWidth >= cardWidth
 }
 
-function resolveEventDisplayTier(
-	spanWidthPx: number,
-	hasUncertainty: boolean,
-): EventDisplayTier {
-	if (!hasUncertainty || spanWidthPx < 1) {
-		return "point"
-	}
-
-	return "range"
+function resolveEventDisplayTier(spanWidthPx: number): EventDisplayTier {
+	return spanWidthPx < 1 ? "point" : "range"
 }
 
 function buildEventLayoutDraft(
@@ -132,8 +147,22 @@ function buildEventLayoutDraft(
 
 	const range = getEventDateRange(event)
 	const spanWidthPx = getEventSpanWidthPx(range, yearsPerPixel)
-	const hasUncertainty = hasEventDateUncertainty(event)
-	const tier = resolveEventDisplayTier(spanWidthPx, hasUncertainty)
+	const tier = resolveEventDisplayTier(spanWidthPx)
+
+	const bounds = getEventBounds(event)
+	const toX = (year: number): number =>
+		yearToLayoutX(year, leftEdgeYear, yearsPerPixel)
+	const hill: EventHill | null =
+		spanWidthPx >= EVENT_HILL_MIN_WIDTH_PX
+			? {
+					x0: toX(bounds.extentStart),
+					x1: toX(bounds.extentEnd),
+					coreX0: toX(bounds.coreStart),
+					coreX1: toX(bounds.coreEnd),
+					startFixed: bounds.startFixed,
+					endFixed: bounds.endFixed,
+				}
+			: null
 
 	const clampedSpan = getClampedSpanPosition({
 		start: range.start,
@@ -176,6 +205,7 @@ function buildEventLayoutDraft(
 		anchor,
 		dateMarkerX,
 		card,
+		hill,
 		collisionLeft: Math.min(anchor.x, card.x),
 		collisionRight: Math.max(anchor.x + anchor.width, card.x + card.width),
 	}
@@ -401,9 +431,17 @@ export function buildEventLayouts(
 		const grounded =
 			isSpanningRange(draft.tier, draft.anchor.width, cardWidth) &&
 			groupSizeByIndex.get(index) === 1
+		// An interval at the bottom of a group rests on top of its hill
+		const resting =
+			!grounded &&
+			lane === 0 &&
+			draft.hill !== null &&
+			isSpanningRange(draft.tier, draft.anchor.width, cardWidth)
 		const markerHeight = grounded
 			? 0
-			: EVENT_CONNECTOR_MIN_HEIGHT_PX + lane * laneStep
+			: resting
+				? EVENT_HILL_HEIGHT_PX
+				: EVENT_CONNECTOR_MIN_HEIGHT_PX + lane * laneStep
 		const bottom = EVENT_CARD_MIN_BOTTOM_OFFSET_PX + markerHeight
 
 		return {
@@ -412,6 +450,7 @@ export function buildEventLayouts(
 			bottom,
 			markerHeight,
 			grounded,
+			resting,
 			zIndexBase: computeEventZIndexBase(lane),
 		}
 	})

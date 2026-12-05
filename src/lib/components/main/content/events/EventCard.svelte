@@ -2,10 +2,12 @@
 import {
 	EVENT_CARD_HOVER_LIFT_PX,
 	EVENT_CARD_MIN_BOTTOM_OFFSET_PX,
+	EVENT_HILL_HEIGHT_PX,
 } from "#lib/constants/index.js"
 import { currentLocale } from "#lib/stores/localeStore.js"
 import { DETAIL_POPOVER_Z_INDEX } from "#lib/utils/detailPopoverLayout.js"
 import { getExpandedEventCardGeometry } from "#lib/utils/eventCardExpansion.js"
+import { buildEventHillPath } from "#lib/utils/eventHill.js"
 import type { EventLayout } from "#lib/utils/eventLayout.js"
 import {
 	EVENT_CARD_HEIGHT,
@@ -15,18 +17,19 @@ import {
 	EVENT_Z_INDEX_MAX_DEFAULT,
 	EVENT_Z_INDEX_SELECTED,
 } from "#lib/utils/eventLayout.js"
-import { getEventDateRange } from "#lib/utils/eventSpan.js"
+import { getEventBounds, getEventDateRange } from "#lib/utils/eventSpan.js"
 import { formatDate } from "#lib/utils/formatters.js"
 import { bindPointerClick } from "#lib/utils/pointerClickOrDrag.js"
 
 /**
- * Atlas "lavis" event: a card washed with the event's ink, hanging on a talon that
- * reaches the time axis over the event's whole extent:
- * - point (no visible uncertainty): the talon is a single ink line on the date
- * - range (uncertainty narrower than the card): a hatched column as wide as the margin
- * - interval (uncertainty at least as wide as the card): the same column, carrying a
- *   card as wide. A lone interval (overlapping nothing) sits right on the axis
- *   (`layout.grounded`): its talon only shows, as a thin hatched edge, while lifted.
+ * Atlas "lavis" event: a card washed with the event's ink, linked to the time axis:
+ * - point (no visible margin, or under EVENT_HILL_MIN_WIDTH_PX): a single ink line
+ *   from the card down to the date
+ * - range or interval: a hill on the axis, as wide as the margin, hatched in the
+ *   event's ink. Uncertain bounds are rounded slopes, fixed bounds vertical walls, and
+ *   the part the event surely covers a flat top. The card hangs on a line down to the
+ *   top of its hill, or rests on it (interval at the bottom of a group,
+ *   `layout.resting`). A lone interval sits right on the axis (`layout.grounded`).
  *
  * Hovering (or selecting) lifts the card and stretches its talon by the same amount,
  * so the two never come apart. Selecting unfolds the card in place: its bottom edge
@@ -112,20 +115,28 @@ const cardFilter = $derived(
 )
 
 const shape: EventShape = $derived(
-	layout.tier === "point"
+	layout.tier === "point" || (!layout.hill && !layout.grounded)
 		? "point"
 		: layout.anchor.width >= EVENT_CARD_WIDTH
 			? "interval"
 			: "range",
 )
 
+const bounds = $derived(getEventBounds(layout.event))
+const lasts = $derived(layout.event.endDate != null)
 const halfUncertainty = $derived((layout.event.dateUncertainty ?? 0) / 2)
 const marginText = $derived(
-	halfUncertainty > 0
+	!lasts && halfUncertainty > 0
 		? ` ± ${formatDate(halfUncertainty, $currentLocale, false)}`
 		: "",
 )
 const cardDate = $derived.by(() => {
+	// A lasting event: start – end, "≈" marking an uncertain bound
+	if (lasts) {
+		const start = formatDate(layout.event.date, $currentLocale)
+		const end = formatDate(layout.event.endDate as number, $currentLocale)
+		return `${bounds.startFixed ? "" : "≈ "}${start} – ${bounds.endFixed ? "" : "≈ "}${end}`
+	}
 	if (shape !== "interval") {
 		return formatDate(layout.event.date, $currentLocale)
 	}
@@ -135,6 +146,35 @@ const cardDate = $derived.by(() => {
 
 const markerX = $derived(layout.dateMarkerX)
 const talonHeight = $derived(Math.max(0, layout.bottom - AXIS))
+
+// Hill, drawn only over the visible part of its extent (it can be far wider than
+// the screen); its path stays in the hill's own coordinates, shifted into view.
+const HILL_VIEW_MARGIN = 40
+const hillView = $derived.by(() => {
+	const hill = layout.hill
+	if (!hill || layout.grounded) return null
+	const left = Math.max(hill.x0, -HILL_VIEW_MARGIN)
+	const right = Math.min(hill.x1, viewportWidth + HILL_VIEW_MARGIN)
+	if (right <= left) return null
+	return {
+		left,
+		width: right - left,
+		offsetX: hill.x0 - left,
+		path: buildEventHillPath({
+			width: hill.x1 - hill.x0,
+			height: EVENT_HILL_HEIGHT_PX,
+			coreLeft: hill.coreX0 - hill.x0,
+			coreRight: hill.coreX1 - hill.x0,
+			startFixed: hill.startFixed,
+			endFixed: hill.endFixed,
+		}),
+	}
+})
+const hatchId = $derived(`event-hatch-${layout.event.id}`)
+// Line from the card down to the top of its hill (0 when resting on it)
+const hangHeight = $derived(
+	Math.max(0, layout.bottom - AXIS - EVENT_HILL_HEIGHT_PX),
+)
 
 // Unfolded card: grows upwards from its bottom edge, which stays on the talon
 const expanded = $derived(isSelected && !!description && roomHeight > 0)
@@ -211,7 +251,47 @@ function handlePointerLeave(): void {
 </script>
 
 <!-- Talon: its height includes the card's lift, so it stretches as the card rises -->
-{#if shape === "point"}
+{#if hillView}
+	<svg
+		class="absolute pointer-events-none overflow-visible transition-opacity duration-200"
+		style="left: {hillView.left}px; bottom: {AXIS}px; width: {hillView.width}px; height: {EVENT_HILL_HEIGHT_PX}px; z-index: {talonZIndex}; opacity: {isDimmed
+			? 0.3
+			: 1};"
+		viewBox="0 0 {hillView.width} {EVENT_HILL_HEIGHT_PX}"
+		aria-hidden="true"
+	>
+		<defs>
+			<pattern
+				id={hatchId}
+				width="5"
+				height="5"
+				patternUnits="userSpaceOnUse"
+				patternTransform="rotate({hatchAngle})"
+			>
+				<rect width="1.2" height="5" style="fill: {inkColor}"></rect>
+			</pattern>
+		</defs>
+		<g transform="translate({hillView.offsetX} 0)">
+			<path
+				d={hillView.path}
+				style="fill: color-mix(in srgb, {inkColor} 22%, transparent)"
+			></path>
+			<path
+				d={hillView.path}
+				fill="url(#{hatchId})"
+				style="stroke: {inkColor}; stroke-width: {isSelected ? 2 : 1.3}px; stroke-linejoin: round"
+			></path>
+		</g>
+	</svg>
+	<div
+		class="event-talon-line absolute pointer-events-none"
+		style="--lift: {lift}px; left: {markerX - POINT_TALON_WIDTH / 2}px; width: {POINT_TALON_WIDTH}px; bottom: {AXIS +
+			EVENT_HILL_HEIGHT_PX}px; height: calc({hangHeight}px + var(--lift)); background: {inkColor}; z-index: {talonZIndex}; opacity: {isDimmed
+			? 0.3
+			: 1};"
+		aria-hidden="true"
+	></div>
+{:else if shape === "point"}
 	<div
 		class="event-talon-line absolute pointer-events-none"
 		style="--lift: {lift}px; left: {markerX - POINT_TALON_WIDTH / 2}px; width: {POINT_TALON_WIDTH}px; bottom: {AXIS}px; height: calc({talonHeight}px + var(--lift)); background: {inkColor}; z-index: {talonZIndex}; opacity: {isDimmed

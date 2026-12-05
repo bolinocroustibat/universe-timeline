@@ -42,8 +42,21 @@ export interface Event {
 	 * (date - dateUncertainty/2) and (date + dateUncertainty/2).
 	 * For example: if date = -3600000000 and dateUncertainty = 500000000,
 	 * the event range is from -3850000000 to -3350000000 (±250 million years).
+	 *
+	 * For an event that lasts (`endDate` set), this is the uncertainty of its start.
+	 * 0 or null: the date (or start) is fixed.
 	 */
 	dateUncertainty: number | null
+	/**
+	 * Optional end of an event that lasts, in the same unit as `date`, which is then
+	 * its start. Absent or null: the event happens at `date`.
+	 */
+	endDate?: number | null
+	/**
+	 * Uncertainty of `endDate` in years, like `dateUncertainty` for the start
+	 * (centred on `endDate`). 0, null or absent: the end is fixed.
+	 */
+	endUncertainty?: number | null
 	name: LocalizedText
 	description: LocalizedText
 	image: string

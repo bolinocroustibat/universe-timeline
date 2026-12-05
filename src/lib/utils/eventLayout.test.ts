@@ -1,5 +1,9 @@
 import { describe, expect, test } from "bun:test"
-import { EVENT_CARD_MIN_BOTTOM_OFFSET_PX } from "#lib/constants/index.js"
+import {
+	EVENT_CARD_MIN_BOTTOM_OFFSET_PX,
+	EVENT_HILL_HEIGHT_PX,
+	EVENT_HILL_MIN_WIDTH_PX,
+} from "#lib/constants/index.js"
 import type { Event } from "#lib/types/index.js"
 import {
 	buildEventLayouts,
@@ -131,7 +135,7 @@ describe("buildEventLayouts", () => {
 		expect(layouts[0]?.grounded).toBe(true)
 	})
 
-	test("keeps the talon of an interval that overlaps another event", () => {
+	test("rests a lane-0 interval that overlaps another event on top of its hill", () => {
 		const layouts = buildEventLayouts({
 			events: [
 				createEvent({ id: 1, date: 5000, dateUncertainty: 5000 }),
@@ -142,10 +146,58 @@ describe("buildEventLayouts", () => {
 
 		const interval = layouts[0]
 		expect(interval?.card.width).toBeGreaterThan(EVENT_CARD_WIDTH)
+		expect(interval?.lane).toBe(0)
 		expect(interval?.grounded).toBe(false)
-		expect(interval?.markerHeight).toBeGreaterThanOrEqual(
-			EVENT_CONNECTOR_MIN_HEIGHT_PX,
-		)
+		expect(interval?.resting).toBe(true)
+		expect(interval?.markerHeight).toBe(EVENT_HILL_HEIGHT_PX)
+	})
+
+	test("gives no hill to a margin narrower than the minimum width", () => {
+		// 50 years at 10 years/px = 5px < EVENT_HILL_MIN_WIDTH_PX
+		const layouts = buildEventLayouts({
+			events: [createEvent({ date: 5000, dateUncertainty: 50 })],
+			...baseParams,
+		})
+		expect(layouts[0]?.anchor.width).toBeLessThan(EVENT_HILL_MIN_WIDTH_PX)
+		expect(layouts[0]?.hill).toBeNull()
+	})
+
+	test("maps a margin's hill to layout pixels, with a bell for a single date", () => {
+		// 5000 ± 500 at 10 years/px: x 450..550, no certain core (centred at 500)
+		const layouts = buildEventLayouts({
+			events: [createEvent({ date: 5000, dateUncertainty: 1000 })],
+			...baseParams,
+		})
+		expect(layouts[0]?.hill).toEqual({
+			x0: 450,
+			x1: 550,
+			coreX0: 500,
+			coreX1: 500,
+			startFixed: false,
+			endFixed: false,
+		})
+	})
+
+	test("a lasting event with a fixed start gets a wall and a plateau", () => {
+		const layouts = buildEventLayouts({
+			events: [
+				createEvent({
+					date: 3000,
+					dateUncertainty: 0,
+					endDate: 6000,
+					endUncertainty: 1000,
+				}),
+			],
+			...baseParams,
+		})
+		const hill = layouts[0]?.hill
+		expect(hill?.startFixed).toBe(true)
+		expect(hill?.endFixed).toBe(false)
+		expect([hill?.x0, hill?.coreX0, hill?.coreX1, hill?.x1]).toEqual([
+			300, 300, 550, 650,
+		])
+		// The probable date marker sits in the middle of the event
+		expect(layouts[0]?.dateMarkerX).toBe(450)
 	})
 
 	test("never grounds a range narrower than its card", () => {
@@ -179,7 +231,10 @@ describe("buildEventLayouts", () => {
 		expect(layouts).toHaveLength(2)
 		expect(layouts[0]?.lane).toBe(0)
 		expect(layouts[1]?.lane).toBe(1)
-		expect(layouts[0]?.markerHeight).toBe(EVENT_CONNECTOR_MIN_HEIGHT_PX)
+		// The lower interval rests on its hill; the upper one hangs on a talon
+		expect(layouts[0]?.resting).toBe(true)
+		expect(layouts[0]?.markerHeight).toBe(EVENT_HILL_HEIGHT_PX)
+		expect(layouts[1]?.resting).toBe(false)
 		expect(layouts[1]?.markerHeight).toBe(
 			EVENT_CONNECTOR_MIN_HEIGHT_PX + naturalLaneStep,
 		)

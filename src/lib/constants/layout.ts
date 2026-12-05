@@ -49,3 +49,9 @@ export const EVENT_CARD_HOVER_LIFT_PX = 6
 
 /** Minimum width of an event card unfolded to show its description (px). */
 export const EVENT_CARD_EXPANDED_WIDTH = 300
+
+/** Height of the hill drawn on the axis under an event's date margin (px). */
+export const EVENT_HILL_HEIGHT_PX = 36
+
+/** Below this on-screen width, a margin gets no hill: the event is drawn as a point (px). */
+export const EVENT_HILL_MIN_WIDTH_PX = 8
