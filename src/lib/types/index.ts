@@ -43,7 +43,7 @@ export type EventInk =
 	| "bistre"
 	| "graphite"
 
-export interface Event {
+interface EventBase {
 	id: number
 	parentPeriodId: number | null
 	/**
@@ -51,31 +51,38 @@ export interface Event {
 	 * Absent: an ink is picked automatically, cycling in chronological order.
 	 */
 	ink?: EventInk
-	date: number
-	/**
-	 * Date uncertainty in years. The event could have occurred between
-	 * (date - dateUncertainty/2) and (date + dateUncertainty/2).
-	 * For example: if date = -3600000000 and dateUncertainty = 500000000,
-	 * the event range is from -3850000000 to -3350000000 (±250 million years).
-	 *
-	 * For an event that lasts (`endDate` set), this is the uncertainty of its start.
-	 * 0 or null: the date (or start) is fixed.
-	 */
-	dateUncertainty: number | null
-	/**
-	 * Optional end of an event that lasts, in the same unit as `date`, which is then
-	 * its start. Absent or null: the event happens at `date`.
-	 */
-	endDate?: number | null
-	/**
-	 * Uncertainty of `endDate` in years, like `dateUncertainty` for the start
-	 * (centred on `endDate`). 0, null or absent: the end is fixed.
-	 */
-	endUncertainty?: number | null
 	name: LocalizedText
 	description: LocalizedText
 	image: string
 }
+
+/**
+ * An event that happens at one date.
+ *
+ * Uncertainties, here and in `LastingEvent`, are the full width of the range in
+ * years, centred on the date (as for geological periods): `date = -3600000000` with
+ * `dateUncertainty = 500000000` spans -3850000000 to -3350000000 (±250 million years).
+ * 0 or null: the date is fixed.
+ */
+export interface PointEvent extends EventBase {
+	date: number
+	dateUncertainty: number | null
+	startDate?: never
+	endDate?: never
+}
+
+/** An event that lasts from `startDate` to `endDate`, each bound with its own uncertainty. */
+export interface LastingEvent extends EventBase {
+	startDate: number
+	startUncertainty: number | null
+	endDate: number
+	endUncertainty: number | null
+	date?: never
+	dateUncertainty?: never
+}
+
+/** An event from events.jsonc: either a single date or a lasting one, never both. */
+export type Event = PointEvent | LastingEvent
 
 export interface TimelineTick {
 	year: number

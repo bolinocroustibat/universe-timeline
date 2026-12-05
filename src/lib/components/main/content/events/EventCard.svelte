@@ -17,7 +17,11 @@ import {
 	EVENT_Z_INDEX_MAX_DEFAULT,
 	EVENT_Z_INDEX_SELECTED,
 } from "#lib/utils/eventLayout.js"
-import { getEventBounds, getEventDateRange } from "#lib/utils/eventSpan.js"
+import {
+	getEventBounds,
+	getEventDateRange,
+	isLastingEvent,
+} from "#lib/utils/eventSpan.js"
 import { formatDate } from "#lib/utils/formatters.js"
 import { bindPointerClick } from "#lib/utils/pointerClickOrDrag.js"
 
@@ -128,22 +132,24 @@ const shape: EventShape = $derived(
 )
 
 const bounds = $derived(getEventBounds(layout.event))
-const lasts = $derived(layout.event.endDate != null)
-const halfUncertainty = $derived((layout.event.dateUncertainty ?? 0) / 2)
+const halfUncertainty = $derived(
+	isLastingEvent(layout.event) ? 0 : (layout.event.dateUncertainty ?? 0) / 2,
+)
 const marginText = $derived(
-	!lasts && halfUncertainty > 0
+	halfUncertainty > 0
 		? ` ± ${formatDate(halfUncertainty, $currentLocale, false)}`
 		: "",
 )
 const cardDate = $derived.by(() => {
+	const event = layout.event
 	// A lasting event: start – end, "≈" marking an uncertain bound
-	if (lasts) {
-		const start = formatDate(layout.event.date, $currentLocale)
-		const end = formatDate(layout.event.endDate as number, $currentLocale)
+	if (isLastingEvent(event)) {
+		const start = formatDate(event.startDate, $currentLocale)
+		const end = formatDate(event.endDate, $currentLocale)
 		return `${bounds.startFixed ? "" : "≈ "}${start} – ${bounds.endFixed ? "" : "≈ "}${end}`
 	}
 	if (shape !== "interval") {
-		return formatDate(layout.event.date, $currentLocale)
+		return formatDate(event.date, $currentLocale)
 	}
 	const range = getEventDateRange(layout.event)
 	return `${formatDate(Math.round(range.start), $currentLocale)} – ${formatDate(Math.round(range.end), $currentLocale)}`

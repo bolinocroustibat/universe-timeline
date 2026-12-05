@@ -1,9 +1,18 @@
 import { describe, expect, test } from "bun:test"
 import { EVENT_INK_COUNT, EVENT_INKS } from "#lib/constants/index.js"
-import type { EventInk } from "#lib/types/index.js"
+import type { Event, EventInk } from "#lib/types/index.js"
 import { assignEventInks } from "#lib/utils/eventInks.js"
 
-const event = (id: number, date: number, ink?: EventInk) => ({ id, date, ink })
+const event = (id: number, date: number, ink?: EventInk): Event => ({
+	id,
+	parentPeriodId: null,
+	date,
+	dateUncertainty: null,
+	ink,
+	name: { en: "", fr: "" },
+	description: { en: "", fr: "" },
+	image: "",
+})
 
 describe("assignEventInks", () => {
 	test("cycles inks and hatches in chronological order when none is named", () => {

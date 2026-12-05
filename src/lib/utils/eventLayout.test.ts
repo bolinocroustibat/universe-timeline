@@ -4,7 +4,7 @@ import {
 	EVENT_HILL_HEIGHT_PX,
 	EVENT_HILL_MIN_WIDTH_PX,
 } from "#lib/constants/index.js"
-import type { Event } from "#lib/types/index.js"
+import type { LastingEvent, PointEvent } from "#lib/types/index.js"
 import {
 	buildEventLayouts,
 	EVENT_CARD_HEIGHT,
@@ -62,7 +62,7 @@ describe("getEventCardXPosition", () => {
 	})
 })
 
-function createEvent(overrides: Partial<Event> = {}): Event {
+function createEvent(overrides: Partial<PointEvent> = {}): PointEvent {
 	return {
 		id: 1,
 		parentPeriodId: null,
@@ -72,6 +72,25 @@ function createEvent(overrides: Partial<Event> = {}): Event {
 		description: { en: "Description", fr: "Description" },
 		image: "",
 		...overrides,
+	}
+}
+
+function lasting(
+	startDate: number,
+	startUncertainty: number | null,
+	endDate: number,
+	endUncertainty: number | null,
+): LastingEvent {
+	return {
+		id: 1,
+		parentPeriodId: null,
+		startDate,
+		startUncertainty,
+		endDate,
+		endUncertainty,
+		name: { en: "", fr: "" },
+		description: { en: "", fr: "" },
+		image: "",
 	}
 }
 
@@ -181,14 +200,7 @@ describe("buildEventLayouts", () => {
 
 	test("a lasting event with a fixed start gets a wall and a plateau", () => {
 		const layouts = buildEventLayouts({
-			events: [
-				createEvent({
-					date: 3000,
-					dateUncertainty: 0,
-					endDate: 6000,
-					endUncertainty: 1000,
-				}),
-			],
+			events: [lasting(3000, 0, 6000, 1000)],
 			...baseParams,
 		})
 		const hill = layouts[0]?.hill

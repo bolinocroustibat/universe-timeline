@@ -1,4 +1,4 @@
-import type { Event } from "#lib/types/index.js"
+import type { Event, LastingEvent } from "#lib/types/index.js"
 
 export type EventDateRange = {
 	start: number
@@ -29,16 +29,34 @@ function positiveOrZero(value: number | null | undefined): number {
 	return value != null && value > 0 ? value : 0
 }
 
-export function getEventBounds(event: Event): EventBounds {
-	const lasts = event.endDate != null
-	const end = lasts ? (event.endDate as number) : event.date
-	const startUncertainty = positiveOrZero(event.dateUncertainty)
-	// A single date has one margin, shared by both bounds
-	const endUncertainty = lasts
-		? positiveOrZero(event.endUncertainty)
-		: startUncertainty
+export function isLastingEvent(event: Event): event is LastingEvent {
+	return event.startDate != null
+}
 
-	let coreStart = event.date + startUncertainty / 2
+/** When the event happens, or starts if it lasts (used to order events in time). */
+export function getEventStart(event: Event): number {
+	return isLastingEvent(event) ? event.startDate : event.date
+}
+
+export function getEventBounds(event: Event): EventBounds {
+	let start: number
+	let end: number
+	let startUncertainty: number
+	let endUncertainty: number
+	if (isLastingEvent(event)) {
+		start = event.startDate
+		end = event.endDate
+		startUncertainty = positiveOrZero(event.startUncertainty)
+		endUncertainty = positiveOrZero(event.endUncertainty)
+	} else {
+		// A single date has one margin, shared by both bounds
+		start = event.date
+		end = event.date
+		startUncertainty = positiveOrZero(event.dateUncertainty)
+		endUncertainty = startUncertainty
+	}
+
+	let coreStart = start + startUncertainty / 2
 	let coreEnd = end - endUncertainty / 2
 	if (coreStart > coreEnd) {
 		const middle = (coreStart + coreEnd) / 2
@@ -47,11 +65,11 @@ export function getEventBounds(event: Event): EventBounds {
 	}
 
 	return {
-		extentStart: event.date - startUncertainty / 2,
+		extentStart: start - startUncertainty / 2,
 		extentEnd: end + endUncertainty / 2,
 		coreStart,
 		coreEnd,
-		center: (event.date + end) / 2,
+		center: (start + end) / 2,
 		startFixed: startUncertainty === 0,
 		endFixed: endUncertainty === 0,
 	}

@@ -1,8 +1,8 @@
 import { describe, expect, test } from "bun:test"
-import type { Event } from "#lib/types/index.js"
+import type { LastingEvent, PointEvent } from "#lib/types/index.js"
 import { getEventBounds, getEventDateRange } from "#lib/utils/eventSpan.js"
 
-function event(overrides: Partial<Event>): Event {
+function event(overrides: Partial<PointEvent>): PointEvent {
 	return {
 		id: 1,
 		parentPeriodId: null,
@@ -12,6 +12,25 @@ function event(overrides: Partial<Event>): Event {
 		description: { en: "", fr: "" },
 		image: "",
 		...overrides,
+	}
+}
+
+function lasting(
+	startDate: number,
+	startUncertainty: number | null,
+	endDate: number,
+	endUncertainty: number | null,
+): LastingEvent {
+	return {
+		id: 1,
+		parentPeriodId: null,
+		startDate,
+		startUncertainty,
+		endDate,
+		endUncertainty,
+		name: { en: "", fr: "" },
+		description: { en: "", fr: "" },
+		image: "",
 	}
 }
 
@@ -30,7 +49,7 @@ describe("getEventBounds", () => {
 	})
 
 	test("a lasting event with fixed bounds is certain all along", () => {
-		const b = getEventBounds(event({ date: 1337, endDate: 1453 }))
+		const b = getEventBounds(lasting(1337, null, 1453, null))
 		expect([b.extentStart, b.coreStart, b.coreEnd, b.extentEnd]).toEqual([
 			1337, 1337, 1453, 1453,
 		])
@@ -39,14 +58,7 @@ describe("getEventBounds", () => {
 	})
 
 	test("fixed start, uncertain end", () => {
-		const b = getEventBounds(
-			event({
-				date: 1000,
-				dateUncertainty: 0,
-				endDate: 1500,
-				endUncertainty: 100,
-			}),
-		)
+		const b = getEventBounds(lasting(1000, 0, 1500, 100))
 		expect([b.extentStart, b.coreStart, b.coreEnd, b.extentEnd]).toEqual([
 			1000, 1000, 1450, 1550,
 		])
@@ -55,14 +67,7 @@ describe("getEventBounds", () => {
 	})
 
 	test("uncertainties wider than the duration collapse the core", () => {
-		const b = getEventBounds(
-			event({
-				date: 1000,
-				dateUncertainty: 400,
-				endDate: 1100,
-				endUncertainty: 400,
-			}),
-		)
+		const b = getEventBounds(lasting(1000, 400, 1100, 400))
 		expect(b.coreStart).toBe(b.coreEnd)
 		expect(b.coreStart).toBe(1050)
 	})
@@ -70,15 +75,10 @@ describe("getEventBounds", () => {
 
 describe("getEventDateRange", () => {
 	test("spans the whole extent, centred on the probable date", () => {
-		expect(
-			getEventDateRange(
-				event({
-					date: 1000,
-					dateUncertainty: 100,
-					endDate: 2000,
-					endUncertainty: 200,
-				}),
-			),
-		).toEqual({ start: 950, end: 2100, center: 1500 })
+		expect(getEventDateRange(lasting(1000, 100, 2000, 200))).toEqual({
+			start: 950,
+			end: 2100,
+			center: 1500,
+		})
 	})
 })

@@ -1,5 +1,6 @@
 import { EVENT_INK_COUNT, EVENT_INKS } from "#lib/constants/index.js"
 import type { Event } from "#lib/types/index.js"
+import { getEventStart } from "#lib/utils/eventSpan.js"
 
 /** Ink and hatch pattern of one event, as indexes (`--ink-N`, hatch angle N). */
 export type EventInkStyle = {
@@ -16,9 +17,11 @@ export type EventInkStyle = {
  * even when they share an ink.
  */
 export function assignEventInks(
-	events: readonly Pick<Event, "id" | "date" | "ink">[],
+	events: readonly Event[],
 ): Map<number, EventInkStyle> {
-	const ordered = [...events].sort((a, b) => a.date - b.date || a.id - b.id)
+	const ordered = [...events].sort(
+		(a, b) => getEventStart(a) - getEventStart(b) || a.id - b.id,
+	)
 
 	return new Map(
 		ordered.map((event, index) => {
