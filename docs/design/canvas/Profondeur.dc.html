@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Profondeur des fiches</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.fiche{cursor:pointer;transition:transform .18s ease, box-shadow .18s ease}
+.fiche:hover{z-index:400 !important}
+.fiche:focus-visible{outline:2px solid #1f1b16;outline-offset:2px}
+.mode{font:inherit;font-size:13px;padding:6px 12px;border:1px solid #1f1b16;cursor:pointer}
+.shade{display:none;position:absolute;inset:0;pointer-events:none}
+
+/* Plat : ombre décalée nette (actuel) */
+.m-flat .fiche{box-shadow:3px 3px 0 #e4dccd}
+.m-flat .fiche:hover{transform:translateY(-3px)}
+
+/* Ombre douce : la fiche flotte au-dessus du papier */
+.m-soft .fiche{box-shadow:0 1px 1px rgba(31,27,22,.10),0 6px 14px -4px rgba(31,27,22,.30)}
+.m-soft .fiche:hover{transform:translateY(-5px);box-shadow:0 2px 2px rgba(31,27,22,.10),0 16px 26px -8px rgba(31,27,22,.40)}
+
+/* Relief : fiches inclinées comme dans un fichier de bibliothèque */
+.m-relief .fiche{transform:perspective(700px) rotateX(18deg);transform-origin:50% 100%;box-shadow:0 12px 10px -10px rgba(31,27,22,.55)}
+.m-relief .fiche:hover{transform:perspective(700px) rotateX(0deg) translateY(-6px);box-shadow:0 16px 24px -10px rgba(31,27,22,.45)}
+.m-relief .shade{display:block;background:linear-gradient(to bottom,rgba(255,255,255,.45) 0%,rgba(255,255,255,0) 35%,rgba(31,27,22,.06) 100%)}
+</style>
+</helmet>
+<div class="{{modeClass}}" style="width: 1440px; height: 900px; position: relative; overflow: hidden; background: #f4efe6; font-family: Inter, system-ui, sans-serif; color: #1f1b16">
+
+  <div onClick="{{clear}}" style="position: absolute; inset: 0; z-index: 0"></div>
+
+  <div style="position: absolute; top: 18px; left: 40px; right: 40px; display: flex; align-items: center; justify-content: space-between; gap: 18px; z-index: 600">
+    <div style="display: flex; align-items: baseline; gap: 18px; pointer-events: none">
+      <h1 style="margin: 0; font-family: Fraunces, Georgia, serif; font-size: 26px; font-weight: 600">Profondeur des fiches</h1>
+      <span style="font-family: Fraunces, Georgia, serif; font-style: italic; font-size: 15px; color: #5c5349">{{caption}}</span>
+    </div>
+    <div style="display: flex">
+      <button class="mode" onClick="{{setFlat}}" style="background: {{flatBg}}; color: {{flatFg}}">Plat</button>
+      <button class="mode" onClick="{{setSoft}}" style="margin-left: -1px; background: {{softBg}}; color: {{softFg}}">Ombre douce</button>
+      <button class="mode" onClick="{{setRelief}}" style="margin-left: -1px; background: {{reliefBg}}; color: {{reliefFg}}">Relief</button>
+    </div>
+  </div>
+
+  <sc-for list="{{periods}}" as="p" hint-placeholder-count="2">
+    <div style="position: absolute; top: 76px; left: {{p.x}}px; width: {{p.w}}px; height: 34px; box-sizing: border-box; border: 1px solid #1f1b16; margin-left: -1px; background: {{p.bg}}; display: flex; align-items: center; justify-content: center; font-family: Fraunces, Georgia, serif; font-style: italic; font-size: 13px; overflow: hidden; white-space: nowrap; z-index: 1; pointer-events: none">{{p.label}}</div>
+  </sc-for>
+
+  <sc-for list="{{majors}}" as="t" hint-placeholder-count="7">
+    <div style="position: absolute; top: 120px; left: {{t.x}}px; width: 0; height: 720px; border-left: 1px dotted #b9ad9b; z-index: 1; pointer-events: none"></div>
+  </sc-for>
+
+  <svg width="1440" height="900" viewBox="0 0 1440 900" style="position: absolute; top: 0; left: 0; pointer-events: none; z-index: 2; opacity: {{talonOpacity}}" aria-hidden="true">
+    <defs>
+      <pattern id="h0" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="1.2" height="5" fill="#b4361c"></rect></pattern>
+      <pattern id="h1" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><rect width="1.2" height="5" fill="#2f4f8a"></rect></pattern>
+      <pattern id="h2" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(15)"><rect width="1.2" height="5" fill="#9a6a12"></rect></pattern>
+      <pattern id="h3" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(90)"><rect width="1.2" height="5" fill="#2e7d6b"></rect></pattern>
+      <pattern id="h4" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-15)"><rect width="1.2" height="5" fill="#6b3f86"></rect></pattern>
+      <pattern id="h5" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(0)"><rect width="1.2" height="5" fill="#9c3d62"></rect></pattern>
+    </defs>
+    <g style="mix-blend-mode: multiply">
+      <path d="{{t0.fill}}" fill="{{t0.wash}}"></path>
+      <path d="{{t1.fill}}" fill="{{t1.wash}}"></path>
+      <path d="{{t2.fill}}" fill="{{t2.wash}}"></path>
+      <path d="{{t3.fill}}" fill="{{t3.wash}}"></path>
+      <path d="{{t4.fill}}" fill="{{t4.wash}}"></path>
+      <path d="{{t5.fill}}" fill="{{t5.wash}}"></path>
+    </g>
+    <path d="{{t0.fill}}" fill="url(#h0)"></path><path d="{{t0.edges}}" fill="none" stroke="#b4361c" stroke-width="2.5"></path>
+    <path d="{{t1.fill}}" fill="url(#h1)"></path><path d="{{t1.edges}}" fill="none" stroke="#2f4f8a" stroke-width="2.5"></path>
+    <path d="{{t2.fill}}" fill="url(#h2)"></path><path d="{{t2.edges}}" fill="none" stroke="#9a6a12" stroke-width="2.5"></path>
+    <path d="{{t3.fill}}" fill="url(#h3)"></path><path d="{{t3.edges}}" fill="none" stroke="#2e7d6b" stroke-width="2.5"></path>
+    <path d="{{t4.fill}}" fill="url(#h4)"></path><path d="{{t4.edges}}" fill="none" stroke="#6b3f86" stroke-width="2.5"></path>
+    <path d="{{t5.fill}}" fill="url(#h5)"></path><path d="{{t5.edges}}" fill="none" stroke="#9c3d62" stroke-width="2.5"></path>
+  </svg>
+
+  <div style="position: absolute; top: 840px; left: 0; width: 1440px; height: 1px; background: #1f1b16; z-index: 3; pointer-events: none"></div>
+  <sc-for list="{{minors}}" as="t" hint-placeholder-count="20">
+    <div style="position: absolute; top: 840px; left: {{t.x}}px; width: 1px; height: 4px; background: #1f1b16; z-index: 3; pointer-events: none"></div>
+  </sc-for>
+  <sc-for list="{{majors}}" as="t" hint-placeholder-count="7">
+    <div style="position: absolute; top: 840px; left: {{t.x}}px; width: 1px; height: 8px; background: #1f1b16; z-index: 3; pointer-events: none"></div>
+    <div style="position: absolute; top: 852px; left: {{t.x}}px; transform: {{t.shift}}; font-family: Fraunces, Georgia, serif; font-size: 13px; white-space: nowrap; z-index: 3; pointer-events: none">{{t.label}}</div>
+  </sc-for>
+
+  <sc-for list="{{cards}}" as="e" hint-placeholder-count="26">
+    <div class="fiche" role="button" tabindex="0" aria-pressed="{{e.pressed}}" onClick="{{e.pick}}" style="position: absolute; top: {{e.top}}px; left: {{e.x}}px; width: 200px; height: 50px; box-sizing: border-box; padding: 6px 10px 6px 12px; background: {{e.bg}}; border: {{e.border}}; z-index: {{e.z}}; text-align: {{e.align}}; opacity: {{e.opacity}}; filter: {{e.filter}}; box-shadow: {{e.shadow}}; transform: {{e.transform}}">
+      <div class="shade"></div>
+      <div style="position: relative; font-family: Fraunces, Georgia, serif; font-size: 14px; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{e.name}}</div>
+      <div style="position: relative; margin-top: 2px; font-family: Fraunces, Georgia, serif; white-space: nowrap; overflow: hidden; text-overflow: ellipsis"><span style="font-size: 13px; font-weight: 600; color: {{e.color}}">{{e.date}}</span><span style="font-size: 12px; font-style: italic; color: #5c5349">{{e.margin}}</span></div>
+    </div>
+  </sc-for>
+
+  <svg width="1440" height="900" viewBox="0 0 1440 900" style="position: absolute; top: 0; left: 0; pointer-events: none; z-index: 450" aria-hidden="true">
+    <path d="{{sel.fill}}" fill="{{sel.wash}}" style="mix-blend-mode: multiply"></path>
+    <path d="{{sel.edges}}" fill="none" stroke="#fbf8f2" stroke-width="6"></path>
+    <path d="{{sel.edges}}" fill="none" stroke="{{sel.color}}" stroke-width="3"></path>
+  </svg>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { mode: 'soft', selected: null };
+  }
+
+  renderVals() {
+    var self = this;
+    var st = this.state || {};
+    var mode = st.mode || 'soft';
+    var selected = st.selected == null ? null : st.selected;
+    var INKS = ['#b4361c', '#2f4f8a', '#9a6a12', '#2e7d6b', '#6b3f86', '#9c3d62'];
+    var wash = function (c, p) { return 'color-mix(in srgb, ' + c + ' ' + p + '%, #fbf8f2)'; };
+    var W = 1440, AX = 840, Y0 = -4000, Y1 = 2026, K = W / (Y1 - Y0);
+    var CARD_W = 200, CARD_H = 50, TAIL = 44, DECK = 26;
+    var X = function (y) { return (y - Y0) * K; };
+    var r = function (v) { return Math.round(v * 10) / 10; };
+    var fmtYear = function (y) {
+      var a = Math.abs(y);
+      var s = a >= 1000 ? String(a).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') : String(a);
+      return y < 0 ? s + ' av. J.-C.' : String(a);
+    };
+
+    var periods = [
+      { label: 'Northgrippien', x: 0, w: r(X(-2250)) + 1, bg: '#fbe4c8' },
+      { label: 'Méghalayen', x: r(X(-2250)), w: r(W - X(-2250)) + 1, bg: '#fdeedd' }
+    ];
+    var majors = [];
+    var majorYears = [-4000, -3000, -2000, -1000, 1, 1000, 2000];
+    for (var i = 0; i < majorYears.length; i++) {
+      var yy = majorYears[i];
+      majors.push({ x: r(X(yy)), label: yy === 1 ? 'an 1' : fmtYear(yy), shift: i === 0 ? 'translateX(6px)' : 'translateX(-50%)' });
+    }
+    var minors = [];
+    for (var my = -3750; my < 2026; my += 250) if (my % 1000 !== 0) minors.push({ x: r(X(my)) });
+
+    var data = [
+      [-3500, 500, 'Invention de l’écriture en Mésopotamie'],
+      [-3000, 500, 'Construction des pyramides d’Égypte'],
+      [-1628, 0, 'Éruption du volcan Santorin'],
+      [-776, 0, 'Premiers Jeux Olympiques'],
+      [-753, 10, 'Fondation de Rome'],
+      [-563, 50, 'Naissance de Siddhārtha Gautama (Bouddha)'],
+      [-221, 10, 'Unification de la Chine'],
+      [-5, 5, 'Naissance de Jésus Christ'],
+      [79, 0, 'Éruption du Vésuve'],
+      [105, 10, 'Invention du papier en Chine'],
+      [476, 10, 'Chute de l’Empire Romain'],
+      [570, 10, 'Naissance de Mahomet à La Mecque'],
+      [632, 10, 'Mort de Mahomet à Médine'],
+      [1006, 0, 'Supernova SN 1006'],
+      [1054, 0, 'Supernova SN 1054'],
+      [1181, 0, 'Supernova SN 1181'],
+      [1455, 0, 'Invention de l’imprimerie par Gutenberg'],
+      [1492, 0, 'Découverte de l’Amérique par Christophe Colomb'],
+      [1572, 0, 'Supernova de Tycho'],
+      [1604, 0, 'Supernova de Kepler'],
+      [1789, 0, 'Révolution française'],
+      [1883, 0, 'Éruption du Krakatoa'],
+      [1903, 0, 'Premier vol motorisé'],
+      [1969, 0, 'Premier homme sur la Lune'],
+      [1980, 0, 'Éruption du Mont Saint Helens'],
+      [1987, 0, 'Supernova SN 1987A']
+    ];
+
+    var drafts = data.map(function (d, id) {
+      var half = d[1] / 2;
+      var cx = X(d[0]), x0 = X(d[0] - half), x1 = X(d[0] + half);
+      var x = Math.max(8, Math.min(W - 8 - CARD_W, cx - CARD_W / 2));
+      return { id: id, ink: id % INKS.length, year: d[0], unc: d[1], name: d[2], cx: cx, x0: x0, x1: x1, x: x, left: Math.min(x, x0), right: Math.max(x + CARD_W, x1) };
+    });
+    var laneRights = [];
+    drafts.slice().sort(function (a, b) { return a.left - b.left; }).forEach(function (d) {
+      var lane = -1;
+      for (var l = 0; l < laneRights.length; l++) { if (d.left >= laneRights[l]) { lane = l; laneRights[l] = d.right; break; } }
+      if (lane === -1) { lane = laneRights.length; laneRights.push(d.right); }
+      d.lane = lane;
+    });
+
+    var talons = INKS.map(function (c) { return { fill: '', edges: '', wash: wash(c, 30) }; });
+    var sel = { fill: '', edges: '', color: '#1f1b16', wash: 'none' };
+    var line = function (x, a, b) { return 'M' + r(x) + ' ' + a + ' L' + r(x) + ' ' + b + ' '; };
+    var cards = [];
+    drafts.forEach(function (d) {
+      var c = INKS[d.ink];
+      var cb = AX - TAIL - d.lane * DECK;
+      var isSel = selected === d.id;
+      var fill = '', edges = '';
+      if (d.x1 - d.x0 < 1.5) edges = line(d.cx, cb, AX);
+      else {
+        fill = 'M' + r(d.x0) + ' ' + cb + ' L' + r(d.x1) + ' ' + cb + ' L' + r(d.x1) + ' ' + AX + ' L' + r(d.x0) + ' ' + AX + ' Z ';
+        edges = line(d.x0, cb, AX) + line(d.x1, cb, AX);
+      }
+      talons[d.ink].fill += fill;
+      talons[d.ink].edges += edges;
+      if (isSel) sel = { fill: fill, edges: edges, color: c, wash: wash(c, 40) };
+      var ratio = (d.cx - d.x) / CARD_W;
+      // Cards further back in the pile get slightly darker paper (aerial perspective)
+      var depthFilter = mode === 'flat' || isSel ? 'none' : 'brightness(' + (1 - Math.min(d.lane, 12) * 0.012).toFixed(3) + ')';
+      cards.push({
+        name: d.name,
+        date: fmtYear(d.year),
+        margin: d.unc > 0 ? ' ± ' + (d.unc / 2) + ' ans' : '',
+        x: r(d.x),
+        top: cb - CARD_H,
+        z: isSel ? 500 : 100 - d.lane,
+        color: c,
+        bg: wash(c, 16),
+        border: isSel ? '2px solid ' + c : '1px solid ' + c,
+        filter: depthFilter,
+        // Empty values let the stylesheet of the current mode apply
+        shadow: isSel ? (mode === 'flat' ? '5px 5px 0 #e4dccd' : '0 3px 3px rgba(31,27,22,.12), 0 22px 34px -10px rgba(31,27,22,.45)') : '',
+        transform: isSel ? (mode === 'relief' ? 'perspective(700px) rotateX(0deg) translateY(-8px) scale(1.03)' : (mode === 'soft' ? 'translateY(-8px) scale(1.03)' : 'none')) : '',
+        opacity: selected != null && !isSel ? 0.45 : 1,
+        align: ratio < 0.3 ? 'left' : (ratio > 0.7 ? 'right' : 'center'),
+        pressed: isSel ? 'true' : 'false',
+        pick: function () { self.setState({ selected: selected === d.id ? null : d.id }); }
+      });
+    });
+
+    var on = function (m) { return mode === m; };
+    var captions = {
+      flat: 'Plat : ombre décalée nette, comme imprimée — la version actuelle.',
+      soft: 'Ombre douce : les fiches flottent au-dessus du papier ; celles du fond sont un peu plus sombres.',
+      relief: 'Relief : les fiches sont légèrement inclinées, comme dans un fichier ; au survol, elles se redressent.'
+    };
+    return {
+      modeClass: 'm-' + mode,
+      caption: captions[mode],
+      periods: periods, majors: majors, minors: minors, cards: cards,
+      t0: talons[0], t1: talons[1], t2: talons[2], t3: talons[3], t4: talons[4], t5: talons[5],
+      sel: sel,
+      talonOpacity: selected != null ? 0.35 : 1,
+      flatBg: on('flat') ? '#1f1b16' : '#f4efe6', flatFg: on('flat') ? '#f4efe6' : '#1f1b16',
+      softBg: on('soft') ? '#1f1b16' : '#f4efe6', softFg: on('soft') ? '#f4efe6' : '#1f1b16',
+      reliefBg: on('relief') ? '#1f1b16' : '#f4efe6', reliefFg: on('relief') ? '#f4efe6' : '#1f1b16',
+      setFlat: function () { self.setState({ mode: 'flat' }); },
+      setSoft: function () { self.setState({ mode: 'soft' }); },
+      setRelief: function () { self.setState({ mode: 'relief' }); },
+      clear: function () { self.setState({ selected: null }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

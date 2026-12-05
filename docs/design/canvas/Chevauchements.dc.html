@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Fourchettes qui se chevauchent</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.fiche{cursor:pointer;transition:transform .12s ease}
+.fiche:hover{z-index:400 !important;transform:translateY(-3px)}
+.fiche:focus-visible{outline:2px solid #1f1b16;outline-offset:2px}
+.mode{font:inherit;font-size:13px;padding:6px 12px;border:1px solid #1f1b16;cursor:pointer}
+</style>
+</helmet>
+<div style="width: 1440px; height: 760px; position: relative; overflow: hidden; background: #f4efe6; font-family: Inter, system-ui, sans-serif; color: #1f1b16">
+
+  <div onClick="{{clear}}" style="position: absolute; inset: 0; z-index: 0"></div>
+
+  <div style="position: absolute; top: 18px; left: 40px; right: 40px; display: flex; align-items: center; justify-content: space-between; gap: 18px; z-index: 600">
+    <div style="display: flex; align-items: baseline; gap: 18px; pointer-events: none">
+      <h1 style="margin: 0; font-family: Fraunces, Georgia, serif; font-size: 26px; font-weight: 600">Fourchettes qui se chevauchent</h1>
+      <span style="font-family: Fraunces, Georgia, serif; font-style: italic; font-size: 15px; color: #5c5349">Chaque marge a sa couleur et son angle de hachure : là où elles se recouvrent, les hachures se croisent.</span>
+    </div>
+  </div>
+
+  <div style="position: absolute; top: 76px; left: 0; width: 1440px; height: 34px; box-sizing: border-box; border: 1px solid #1f1b16; background: color-mix(in srgb, #fff2ae 70%, #f4efe6); display: flex; align-items: center; justify-content: center; font-family: Fraunces, Georgia, serif; font-style: italic; font-size: 13px; z-index: 1; pointer-events: none">Pléistocène supérieur</div>
+
+  <sc-for list="{{majors}}" as="t" hint-placeholder-count="7">
+    <div style="position: absolute; top: 120px; left: {{t.x}}px; width: 0; height: 520px; border-left: 1px dotted #b9ad9b; z-index: 1; pointer-events: none"></div>
+  </sc-for>
+
+  <svg width="1440" height="760" viewBox="0 0 1440 760" style="position: absolute; top: 0; left: 0; pointer-events: none; z-index: 2" aria-hidden="true">
+    <defs>
+      <pattern id="q0" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate({{e0.angle}})"><rect width="1.3" height="6" fill="{{e0.color}}"></rect></pattern>
+      <pattern id="q1" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate({{e1.angle}})"><rect width="1.3" height="6" fill="{{e1.color}}"></rect></pattern>
+      <pattern id="q2" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate({{e2.angle}})"><rect width="1.3" height="6" fill="{{e2.color}}"></rect></pattern>
+      <pattern id="q3" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate({{e3.angle}})"><rect width="1.3" height="6" fill="{{e3.color}}"></rect></pattern>
+    </defs>
+    <g style="mix-blend-mode: multiply">
+      <path d="{{e0.fill}}" fill="{{e0.wash}}" opacity="{{e0.opacity}}"></path>
+      <path d="{{e1.fill}}" fill="{{e1.wash}}" opacity="{{e1.opacity}}"></path>
+      <path d="{{e2.fill}}" fill="{{e2.wash}}" opacity="{{e2.opacity}}"></path>
+      <path d="{{e3.fill}}" fill="{{e3.wash}}" opacity="{{e3.opacity}}"></path>
+    </g>
+    <path d="{{e0.fill}}" fill="url(#q0)" opacity="{{e0.opacity}}"></path>
+    <path d="{{e1.fill}}" fill="url(#q1)" opacity="{{e1.opacity}}"></path>
+    <path d="{{e2.fill}}" fill="url(#q2)" opacity="{{e2.opacity}}"></path>
+    <path d="{{e3.fill}}" fill="url(#q3)" opacity="{{e3.opacity}}"></path>
+    <path d="{{e0.edges}}" fill="none" stroke="{{e0.color}}" stroke-width="{{e0.lineW}}" opacity="{{e0.opacity}}"></path>
+    <path d="{{e1.edges}}" fill="none" stroke="{{e1.color}}" stroke-width="{{e1.lineW}}" opacity="{{e1.opacity}}"></path>
+    <path d="{{e2.edges}}" fill="none" stroke="{{e2.color}}" stroke-width="{{e2.lineW}}" opacity="{{e2.opacity}}"></path>
+    <path d="{{e3.edges}}" fill="none" stroke="{{e3.color}}" stroke-width="{{e3.lineW}}" opacity="{{e3.opacity}}"></path>
+  </svg>
+
+  <div style="position: absolute; top: 640px; left: 0; width: 1440px; height: 1px; background: #1f1b16; z-index: 3; pointer-events: none"></div>
+  <sc-for list="{{minors}}" as="t" hint-placeholder-count="20">
+    <div style="position: absolute; top: 640px; left: {{t.x}}px; width: 1px; height: 4px; background: #1f1b16; z-index: 3; pointer-events: none"></div>
+  </sc-for>
+  <sc-for list="{{majors}}" as="t" hint-placeholder-count="7">
+    <div style="position: absolute; top: 640px; left: {{t.x}}px; width: 1px; height: 8px; background: #1f1b16; z-index: 3; pointer-events: none"></div>
+    <div style="position: absolute; top: 652px; left: {{t.x}}px; transform: {{t.shift}}; font-family: Fraunces, Georgia, serif; font-size: 13px; white-space: nowrap; z-index: 3; pointer-events: none">{{t.label}}</div>
+  </sc-for>
+
+  <sc-for list="{{cards}}" as="e" hint-placeholder-count="4">
+    <div class="fiche" role="button" tabindex="0" aria-pressed="{{e.pressed}}" onClick="{{e.pick}}" style="position: absolute; top: {{e.top}}px; left: {{e.x}}px; width: {{e.w}}px; height: 50px; box-sizing: border-box; padding: 6px 10px 6px 12px; background: {{e.bg}}; border: {{e.border}}; border-left: {{e.band}}; box-shadow: 3px 3px 0 #e4dccd; z-index: {{e.z}}; text-align: {{e.align}}; opacity: {{e.opacity}}">
+      <div style="font-family: Fraunces, Georgia, serif; font-size: 14px; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{e.name}}</div>
+      <div style="margin-top: 2px; font-family: Fraunces, Georgia, serif; white-space: nowrap; overflow: hidden; text-overflow: ellipsis"><span style="font-size: 13px; font-weight: 600; color: {{e.color}}">{{e.date}}</span><span style="font-size: 12px; font-style: italic; color: #5c5349">{{e.margin}}</span></div>
+    </div>
+  </sc-for>
+
+  <div style="position: absolute; top: 690px; left: 40px; right: 40px; font-family: Fraunces, Georgia, serif; font-style: italic; font-size: 14px; color: #5c5349; z-index: 3; pointer-events: none">Entre 11 900 et 11 500 av. J.-C., les marges de la fin de la glaciation et de l'agriculture se recouvrent, et celle de la fin du Dryas récent tombe dans les deux. Cliquez une fiche pour isoler sa marge.</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":760}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { selected: null };
+  }
+
+  renderVals() {
+    var self = this;
+    var st = this.state || {};
+    var lavis = true;
+    var selected = st.selected == null ? null : st.selected;
+    var W = 1440, AX = 640, Y0 = -13500, Y1 = -10500, K = W / (Y1 - Y0);
+    var CARD_W = 200, CARD_H = 50, TAIL = 44, LANE = 66;
+    var X = function (y) { return (y - Y0) * K; };
+    var r = function (v) { return Math.round(v * 10) / 10; };
+    var fmt = function (y) { return String(Math.abs(y)).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' av. J.-C.'; };
+    var wash = function (c, p) { return 'color-mix(in srgb, ' + c + ' ' + p + '%, #fbf8f2)'; };
+
+    var majors = [];
+    for (var y = -13000; y <= -10500; y += 500) majors.push({ x: r(X(y)), label: fmt(y), shift: y === -10500 ? 'translateX(calc(-100% - 6px))' : 'translateX(-50%)' });
+    var minors = [];
+    for (var my = -13400; my < -10500; my += 100) if (my % 500 !== 0) minors.push({ x: r(X(my)) });
+
+    // Real events from events.jsonc; ink + hatch angle per event
+    var evs = [
+      { name: 'Début du Dryas récent', year: -12800, unc: 300, ink: '#b4361c', angle: 45, lane: 0 },
+      { name: 'Fin de la dernière glaciation', year: -12000, unc: 1000, ink: '#2f4f8a', angle: -45, lane: 0 },
+      { name: 'Invention de l’agriculture en Occident', year: -11400, unc: 1000, ink: '#9a6a12', angle: 15, lane: 1 },
+      { name: 'Fin du Dryas récent', year: -11600, unc: 100, ink: '#2e7d6b', angle: 90, lane: 2 }
+    ];
+    var line = function (x, a, b) { return 'M' + r(x) + ' ' + a + ' L' + r(x) + ' ' + b + ' '; };
+    var cards = [], talons = [];
+    evs.forEach(function (e, i) {
+      var cx = X(e.year), x0 = X(e.year - e.unc / 2), x1 = X(e.year + e.unc / 2);
+      var interval = x1 - x0 > CARD_W;
+      var cb = AX - TAIL - e.lane * LANE;
+      var x = interval ? x0 : Math.max(8, Math.min(W - 8 - CARD_W, cx - CARD_W / 2));
+      var w = interval ? x1 - x0 : CARD_W;
+      var isSel = selected === i;
+      var dimmed = selected != null && !isSel;
+      talons.push({
+        fill: 'M' + r(x0) + ' ' + cb + ' L' + r(x1) + ' ' + cb + ' L' + r(x1) + ' ' + AX + ' L' + r(x0) + ' ' + AX + ' Z',
+        edges: line(x0, cb, AX) + line(x1, cb, AX),
+        color: e.ink, angle: e.angle,
+        wash: lavis ? wash(e.ink, 45) : 'none',
+        lineW: isSel ? 3 : 1.8,
+        opacity: dimmed ? 0.25 : 1
+      });
+      var ratio = (cx - x) / w;
+      cards.push({
+        name: e.name,
+        date: interval ? fmt(e.year - e.unc / 2) + ' – ' + fmt(e.year + e.unc / 2).replace(' av. J.-C.', '') : fmt(e.year),
+        margin: interval ? '' : ' ± ' + (e.unc / 2) + ' ans',
+        x: r(x), w: r(w), top: cb - CARD_H, z: isSel ? 500 : 100 - e.lane,
+        color: e.ink,
+        bg: lavis ? wash(e.ink, 16) : '#fbf8f2',
+        border: lavis ? (isSel ? '2px solid ' + e.ink : '1px solid ' + e.ink) : (isSel ? '2px solid #1f1b16' : '1px solid #1f1b16'),
+        band: lavis ? (isSel ? '2px solid ' + e.ink : '1px solid ' + e.ink) : '6px solid ' + e.ink,
+        opacity: dimmed ? 0.45 : 1,
+        align: interval ? 'left' : (ratio < 0.3 ? 'left' : (ratio > 0.7 ? 'right' : 'center')),
+        pressed: isSel ? 'true' : 'false',
+        pick: function () { self.setState({ selected: selected === i ? null : i }); }
+      });
+    });
+
+    return {
+      majors: majors, minors: minors, cards: cards,
+      e0: talons[0], e1: talons[1], e2: talons[2], e3: talons[3],
+      clear: function () { self.setState({ selected: null }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

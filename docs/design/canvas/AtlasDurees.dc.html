@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Atlas — événements avec incertitude</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 1280px; height: 820px; position: relative; overflow: hidden; background: #f4efe6; font-family: Inter, system-ui, sans-serif; color: #1f1b16">
+
+  <div style="position: absolute; top: 32px; left: 40px; width: 1200px">
+    <h1 style="margin: 0; font-family: Fraunces, Georgia, serif; font-size: 30px; font-weight: 600">Événements datés avec une marge d'incertitude</h1>
+    <p style="margin: 6px 0 0; font-family: Fraunces, Georgia, serif; font-style: italic; font-size: 16px; color: #5c5349">Trois états selon la largeur de la fourchette à l'écran. Le seuil entre « fourchette » et « intervalle » est la largeur de l'étiquette (≈ 200 px), comme le seuil actuel <span style="font-family: ui-monospace, monospace; font-style: normal; font-size: 13px">cardSpansEvent</span>.</p>
+  </div>
+
+  <sc-for list="{{rows}}" as="r" hint-placeholder-count="3">
+    <div style="position: absolute; top: {{r.top}}px; left: 40px; width: 1200px; height: 210px; border-top: 1px solid #1f1b16"></div>
+    <div style="position: absolute; top: {{r.textTop}}px; left: 40px; width: 260px">
+      <div style="font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: #b4361c; font-weight: 600">{{r.kicker}}</div>
+      <div style="font-family: Fraunces, Georgia, serif; font-size: 22px; font-weight: 600; margin-top: 4px">{{r.title}}</div>
+      <p style="margin: 8px 0 0; font-size: 13px; line-height: 1.55">{{r.body}}</p>
+      <div style="margin-top: 8px; font-family: Fraunces, Georgia, serif; font-style: italic; font-size: 13px; color: #5c5349">{{r.example}}</div>
+    </div>
+    <div style="position: absolute; top: {{r.axisTop}}px; left: 340px; width: 880px; height: 1px; background: #1f1b16"></div>
+    <div style="position: absolute; top: {{r.scaleTop}}px; left: 340px; font-size: 11px; color: #5c5349">{{r.scaleL}}</div>
+    <div style="position: absolute; top: {{r.scaleTop}}px; left: 1220px; transform: translateX(-100%); font-size: 11px; color: #5c5349; white-space: nowrap">{{r.scaleR}}</div>
+  </sc-for>
+
+  <sc-for list="{{points}}" as="e" hint-placeholder-count="2">
+    <div style="position: absolute; top: {{e.labelTop}}px; left: {{e.x}}px; width: 0; height: {{e.leaderH}}px; border-left: 1px solid #1f1b16"></div>
+    <div style="position: absolute; top: {{e.labelTop}}px; left: {{e.labelLeft}}px; width: 230px; text-align: {{e.align}}; transform: translateY(-100%); padding-bottom: 4px">
+      <div style="font-family: Fraunces, Georgia, serif; font-size: 15px; line-height: 1.25"><span style="font-weight: 600; color: #b4361c">{{e.n}}.</span> {{e.name}}</div>
+      <div style="font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: #5c5349; margin-top: 2px">{{e.date}}</div>
+    </div>
+    <div style="position: absolute; top: {{e.dotTop}}px; left: {{e.dotX}}px; width: 20px; height: 20px; border-radius: 10px; background: #fbf8f2; border: 1.5px solid #1f1b16; box-sizing: border-box; display: flex; align-items: center; justify-content: center; font-family: Fraunces, Georgia, serif; font-size: 11px; font-weight: 600">{{e.n}}</div>
+  </sc-for>
+
+  <sc-for list="{{brackets}}" as="b" hint-placeholder-count="1">
+    <div style="position: absolute; top: {{b.top}}px; left: {{b.x}}px; width: {{b.w}}px; height: 8px; box-sizing: border-box; border-left: 1.5px solid #1f1b16; border-right: 1.5px solid #1f1b16; background: repeating-linear-gradient(135deg, #1f1b16 0 1px, transparent 1px 4px)"></div>
+  </sc-for>
+
+  <sc-for list="{{bands}}" as="b" hint-placeholder-count="4">
+    <div style="position: absolute; top: {{b.top}}px; left: {{b.x}}px; width: {{b.w}}px; height: 54px; box-sizing: border-box; background: {{b.bg}}; border: 1px solid #1f1b16; border-bottom: none; border-right: {{b.right}}; padding: 6px 10px; overflow: hidden">
+      <div style="font-family: Fraunces, Georgia, serif; font-size: 14px; line-height: 1.2; white-space: nowrap"><span style="font-weight: 600; color: #b4361c">{{b.n}}.</span> {{b.name}}</div>
+      <div style="font-size: 10px; letter-spacing: 0.06em; text-transform: uppercase; color: #5c5349; margin-top: 3px; white-space: nowrap">{{b.range}}</div>
+    </div>
+    <div style="position: absolute; top: {{b.dotTop}}px; left: {{b.dotX}}px; width: 9px; height: 9px; border-radius: 5px; background: #1f1b16"></div>
+  </sc-for>
+  <div style="position: absolute; top: 700px; left: 1226px; font-family: Fraunces, Georgia, serif; font-size: 18px; color: #1f1b16">…</div>
+
+  <div style="position: absolute; top: 778px; left: 40px; width: 1200px; font-size: 12px; color: #5c5349; line-height: 1.5">Intervalles qui se chevauchent : ils s'empilent vers le haut, comme des strates (le plus ancien en bas, contre l'axe). Une fourchette coupée par le bord de l'écran garde son bord ouvert, marqué « … ». Le point noir indique toujours la date la plus probable.</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":820}}'>
+class Component extends DCLogic {
+  renderVals() {
+    var rows = [
+      { top: 120, kicker: 'Fourchette < 1 px', title: 'Point', body: 'Date précise ou incertitude invisible à ce zoom : un repère numéroté sur l’axe, comme dans la planche principale.', example: 'Ex. : Formation de la Terre, Explosion cambrienne (± 0,5 Ma) — vue de 5 Ga.', scaleL: '−5 Ga', scaleR: 'aujourd’hui' },
+      { top: 340, kicker: 'De 1 px à la largeur de l’étiquette', title: 'Fourchette', body: 'Une barre hachurée bornée par deux taquets, posée sur l’axe. Le repère numéroté reste sur la date la plus probable ; l’étiquette donne la marge (« ± 100 Ma »).', example: 'Ex. : Apparition de la vie (± 100 Ma) = 35 px dans cette vue.', scaleL: '−5 Ga', scaleR: 'aujourd’hui' },
+      { top: 560, kicker: 'Plus large que l’étiquette', title: 'Intervalle', body: 'L’événement devient une bande posée sur l’axe, comme une petite période. Le titre et la fourchette « entre … et … » s’écrivent dedans ; un point marque la date centrale.', example: 'Ex. : quatre événements à ± 1 Ga, vue de 8,3 Ga (zoom 2).', scaleL: '−13,8 Ga', scaleR: '−5,5 Ga' }
+    ].map(function (r) { r.textTop = r.top + 18; r.axisTop = r.top + 180; r.scaleTop = r.top + 190; return r; });
+
+    var A = function (ga) { return Math.round(340 + (ga + 5) / 5 * 880); };
+    var pt = function (n, name, date, ga, axisTop, labelTop, right) {
+      var x = A(ga);
+      return { n: n, name: name, date: date, x: x, dotX: x - 10, dotTop: axisTop - 10, labelTop: labelTop, leaderH: axisTop - 10 - labelTop, labelLeft: right ? x - 236 : x + 6, align: right ? 'right' : 'left' };
+    };
+    var points = [
+      pt(2, 'Formation de la Terre', '4,54 milliards', -4.54, 300, 250),
+      pt(4, 'Explosion cambrienne', '542 millions · ± 0,5 Ma', -0.542, 300, 250, true),
+      pt(3, 'Apparition de la vie', '3,8 milliards · ± 100 Ma', -3.8, 520, 470)
+    ];
+    var brackets = [{ x: A(-3.9), w: A(-3.7) - A(-3.9), top: 516 }];
+
+    var B = function (ga) { return 340 + (ga + 13.8) / 8.3 * 880; };
+    var band = function (n, name, range, a, b, bg) {
+      var x = Math.max(340, Math.round(B(a)) + 1);
+      var xr = Math.min(1220, Math.round(B(b)) - 1);
+      var clipped = B(b) > 1220;
+      return { n: n, name: name, range: range, x: x, w: xr - x, top: 686, bg: bg, right: clipped ? '1px dashed #1f1b16' : '1px solid #1f1b16', dotX: Math.round(B((a + b) / 2)) - 4, dotTop: 736 };
+    };
+    var hatch = 'repeating-linear-gradient(135deg, rgba(31,27,22,0.10) 0 1px, transparent 1px 5px), #fbf8f2';
+    var bands = [
+      band(7, 'Premières galaxies', 'entre 13 et 11 milliards', -13, -11, hatch),
+      band(8, 'Réionisation de l’univers', 'entre 11 et 9 milliards', -11, -9, hatch),
+      band(9, 'Étoiles de population II', 'entre 9 et 7 milliards', -9, -7, hatch),
+      band(10, 'Étoiles de population I', 'entre 7 et 5 milliards', -7, -5, hatch)
+    ];
+    return { rows: rows, points: points, brackets: brackets, bands: bands };
+  }
+}
+</script>
+</body>
+</html>

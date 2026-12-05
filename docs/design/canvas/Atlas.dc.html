@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Atlas</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#5c5349}a:hover{color:#b4361c}
+</style>
+</helmet>
+<div style="width: 1280px; height: 720px; position: relative; overflow: hidden; background: #f4efe6; font-family: Inter, system-ui, sans-serif; color: #1f1b16">
+
+  <header style="height: 56px; box-sizing: border-box; padding: 0 28px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #1f1b16">
+    <div style="display: flex; align-items: baseline; gap: 16px">
+      <h1 style="margin: 0; font-family: Fraunces, Georgia, serif; font-size: 24px; font-weight: 600; letter-spacing: -0.01em">La Chronologie de l'Univers</h1>    </div>
+    <div style="display: flex; align-items: center; gap: 22px; font-size: 13px; color: #5c5349">
+      <label style="display: flex; align-items: center; gap: 8px"><span style="width: 14px; height: 14px; border: 1.5px solid #1f1b16; display: inline-flex; align-items: center; justify-content: center; font-size: 11px; color: #1f1b16">✓</span>Strates géologiques</label>
+      <button style="font: inherit; color: #1f1b16; background: transparent; border: none; border-bottom: 1px solid #1f1b16; padding: 2px 0">FR</button>
+      <button style="font: inherit; color: #5c5349; background: transparent; border: none; padding: 2px 0">Nuit</button>
+    </div>
+  </header>
+
+  <main style="position: absolute; top: 56px; left: 0; width: 1280px; height: 572px">
+    <sc-for list="{{majors}}" as="t" hint-placeholder-count="6">
+      <div style="position: absolute; top: 160px; left: {{t.x}}px; width: 0; height: 380px; border-left: 1px dotted #b9ad9b"></div>
+    </sc-for>
+
+    <div style="position: absolute; top: 20px; left: 0; width: 1280px; height: 128px">
+      <sc-for list="{{eons}}" as="p" hint-placeholder-count="4">
+        <div style="position: absolute; top: 0; left: {{p.x}}px; width: {{p.w}}px; height: 56px; box-sizing: border-box; border: 1px solid #1f1b16; margin-left: -1px; background: {{p.bg}}; display: flex; align-items: center; justify-content: center; overflow: hidden">
+          <span style="font-family: Fraunces, Georgia, serif; font-size: 17px; font-weight: 600; white-space: nowrap">{{p.label}}</span>
+        </div>
+      </sc-for>
+      <sc-for list="{{eras}}" as="p" hint-placeholder-count="10">
+        <div style="position: absolute; top: 55px; left: {{p.x}}px; width: {{p.w}}px; height: 72px; box-sizing: border-box; border: 1px solid #1f1b16; margin-left: -1px; background: {{p.bg}}; display: flex; align-items: center; justify-content: center; overflow: hidden">
+          <span style="font-family: Fraunces, Georgia, serif; font-style: italic; font-size: 13px; white-space: nowrap">{{p.label}}</span>
+        </div>
+      </sc-for>
+    </div>
+
+    <sc-for list="{{events}}" as="e" hint-placeholder-count="6">
+      <div style="position: absolute; top: {{e.labelTop}}px; left: {{e.x}}px; width: 0; height: {{e.leaderH}}px; border-left: 1px solid #1f1b16"></div>
+      <div style="position: absolute; top: {{e.labelTop}}px; left: {{e.labelLeft}}px; width: 220px; text-align: {{e.align}}; transform: translateY(-100%); padding-bottom: 4px">
+        <div style="font-family: Fraunces, Georgia, serif; font-size: 15px; line-height: 1.25"><span style="font-weight: 600; color: #b4361c">{{e.n}}.</span> {{e.name}}</div>
+        <div style="font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: #5c5349; margin-top: 2px">{{e.date}}</div>
+      </div>
+      <div style="position: absolute; top: 529px; left: {{e.dotX}}px; width: 20px; height: 20px; border-radius: 10px; background: {{e.dotBg}}; border: 1.5px solid #1f1b16; box-sizing: border-box; display: flex; align-items: center; justify-content: center; font-family: Fraunces, Georgia, serif; font-size: 11px; font-weight: 600; color: {{e.dotFg}}">{{e.n}}</div>
+    </sc-for>
+
+    <div style="position: absolute; top: 536px; left: 282px; width: 51px; height: 6px; background: repeating-linear-gradient(135deg, #1f1b16 0 1px, transparent 1px 4px)"></div>
+
+    <div style="position: absolute; top: 539px; left: 0; width: 1280px; height: 1px; background: #1f1b16"></div>
+    <sc-for list="{{minors}}" as="t" hint-placeholder-count="40">
+      <div style="position: absolute; top: 539px; left: {{t.x}}px; width: 1px; height: 5px; background: #1f1b16"></div>
+    </sc-for>
+    <sc-for list="{{majors}}" as="t" hint-placeholder-count="6">
+      <div style="position: absolute; top: 539px; left: {{t.x}}px; width: 1px; height: 10px; background: #1f1b16"></div>
+      <div style="position: absolute; top: 552px; left: {{t.x}}px; transform: {{t.shift}}; font-family: Fraunces, Georgia, serif; font-size: 13px; color: #1f1b16; white-space: nowrap">{{t.label}}</div>
+    </sc-for>
+
+    <div style="position: absolute; top: 178px; left: 440px; width: 320px; box-sizing: border-box; padding: 18px 20px 20px; background: #fbf8f2; border: 1px solid #1f1b16; box-shadow: 6px 6px 0 #e4dccd">
+      <div style="font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: #b4361c; font-weight: 600">Notice n° 3</div>
+      <div style="font-family: Fraunces, Georgia, serif; font-size: 22px; font-weight: 600; line-height: 1.15; margin-top: 6px">Apparition de la vie sur Terre</div>
+      <div style="font-family: Fraunces, Georgia, serif; font-style: italic; font-size: 14px; color: #5c5349; margin-top: 4px">vers 3,8 milliards d'années, à 100 millions d'années près</div>
+      <p style="margin: 12px 0 0; font-size: 13px; line-height: 1.6">La vie émerge de matière non vivante par des processus chimiques dans les océans primitifs de la Terre. Des molécules auto-réplicatives se forment dans des sources hydrothermales ou des bassins peu profonds.</p>
+    </div>
+    <div style="position: absolute; top: 300px; left: 315px; width: 125px; height: 0; border-top: 1px solid #1f1b16"></div>
+
+    <button aria-label="Déplacer vers le passé" style="position: absolute; left: 16px; top: 300px; width: 44px; height: 44px; background: #f4efe6; border: 1px solid #1f1b16; color: #1f1b16; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M15 19l-7-7 7-7"></path></svg></button>
+  </main>
+
+  <div style="position: absolute; top: 628px; left: 0; width: 1280px; height: 48px; background: #ebe4d7; border-top: 1px solid #1f1b16">
+    <sc-for list="{{navTicks}}" as="t" hint-placeholder-count="5">
+      <div style="position: absolute; top: 0; left: {{t.x}}px; width: 1px; height: 8px; background: #1f1b16"></div>
+      <div style="position: absolute; top: 12px; left: {{t.x}}px; transform: translateX(-50%); font-family: Fraunces, Georgia, serif; font-size: 12px; color: #5c5349; white-space: nowrap">{{t.label}}</div>
+    </sc-for>
+    <div style="position: absolute; top: 30px; left: 0; width: 1280px; height: 1px; background: #1f1b16"></div>
+    <div style="position: absolute; top: 24px; left: 816px; width: 463px; height: 13px; box-sizing: border-box; border: 1.5px solid #b4361c; border-top: none; background: rgba(180,54,28,0.12)"></div>
+  </div>
+
+  <footer style="position: absolute; top: 676px; left: 0; width: 1280px; height: 44px; box-sizing: border-box; padding: 0 28px; display: flex; align-items: center; justify-content: space-between; border-top: 1px solid #1f1b16; font-size: 12px; color: #5c5349">
+    <div style="display: flex; gap: 16px; font-family: Fraunces, Georgia, serif; font-style: italic; font-size: 13px">
+      <span>Établi par <a href="https://adriencarpentier.com">bolino</a></span><span>édition 0.2.4</span><a href="https://github.com/bolinocroustibat/universe-timeline">sources</a>
+    </div>
+    <div style="display: flex; align-items: center; gap: 12px">
+      <span style="font-family: Fraunces, Georgia, serif; font-size: 13px; color: #1f1b16">1 cm ≈ 150 millions d'années</span>
+      <span style="width: 1px; height: 20px; background: #c9bfae"></span>
+      <button aria-label="Dézoomer" style="width: 28px; height: 28px; border: 1px solid #1f1b16; background: transparent; font: inherit; color: #1f1b16">−</button>
+      <div role="img" aria-label="Niveau de zoom 3 sur 29" style="position: relative; width: 150px; height: 22px">
+        <div style="position: absolute; top: 6px; left: 0; width: 150px; height: 1px; background: #1f1b16"></div>
+        <sc-for list="{{zoomTicks}}" as="z" hint-placeholder-count="29">
+          <div style="position: absolute; top: 6px; left: {{z.x}}px; width: 1px; height: {{z.h}}px; background: #1f1b16"></div>
+        </sc-for>
+        <div style="position: absolute; top: 0; left: {{zoomMarkerX}}px; width: 3px; height: 18px; background: #b4361c"></div>
+      </div>
+      <button aria-label="Zoomer" style="width: 28px; height: 28px; border: 1px solid #1f1b16; background: transparent; font: inherit; color: #1f1b16">+</button>
+      <span style="font-family: Fraunces, Georgia, serif; font-size: 13px; color: #1f1b16; white-space: nowrap">zoom <b>3</b> / 29</span>
+    </div>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":720}}'>
+class Component extends DCLogic {
+  renderVals() {
+    var X = function (ga) { return Math.round((ga + 5) / 5 * 1280); };
+    var majors = [-5, -4, -3, -2, -1, 0].map(function (g, i, a) {
+      return { x: X(g), label: g === 0 ? "aujourd'hui" : (-g) + " milliards d'années", shift: i === 0 ? 'translateX(6px)' : (i === a.length - 1 ? 'translateX(calc(-100% - 6px))' : 'translateX(-50%)') };
+    });
+    var minors = [];
+    for (var k = 1; k < 50; k++) { if (k % 10 !== 0) minors.push({ x: Math.round(k * 25.6) }); }
+    var paper = '#f4efe6';
+    var soft = function (c, p) { return 'color-mix(in srgb, ' + c + ' ' + p + '%, ' + paper + ')'; };
+    var eons = [
+      { label: 'Hadéen', x: 111, w: 146, bg: soft('#ae027e', 45) },
+      { label: 'Archéen', x: 256, w: 385, bg: soft('#f0047f', 45) },
+      { label: 'Protérozoïque', x: 640, w: 503, bg: soft('#f73563', 45) },
+      { label: 'Phanéro.', x: 1142, w: 139, bg: soft('#9ad9dd', 70) }
+    ];
+    var eras = [
+      { label: 'Éoarchéen', x: 256, w: 103, bg: soft('#da037f', 40) },
+      { label: 'Paléo.', x: 358, w: 104, bg: soft('#f444a9', 40) },
+      { label: 'Méso.', x: 461, w: 103, bg: soft('#f768a9', 40) },
+      { label: 'Néo.', x: 563, w: 78, bg: soft('#f99bc1', 50) },
+      { label: 'Paléoprotérozoïque', x: 640, w: 231, bg: soft('#f74370', 40) },
+      { label: 'Mésoprotérozoïque', x: 870, w: 155, bg: soft('#fdb462', 55) },
+      { label: 'Néoprot.', x: 1024, w: 119, bg: soft('#feb342', 55) },
+      { label: 'Paléo.', x: 1142, w: 75, bg: soft('#99c08d', 70) },
+      { label: '', x: 1216, w: 48, bg: soft('#67c5ca', 70) },
+      { label: '', x: 1263, w: 18, bg: soft('#f2f91d', 70) }
+    ];
+    var ev = function (n, name, date, x, labelTop, right, selected) {
+      return { n: n, name: name, date: date, x: x, dotX: x - 10, labelTop: labelTop, leaderH: 529 - labelTop, labelLeft: right ? x - 226 : x + 6, align: right ? 'right' : 'left', dotBg: selected ? '#b4361c' : '#fbf8f2', dotFg: selected ? '#ffffff' : '#1f1b16' };
+    };
+    var events = [
+      ev(1, 'Formation du système solaire', '4,567 milliards', 111, 470),
+      ev(2, 'Formation de la Terre', '4,54 milliards', 118, 400),
+      ev(3, 'Apparition de la vie', '3,8 milliards', 307, 470, false, true),
+      ev(4, 'Explosion cambrienne', '542 millions', 1141, 470, true),
+      ev(5, 'Extinction Permien-Trias', '251 millions', 1216, 400, true),
+      ev(6, 'Premiers dinosaures', '230 millions', 1221, 330, true)
+    ];
+    var NX = function (ga) { return Math.round((ga + 13.8) / 13.8 * 1280); };
+    var navTicks = [-12, -9, -6, -3, 0].map(function (g) { return { x: NX(g), label: g === 0 ? '0' : (-g) + ' Ga' }; });
+    var tierStarts = [1, 7, 9, 13, 17, 21, 25, 29];
+    var zx = function (level) { return Math.round((level - 1) / 28 * 149); };
+    var zoomTicks = [];
+    for (var lv = 1; lv <= 29; lv++) { zoomTicks.push({ x: zx(lv), h: tierStarts.indexOf(lv) >= 0 ? 9 : 4 }); }
+    return { majors: majors, minors: minors, eons: eons, eras: eras, events: events, navTicks: navTicks, zoomTicks: zoomTicks, zoomMarkerX: zx(3) - 1 };
+  }
+}
+</script>
+</body>
+</html>

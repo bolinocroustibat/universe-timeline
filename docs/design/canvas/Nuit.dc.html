@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Nuit cosmique</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;family=Inter:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#9aa3c0}a:hover{color:#f5e9c8}
+</style>
+</helmet>
+<div style="width: 1280px; height: 720px; position: relative; overflow: hidden; background: radial-gradient(ellipse 70% 60% at 30% 40%, #101528 0%, #05060a 70%); font-family: Inter, system-ui, sans-serif; color: #eef0f7">
+
+  <sc-for list="{{stars}}" as="s" hint-placeholder-count="140">
+    <div style="position: absolute; top: {{s.y}}px; left: {{s.x}}px; width: {{s.r}}px; height: {{s.r}}px; border-radius: 50%; background: #ffffff; opacity: {{s.o}}"></div>
+  </sc-for>
+
+  <header style="position: absolute; top: 0; left: 0; width: 1280px; height: 64px; box-sizing: border-box; padding: 0 32px; display: flex; align-items: center; justify-content: space-between">
+    <h1 style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-weight: 500; font-size: 28px; letter-spacing: 0.01em">La Chronologie de l'Univers</h1>
+    <div style="display: flex; gap: 22px; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: #9aa3c0">
+      <span style="color: #f5e9c8">Strates</span><span>Français</span><span>Clair</span>
+    </div>
+  </header>
+
+  <main style="position: absolute; top: 64px; left: 0; width: 1280px; height: 564px">
+    <div style="position: absolute; top: 96px; left: 400px; width: 460px">
+      <div style="font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: #f5e9c8">Il y a 3,8 milliards d'années</div>
+      <div style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 52px; font-weight: 500; line-height: 1; margin-top: 12px">Apparition de la vie</div>
+      <p style="margin: 16px 0 0; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 19px; line-height: 1.45; color: #cfd3e3">La vie émerge de matière non vivante par des processus chimiques dans les océans primitifs de la Terre. Des molécules auto-réplicatives se forment dans des sources hydrothermales ou des bassins peu profonds, marquant le début de l'évolution biologique.</p>
+    </div>
+    <div style="position: absolute; top: 300px; left: 307px; width: 1px; height: 228px; background: linear-gradient(to bottom, rgba(245,233,200,0) 0%, rgba(245,233,200,0.8) 100%)"></div>
+    <div style="position: absolute; top: 300px; left: 307px; width: 86px; height: 1px; background: rgba(245,233,200,0.5)"></div>
+
+    <sc-for list="{{eons}}" as="p" hint-placeholder-count="4">
+      <div style="position: absolute; top: 438px; left: {{p.x}}px; width: {{p.w}}px; height: 90px; background: linear-gradient(to top, {{p.glow}} 0%, rgba(0,0,0,0) 100%); border-left: 1px solid rgba(255,255,255,0.08)"></div>
+      <div style="position: absolute; top: 512px; left: {{p.x}}px; width: {{p.w}}px; height: 2px; background: {{p.line}}"></div>
+      <div style="position: absolute; top: 492px; left: {{p.lx}}px; font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: #c3c8dc; white-space: nowrap">{{p.label}}</div>
+    </sc-for>
+
+    <div style="position: absolute; top: 527px; left: 0; width: 1280px; height: 1px; background: rgba(255,255,255,0.35)"></div>
+    <sc-for list="{{minors}}" as="t" hint-placeholder-count="40">
+      <div style="position: absolute; top: 526px; left: {{t.x}}px; width: 2px; height: 2px; border-radius: 1px; background: rgba(255,255,255,0.35)"></div>
+    </sc-for>
+    <sc-for list="{{majors}}" as="t" hint-placeholder-count="6">
+      <div style="position: absolute; top: 538px; left: {{t.x}}px; transform: {{t.shift}}; font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: #9aa3c0; white-space: nowrap">{{t.label}}</div>
+    </sc-for>
+
+    <sc-for list="{{events}}" as="e" hint-placeholder-count="6">
+      <div style="position: absolute; top: {{e.top}}px; left: {{e.x}}px; width: 1px; height: {{e.h}}px; background: rgba(255,255,255,0.22)"></div>
+      <div style="position: absolute; top: {{e.labelTop}}px; left: {{e.labelLeft}}px; width: 200px; text-align: {{e.align}}">
+        <div style="font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-size: 18px; line-height: 1.1">{{e.name}}</div>
+        <div style="font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: #9aa3c0; margin-top: 3px">{{e.date}}</div>
+      </div>
+      <div style="position: absolute; top: 523px; left: {{e.dotX}}px; width: 9px; height: 9px; border-radius: 5px; background: {{e.core}}; box-shadow: 0 0 10px 3px {{e.halo}}"></div>
+    </sc-for>
+    <div style="position: absolute; top: 521px; left: 282px; width: 51px; height: 13px; border-radius: 7px; background: rgba(245,233,200,0.18); box-shadow: 0 0 18px 4px rgba(245,233,200,0.25)"></div>
+    <div style="position: absolute; top: 520px; left: 300px; width: 15px; height: 15px; border-radius: 8px; background: #f5e9c8; box-shadow: 0 0 22px 8px rgba(245,233,200,0.55)"></div>
+  </main>
+
+  <div style="position: absolute; top: 636px; left: 32px; width: 1216px; height: 36px">
+    <div style="position: absolute; top: 14px; left: 0; width: 1216px; height: 1px; background: rgba(255,255,255,0.18)"></div>
+    <div style="position: absolute; top: 12px; left: {{thumbX}}px; width: {{thumbW}}px; height: 5px; border-radius: 3px; background: #f5e9c8; box-shadow: 0 0 12px 2px rgba(245,233,200,0.45)"></div>
+    <sc-for list="{{milestones}}" as="m" hint-placeholder-count="4">
+      <div style="position: absolute; top: 11px; left: {{m.x}}px; width: 7px; height: 7px; border-radius: 4px; border: 1px solid #c3c8dc; box-sizing: border-box; background: #05060a"></div>
+      <div style="position: absolute; top: 22px; left: {{m.lx}}px; font-size: 9px; letter-spacing: 0.16em; text-transform: uppercase; color: #9aa3c0; white-space: nowrap">{{m.label}}</div>
+    </sc-for>
+  </div>
+
+  <footer style="position: absolute; top: 684px; left: 0; width: 1280px; height: 36px; box-sizing: border-box; padding: 0 32px; display: flex; align-items: center; justify-content: space-between; font-size: 11px; color: #9aa3c0">
+    <span>Par <a href="https://adriencarpentier.com">bolino</a> · v0.2.4 · <a href="https://github.com/bolinocroustibat/universe-timeline">code source</a></span>
+    <span style="display: flex; align-items: center; gap: 12px; letter-spacing: 0.16em; text-transform: uppercase">
+      <button aria-label="Dézoomer" style="font: inherit; color: #eef0f7; background: transparent; border: 1px solid rgba(255,255,255,0.25); border-radius: 14px; width: 28px; height: 28px">−</button>
+      Échelle de l'univers
+      <button aria-label="Zoomer" style="font: inherit; color: #eef0f7; background: transparent; border: 1px solid rgba(255,255,255,0.25); border-radius: 14px; width: 28px; height: 28px">+</button>
+    </span>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":720}}'>
+class Component extends DCLogic {
+  renderVals() {
+    var seed = 7;
+    var rnd = function () { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+    var stars = [];
+    for (var i = 0; i < 140; i++) {
+      stars.push({ x: Math.round(rnd() * 1280), y: Math.round(rnd() * 560), r: rnd() < 0.85 ? 1 : 2, o: (0.15 + rnd() * 0.6).toFixed(2) });
+    }
+    var X = function (ga) { return Math.round((ga + 5) / 5 * 1280); };
+    var majors = [-5, -4, -3, -2, -1, 0].map(function (g, i, a) {
+      return { x: X(g), label: g === 0 ? 'Aujourd’hui' : (-g) + ' milliards', shift: i === 0 ? 'translateX(8px)' : (i === a.length - 1 ? 'translateX(calc(-100% - 8px))' : 'translateX(-50%)') };
+    });
+    var minors = [];
+    for (var k = 1; k < 50; k++) { minors.push({ x: Math.round(k * 25.6) - 1 }); }
+    var eon = function (label, a, b, rgb) {
+      return { label: label, x: X(a), w: X(b) - X(a), lx: X(a) + 8, glow: 'rgba(' + rgb + ',0.28)', line: 'rgba(' + rgb + ',0.9)' };
+    };
+    var eons = [
+      eon('Hadéen', -4.567, -4.0, '232,93,77'),
+      eon('Archéen', -4.0, -2.5, '240,150,80'),
+      eon('Protérozoïque', -2.5, -0.5388, '110,150,255'),
+      eon('Phan.', -0.5388, 0, '110,220,150')
+    ];
+    var ev = function (name, date, ga, labelTop, right, core, halo) {
+      var x = X(ga);
+      return { name: name, date: date, x: x, dotX: x - 4, top: labelTop + 40, h: 523 - labelTop - 40, labelTop: labelTop, labelLeft: right ? x - 208 : x + 8, align: right ? 'right' : 'left', core: core, halo: halo };
+    };
+    var events = [
+      ev('Formation du système solaire', '4,567 milliards', -4.567, 380, false, '#ffd6a8', 'rgba(255,170,90,0.55)'),
+      ev('Formation de la Terre', '4,54 milliards', -4.54, 300, false, '#bff3ea', 'rgba(80,220,200,0.5)'),
+      ev('Explosion cambrienne', '542 millions', -0.542, 380, true, '#c8fff2', 'rgba(60,230,190,0.5)'),
+      ev('Extinction Permien-Trias', '251 millions', -0.251, 300, true, '#ffc2c2', 'rgba(255,80,80,0.5)'),
+      ev('Premiers dinosaures', '230 millions', -0.23, 220, true, '#d9ffc2', 'rgba(140,230,90,0.5)')
+    ];
+    var NX = function (ga) { return Math.round((ga + 13.8) / 13.8 * 1216); };
+    var milestones = [
+      { label: 'Big Bang', x: NX(-13.787), lx: NX(-13.787) },
+      { label: 'Galaxies', x: NX(-12), lx: NX(-12) },
+      { label: 'Soleil', x: NX(-4.567), lx: NX(-4.567) - 40 },
+      { label: 'Vie', x: NX(-3.8), lx: NX(-3.8) + 14 }
+    ];
+    return { stars: stars, majors: majors, minors: minors, eons: eons, events: events, milestones: milestones, thumbX: NX(-5), thumbW: NX(0) - NX(-5) };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Cartouches — légendes obliques</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 1440px; height: 800px; position: relative; overflow: hidden; background: #f4efe6; font-family: Inter, system-ui, sans-serif; color: #1f1b16">
+
+  <div style="position: absolute; top: 22px; left: 40px; right: 40px; display: flex; align-items: baseline; gap: 18px">
+    <h1 style="margin: 0; font-family: Fraunces, Georgia, serif; font-size: 26px; font-weight: 600">C · Légendes obliques</h1>
+    <span style="font-family: Fraunces, Georgia, serif; font-style: italic; font-size: 15px; color: #5c5349">Chaque événement a une empreinte sur l'axe ; son nom s'écrit en biais, comme sur une carte. Les événements proches s'écartent en éventail, sans se cacher.</span>
+  </div>
+
+  <sc-for list="{{periods}}" as="p" hint-placeholder-count="3">
+    <div style="position: absolute; top: 76px; left: {{p.x}}px; width: {{p.w}}px; height: 34px; box-sizing: border-box; border: 1px solid #1f1b16; margin-left: -1px; background: {{p.bg}}; display: flex; align-items: center; justify-content: center; font-family: Fraunces, Georgia, serif; font-style: italic; font-size: 13px; overflow: hidden; white-space: nowrap">{{p.label}}</div>
+  </sc-for>
+
+  <sc-for list="{{majors}}" as="t" hint-placeholder-count="7">
+    <div style="position: absolute; top: 120px; left: {{t.x}}px; width: 0; height: 350px; border-left: 1px dotted #b9ad9b"></div>
+  </sc-for>
+
+  <svg width="1440" height="800" viewBox="0 0 1440 800" style="position: absolute; top: 0; left: 0; pointer-events: none" aria-hidden="true">
+    <defs>
+      <pattern id="hatchC" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+        <rect width="1.2" height="5" fill="#1f1b16"></rect>
+      </pattern>
+      <pattern id="hatchCLight" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+        <rect width="1" height="6" fill="#1f1b16" fill-opacity="0.35"></rect>
+      </pattern>
+    </defs>
+    <path d="{{bands}}" fill="#fbf8f2" stroke="none"></path>
+    <path d="{{bands}}" fill="url(#hatchCLight)" stroke="#1f1b16" stroke-width="1"></path>
+    <path d="{{bars}}" fill="#f4efe6" stroke="none"></path>
+    <path d="{{bars}}" fill="url(#hatchC)" stroke="#1f1b16" stroke-width="1"></path>
+    <path d="{{leaders}}" fill="none" stroke="#1f1b16" stroke-width="1"></path>
+  </svg>
+
+  <div style="position: absolute; top: 470px; left: 0; width: 1440px; height: 1px; background: #1f1b16"></div>
+  <sc-for list="{{minors}}" as="t" hint-placeholder-count="30">
+    <div style="position: absolute; top: 470px; left: {{t.x}}px; width: 1px; height: 4px; background: #1f1b16"></div>
+  </sc-for>
+  <sc-for list="{{majors}}" as="t" hint-placeholder-count="7">
+    <div style="position: absolute; top: 470px; left: {{t.x}}px; width: 1px; height: 8px; background: #1f1b16"></div>
+    <div style="position: absolute; top: 482px; left: {{t.x}}px; transform: translateX(-50%); font-family: Fraunces, Georgia, serif; font-size: 13px; white-space: nowrap">{{t.label}}</div>
+  </sc-for>
+
+  <div style="position: absolute; top: 530px; left: 40px; width: 1360px; height: 1px; background: #d6ccba"></div>
+  <sc-for list="{{panels}}" as="p" hint-placeholder-count="3">
+    <div style="position: absolute; top: 548px; left: {{p.x}}px; width: 440px">
+      <div style="font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: #b4361c; font-weight: 600">{{p.kicker}}</div>
+      <div style="font-family: Fraunces, Georgia, serif; font-style: italic; font-size: 14px; color: #5c5349; margin-top: 2px">{{p.caption}}</div>
+    </div>
+    <div style="position: absolute; top: 760px; left: {{p.x}}px; width: 440px; height: 1px; background: #1f1b16"></div>
+  </sc-for>
+
+  <sc-for list="{{labels}}" as="e" hint-placeholder-count="8">
+    <div style="position: absolute; top: {{e.ay}}px; left: {{e.ax}}px; width: 0; height: 0; transform: rotate(-35deg); transform-origin: 0 0; z-index: {{e.z}}">
+      <div style="position: absolute; left: 0; bottom: 0; padding: 0 6px 2px 4px; border-bottom: 1px solid #1f1b16; background: rgba(244,239,230,0.85); white-space: nowrap">
+        <div style="font-family: Fraunces, Georgia, serif; font-size: 14px; line-height: 1.2"><span style="font-weight: 600; color: #b4361c">{{e.n}}.</span> {{e.name}}</div>
+        <div style="font-size: 10px; letter-spacing: 0.06em; text-transform: uppercase; color: #5c5349">{{e.dateLine}}</div>
+      </div>
+    </div>
+  </sc-for>
+
+  <sc-for list="{{markers}}" as="d" hint-placeholder-count="8">
+    <div style="position: absolute; top: {{d.y}}px; left: {{d.x}}px; width: 18px; height: 18px; box-sizing: border-box; border-radius: 9px; border: 1.5px solid #1f1b16; background: #fbf8f2; display: flex; align-items: center; justify-content: center; font-family: Fraunces, Georgia, serif; font-size: 10px; font-weight: 600; z-index: 30">{{d.n}}</div>
+  </sc-for>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":800}}'>
+class Component extends DCLogic {
+  renderVals() {
+    var W = 1440, AX = 470, K = W / 66, LABEL_W = 200;
+    var X = function (ma) { return (ma + 256) * K; };
+    var r = function (v) { return Math.round(v * 10) / 10; };
+    var tint = function (c) { return 'color-mix(in srgb, ' + c + ' 40%, #f4efe6)'; };
+    var periods = [
+      { label: 'Permien', x: 0, w: r(X(-251.902)) + 1, bg: tint('#f04028') },
+      { label: 'Trias', x: r(X(-251.902)), w: r(X(-201.4) - X(-251.902)) + 1, bg: tint('#812b92') },
+      { label: 'Jurassique', x: r(X(-201.4)), w: r(W - X(-201.4)) + 1, bg: tint('#34b2c9') }
+    ];
+    var majors = [];
+    for (var m = -250; m <= -190; m += 10) majors.push({ x: r(X(m)), label: (-m) + ' Ma' });
+    var minors = [];
+    for (var mm = -256; mm <= -190; mm += 2) if (mm % 10 !== 0) minors.push({ x: r(X(mm)) });
+
+    var labels = [], markers = [], bars = '', bands = '', leaders = '';
+    var rect = function (x0, x1, y0, y1) { return 'M' + r(x0) + ' ' + y0 + ' L' + r(x1) + ' ' + y0 + ' L' + r(x1) + ' ' + y1 + ' L' + r(x0) + ' ' + y1 + ' Z '; };
+    var addEvent = function (e) {
+      var width = e.x1 - e.x0;
+      var kind = width < 1 ? 'point' : (width <= LABEL_W ? 'range' : 'interval');
+      if (kind === 'range') bars += rect(e.x0, e.x1, e.ax - 5, e.ax + 5);
+      if (kind === 'interval') bands += rect(e.x0, e.x1, e.ax - 16, e.ax);
+      markers.push({ n: e.n, x: r(e.cx - 9), y: e.ax - 9 });
+      var anchorY = e.ax - 9 - e.rise;
+      leaders += 'M' + r(e.cx) + ' ' + (e.ax - 9) + ' L' + r(e.cx) + ' ' + anchorY + ' ';
+      labels.push({ n: e.n, name: e.name, dateLine: e.dateLine, ax: r(e.cx), ay: anchorY, z: 20 });
+    };
+    var ev = function (n, name, dateLine, c, half, rise) {
+      addEvent({ n: n, name: name, dateLine: dateLine, cx: X(c), x0: X(c - half), x1: X(c + half), rise: rise, ax: AX });
+    };
+    ev(18, 'Éruption des trapps de Sibérie', '252 Ma · ± 1 Ma', -252, 1, 40);
+    ev(19, 'Extinction du Permien-Trias', '251 Ma · ± 0,5 Ma', -251, 0.5, 104);
+    ev(20, 'Premiers dinosaures', 'entre 235 et 225 Ma', -230, 5, 40);
+    ev(21, 'Éruption des trapps de l’Atlantique central', '201 Ma · ± 0,5 Ma', -201, 0.5, 104);
+    ev(22, 'Premiers mammifères', 'entre 205 et 195 Ma', -200, 5, 40);
+
+    var panels = [
+      { x: 40, kicker: 'Point', caption: 'Un repère numéroté sur l’axe.' },
+      { x: 500, kicker: 'Fourchette', caption: 'Le repère posé sur une barre hachurée.' },
+      { x: 960, kicker: 'Intervalle', caption: 'Le repère posé sur une bande hachurée plus haute.' }
+    ];
+    var leg = function (n, name, dateLine, px, halfPx) {
+      var cx = px + 160;
+      addEvent({ n: n, name: name, dateLine: dateLine, cx: cx, x0: cx - halfPx, x1: cx + halfPx, rise: 34, ax: 760 });
+    };
+    leg(15, 'Explosion cambrienne', '542 millions av. J.-C.', 40, 0);
+    leg(13, 'Apparition de la vie sur Terre', '3,8 milliards · ± 100 Ma', 500, 35);
+    leg(7, 'Réionisation de l’univers', 'entre 11 et 9 milliards', 960, 150);
+
+    return { periods: periods, majors: majors, minors: minors, labels: labels, markers: markers, panels: panels, bars: bars, bands: bands, leaders: leaders };
+  }
+}
+</script>
+</body>
+</html>

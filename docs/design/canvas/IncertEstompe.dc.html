@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Incertitude — hachures qui s'estompent</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 1440px; height: 760px; position: relative; overflow: hidden; background: #f4efe6; font-family: Inter, system-ui, sans-serif; color: #1f1b16">
+
+  <div style="position: absolute; top: 18px; left: 40px; right: 40px; display: flex; align-items: baseline; gap: 18px">
+    <h1 style="margin: 0; font-family: Fraunces, Georgia, serif; font-size: 26px; font-weight: 600">2 · Hachures qui s'estompent</h1>
+    <span style="font-family: Fraunces, Georgia, serif; font-style: italic; font-size: 15px; color: #5c5349">Plus de bords nets : hachures et lavis pâlissent de la date probable vers les bornes ; deux crans sur l'axe gardent la taille de la marge.</span>
+  </div>
+
+  <div style="position: absolute; top: 76px; left: 0; width: 1440px; height: 34px; box-sizing: border-box; border: 1px solid #1f1b16; background: color-mix(in srgb, #fff2ae 70%, #f4efe6); display: flex; align-items: center; justify-content: center; font-family: Fraunces, Georgia, serif; font-style: italic; font-size: 13px">Pléistocène supérieur</div>
+
+  <sc-for list="{{majors}}" as="t" hint-placeholder-count="7">
+    <div style="position: absolute; top: 120px; left: {{t.x}}px; width: 0; height: 520px; border-left: 1px dotted #b9ad9b"></div>
+  </sc-for>
+
+  <svg width="1440" height="760" viewBox="0 0 1440 760" style="position: absolute; top: 0; left: 0; pointer-events: none" aria-hidden="true">
+    <defs>
+      <pattern id="p0" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate({{e0.angle}})"><rect width="1.3" height="5" fill="{{e0.ink}}"></rect></pattern>
+      <pattern id="p1" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate({{e1.angle}})"><rect width="1.3" height="5" fill="{{e1.ink}}"></rect></pattern>
+      <pattern id="p2" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate({{e2.angle}})"><rect width="1.3" height="5" fill="{{e2.ink}}"></rect></pattern>
+      <pattern id="p3" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate({{e3.angle}})"><rect width="1.3" height="5" fill="{{e3.ink}}"></rect></pattern>
+      <linearGradient id="g0" gradientUnits="userSpaceOnUse" x1="{{e0.x0}}" y1="0" x2="{{e0.x1}}" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"></stop><stop offset="0.5" stop-color="#fff" stop-opacity="1"></stop><stop offset="1" stop-color="#fff" stop-opacity="0"></stop></linearGradient>
+      <linearGradient id="g1" gradientUnits="userSpaceOnUse" x1="{{e1.x0}}" y1="0" x2="{{e1.x1}}" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"></stop><stop offset="0.5" stop-color="#fff" stop-opacity="1"></stop><stop offset="1" stop-color="#fff" stop-opacity="0"></stop></linearGradient>
+      <linearGradient id="g2" gradientUnits="userSpaceOnUse" x1="{{e2.x0}}" y1="0" x2="{{e2.x1}}" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"></stop><stop offset="0.5" stop-color="#fff" stop-opacity="1"></stop><stop offset="1" stop-color="#fff" stop-opacity="0"></stop></linearGradient>
+      <linearGradient id="g3" gradientUnits="userSpaceOnUse" x1="{{e3.x0}}" y1="0" x2="{{e3.x1}}" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"></stop><stop offset="0.5" stop-color="#fff" stop-opacity="1"></stop><stop offset="1" stop-color="#fff" stop-opacity="0"></stop></linearGradient>
+      <mask id="m0" maskUnits="userSpaceOnUse" x="0" y="0" width="1440" height="760"><rect x="{{e0.x0}}" y="0" width="{{e0.w}}" height="760" fill="url(#g0)"></rect></mask>
+      <mask id="m1" maskUnits="userSpaceOnUse" x="0" y="0" width="1440" height="760"><rect x="{{e1.x0}}" y="0" width="{{e1.w}}" height="760" fill="url(#g1)"></rect></mask>
+      <mask id="m2" maskUnits="userSpaceOnUse" x="0" y="0" width="1440" height="760"><rect x="{{e2.x0}}" y="0" width="{{e2.w}}" height="760" fill="url(#g2)"></rect></mask>
+      <mask id="m3" maskUnits="userSpaceOnUse" x="0" y="0" width="1440" height="760"><rect x="{{e3.x0}}" y="0" width="{{e3.w}}" height="760" fill="url(#g3)"></rect></mask>
+    </defs>
+    <g mask="url(#m0)"><rect x="{{e0.x0}}" y="{{e0.cb}}" width="{{e0.w}}" height="{{e0.h}}" fill="{{e0.wash}}"></rect><rect x="{{e0.x0}}" y="{{e0.cb}}" width="{{e0.w}}" height="{{e0.h}}" fill="url(#p0)"></rect></g>
+    <g mask="url(#m1)"><rect x="{{e1.x0}}" y="{{e1.cb}}" width="{{e1.w}}" height="{{e1.h}}" fill="{{e1.wash}}"></rect><rect x="{{e1.x0}}" y="{{e1.cb}}" width="{{e1.w}}" height="{{e1.h}}" fill="url(#p1)"></rect></g>
+    <g mask="url(#m2)"><rect x="{{e2.x0}}" y="{{e2.cb}}" width="{{e2.w}}" height="{{e2.h}}" fill="{{e2.wash}}"></rect><rect x="{{e2.x0}}" y="{{e2.cb}}" width="{{e2.w}}" height="{{e2.h}}" fill="url(#p2)"></rect></g>
+    <g mask="url(#m3)"><rect x="{{e3.x0}}" y="{{e3.cb}}" width="{{e3.w}}" height="{{e3.h}}" fill="{{e3.wash}}"></rect><rect x="{{e3.x0}}" y="{{e3.cb}}" width="{{e3.w}}" height="{{e3.h}}" fill="url(#p3)"></rect></g>
+    <path d="{{e0.marks}}" fill="none" stroke="{{e0.ink}}" stroke-width="2.5"></path>
+    <path d="{{e1.marks}}" fill="none" stroke="{{e1.ink}}" stroke-width="2.5"></path>
+    <path d="{{e2.marks}}" fill="none" stroke="{{e2.ink}}" stroke-width="2.5"></path>
+    <path d="{{e3.marks}}" fill="none" stroke="{{e3.ink}}" stroke-width="2.5"></path>
+  </svg>
+
+  <div style="position: absolute; top: 640px; left: 0; width: 1440px; height: 1px; background: #1f1b16"></div>
+  <sc-for list="{{minors}}" as="t" hint-placeholder-count="20">
+    <div style="position: absolute; top: 640px; left: {{t.x}}px; width: 1px; height: 4px; background: #1f1b16"></div>
+  </sc-for>
+  <sc-for list="{{majors}}" as="t" hint-placeholder-count="7">
+    <div style="position: absolute; top: 640px; left: {{t.x}}px; width: 1px; height: 8px; background: #1f1b16"></div>
+    <div style="position: absolute; top: 652px; left: {{t.x}}px; transform: {{t.shift}}; font-family: Fraunces, Georgia, serif; font-size: 13px; white-space: nowrap">{{t.label}}</div>
+  </sc-for>
+
+  <sc-for list="{{cards}}" as="e" hint-placeholder-count="4">
+    <div style="position: absolute; top: {{e.top}}px; left: {{e.x}}px; width: {{e.w}}px; height: 50px; box-sizing: border-box; padding: 6px 10px 6px 12px; background: {{e.bg}}; border: 1px solid {{e.ink}}; box-shadow: 0 1px 1px rgba(31,27,22,.10), 0 6px 14px -4px rgba(31,27,22,.30); z-index: {{e.z}}; text-align: {{e.align}}">
+      <div style="font-family: Fraunces, Georgia, serif; font-size: 14px; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{e.name}}</div>
+      <div style="margin-top: 2px; font-family: Fraunces, Georgia, serif; white-space: nowrap; overflow: hidden; text-overflow: ellipsis"><span style="font-size: 13px; font-weight: 600; color: {{e.ink}}">{{e.date}}</span><span style="font-size: 12px; font-style: italic; color: #5c5349">{{e.margin}}</span></div>
+    </div>
+  </sc-for>
+
+  <div style="position: absolute; top: 696px; left: 40px; display: flex; align-items: center; gap: 10px; font-family: Fraunces, Georgia, serif; font-style: italic; font-size: 14px; color: #5c5349">
+    <span style="width: 2.5px; height: 26px; background: #6b3f86; display: inline-block"></span>
+    <span>Point (date précise) : un trait plein, inchangé. Les marges qui se recouvrent gardent leurs hachures croisées.</span>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":760}}'>
+class Component extends DCLogic {
+  renderVals() {
+    var W = 1440, AX = 640, Y0 = -13500, Y1 = -10500, K = W / (Y1 - Y0);
+    var CARD_W = 200, CARD_H = 50, TAIL = 44, LANE = 58, NOTCH = 7;
+    var X = function (y) { return (y - Y0) * K; };
+    var r = function (v) { return Math.round(v * 10) / 10; };
+    var fmt = function (y) { return String(Math.abs(y)).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' av. J.-C.'; };
+    var wash = function (c, p) { return 'color-mix(in srgb, ' + c + ' ' + p + '%, #fbf8f2)'; };
+    var majors = [];
+    for (var y = -13000; y <= -10500; y += 500) majors.push({ x: r(X(y)), label: fmt(y), shift: y === -10500 ? 'translateX(calc(-100% - 6px))' : 'translateX(-50%)' });
+    var minors = [];
+    for (var my = -13400; my < -10500; my += 100) if (my % 500 !== 0) minors.push({ x: r(X(my)) });
+
+    var evs = [
+      { name: 'Début du Dryas récent', year: -12800, unc: 300, ink: '#b4361c', angle: 45, lane: 0 },
+      { name: 'Fin de la dernière glaciation', year: -12000, unc: 1000, ink: '#2f4f8a', angle: -45, lane: 0 },
+      { name: 'Invention de l’agriculture en Occident', year: -11400, unc: 1000, ink: '#8a5d0c', angle: 15, lane: 1 },
+      { name: 'Fin du Dryas récent', year: -11600, unc: 100, ink: '#2e7d6b', angle: 90, lane: 2 }
+    ];
+    var line = function (x, a, b) { return 'M' + r(x) + ' ' + r(a) + ' L' + r(x) + ' ' + r(b) + ' '; };
+    var talons = [], cards = [];
+    evs.forEach(function (e) {
+      var cx = X(e.year), x0 = X(e.year - e.unc / 2), x1 = X(e.year + e.unc / 2);
+      var interval = x1 - x0 >= CARD_W;
+      var cb = AX - TAIL - e.lane * LANE;
+      var x = interval ? x0 : Math.max(8, Math.min(W - 8 - CARD_W, cx - CARD_W / 2));
+      var w = interval ? x1 - x0 : CARD_W;
+      talons.push({
+        x0: r(x0), x1: r(x1), w: r(x1 - x0), cb: cb, h: AX - cb, ink: e.ink, angle: e.angle,
+        wash: wash(e.ink, 45),
+        // Probable date (full line) + notches marking the margin's bounds on the axis
+        marks: line(cx, cb, AX) + line(x0, AX - NOTCH, AX) + line(x1, AX - NOTCH, AX)
+      });
+      var ratio = (cx - x) / w;
+      cards.push({
+        name: e.name, ink: e.ink, bg: wash(e.ink, 16),
+        date: interval ? fmt(e.year - e.unc / 2) + ' – ' + fmt(e.year + e.unc / 2).replace(' av. J.-C.', '') : fmt(e.year),
+        margin: interval ? '' : ' ± ' + (e.unc / 2) + ' ans',
+        x: r(x), w: r(w), top: cb - CARD_H, z: 100 - e.lane,
+        align: interval ? 'left' : (ratio < 0.3 ? 'left' : (ratio > 0.7 ? 'right' : 'center'))
+      });
+    });
+    return { majors: majors, minors: minors, cards: cards, e0: talons[0], e1: talons[1], e2: talons[2], e3: talons[3] };
+  }
+}
+</script>
+</body>
+</html>

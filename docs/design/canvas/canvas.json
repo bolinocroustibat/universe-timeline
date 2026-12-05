@@ -1,0 +1,274 @@
+{
+  "v": 3,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-04T10:00:00Z"
+  },
+  "title": "Timeline art directions",
+  "launch": {
+    "view": "canvas"
+  },
+  "pages": [],
+  "boards": {
+    "Main.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1280,
+      "h": 720,
+      "title": "A · Observatoire"
+    },
+    "Atlas.dc.html": {
+      "x": 1360,
+      "y": 0,
+      "w": 1280,
+      "h": 720,
+      "title": "B · Atlas"
+    },
+    "Strates.dc.html": {
+      "x": 2720,
+      "y": 0,
+      "w": 1280,
+      "h": 720,
+      "title": "C · Strates"
+    },
+    "Signal.dc.html": {
+      "x": 0,
+      "y": 840,
+      "w": 1280,
+      "h": 720,
+      "title": "D · Signal"
+    },
+    "Nuit.dc.html": {
+      "x": 1360,
+      "y": 840,
+      "w": 1280,
+      "h": 720,
+      "title": "E · Nuit cosmique"
+    },
+    "AtlasNuit.dc.html": {
+      "x": 1360,
+      "y": 1680,
+      "w": 1280,
+      "h": 720,
+      "title": "B · Atlas — mode nuit"
+    },
+    "AtlasDurees.dc.html": {
+      "x": 2720,
+      "y": 1680,
+      "w": 1280,
+      "h": 820,
+      "title": "B · Atlas — événements avec incertitude"
+    },
+    "CartoucheTalon.dc.html": {
+      "x": 0,
+      "y": 2900,
+      "w": 1440,
+      "h": 800,
+      "title": "Cartouches · A — Fiches à talon"
+    },
+    "CartoucheFanions.dc.html": {
+      "x": 1520,
+      "y": 2900,
+      "w": 1440,
+      "h": 800,
+      "title": "Cartouches · B — Fanions sur hampes"
+    },
+    "CartoucheObliques.dc.html": {
+      "x": 3040,
+      "y": 2900,
+      "w": 1440,
+      "h": 800,
+      "title": "Cartouches · C — Légendes obliques"
+    },
+    "TalonColonnes.dc.html": {
+      "x": 0,
+      "y": 3980,
+      "w": 1440,
+      "h": 800,
+      "title": "A2 · Talons en colonne"
+    },
+    "TalonPile.dc.html": {
+      "x": 1520,
+      "y": 3980,
+      "w": 1440,
+      "h": 900,
+      "title": "A2 · Pile dense (cliquable)",
+      "is_interactive": true
+    },
+    "TalonTraversant.dc.html": {
+      "x": 3040,
+      "y": 3980,
+      "w": 1440,
+      "h": 900,
+      "title": "A3 · Talons traversants (cliquable)",
+      "is_interactive": true
+    },
+    "PilesDepliables.dc.html": {
+      "x": 0,
+      "y": 5200,
+      "w": 1440,
+      "h": 900,
+      "title": "A4 · Piles dépliables (cliquable)",
+      "is_interactive": true
+    },
+    "CouleurEncres.dc.html": {
+      "x": 0,
+      "y": 6420,
+      "w": 1440,
+      "h": 900,
+      "title": "Couleurs · Encres (cliquable)",
+      "is_interactive": true
+    },
+    "CouleurLavis.dc.html": {
+      "x": 1520,
+      "y": 6420,
+      "w": 1440,
+      "h": 900,
+      "title": "Couleurs · Lavis (cliquable)",
+      "is_interactive": true
+    },
+    "Chevauchements.dc.html": {
+      "x": 0,
+      "y": 7600,
+      "w": 1440,
+      "h": 760,
+      "title": "Fourchettes qui se chevauchent (cliquable)",
+      "is_interactive": true
+    },
+    "Profondeur.dc.html": {
+      "x": 1520,
+      "y": 7600,
+      "w": 1440,
+      "h": 900,
+      "title": "Profondeur des fiches (cliquable)",
+      "is_interactive": true
+    },
+    "IncertEstompe.dc.html": {
+      "x": 0,
+      "y": 8820,
+      "w": 1440,
+      "h": 760,
+      "title": "Incertitude · 2 — Hachures qui s'estompent"
+    },
+    "IncertPointille.dc.html": {
+      "x": 1520,
+      "y": 8820,
+      "w": 1440,
+      "h": 760,
+      "title": "Incertitude · 3 — Pointillé de gravure"
+    },
+    "IncertCloche.dc.html": {
+      "x": 3040,
+      "y": 8820,
+      "w": 1440,
+      "h": 760,
+      "title": "Incertitude · 4 — Courbe en cloche"
+    },
+    "ClocheArrondie.dc.html": {
+      "x": 0,
+      "y": 9900,
+      "w": 1440,
+      "h": 760,
+      "title": "Cloche · A — Arrondie"
+    },
+    "ClocheTente.dc.html": {
+      "x": 1520,
+      "y": 9900,
+      "w": 1440,
+      "h": 760,
+      "title": "Cloche · B — Tente triangulaire"
+    }
+  },
+  "order": [
+    "Main.dc.html",
+    "Atlas.dc.html",
+    "Strates.dc.html",
+    "Signal.dc.html",
+    "Nuit.dc.html",
+    "AtlasNuit.dc.html",
+    "AtlasDurees.dc.html",
+    "CartoucheTalon.dc.html",
+    "CartoucheFanions.dc.html",
+    "CartoucheObliques.dc.html",
+    "TalonColonnes.dc.html",
+    "TalonPile.dc.html",
+    "TalonTraversant.dc.html",
+    "PilesDepliables.dc.html",
+    "CouleurEncres.dc.html",
+    "CouleurLavis.dc.html",
+    "Chevauchements.dc.html",
+    "Profondeur.dc.html",
+    "IncertEstompe.dc.html",
+    "IncertPointille.dc.html",
+    "IncertCloche.dc.html",
+    "ClocheArrondie.dc.html",
+    "ClocheTente.dc.html"
+  ],
+  "notes": {
+    "title": {
+      "x": 0,
+      "y": -300,
+      "text": "La Chronologie de l'Univers — 5 directions artistiques",
+      "kind": "title1",
+      "maxW": 4000
+    },
+    "scene": {
+      "x": 2720,
+      "y": 840,
+      "w": 420,
+      "text": "Même scène pour les 5 pistes : fenêtre de −5 milliards d'années à aujourd'hui (niveau de zoom 3), éons + ères réels, 6 événements réels de events.jsonc, navigateur avec la position dans l'histoire complète (13,8 Ga).\n\nA = évolution de l'existant. B à E = ruptures.",
+      "fill": "gray",
+      "size": "m"
+    },
+    "cartouches": {
+      "x": 0,
+      "y": 2620,
+      "text": "Cartouches d'événements — 3 pistes (Atlas jour)",
+      "kind": "title1",
+      "maxW": 4480
+    },
+    "talon2": {
+      "x": 0,
+      "y": 3700,
+      "text": "Option A — itération 2",
+      "kind": "title1",
+      "maxW": 4480
+    },
+    "talon3": {
+      "x": 0,
+      "y": 4920,
+      "text": "Option A — itération 3",
+      "kind": "title1",
+      "maxW": 1440
+    },
+    "couleurs": {
+      "x": 0,
+      "y": 6140,
+      "text": "Piste couleur — talons et fiches teintés",
+      "kind": "title1",
+      "maxW": 2960
+    },
+    "profondeur": {
+      "x": 0,
+      "y": 7320,
+      "text": "Chevauchements et profondeur",
+      "kind": "title1",
+      "maxW": 2960
+    },
+    "incertitude": {
+      "x": 0,
+      "y": 8540,
+      "text": "Incertitude des talons — 3 options (Lavis)",
+      "kind": "title1",
+      "maxW": 4480
+    },
+    "cloche": {
+      "x": 0,
+      "y": 9620,
+      "text": "Courbe en cloche — forme (hauteur fixe, intervalle posé, seuil 8 px)",
+      "kind": "title1",
+      "maxW": 2960
+    }
+  },
+  "designSystems": []
+}

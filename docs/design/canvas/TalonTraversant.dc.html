@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Talons traversants</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.fiche{cursor:pointer;transition:transform .12s ease}
+.fiche:hover{transform:translateY(-3px)}
+.fiche:focus-visible{outline:2px solid #b4361c;outline-offset:2px}
+.mode{font:inherit;font-size:13px;padding:6px 12px;border:1px solid #1f1b16;cursor:pointer}
+</style>
+</helmet>
+<div style="width: 1440px; height: 900px; position: relative; overflow: hidden; background: #f4efe6; font-family: Inter, system-ui, sans-serif; color: #1f1b16">
+
+  <div onClick="{{clear}}" style="position: absolute; inset: 0; z-index: 0"></div>
+
+  <div style="position: absolute; top: 18px; left: 40px; right: 40px; display: flex; align-items: center; justify-content: space-between; gap: 18px; z-index: 600">
+    <div style="display: flex; align-items: baseline; gap: 18px; pointer-events: none">
+      <h1 style="margin: 0; font-family: Fraunces, Georgia, serif; font-size: 26px; font-weight: 600">A3 · Talons traversants</h1>
+      <span style="font-family: Fraunces, Georgia, serif; font-style: italic; font-size: 15px; color: #5c5349">Survolez ou cliquez une fiche : elle et son talon passent en vermillon.</span>
+    </div>
+    <div style="display: flex">
+      <button class="mode" onClick="{{setThrough}}" style="background: {{throughBg}}; color: {{throughFg}}">Talons traversants</button>
+      <button class="mode" onClick="{{setBehind}}" style="margin-left: -1px; background: {{behindBg}}; color: {{behindFg}}">Talons derrière la pile</button>
+    </div>
+  </div>
+
+  <sc-for list="{{periods}}" as="p" hint-placeholder-count="2">
+    <div style="position: absolute; top: 76px; left: {{p.x}}px; width: {{p.w}}px; height: 34px; box-sizing: border-box; border: 1px solid #1f1b16; margin-left: -1px; background: {{p.bg}}; display: flex; align-items: center; justify-content: center; font-family: Fraunces, Georgia, serif; font-style: italic; font-size: 13px; overflow: hidden; white-space: nowrap; z-index: 1; pointer-events: none">{{p.label}}</div>
+  </sc-for>
+
+  <sc-for list="{{majors}}" as="t" hint-placeholder-count="7">
+    <div style="position: absolute; top: 120px; left: {{t.x}}px; width: 0; height: 720px; border-left: 1px dotted #b9ad9b; z-index: 1; pointer-events: none"></div>
+  </sc-for>
+
+  <svg width="1440" height="900" viewBox="0 0 1440 900" style="position: absolute; top: 0; left: 0; pointer-events: none; z-index: {{talonZ}}" aria-hidden="true">
+    <defs>
+      <pattern id="hatchT" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+        <rect width="1" height="5" fill="#1f1b16" fill-opacity="0.45"></rect>
+      </pattern>
+    </defs>
+    <path d="{{fills}}" fill="#fbf8f2" stroke="none"></path>
+    <path d="{{fills}}" fill="url(#hatchT)" stroke="none"></path>
+    <path d="{{lines}}" fill="none" stroke="#fbf8f2" stroke-width="{{haloW}}" stroke-linecap="round"></path>
+    <path d="{{lines}}" fill="none" stroke="#1f1b16" stroke-width="1.5"></path>
+    <path d="{{rivets}}" fill="#1f1b16" stroke="#fbf8f2" stroke-width="1.5"></path>
+  </svg>
+
+  <div style="position: absolute; top: 840px; left: 0; width: 1440px; height: 1px; background: #1f1b16; z-index: 2; pointer-events: none"></div>
+  <sc-for list="{{minors}}" as="t" hint-placeholder-count="20">
+    <div style="position: absolute; top: 840px; left: {{t.x}}px; width: 1px; height: 4px; background: #1f1b16; z-index: 2; pointer-events: none"></div>
+  </sc-for>
+  <sc-for list="{{majors}}" as="t" hint-placeholder-count="7">
+    <div style="position: absolute; top: 840px; left: {{t.x}}px; width: 1px; height: 8px; background: #1f1b16; z-index: 2; pointer-events: none"></div>
+    <div style="position: absolute; top: 852px; left: {{t.x}}px; transform: {{t.shift}}; font-family: Fraunces, Georgia, serif; font-size: 13px; white-space: nowrap; z-index: 2; pointer-events: none">{{t.label}}</div>
+  </sc-for>
+
+  <sc-for list="{{cards}}" as="e" hint-placeholder-count="26">
+    <div class="fiche" role="button" tabindex="0" aria-pressed="{{e.pressed}}" onClick="{{e.pick}}" onMouseEnter="{{e.enter}}" onMouseLeave="{{e.leave}}" style="position: absolute; top: {{e.top}}px; left: {{e.x}}px; width: 200px; height: 50px; box-sizing: border-box; padding: 6px 10px; background: #fbf8f2; border: {{e.border}}; box-shadow: {{e.shadow}}; z-index: {{e.z}}; text-align: {{e.align}}">
+      <div style="font-family: Fraunces, Georgia, serif; font-size: 14px; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{e.name}}</div>
+      <div style="margin-top: 2px; font-family: Fraunces, Georgia, serif; white-space: nowrap; overflow: hidden; text-overflow: ellipsis"><span style="font-size: 13px; font-weight: 600; color: #b4361c">{{e.date}}</span><span style="font-size: 12px; font-style: italic; color: #5c5349">{{e.margin}}</span></div>
+    </div>
+  </sc-for>
+
+  <svg width="1440" height="900" viewBox="0 0 1440 900" style="position: absolute; top: 0; left: 0; pointer-events: none; z-index: 550" aria-hidden="true">
+    <defs>
+      <pattern id="hatchHi" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+        <rect width="1.2" height="5" fill="#b4361c" fill-opacity="0.6"></rect>
+      </pattern>
+    </defs>
+    <path d="{{hiFills}}" fill="#fbf8f2" stroke="none"></path>
+    <path d="{{hiFills}}" fill="url(#hatchHi)" stroke="none"></path>
+    <path d="{{hiLines}}" fill="none" stroke="#fbf8f2" stroke-width="5" stroke-linecap="round"></path>
+    <path d="{{hiLines}}" fill="none" stroke="#b4361c" stroke-width="2"></path>
+    <path d="{{hiRivets}}" fill="#b4361c" stroke="#fbf8f2" stroke-width="1.5"></path>
+  </svg>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { selected: null, hovered: null, mode: 'through' };
+  }
+
+  renderVals() {
+    var self = this;
+    var st = this.state || {};
+    var selected = st.selected == null ? null : st.selected;
+    var hovered = st.hovered == null ? null : st.hovered;
+    var through = (st.mode || 'through') === 'through';
+    var W = 1440, AX = 840, Y0 = -4000, Y1 = 2026, K = W / (Y1 - Y0);
+    var CARD_W = 200, CARD_H = 50, TAIL = 44, DECK = 26;
+    var X = function (y) { return (y - Y0) * K; };
+    var r = function (v) { return Math.round(v * 10) / 10; };
+    var fmtYear = function (y) {
+      var a = Math.abs(y);
+      var s = a >= 1000 ? String(a).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') : String(a);
+      return y < 0 ? s + ' av. J.-C.' : String(a);
+    };
+
+    var periods = [
+      { label: 'Northgrippien', x: 0, w: r(X(-2250)) + 1, bg: '#fbe4c8' },
+      { label: 'Méghalayen', x: r(X(-2250)), w: r(W - X(-2250)) + 1, bg: '#fdeedd' }
+    ];
+    var majors = [];
+    var majorYears = [-4000, -3000, -2000, -1000, 1, 1000, 2000];
+    for (var i = 0; i < majorYears.length; i++) {
+      var y = majorYears[i];
+      majors.push({ x: r(X(y)), label: y === 1 ? 'an 1' : fmtYear(y), shift: i === 0 ? 'translateX(6px)' : 'translateX(-50%)' });
+    }
+    var minors = [];
+    for (var my = -3750; my < 2026; my += 250) if (my % 1000 !== 0) minors.push({ x: r(X(my)) });
+
+    var data = [
+      [-3500, 500, 'Invention de l’écriture en Mésopotamie'],
+      [-3000, 500, 'Construction des pyramides d’Égypte'],
+      [-1628, 0, 'Éruption du volcan Santorin'],
+      [-776, 0, 'Premiers Jeux Olympiques'],
+      [-753, 10, 'Fondation de Rome'],
+      [-563, 50, 'Naissance de Siddhārtha Gautama (Bouddha)'],
+      [-221, 10, 'Unification de la Chine'],
+      [-5, 5, 'Naissance de Jésus Christ'],
+      [79, 0, 'Éruption du Vésuve'],
+      [105, 10, 'Invention du papier en Chine'],
+      [476, 10, 'Chute de l’Empire Romain'],
+      [570, 10, 'Naissance de Mahomet à La Mecque'],
+      [632, 10, 'Mort de Mahomet à Médine'],
+      [1006, 0, 'Supernova SN 1006'],
+      [1054, 0, 'Supernova SN 1054'],
+      [1181, 0, 'Supernova SN 1181'],
+      [1455, 0, 'Invention de l’imprimerie par Gutenberg'],
+      [1492, 0, 'Découverte de l’Amérique par Christophe Colomb'],
+      [1572, 0, 'Supernova de Tycho'],
+      [1604, 0, 'Supernova de Kepler'],
+      [1789, 0, 'Révolution française'],
+      [1883, 0, 'Éruption du Krakatoa'],
+      [1903, 0, 'Premier vol motorisé'],
+      [1969, 0, 'Premier homme sur la Lune'],
+      [1980, 0, 'Éruption du Mont Saint Helens'],
+      [1987, 0, 'Supernova SN 1987A']
+    ];
+
+    // Same greedy lane assignment as eventLayout.ts
+    var drafts = data.map(function (d, id) {
+      var half = d[1] / 2;
+      var cx = X(d[0]), x0 = X(d[0] - half), x1 = X(d[0] + half);
+      var x = Math.max(8, Math.min(W - 8 - CARD_W, cx - CARD_W / 2));
+      return { id: id, year: d[0], unc: d[1], name: d[2], cx: cx, x0: x0, x1: x1, x: x, left: Math.min(x, x0), right: Math.max(x + CARD_W, x1) };
+    });
+    var laneRights = [];
+    drafts.slice().sort(function (a, b) { return a.left - b.left; }).forEach(function (d) {
+      var lane = -1;
+      for (var l = 0; l < laneRights.length; l++) { if (d.left >= laneRights[l]) { lane = l; laneRights[l] = d.right; break; } }
+      if (lane === -1) { lane = laneRights.length; laneRights.push(d.right); }
+      d.lane = lane;
+      d.cb = AX - TAIL - lane * DECK;
+      d.top = d.cb - CARD_H;
+    });
+
+    // Is a point of this card hidden by a card of a lower lane (which sits on top)?
+    var coveredAt = function (d, x, yy) {
+      for (var j = 0; j < drafts.length; j++) {
+        var o = drafts[j];
+        if (o.lane < d.lane && x >= o.x && x <= o.x + CARD_W && yy >= o.top && yy <= o.cb) return true;
+      }
+      return false;
+    };
+
+    var line = function (x, y0, y1) { return 'M' + r(x) + ' ' + r(y0) + ' L' + r(x) + ' ' + r(y1) + ' '; };
+    var dot = function (x, yy) { return 'M' + r(x - 3) + ' ' + r(yy) + ' a3 3 0 1 0 6 0 a3 3 0 1 0 -6 0 '; };
+    var out = { fills: '', lines: '', rivets: '', hiFills: '', hiLines: '', hiRivets: '' };
+    var cards = [];
+
+    drafts.forEach(function (d) {
+      var isSel = selected === d.id;
+      var isHi = isSel || hovered === d.id;
+      var width = d.x1 - d.x0;
+      // Where the talon leaves its card: just under the visible title strip when the rest is covered
+      var stripBottom = d.top + DECK;
+      // A hovered/selected card comes to the front whole, so its talon leaves from its own bottom
+      var start = (through && !isHi && coveredAt(d, d.cx, stripBottom + 2)) ? stripBottom : d.cb;
+      var hatchTop = through ? Math.max(start, AX - TAIL) : d.cb;
+      var fill = '', lines = '', rivet = '';
+      if (width < 1.5) {
+        lines = line(d.cx, start, AX);
+      } else {
+        fill = 'M' + r(d.x0) + ' ' + r(hatchTop) + ' L' + r(d.x1) + ' ' + r(hatchTop) + ' L' + r(d.x1) + ' ' + AX + ' L' + r(d.x0) + ' ' + AX + ' Z ';
+        lines = line(d.x0, start, AX) + line(d.x1, start, AX);
+      }
+      if (through && start < d.cb) rivet = dot(d.cx, start);
+      if (isHi) { out.hiFills += fill; out.hiLines += lines; out.hiRivets += rivet; }
+      else { out.fills += fill; out.lines += lines; out.rivets += rivet; }
+
+      var ratio = (d.cx - d.x) / CARD_W;
+      cards.push({
+        name: d.name,
+        date: fmtYear(d.year),
+        margin: d.unc > 0 ? ' ± ' + (d.unc / 2) + ' ans' : '',
+        x: r(d.x),
+        top: d.top,
+        z: isSel ? 500 : (hovered === d.id ? 450 : 100 - d.lane),
+        border: isHi ? '2px solid #b4361c' : '1px solid #1f1b16',
+        shadow: isSel ? '5px 5px 0 #e4dccd' : '3px 3px 0 #e4dccd',
+        align: ratio < 0.3 ? 'left' : (ratio > 0.7 ? 'right' : 'center'),
+        pressed: isSel ? 'true' : 'false',
+        pick: function () { self.setState({ selected: selected === d.id ? null : d.id }); },
+        enter: function () { self.setState({ hovered: d.id }); },
+        leave: function () { self.setState({ hovered: null }); }
+      });
+    });
+
+    return {
+      periods: periods, majors: majors, minors: minors, cards: cards,
+      fills: out.fills, lines: out.lines, rivets: out.rivets,
+      hiFills: out.hiFills, hiLines: out.hiLines, hiRivets: out.hiRivets,
+      talonZ: through ? 300 : 2,
+      haloW: through ? 5 : 0,
+      throughBg: through ? '#1f1b16' : '#f4efe6', throughFg: through ? '#f4efe6' : '#1f1b16',
+      behindBg: through ? '#f4efe6' : '#1f1b16', behindFg: through ? '#1f1b16' : '#f4efe6',
+      setThrough: function () { self.setState({ mode: 'through' }); },
+      setBehind: function () { self.setState({ mode: 'behind' }); },
+      clear: function () { self.setState({ selected: null }); }
+    };
+  }
+}
+</script>
+</body>
+</html>
