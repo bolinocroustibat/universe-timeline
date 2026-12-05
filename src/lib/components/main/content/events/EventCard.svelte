@@ -156,6 +156,24 @@ const cardX = $derived(expandedGeometry?.x ?? layout.card.x)
 const cardWidth = $derived(expandedGeometry?.width ?? layout.card.width)
 const cardHeight = $derived(expandedGeometry?.height ?? EVENT_CARD_HEIGHT)
 
+/** Duration of the unfold/fold animation (ms); matches the `.is-folding` transition. */
+const FOLD_ANIMATION_MS = 220
+
+// Position and size only animate while the card unfolds or folds. Panning and
+// zooming move the card every frame: animating then would make it lag behind its
+// talon, which follows instantly.
+let folding = $state(false)
+let wasExpanded = false
+$effect(() => {
+	if (expanded === wasExpanded) return
+	wasExpanded = expanded
+	folding = true
+	const timer = setTimeout(() => {
+		folding = false
+	}, FOLD_ANIMATION_MS + 40)
+	return () => clearTimeout(timer)
+})
+
 // Card text follows the talon: left-aligned when it hangs near the card's left edge, etc.
 const cardAlign = $derived.by(() => {
 	if (expanded || shape === "interval") return "text-left"
@@ -223,6 +241,7 @@ function handlePointerLeave(): void {
 	class="event-card absolute flex flex-col justify-end overflow-hidden"
 	class:is-lifted={lift > 0}
 	class:is-selected={isSelected}
+	class:is-folding={folding}
 	class:border-l-dashed={shape === "interval" && clippedLeft && !expanded}
 	class:border-r-dashed={shape === "interval" && clippedRight && !expanded}
 	style="--ink: {inkColor}; --lift: {lift}px; left: {cardX}px; width: {cardWidth}px; bottom: {layout.bottom}px; height: {cardHeight}px; z-index: {zIndex}; filter: {cardFilter};"
@@ -293,6 +312,12 @@ function handlePointerLeave(): void {
 		transform: translateY(calc(-1 * var(--lift)));
 		transition:
 			transform 0.18s ease,
+			box-shadow 0.18s ease;
+	}
+
+	.event-card.is-folding {
+		transition:
+			transform 0.18s ease,
 			box-shadow 0.18s ease,
 			left 0.22s ease,
 			width 0.22s ease,
@@ -314,6 +339,7 @@ function handlePointerLeave(): void {
 
 	@media (prefers-reduced-motion: reduce) {
 		.event-card,
+		.event-card.is-folding,
 		.event-talon,
 		.event-talon-line {
 			transition: none;
