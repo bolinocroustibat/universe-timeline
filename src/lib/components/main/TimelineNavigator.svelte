@@ -229,10 +229,10 @@ $effect(() => {
 		{/each}
 	</div>
 
-	<!-- Visible window: a vermilion bracket resting on the ruler -->
+	<!-- Visible window: a vermilion frame resting on the ruler; drag it to pan -->
 	<div
 		data-navigator-thumb
-		class="absolute top-0 z-10 border-x-2 border-b-2 border-accent bg-accent/10 cursor-grab focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+		class="absolute top-0 z-10 border-2 border-accent bg-accent/10 cursor-grab focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
 		style:left="{thumbGeometry.leftX}px"
 		style:width="{thumbGeometry.width}px"
 		style:height="{thumbHeightPx}px"
