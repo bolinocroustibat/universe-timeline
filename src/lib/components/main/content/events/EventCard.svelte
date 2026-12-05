@@ -17,10 +17,7 @@ import {
 	EVENT_Z_INDEX_MAX_DEFAULT,
 	EVENT_Z_INDEX_SELECTED,
 } from "#lib/utils/eventLayout.js"
-import {
-	getEventBounds,
-	isLastingEvent,
-} from "#lib/utils/eventSpan.js"
+import { getEventBounds, isLastingEvent } from "#lib/utils/eventSpan.js"
 import { formatDate, formatUncertaintyMargin } from "#lib/utils/formatters.js"
 import { bindPointerClick } from "#lib/utils/pointerClickOrDrag.js"
 
