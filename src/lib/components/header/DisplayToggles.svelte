@@ -1,7 +1,11 @@
 <script lang="ts">
 import ThemeToggle from "#lib/components/header/ThemeToggle.svelte"
 import ToggleSwitch from "#lib/components/header/ToggleSwitch.svelte"
-import { debugEnabled, toggleDebugEnabled } from "#lib/stores/debugStore.js"
+import {
+	debugAvailable,
+	debugEnabled,
+	toggleDebugEnabled,
+} from "#lib/stores/debugStore.js"
 import { displaySettings } from "#lib/stores/displayStore.js"
 import { currentLocale } from "#lib/stores/localeStore.js"
 
@@ -29,11 +33,13 @@ function toggleGeologicalPeriods() {
 		onToggle={toggleGeologicalPeriods}
 		ariaLabel="Toggle geological periods display"
 	/>
-	<ToggleSwitch
-		label={labels.debug[$currentLocale]}
-		checked={$debugEnabled}
-		onToggle={toggleDebugEnabled}
-		ariaLabel="Toggle debug mode"
-	/>
+	{#if debugAvailable}
+		<ToggleSwitch
+			label={labels.debug[$currentLocale]}
+			checked={$debugEnabled}
+			onToggle={toggleDebugEnabled}
+			ariaLabel="Toggle debug mode"
+		/>
+	{/if}
 	<ThemeToggle />
 </div>
