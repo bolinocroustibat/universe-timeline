@@ -51,7 +51,7 @@ export type EventHill = {
 export type EventLayout = {
 	event: Event
 	shape: EventShape
-	anchor: { x: number; width: number; centerX: number }
+	anchor: { x: number; width: number }
 	dateMarkerX: number
 	card: { x: number; width: number }
 	collisionLeft: number
@@ -83,28 +83,18 @@ export type EventLayoutDraft = Omit<
 	"lane" | "bottom" | "markerHeight" | "resting" | "zIndexBase"
 >
 
+/** A folded card, centred on its date and kept inside the viewport. */
 export function getEventCardXPosition({
 	centerX,
 	viewportWidth,
 	cardWidth = EVENT_CARD_WIDTH,
-	screenPadding = 0,
 }: {
 	centerX: number
 	viewportWidth: number
 	cardWidth?: number
-	screenPadding?: number
 }): number {
-	let cardX = centerX - cardWidth / 2
-
-	if (cardX < screenPadding) {
-		cardX = screenPadding
-	}
-
-	if (cardX + cardWidth > viewportWidth - screenPadding) {
-		cardX = viewportWidth - cardWidth - screenPadding
-	}
-
-	return cardX
+	const centred = centerX - cardWidth / 2
+	return Math.min(Math.max(centred, 0), viewportWidth - cardWidth)
 }
 
 function buildEventLayoutDraft(
@@ -150,16 +140,8 @@ function buildEventLayoutDraft(
 
 	const anchor: EventLayout["anchor"] =
 		spanWidthPx < 1
-			? {
-					x: snappedDateX,
-					width: 1,
-					centerX: snappedDateX,
-				}
-			: {
-					x: clampedSpan.x,
-					width: Math.max(1, clampedSpan.width),
-					centerX: clampedSpan.centerX,
-				}
+			? { x: snappedDateX, width: 1 }
+			: { x: clampedSpan.x, width: Math.max(1, clampedSpan.width) }
 
 	const cardX = getEventCardXPosition({
 		centerX: dateMarkerX,
