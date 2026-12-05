@@ -99,3 +99,20 @@ function buildZoomScales(): ZoomScale[] {
 
 export const ZOOM_SCALES = buildZoomScales()
 export const MAX_ZOOM_LEVEL = ZOOM_SCALES.length
+
+/**
+ * Wheel/trackpad zoom pacing (see `src/lib/utils/wheelZoom.ts`).
+ * The first wheel event of a gesture zooms one level right away (a mouse notch);
+ * the rest of the gesture (trackpad swipe and its momentum) must add up this many
+ * pixels per extra level, and levels are at least `WHEEL_ZOOM_COOLDOWN_MS` apart.
+ */
+export const WHEEL_ZOOM_STEP_PX = 90
+
+/** Same as `WHEEL_ZOOM_STEP_PX` for a trackpad pinch, whose deltas are much smaller. */
+export const PINCH_ZOOM_STEP_PX = 25
+
+/** Minimum time between two zoom levels within one gesture (ms). */
+export const WHEEL_ZOOM_COOLDOWN_MS = 100
+
+/** A pause this long between wheel events starts a new gesture (ms). */
+export const WHEEL_GESTURE_IDLE_MS = 250

@@ -7,7 +7,9 @@ import DebugInfo from "#lib/components/main/DebugInfo.svelte"
 import TimelineNavigator from "#lib/components/main/TimelineNavigator.svelte"
 import {
 	MAX_ZOOM_LEVEL,
+	PINCH_ZOOM_STEP_PX,
 	TIME_CONSTANTS,
+	WHEEL_ZOOM_STEP_PX,
 	ZOOM_SCALES,
 } from "#lib/constants/index.js"
 import { debugEnabled } from "#lib/stores/debugStore.js"
@@ -30,6 +32,12 @@ import {
 	clampLeftEdgeOffset,
 	computeCenteredLeftEdgeOffset,
 } from "#lib/utils/timelineViewport.js"
+import {
+	createWheelZoomState,
+	normalizeWheelDelta,
+	stepWheelZoom,
+	type WheelZoomState,
+} from "#lib/utils/wheelZoom.js"
 
 let containerElement: HTMLDivElement | undefined = $state()
 let contentInstance: { deselectCards: () => void } | undefined = $state()
@@ -42,6 +50,8 @@ let pointerDownTarget: Element | null = null
 let panStartLeftEdgeYearOffset = $state(0)
 // Current position (left edge of viewport)
 let leftEdgeYearOffset = $state(0)
+// Wheel zoom pacing; not reactive, only read by the wheel handler
+let wheelZoomState: WheelZoomState = createWheelZoomState()
 
 function updateViewportWidth() {
 	if (containerElement) {
@@ -263,17 +273,16 @@ function handleWheel(e: WheelEvent) {
 	const leftEdgeYear = TIME_CONSTANTS.START_YEAR + leftEdgeYearOffset
 	const mouseCursorYear = leftEdgeYear + pointerLocalX * yearsPerPixel
 
-	// Handle pinch-to-zoom on trackpad
+	// Pinch reported on the Z axis (positive deltaZ = pinch out = zoom in).
+	// Handled alone, so a gesture that also sets deltaY doesn't zoom twice.
 	if (e.deltaZ !== 0) {
-		const pinchDirection = e.deltaZ > 0 ? 1 : -1 // Positive deltaZ = pinch out = zoom in
-		const newZoomLevel = Math.max(
-			1,
-			Math.min(MAX_ZOOM_LEVEL, $zoomLevel + pinchDirection),
+		applyWheelZoom(
+			-normalizeWheelDelta(e.deltaZ, e.deltaMode),
+			e.timeStamp,
+			PINCH_ZOOM_STEP_PX,
+			mouseCursorYear,
 		)
-
-		if (newZoomLevel !== $zoomLevel) {
-			performCenteredZoom(newZoomLevel, mouseCursorYear)
-		}
+		return
 	}
 
 	const panLayoutDelta = wheelDeltaToTimelinePanDelta(
@@ -291,15 +300,33 @@ function handleWheel(e: WheelEvent) {
 			viewportYearSpan,
 		)
 	} else if (zoomScreenDelta !== 0) {
-		const zoomDirection = zoomScreenDelta > 0 ? -1 : 1 // Positive = zoom out
-		const newZoomLevel = Math.max(
-			1,
-			Math.min(MAX_ZOOM_LEVEL, $zoomLevel + zoomDirection),
+		// Browsers report a trackpad pinch as a wheel event with ctrlKey set
+		applyWheelZoom(
+			normalizeWheelDelta(zoomScreenDelta, e.deltaMode),
+			e.timeStamp,
+			e.ctrlKey ? PINCH_ZOOM_STEP_PX : WHEEL_ZOOM_STEP_PX,
+			mouseCursorYear,
 		)
+	}
+}
 
-		if (newZoomLevel !== $zoomLevel) {
-			performCenteredZoom(newZoomLevel, mouseCursorYear)
-		}
+/** Paces wheel/trackpad zoom (positive delta zooms out) so one gesture doesn't run through every level. */
+function applyWheelZoom(
+	deltaPx: number,
+	time: number,
+	stepPx: number,
+	anchorYear: number,
+): void {
+	const result = stepWheelZoom(wheelZoomState, deltaPx, time, stepPx)
+	wheelZoomState = result.state
+	if (result.levelChange === 0) return
+
+	const newZoomLevel = Math.max(
+		1,
+		Math.min(MAX_ZOOM_LEVEL, $zoomLevel + result.levelChange),
+	)
+	if (newZoomLevel !== $zoomLevel) {
+		performCenteredZoom(newZoomLevel, anchorYear)
 	}
 }
 
