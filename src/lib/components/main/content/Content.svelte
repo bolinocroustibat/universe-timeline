@@ -108,15 +108,19 @@ $effect(() => {
 
 // The zones stop just under the time axis, so talons end exactly on it
 const zonesBottomPx = TIMELINE_AXIS_BOTTOM_PX - EVENT_CARD_MIN_BOTTOM_OFFSET_PX
-/** Gap between the top of the content area and the zones (px). */
-const ZONES_TOP_PX = 16
+/**
+ * Gap above the geological periods band (from the top of the content area) and,
+ * symmetrically, between that band and the events below it, so even a full pile of
+ * events never touches the periods (px).
+ */
+const ZONE_GAP_PX = 16
 
 /**
  * Room above the events zone floor, up to the top of the zones: an unfolded event
  * card may grow over the geological periods band, not just within the events zone.
  */
 const eventExpansionRoomPx = $derived(
-	Math.max(0, contentHeight - zonesBottomPx - ZONES_TOP_PX),
+	Math.max(0, contentHeight - zonesBottomPx - ZONE_GAP_PX),
 )
 
 /**
@@ -226,13 +230,13 @@ const messages = {
 	{:else}
 		<div
 			class="absolute inset-x-0 flex flex-col"
-			style="top: {ZONES_TOP_PX}px; bottom: {zonesBottomPx}px"
+			style="top: {ZONE_GAP_PX}px; bottom: {zonesBottomPx}px"
 		>
 			{#if $displaySettings.showGeologicalPeriods}
 				<div
 					bind:this={geologicalPeriodsZoneElement}
 					class="relative w-full overflow-hidden"
-					style="flex: 0 0 {GEOLOGICAL_PERIODS_ZONE_HEIGHT_RATIO * 100}%"
+					style="flex: 0 0 {GEOLOGICAL_PERIODS_ZONE_HEIGHT_RATIO * 100}%; margin-bottom: {ZONE_GAP_PX}px"
 				>
 					{#each visibleGeologicalPeriodLayouts as layout (layout.id)}
 						<GeologicalPeriodCard
