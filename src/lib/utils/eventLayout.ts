@@ -350,34 +350,110 @@ function assignLanesForGroup(
 	return laneByIndex
 }
 
-function computeGroupLaneStep(
+/** An interval (card spanning its duration) in the bottom lane rests on its hill. */
+function isRestingInterval(
+	draft: EventLayoutDraft,
+	lane: number,
+	cardWidth: number,
+): boolean {
+	return (
+		lane === 0 &&
+		draft.hill !== null &&
+		isSpanningRange(draft.tier, draft.anchor.width, cardWidth)
+	)
+}
+
+/** Whether two collision boxes overlap (touching edges don't, as in assignLanes). */
+function draftsOverlap(a: EventLayoutDraft, b: EventLayoutDraft): boolean {
+	return (
+		a.collisionLeft < b.collisionRight && b.collisionLeft < a.collisionRight
+	)
+}
+
+/**
+ * Height of each card's talon (its bottom above the axis) within one collision group.
+ *
+ * Spacing follows the pile at each card's own place, not the whole group: a group can
+ * chain a small cluster to a deep pile far away, and only the deep pile must be
+ * compressed. Each card gets the lane step its local pile needs (the highest lane among
+ * the cards it directly overlaps), then a bottom-up pass keeps every card above the
+ * lower-lane cards it overlaps, and the result is capped to the zone.
+ */
+function computeGroupMarkerHeights(
+	drafts: EventLayoutDraft[],
 	groupIndices: number[],
 	laneByIndex: Map<number, number>,
-	zoneHeight: number,
-	cardHeight: number,
-	peekGap: number,
-	minConnectorHeight: number,
-): number {
-	const maxLane = Math.max(
-		0,
-		...groupIndices.map((index) => laneByIndex.get(index) ?? 0),
+	params: {
+		zoneHeight: number
+		cardWidth: number
+		cardHeight: number
+		peekGap: number
+	},
+): Map<number, number> {
+	const { zoneHeight, cardWidth, cardHeight, peekGap } = params
+	const lane = (index: number): number => laneByIndex.get(index) ?? 0
+	const maxHeight = Math.max(
+		EVENT_CONNECTOR_MIN_HEIGHT_PX,
+		zoneHeight - EVENT_CARD_MIN_BOTTOM_OFFSET_PX - cardHeight,
 	)
 
-	return computeLaneStep(
-		zoneHeight,
-		maxLane,
-		cardHeight,
-		peekGap,
-		EVENT_CARD_MIN_BOTTOM_OFFSET_PX,
-		minConnectorHeight,
-	)
+	// Bottom lanes first, so each card can be placed above those it overlaps
+	const ordered = [...groupIndices].sort((a, b) => lane(a) - lane(b))
+	const heights = new Map<number, number>()
+
+	for (const index of ordered) {
+		const draft = drafts[index]
+		if (!draft) continue
+		const cardLane = lane(index)
+
+		// An interval (card spanning its duration) in the bottom lane rests on top of
+		// its hill, lone or not, so its fixed/uncertain bounds always show.
+		if (isRestingInterval(draft, cardLane, cardWidth)) {
+			heights.set(index, EVENT_HILL_HEIGHT_PX)
+			continue
+		}
+
+		let localMaxLane = cardLane
+		for (const other of groupIndices) {
+			const otherDraft = drafts[other]
+			if (otherDraft && draftsOverlap(draft, otherDraft)) {
+				localMaxLane = Math.max(localMaxLane, lane(other))
+			}
+		}
+		const step = computeLaneStep(
+			zoneHeight,
+			localMaxLane,
+			cardHeight,
+			peekGap,
+			EVENT_CARD_MIN_BOTTOM_OFFSET_PX,
+			EVENT_CONNECTOR_MIN_HEIGHT_PX,
+		)
+
+		let height = EVENT_CONNECTOR_MIN_HEIGHT_PX + cardLane * step
+		// Never below a lower-lane card it overlaps (where a spaced-out cluster meets a
+		// compressed pile)
+		for (const [other, otherHeight] of heights) {
+			const otherDraft = drafts[other]
+			if (
+				otherDraft &&
+				lane(other) < cardLane &&
+				draftsOverlap(draft, otherDraft)
+			) {
+				height = Math.max(height, otherHeight + step)
+			}
+		}
+
+		heights.set(index, Math.min(height, maxHeight))
+	}
+
+	return heights
 }
 
 /**
  * Build final layouts in three stages:
  * 1. Horizontal geometry + collision boxes per event
  * 2. Lane assignment partitioned by collision group
- * 3. Vertical spacing computed independently per group
+ * 3. Vertical spacing from each card's local pile (computeGroupMarkerHeights)
  */
 export function buildEventLayouts(
 	params: BuildEventLayoutsParams,
@@ -398,40 +474,37 @@ export function buildEventLayouts(
 	const collisionGroups = findCollisionGroups(drafts)
 
 	const laneByIndex = new Map<number, number>()
-	const laneStepByIndex = new Map<number, number>()
+	const markerHeightByIndex = new Map<number, number>()
 
 	for (const groupIndices of collisionGroups) {
 		const groupLanes = assignLanesForGroup(drafts, groupIndices)
-		const laneStep = computeGroupLaneStep(
+		const heights = computeGroupMarkerHeights(
+			drafts,
 			groupIndices,
 			groupLanes,
-			zoneHeight,
-			cardHeight,
-			peekGap,
-			EVENT_CONNECTOR_MIN_HEIGHT_PX,
+			{
+				zoneHeight,
+				cardWidth,
+				cardHeight,
+				peekGap,
+			},
 		)
 
 		for (const index of groupIndices) {
 			laneByIndex.set(index, groupLanes.get(index) ?? 0)
-			laneStepByIndex.set(index, laneStep)
+			markerHeightByIndex.set(
+				index,
+				heights.get(index) ?? EVENT_CONNECTOR_MIN_HEIGHT_PX,
+			)
 		}
 	}
 
 	return drafts.map((draft, index) => {
 		const lane = laneByIndex.get(index) ?? 0
-		const laneStep =
-			laneStepByIndex.get(index) ??
-			computeLaneStep(zoneHeight, 0, cardHeight, peekGap)
-		// An interval (card spanning its duration) in the bottom lane rests on top of its
-		// hill, lone or not, so its fixed/uncertain bounds always show. Every other event
-		// hangs on a talon above it.
-		const resting =
-			lane === 0 &&
-			draft.hill !== null &&
-			isSpanningRange(draft.tier, draft.anchor.width, cardWidth)
-		const markerHeight = resting
-			? EVENT_HILL_HEIGHT_PX
-			: EVENT_CONNECTOR_MIN_HEIGHT_PX + lane * laneStep
+		const markerHeight =
+			markerHeightByIndex.get(index) ?? EVENT_CONNECTOR_MIN_HEIGHT_PX
+		// Every event hangs on a talon above its date, except an interval resting on its hill
+		const resting = isRestingInterval(draft, lane, cardWidth)
 		const bottom = EVENT_CARD_MIN_BOTTOM_OFFSET_PX + markerHeight
 
 		return {

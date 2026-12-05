@@ -13,6 +13,7 @@ import {
 	EVENT_LANE_PEEK_GAP_PX,
 	EVENT_Z_INDEX_MAX_DEFAULT,
 	EVENT_Z_INDEX_SELECTED,
+	type EventLayout,
 	getEventCardXPosition,
 } from "#lib/utils/eventLayout.js"
 import { getClampedSpanPosition } from "#lib/utils/spanPosition.js"
@@ -447,6 +448,72 @@ describe("buildEventLayouts", () => {
 				EVENT_CONNECTOR_MIN_HEIGHT_PX +
 				naturalLaneStep * 2,
 		)
+	})
+
+	describe("a small cluster chained to a deep pile", () => {
+		const cardHeight = EVENT_CARD_HEIGHT
+		const naturalLaneStep = cardHeight + EVENT_LANE_PEEK_GAP_PX
+		// Room for three lanes at natural spacing, not for the seven of the deep pile
+		const zoneHeight =
+			EVENT_CARD_MIN_BOTTOM_OFFSET_PX +
+			EVENT_CONNECTOR_MIN_HEIGHT_PX +
+			2 * naturalLaneStep +
+			cardHeight +
+			6
+
+		const layouts = buildEventLayouts({
+			events: [
+				// Small cluster on the left
+				createEvent({ id: 1, date: 1000 }),
+				createEvent({ id: 2, date: 1100 }),
+				// A card that bridges the cluster and the pile
+				createEvent({ id: 3, date: 3000 }),
+				// Deep pile further right, out of the cluster's reach
+				...Array.from({ length: 7 }, (_, i) =>
+					createEvent({ id: 10 + i, date: 4800 + i * 10 }),
+				),
+			],
+			leftEdgeYear: 0,
+			rightEdgeYear: 10_000,
+			yearsPerPixel: 10,
+			viewportWidth: 1000,
+			zoneHeight,
+		})
+		const byId = new Map(layouts.map((layout) => [layout.event.id, layout]))
+		const overlap = (a: EventLayout, b: EventLayout): boolean =>
+			a.collisionLeft < b.collisionRight && b.collisionLeft < a.collisionRight
+
+		test("the cluster keeps its natural spacing", () => {
+			const lower = byId.get(1)
+			const upper = byId.get(2)
+			expect(upper?.lane).toBe(1)
+			expect((upper?.bottom ?? 0) - (lower?.bottom ?? 0)).toBe(naturalLaneStep)
+		})
+
+		test("the deep pile is compressed to fit the zone", () => {
+			const pile = layouts.filter((layout) => layout.event.id >= 10)
+			const steps = pile
+				.sort((a, b) => a.lane - b.lane)
+				.slice(1)
+				.map((layout, i) => layout.bottom - (pile[i]?.bottom ?? 0))
+			expect(Math.max(...steps)).toBeLessThan(naturalLaneStep)
+		})
+
+		test("every card stays inside the zone", () => {
+			for (const layout of layouts) {
+				expect(layout.bottom + cardHeight).toBeLessThanOrEqual(zoneHeight)
+			}
+		})
+
+		test("a higher lane is never below a lower-lane card it overlaps", () => {
+			for (const a of layouts) {
+				for (const b of layouts) {
+					if (a.lane < b.lane && overlap(a, b)) {
+						expect(b.bottom).toBeGreaterThanOrEqual(a.bottom)
+					}
+				}
+			}
+		})
 	})
 
 	test("caps default z-index below selected for deep stacks", () => {
