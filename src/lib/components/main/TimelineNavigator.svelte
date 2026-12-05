@@ -229,10 +229,15 @@ $effect(() => {
 		{/each}
 	</div>
 
-	<!-- Visible window: a vermilion frame resting on the ruler; drag it to pan -->
+	<!-- Visible window: a vermilion frame resting on the ruler; drag it to pan.
+	     Its grab zone (::before) runs down the whole navigator height and a little
+	     wider than the frame, so a narrow frame stays easy to catch. -->
 	<div
 		data-navigator-thumb
-		class="absolute top-0 z-10 border-2 border-accent bg-accent/10 cursor-grab focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+		class="absolute top-0 z-10 border-2 border-accent bg-accent/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent before:absolute before:-inset-x-2 before:-top-0.5 before:-bottom-(--thumb-hit-below) before:content-['']"
+		class:cursor-grab={!isDraggingThumb}
+		class:cursor-grabbing={isDraggingThumb}
+		style:--thumb-hit-below="{TIMELINE_NAVIGATOR_HEIGHT_PX - thumbHeightPx}px"
 		style:left="{thumbGeometry.leftX}px"
 		style:width="{thumbGeometry.width}px"
 		style:height="{thumbHeightPx}px"
