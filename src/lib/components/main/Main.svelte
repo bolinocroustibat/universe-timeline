@@ -132,6 +132,15 @@ onMount(() => {
 
 	window.addEventListener("zoom-request", handleZoomRequest as EventListener)
 
+	// Escape closes the unfolded event (or selected period)
+	const handleKeydown = (event: KeyboardEvent) => {
+		if (event.key === "Escape") {
+			contentInstance?.deselectCards()
+		}
+	}
+
+	window.addEventListener("keydown", handleKeydown)
+
 	return () => {
 		window.removeEventListener("pointermove", handleDragMove)
 		window.removeEventListener("pointerup", stopDragging)
@@ -145,6 +154,7 @@ onMount(() => {
 			"zoom-request",
 			handleZoomRequest as EventListener,
 		)
+		window.removeEventListener("keydown", handleKeydown)
 	}
 })
 
