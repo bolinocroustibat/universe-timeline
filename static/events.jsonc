@@ -117,8 +117,8 @@
 		"id": 81,
 		"parentPeriodId": null,
 		"ink": "vermilion",
-		"date": -4567000000,
-		"dateUncertainty": 50000000,
+		"date": -4568000000,
+		"dateUncertainty": 2000000,
 		"name": {
 			"en": "Formation of the solar system",
 			"fr": "Formation du système solaire"
@@ -134,7 +134,7 @@
 		"parentPeriodId": null,
 		"ink": "verdigris",
 		"date": -4540000000,
-		"dateUncertainty": 50000000,
+		"dateUncertainty": 90000000,
 		"name": {
 			"en": "Formation of Earth",
 			"fr": "Formation de la Terre"
@@ -149,8 +149,8 @@
 		"id": 4,
 		"parentPeriodId": null,
 		"ink": "bistre",
-		"date": -4533000000,
-		"dateUncertainty": 100000000,
+		"date": -4475000000,
+		"dateUncertainty": 150000000,
 		"name": {
 			"en": "Giant Impact and Moon Formation",
 			"fr": "Grande collision et formation de la Lune"
@@ -166,14 +166,14 @@
 		"parentPeriodId": null,
 		"ink": "verdigris",
 		"date": -3800000000,
-		"dateUncertainty": 200000000,
+		"dateUncertainty": 100000000,
 		"name": {
-			"en": "Origin of Life on Earth",
-			"fr": "Apparition de la vie sur Terre"
+			"en": "Earliest evidence of life",
+			"fr": "Premières traces de vie"
 		},
 		"description": {
-			"en": "Life emerges from non-living matter through chemical processes in Earth's early oceans. Self-replicating molecules form in hydrothermal vents or shallow pools, marking the beginning of biological evolution.",
-			"fr": "La vie émerge de matière non vivante par des processus chimiques dans les océans primitifs de la Terre. Des molécules auto-réplicatives se forment dans des sources hydrothermales ou des bassins peu profonds, marquant le début de l'évolution biologique."
+			"en": "The oldest known traces of life on Earth, in Western Australia. Life itself most likely emerged earlier, between about 4.3 and 3.5 billion years ago, from chemical processes in the early oceans.",
+			"fr": "Les plus anciennes traces de vie connues sur Terre, en Australie-Occidentale. La vie elle-même est sans doute apparue plus tôt, entre environ 4,3 et 3,5 milliards d'années, par des processus chimiques dans les océans primitifs."
 		},
 		"image": ""
 	},
