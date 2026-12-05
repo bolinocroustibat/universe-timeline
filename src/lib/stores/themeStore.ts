@@ -22,8 +22,8 @@ const getInitialColorScheme = (): ColorScheme => {
 
 export const colorScheme = writable<ColorScheme>(getInitialColorScheme())
 
-export function toggleColorScheme() {
-	colorScheme.update((scheme) => (scheme === "dark" ? "light" : "dark"))
+export function setColorScheme(scheme: ColorScheme): void {
+	colorScheme.set(scheme)
 }
 
 if (typeof window !== "undefined") {
