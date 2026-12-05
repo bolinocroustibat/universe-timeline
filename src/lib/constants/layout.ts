@@ -27,7 +27,7 @@ export const EVENT_CARD_MIN_BOTTOM_OFFSET_PX = 14
 export const SPAN_BAND_CORNER_RADIUS_PX = 10
 
 /** Total height of the timeline navigator strip below the content area (px). */
-export const TIMELINE_NAVIGATOR_HEIGHT_PX = 60
+export const TIMELINE_NAVIGATOR_HEIGHT_PX = 80
 
 /** Share of navigator height used by the draggable thumb (0–1). */
 export const TIMELINE_NAVIGATOR_THUMB_HEIGHT_RATIO = 2 / 3
@@ -39,7 +39,7 @@ export const TIMELINE_NAVIGATOR_MAJOR_TICK_INTERVAL = 1_000_000_000
 export const TIMELINE_NAVIGATOR_MINOR_TICK_INTERVAL = 100_000_000
 
 /** Display size of milestone icons on the navigator track (px). */
-export const NAVIGATOR_MILESTONE_ICON_SIZE_PX = 26
+export const NAVIGATOR_MILESTONE_ICON_SIZE_PX = 34
 
 /** Number of event inks (`--ink-0` … `--ink-5` in app.css), cycled in chronological order. */
 export const EVENT_INK_COUNT = 6
