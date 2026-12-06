@@ -8,7 +8,7 @@ on:
 
 jobs:
   check-and-build:
-    name: Svelte check, Biome lint, and Vite build
+    name: Svelte check, Biome lint, unit tests, and Vite build
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repo
@@ -25,6 +25,9 @@ jobs:
 
       - name: Lint
         run: bunx biome check src
+
+      - name: Unit tests
+        run: bun test
 
       - name: Production build
         run: bun run build

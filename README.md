@@ -73,7 +73,7 @@ Lint and format the code with [Biome](https://biomejs.dev):
 bunx biome check --write src
 ```
 
-On every PR to `main`, the [check-lint-and-build workflow](.github/workflows/check-lint-and-build.yaml) runs `bun run check`, `bunx biome check src`, and `bun run build`.
+On every push and PR to `main`, the [check-lint-and-build workflow](.github/workflows/check-lint-and-build.yaml) runs `bun run check`, `bunx biome check src`, `bun test`, and `bun run build`. The deploy workflow, run on tags, does not wait for it.
 
 ## 📄 License
 
@@ -92,7 +92,6 @@ To ask for permission, open an issue.
 Future improvements to tackle (in priority order). Done items are removed: see the git history and the GitHub releases.
 
 - [ ] **33 — Navigation for small screens** — On a phone held sideways, the header (`Header.svelte`, 56px: title, display toggles, theme and language), the navigation dock (navigator and zoom, `Main.svelte`) and the credits line take a large share of a height of about 375px, at the expense of the timeline. On small screens, drop the header and fold the navigation tools: e.g. a compact bar, or a menu button over the timeline, that unfolds the settings (display toggles, theme, language), the navigator and the zoom on demand, or collapses while panning. The title can live in that menu or fade in briefly on load, so the timeline gets most of the height.
-- [ ] **30 — Run the tests in CI** — `.github/workflows/check-lint-and-build.yaml` runs `bun run check`, Biome and the build, but not `bun test`: a hand-edited data file that breaks `eventsData.test.ts` or `geologicalPeriodsData.test.ts` would still pass CI and be deployed. Add a `bun test` step. On hold: the worry is that it slows down the CI before deploying. To weigh: the whole suite runs in about 30ms locally, and `bun test` would go in the check workflow (pull requests and pushes to `main`), not in the deploy workflow run on tags.
 - [ ] **18 — Readability of dense event clusters** — Where many events share a few pixels, piles that don't fit the height compress like a deck (at zoom 1, 110 events stack into about 90 lanes) and most cards show only their title line. Group or summarise them at low zoom (e.g. one card per cluster, unfolding into its events).
 - [ ] **12 — Keyboard support for pan arrows and navigator thumb** — The on-screen pan arrows only react to `pointerdown` (Enter/Space do nothing), and the navigator thumb (`role="slider"`, with `aria-valuemin`/`aria-valuemax`) has no arrow-key handling of its own when focused. (The left/right arrow keys already pan the timeline from anywhere on the page.)
 - [ ] **10 — Touch scrolling of descriptions** — The wheel scrolls the description of an unfolded event card or geological period (`[data-scrollable]`), but a touch drag inside it pans the timeline instead.
