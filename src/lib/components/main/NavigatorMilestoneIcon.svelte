@@ -17,23 +17,20 @@ let { icon }: Props = $props()
 <svg viewBox="0 0 32 32" class="h-full w-full overflow-visible" aria-hidden="true">
 	{#if icon === "big-bang"}
 		<defs>
-		<pattern id="milestone-hatch-bigbang" width="1.8" height="1.8" patternUnits="userSpaceOnUse" patternTransform="rotate(20)">
-		<rect width=".7" height="1.8" fill="currentColor"/>
+		<pattern id="milestone-hatch-bigbang" width="2.2" height="2.2" patternUnits="userSpaceOnUse" patternTransform="rotate(20)">
+		<rect width=".8" height="2.2" fill="currentColor"/>
 		</pattern>
 		</defs>
-		<path d="M29.72 18.78 L19.76 17.87 L22 21.3 L18.32 19.5 L19.97 27.85 L16.26 20.19 L14.71 22.37 L14.13 19.76 L6.07 27.24 L12.5 18.32 L7.47 18.86 L11.81 16.26 L5.22 13.81 L12.24 14.13 L10.75 11.37 L13.68 12.5 L11.71 3.2 L15.74 11.81 L17.69 7.67 L17.87 12.24 L23.95 7.01 L19.5 13.68 L21.69 14.09 L20.19 15.74 Z" fill="url(#milestone-hatch-bigbang)" stroke="currentColor" stroke-width="1.1" stroke-linejoin="miter"/>
-		<circle cx="16" cy="16" r="2.4" fill="currentColor"/>
-		<g fill="none" stroke="currentColor" stroke-width=".7" stroke-dasharray="2.5 3">
-		<circle cx="16" cy="16" r="15.2"/>
-		</g>
-		<circle cx="2.5" cy="9" r="1" fill="currentColor"/>
-		<circle cx="29" cy="22" r="0.9" fill="currentColor"/>
-		<circle cx="27" cy="5" r="0.7" fill="currentColor"/>
-		<circle cx="5" cy="27" r="0.8" fill="currentColor"/>
-		<circle cx="30.5" cy="13" r="0.5" fill="currentColor"/>
-		<circle cx="1.5" cy="19" r="0.6" fill="currentColor"/>
-		<circle cx="17" cy="0.8" r="0.6" fill="currentColor"/>
-		<circle cx="12" cy="31" r="0.6" fill="currentColor"/>
+		<path d="M35.21 19.89 L21.26 18.62 L24.40 23.42 L19.25 20.90 L21.56 32.59 L16.36 21.87 L14.19 24.92 L13.38 21.26 L2.10 31.74 L11.10 19.25 L4.06 20.00 L10.13 16.36 L0.91 12.93 L10.74 13.38 L8.65 9.52 L12.75 11.10 L9.99 -1.92 L15.64 10.13 L18.37 4.34 L18.62 10.74 L27.13 3.41 L20.90 12.75 L23.97 13.33 L21.87 15.64 Z" fill="url(#milestone-hatch-bigbang)" stroke="currentColor" stroke-width="1.3" stroke-linejoin="miter"/>
+		<circle cx="16" cy="16" r="3" fill="currentColor"/>
+		<circle cx="-2.9" cy="6.2" r="1.2" fill="currentColor"/>
+		<circle cx="34.2" cy="24.4" r="1.1" fill="currentColor"/>
+		<circle cx="31.4" cy="0.6" r="0.8" fill="currentColor"/>
+		<circle cx="0.6" cy="31.4" r="1.0" fill="currentColor"/>
+		<circle cx="36.3" cy="11.8" r="0.6" fill="currentColor"/>
+		<circle cx="-4.3" cy="20.2" r="0.7" fill="currentColor"/>
+		<circle cx="17.4" cy="-5.3" r="0.7" fill="currentColor"/>
+		<circle cx="10.4" cy="37.0" r="0.7" fill="currentColor"/>
 	{:else if icon === "milky-way"}
 		<defs>
 		<pattern id="milestone-hatch-galaxy" width="2.2" height="2.2" patternUnits="userSpaceOnUse" patternTransform="rotate(-30)">
