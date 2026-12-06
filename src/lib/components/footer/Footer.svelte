@@ -8,7 +8,7 @@ const labels = {
 }
 </script>
 
-<footer class="h-12 bg-background border-t border-foreground flex-shrink-0">
+<footer class="h-16 bg-background border-t border-foreground flex-shrink-0">
 	<div class="h-full px-4 sm:px-6 lg:px-7 flex items-center justify-between gap-4">
 		<div class="flex items-center gap-3 sm:gap-4 font-serif italic text-[13px] text-muted whitespace-nowrap min-w-0 overflow-hidden">
 			<span>

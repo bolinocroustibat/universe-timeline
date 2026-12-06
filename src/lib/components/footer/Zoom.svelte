@@ -14,8 +14,8 @@ import {
 } from "#lib/utils/formatters.js"
 
 // Engraved wedge: thin at "Universe", thick at "Centuries" (more detail to the right)
-const WEDGE_WIDTH_PX = 220
-const WEDGE_HEIGHT_PX = 16
+const WEDGE_WIDTH_PX = 260
+const WEDGE_HEIGHT_PX = 20
 const WEDGE_HATCH_STEP_PX = 4
 
 const labels = {
@@ -52,8 +52,9 @@ const levelTicks = ZOOM_SCALES.map((scale, index) => ({
 }))
 
 const lensX = $derived(levelToX($zoomLevel))
-// Keep the tier name under the lens without running past the wedge ends
-const tierLabelX = $derived(Math.min(Math.max(lensX, 60), WEDGE_WIDTH_PX - 60))
+// The tier name and exact level are no longer printed (the scale bar under the wedge
+// gives the scale, the vermilion lens the position): they stay in the tooltip and for
+// screen readers
 const tierLabel = $derived(
 	formatZoomTierLabel(getZoomScale($zoomLevel).tierId, $currentLocale),
 )
@@ -86,34 +87,6 @@ function handleSliderInput(e: Event) {
 </script>
 
 <div class="flex items-center gap-3">
-	{#if scaleBar}
-		<div
-			class="hidden md:flex items-center gap-2 text-foreground"
-			role="img"
-			aria-label={scaleLabel}
-			title={scaleLabel}
-		>
-			<svg width={scaleBar.widthPx + 1} height="14" class="overflow-visible" aria-hidden="true">
-				{#each { length: SCALE_BAR_SEGMENTS }, i}
-					<rect
-						x={0.5 + (i * scaleBar.widthPx) / SCALE_BAR_SEGMENTS}
-						y="4.5"
-						width={scaleBar.widthPx / SCALE_BAR_SEGMENTS}
-						height="5"
-						fill={i % 2 === 0 ? "currentColor" : "var(--theme-background)"}
-						stroke="currentColor"
-						stroke-width="1"
-					/>
-				{/each}
-				<!-- End ticks, as on a map's scale -->
-				<line x1="0.5" y1="1.5" x2="0.5" y2="12.5" stroke="currentColor" />
-				<line x1={scaleBar.widthPx + 0.5} y1="1.5" x2={scaleBar.widthPx + 0.5} y2="12.5" stroke="currentColor" />
-			</svg>
-			<span class="font-serif text-[13px] whitespace-nowrap">{scaleBar.label}</span>
-		</div>
-		<span class="hidden md:inline w-px h-5 bg-border" aria-hidden="true"></span>
-	{/if}
-
 	<!-- Zoom out: an engraved magnifying glass with a minus -->
 	<button
 		onclick={decreaseZoom}
@@ -122,7 +95,7 @@ function handleSliderInput(e: Event) {
 		aria-label={labels.zoomOut[$currentLocale]}
 		title={labels.zoomOut[$currentLocale]}
 	>
-		<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" aria-hidden="true">
+		<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" aria-hidden="true">
 			<circle cx="10" cy="10" r="7" stroke-width="1.3" />
 			<path d="M5.6 8.2 A4.8 4.8 0 0 1 8.2 5.6" stroke-width="0.8" />
 			<path d="M15.2 15.2 L20.5 20.5" stroke-width="2.8" />
@@ -130,8 +103,10 @@ function handleSliderInput(e: Event) {
 		</svg>
 	</button>
 
-	<!-- Engraved wedge with a vermilion lens; a transparent native range input on top keeps drag + keyboard support -->
-	<div class="relative h-[42px]" style:width="{WEDGE_WIDTH_PX}px">
+	<!-- Engraved wedge with a vermilion lens, the scale bar under it; a transparent native
+	     range input on top keeps drag + keyboard support -->
+	<div class="flex flex-col items-center gap-1.5">
+	<div class="relative h-[32px]" style:width="{WEDGE_WIDTH_PX}px">
 		<svg
 			class="absolute left-0 top-[5px] overflow-visible text-foreground"
 			width={WEDGE_WIDTH_PX}
@@ -179,22 +154,45 @@ function handleSliderInput(e: Event) {
 			oninput={handleSliderInput}
 			aria-label={labels.zoomLevel[$currentLocale]}
 			aria-valuetext="{$zoomLevel} / {MAX_ZOOM_LEVEL} — {tierLabel}"
-			class="peer absolute inset-x-0 top-0 z-10 h-[28px] w-full cursor-grab active:cursor-grabbing opacity-0"
+			title="{labels.zoomLevel[$currentLocale]} {$zoomLevel} / {MAX_ZOOM_LEVEL} — {tierLabel}"
+			class="peer absolute inset-x-0 top-0 z-10 h-[32px] w-full cursor-grab active:cursor-grabbing opacity-0"
 		/>
+		<!-- The lens: a vermilion ring with a dot, like a magnifying glass's lens -->
 		<div
-			class="zoom-lens pointer-events-none absolute top-px flex h-6 w-6 -translate-x-1/2 items-center justify-center rounded-full border-2 border-accent bg-surface-raised font-serif text-[11px] font-semibold text-accent tabular-nums peer-focus-visible:ring-2 peer-focus-visible:ring-accent peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-background"
+			class="zoom-lens pointer-events-none absolute top-0.5 flex h-[22px] w-[22px] -translate-x-1/2 items-center justify-center rounded-full border-2 border-accent bg-surface-raised peer-focus-visible:ring-2 peer-focus-visible:ring-accent peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-background"
 			style:left="{lensX}px"
 			aria-hidden="true"
 		>
-			{$zoomLevel}
+			<span class="h-1.5 w-1.5 rounded-full bg-accent"></span>
 		</div>
+	</div>
+	{#if scaleBar}
+		<!-- Cartographer's scale bar, under the wedge -->
 		<div
-			class="pointer-events-none absolute top-[28px] -translate-x-1/2 font-serif italic text-[11px] leading-none text-accent whitespace-nowrap"
-			style:left="{tierLabelX}px"
-			aria-hidden="true"
+			class="flex items-center gap-2 text-foreground"
+			role="img"
+			aria-label={scaleLabel}
+			title={scaleLabel}
 		>
-			{tierLabel}
+			<svg width={scaleBar.widthPx + 1} height="12" class="overflow-visible" aria-hidden="true">
+				{#each { length: SCALE_BAR_SEGMENTS }, i}
+					<rect
+						x={0.5 + (i * scaleBar.widthPx) / SCALE_BAR_SEGMENTS}
+						y="3.5"
+						width={scaleBar.widthPx / SCALE_BAR_SEGMENTS}
+						height="5"
+						fill={i % 2 === 0 ? "currentColor" : "var(--theme-background)"}
+						stroke="currentColor"
+						stroke-width="1"
+					/>
+				{/each}
+				<!-- End ticks, as on a map's scale -->
+				<line x1="0.5" y1="0.5" x2="0.5" y2="11.5" stroke="currentColor" />
+				<line x1={scaleBar.widthPx + 0.5} y1="0.5" x2={scaleBar.widthPx + 0.5} y2="11.5" stroke="currentColor" />
+			</svg>
+			<span class="font-serif text-[13px] leading-none whitespace-nowrap">{scaleBar.label}</span>
 		</div>
+	{/if}
 	</div>
 
 	<!-- Zoom in: an engraved magnifying glass with a plus -->
@@ -205,7 +203,7 @@ function handleSliderInput(e: Event) {
 		aria-label={labels.zoomIn[$currentLocale]}
 		title={labels.zoomIn[$currentLocale]}
 	>
-		<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" aria-hidden="true">
+		<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" aria-hidden="true">
 			<circle cx="10" cy="10" r="7" stroke-width="1.3" />
 			<path d="M5.6 8.2 A4.8 4.8 0 0 1 8.2 5.6" stroke-width="0.8" />
 			<path d="M15.2 15.2 L20.5 20.5" stroke-width="2.8" />
@@ -219,8 +217,8 @@ function handleSliderInput(e: Event) {
 		display: flex;
 		align-items: center;
 		justify-content: center;
-		width: 28px;
-		height: 28px;
+		width: 36px;
+		height: 36px;
 		color: var(--theme-foreground);
 		cursor: pointer;
 		transition:
