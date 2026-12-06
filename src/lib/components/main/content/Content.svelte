@@ -23,7 +23,10 @@ import {
 } from "#lib/utils/debugSnapshot.js"
 import { getExpandedEventCardGeometry } from "#lib/utils/eventCardExpansion.js"
 import { assignEventInks } from "#lib/utils/eventInks.js"
-import { buildEventLayouts } from "#lib/utils/eventLayout.js"
+import {
+	buildEventLayouts,
+	sortLayoutsForPainting,
+} from "#lib/utils/eventLayout.js"
 import { getEventDateRange, isEventRangeVisible } from "#lib/utils/eventSpan.js"
 import {
 	buildGeologicalPeriodIndex,
@@ -184,6 +187,9 @@ const eventLayouts = $derived(
 const geologicalPeriodIndex = $derived(
 	buildGeologicalPeriodIndex(geologicalPeriods),
 )
+
+// Highest lanes first, so lower cards are painted on top (see sortLayoutsForPainting)
+const eventLayoutsForPainting = $derived(sortLayoutsForPainting(eventLayouts))
 
 const visibleGeologicalPeriodLayouts = $derived(
 	buildVisibleGeologicalPeriodLayouts(
@@ -412,7 +418,7 @@ const messages = {
 				class="relative min-h-0 w-full flex-1"
 			>
 				<div class="absolute inset-0">
-					{#each eventLayouts as layout (layout.event.id)}
+					{#each eventLayoutsForPainting as layout (layout.event.id)}
 						<EventCard
 							{layout}
 							ink={eventInkById.get(layout.event.id)?.ink ?? 0}

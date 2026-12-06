@@ -10,7 +10,6 @@ import {
 	EVENT_TALON_WIDTH_PX,
 	EVENT_Z_INDEX_BASE,
 	EVENT_Z_INDEX_HOVERED,
-	EVENT_Z_INDEX_MAX_DEFAULT,
 	EVENT_Z_INDEX_SELECTED,
 	EVENTS_ZONE_AXIS_PX,
 } from "#lib/constants/index.js"
@@ -98,10 +97,8 @@ const hatchAngle = $derived(
 const lift = $derived(isHovered || isSelected ? EVENT_CARD_HOVER_LIFT_PX : 0)
 
 // Cards overlap like a deck: lower lanes sit on top, so each card higher up still
-// shows its title line above the one below.
-const restingZIndex = $derived(
-	Math.max(EVENT_Z_INDEX_BASE, EVENT_Z_INDEX_MAX_DEFAULT - layout.lane),
-)
+// shows its title line above the one below. All resting cards share one z-index; the
+// depth comes from the painting order (Content renders them highest lane first).
 // An unfolded card is read like a notice: above the pan arrows (z-index 1001) too
 const zIndex = $derived(
 	isSelected && description
@@ -110,20 +107,21 @@ const zIndex = $derived(
 			? EVENT_Z_INDEX_SELECTED
 			: isHovered
 				? EVENT_Z_INDEX_HOVERED
-				: restingZIndex,
+				: EVENT_Z_INDEX_BASE,
 )
-// Hills and talon hit areas stay behind every resting card; a hovered/selected one comes
-// to the front with its card, so you can follow it down to the axis. (The talon line
-// itself uses the card's own z-index: see the markup after the card.)
+// Talons, hills and talon hit areas stay behind every resting card; a hovered/selected
+// one comes to the front with its card, so you can follow it down to the axis.
 const talonZIndex = $derived(
 	isSelected || isHovered ? zIndex : EVENT_Z_INDEX_BASE - 100,
 )
 
-// Aerial perspective: cards further back in the pile get slightly darker paper
+// Aerial perspective: cards further back in the pile get slightly darker paper, easing
+// towards AERIAL_MAX_DARKENING so a high pile darkens smoothly, with no step at a lane
+const AERIAL_MAX_DARKENING = 0.15
 const cardFilter = $derived(
 	isSelected || isHovered || isDimmed
 		? "none"
-		: `brightness(${(1 - Math.min(layout.lane, 12) * 0.012).toFixed(3)})`,
+		: `brightness(${(1 - AERIAL_MAX_DARKENING * (1 - Math.exp(-layout.lane / 6))).toFixed(3)})`,
 )
 
 const shape = $derived(layout.shape)
@@ -374,14 +372,15 @@ function handlePointerLeave(): void {
 	</button>
 </div>
 
-<!-- Talon line, drawn after its card at the card's z-index: above the card's own shadow
-     (which falls downwards and would dim the talon where it meets the card), still under
-     the lower cards of the pile. It ends at the card's bottom edge, so it never covers
-     the card. The hill and the hit areas stay behind every card. -->
+<!-- Talon line, drawn after its card. At rest it stays behind every card (a pile can cap
+     its cards' z-index, so only that keeps talons from crossing lower cards). Hovered or
+     selected, it comes to the card's z-index and, being after it, above the card's own
+     shadow, which falls downwards and would dim the talon where it meets the card. It
+     ends at the card's bottom edge, so it never covers the card. -->
 {#if talonHitLength > 0}
 	<div
 		class="event-talon-line absolute pointer-events-none"
-		style="--lift: {lift}px; left: {markerX - EVENT_TALON_WIDTH_PX / 2}px; width: {EVENT_TALON_WIDTH_PX}px; bottom: {talonHitBottom}px; height: calc({talonHitLength}px + var(--lift)); background: {inkColor}; z-index: {zIndex};"
+		style="--lift: {lift}px; left: {markerX - EVENT_TALON_WIDTH_PX / 2}px; width: {EVENT_TALON_WIDTH_PX}px; bottom: {talonHitBottom}px; height: calc({talonHitLength}px + var(--lift)); background: {inkColor}; z-index: {talonZIndex};"
 		aria-hidden="true"
 	></div>
 {/if}

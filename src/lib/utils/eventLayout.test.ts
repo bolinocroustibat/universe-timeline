@@ -10,8 +10,6 @@ import {
 	EVENT_LANE_MAX_STRETCH,
 	EVENT_LANE_PEEK_GAP_PX,
 	EVENT_TALON_WIDTH_PX,
-	EVENT_Z_INDEX_MAX_DEFAULT,
-	EVENT_Z_INDEX_SELECTED,
 	EVENTS_ZONE_AXIS_PX,
 } from "#lib/constants/index.js"
 import type { LastingEvent, PointEvent } from "#lib/types/index.js"
@@ -20,6 +18,7 @@ import {
 	clampCardToViewport,
 	type EventLayout,
 	getEventCardXPosition,
+	sortLayoutsForPainting,
 } from "#lib/utils/eventLayout.js"
 import { getClampedSpanPosition } from "#lib/utils/spanPosition.js"
 
@@ -550,11 +549,10 @@ describe("buildEventLayouts", () => {
 		})
 	})
 
-	test("caps default z-index below selected for deep stacks", () => {
+	test("paints the highest lanes first, so lower cards cover them", () => {
 		const events = Array.from({ length: 25 }, (_, index) =>
 			createEvent({ id: index + 1, date: 9950 + index }),
 		)
-
 		const layouts = buildEventLayouts({
 			events,
 			leftEdgeYear: 0,
@@ -564,10 +562,10 @@ describe("buildEventLayouts", () => {
 			zoneHeight: 300,
 		})
 
-		expect(
-			layouts.every((layout) => layout.zIndexBase <= EVENT_Z_INDEX_MAX_DEFAULT),
-		).toBe(true)
-		expect(layouts[24]?.zIndexBase).toBe(EVENT_Z_INDEX_MAX_DEFAULT)
-		expect(EVENT_Z_INDEX_SELECTED).toBeGreaterThan(EVENT_Z_INDEX_MAX_DEFAULT)
+		const lanes = sortLayoutsForPainting(layouts).map((layout) => layout.lane)
+		expect(lanes).toEqual([...lanes].sort((a, b) => b - a))
+		expect(lanes.at(-1)).toBe(0)
+		// A copy: the layouts keep their chronological order
+		expect(layouts[0]?.event.id).toBe(1)
 	})
 })

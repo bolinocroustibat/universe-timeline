@@ -117,12 +117,14 @@ export const EVENT_LANE_MAX_STRETCH = 1.5
  * its hill instead (EVENT_HILL_HEIGHT_PX).
  */
 export const EVENT_CONNECTOR_MIN_HEIGHT_PX = 44
-/** Stacking of event cards: resting, hovered and selected. */
+/**
+ * Stacking of event cards: every resting card shares EVENT_Z_INDEX_BASE, and the pile's
+ * depth comes from the painting order (see sortLayoutsForPainting), so it holds however
+ * high the pile; hovered and selected cards come above.
+ */
 export const EVENT_Z_INDEX_BASE = 980
 export const EVENT_Z_INDEX_HOVERED = 999
 export const EVENT_Z_INDEX_SELECTED = 1000
-/** Default z-index ceiling — keeps selected cards above any deep stack. */
-export const EVENT_Z_INDEX_MAX_DEFAULT = EVENT_Z_INDEX_HOVERED - 1
 
 /** Thickness of an event's talon line (px). */
 export const EVENT_TALON_WIDTH_PX = 2.5

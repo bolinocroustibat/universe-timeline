@@ -7,8 +7,6 @@ import {
 	EVENT_HILL_MIN_WIDTH_PX,
 	EVENT_LANE_PEEK_GAP_PX,
 	EVENT_TALON_WIDTH_PX,
-	EVENT_Z_INDEX_BASE,
-	EVENT_Z_INDEX_MAX_DEFAULT,
 	EVENTS_ZONE_AXIS_PX,
 } from "#lib/constants/index.js"
 import type { Event } from "#lib/types/index.js"
@@ -24,8 +22,14 @@ import {
 	yearToLayoutX,
 } from "#lib/utils/spanPosition.js"
 
-export function computeEventZIndexBase(lane: number): number {
-	return Math.min(EVENT_Z_INDEX_BASE + lane, EVENT_Z_INDEX_MAX_DEFAULT)
+/**
+ * Layouts in the order to paint them: highest lane first, so each lower card is painted
+ * after, on top of, the cards above it, like a spread deck, and hides their shadows.
+ * Depth comes from this order rather than from z-indexes, so it has no ceiling however
+ * high the pile. Chronological order is kept within a lane.
+ */
+export function sortLayoutsForPainting(layouts: EventLayout[]): EventLayout[] {
+	return [...layouts].sort((a, b) => b.lane - a.lane)
 }
 
 /**
@@ -66,7 +70,6 @@ export type EventLayout = {
 	hill: EventHill | null
 	/** Interval at the bottom of its lanes (lone or not): the card rests on top of its hill. */
 	resting: boolean
-	zIndexBase: number
 }
 
 type BuildEventLayoutsParams = {
@@ -83,7 +86,7 @@ type BuildEventLayoutsParams = {
 
 export type EventLayoutDraft = Omit<
 	EventLayout,
-	"lane" | "bottom" | "markerHeight" | "resting" | "zIndexBase"
+	"lane" | "bottom" | "markerHeight" | "resting"
 >
 
 /**
@@ -244,7 +247,6 @@ export function buildEventLayouts(
 			bottom,
 			markerHeight,
 			resting,
-			zIndexBase: computeEventZIndexBase(lane),
 		}
 	})
 }
