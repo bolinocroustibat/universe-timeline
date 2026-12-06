@@ -3,10 +3,10 @@
 		"id": 1,
 		"parentPeriodId": null,
 		"start": -4567000000,
-		"end": -4000000000,
+		"end": -4031000000,
 		"startUncertainty": 0,
 		"endUncertainty": 0,
-		"duration": 567000000,
+		"duration": 536000000,
 		"name": {
 			"en": "Hadean",
 			"fr": "Hadéen"
@@ -21,11 +21,11 @@
 	{
 		"id": 2,
 		"parentPeriodId": null,
-		"start": -4000000000,
+		"start": -4031000000,
 		"end": -2500000000,
 		"startUncertainty": 0,
 		"endUncertainty": 0,
-		"duration": 1500000000,
+		"duration": 1531000000,
 		"name": {
 			"en": "Archean",
 			"fr": "Archéen"
@@ -61,7 +61,7 @@
 		"parentPeriodId": null,
 		"start": -538800000,
 		"end": 2015,
-		"startUncertainty": 600000,
+		"startUncertainty": 1200000,
 		"endUncertainty": 0,
 		"duration": 538802015,
 		"name": {
@@ -204,11 +204,11 @@
 	{
 		"id": 16,
 		"parentPeriodId": 2,
-		"start": -4000000000,
+		"start": -4031000000,
 		"end": -3600000000,
 		"startUncertainty": 0,
 		"endUncertainty": 0,
-		"duration": 400000000,
+		"duration": 431000000,
 		"name": {
 			"en": "Eoarchean",
 			"fr": "Eoarchéen"
@@ -331,10 +331,10 @@
 		"id": 23,
 		"parentPeriodId": 7,
 		"start": -1000000000,
-		"end": -850000000,
+		"end": -720000000,
 		"startUncertainty": 0,
 		"endUncertainty": 0,
-		"duration": 150000000,
+		"duration": 280000000,
 		"name": {
 			"en": "Tonian",
 			"fr": "Tonien"
@@ -348,11 +348,11 @@
 	{
 		"id": 24,
 		"parentPeriodId": 7,
-		"start": -850000000,
+		"start": -720000000,
 		"end": -635000000,
 		"startUncertainty": 0,
 		"endUncertainty": 0,
-		"duration": 215000000,
+		"duration": 85000000,
 		"name": {
 			"en": "Cryogenian",
 			"fr": "Cryogénien"
@@ -384,11 +384,11 @@
 	{
 		"id": 26,
 		"parentPeriodId": 24,
-		"start": -850000000,
+		"start": -720000000,
 		"end": -650000000,
 		"startUncertainty": 0,
 		"endUncertainty": 0,
-		"duration": 200000000,
+		"duration": 70000000,
 		"name": {
 			"en": "Sturtian",
 			"fr": "Sturtien"
@@ -422,8 +422,8 @@
 		"parentPeriodId": 4,
 		"start": -538800000,
 		"end": -251902000,
-		"startUncertainty": 600000,
-		"endUncertainty": 24000,
+		"startUncertainty": 1200000,
+		"endUncertainty": 0,
 		"duration": 286898000,
 		"name": {
 			"en": "Paleozoic",
@@ -440,7 +440,7 @@
 		"parentPeriodId": 4,
 		"start": -251902000,
 		"end": -66000000,
-		"startUncertainty": 24000,
+		"startUncertainty": 48000,
 		"endUncertainty": 0,
 		"duration": 185902000,
 		"name": {
@@ -475,10 +475,10 @@
 		"id": 31,
 		"parentPeriodId": 28,
 		"start": -538800000,
-		"end": -485400000,
-		"startUncertainty": 600000,
+		"end": -486850000,
+		"startUncertainty": 1200000,
 		"endUncertainty": 0,
-		"duration": 53400000,
+		"duration": 51950000,
 		"name": {
 			"en": "Cambrian",
 			"fr": "Cambrien"
@@ -492,11 +492,11 @@
 	{
 		"id": 32,
 		"parentPeriodId": 28,
-		"start": -485400000,
-		"end": -443800000,
-		"startUncertainty": 1900000,
+		"start": -486850000,
+		"end": -443100000,
+		"startUncertainty": 3000000,
 		"endUncertainty": 0,
-		"duration": 41600000,
+		"duration": 43750000,
 		"name": {
 			"en": "Ordovician",
 			"fr": "Ordovicien"
@@ -510,11 +510,11 @@
 	{
 		"id": 33,
 		"parentPeriodId": 28,
-		"start": -443800000,
+		"start": -443100000,
 		"end": -419620000,
-		"startUncertainty": 1500000,
+		"startUncertainty": 1800000,
 		"endUncertainty": 0,
-		"duration": 24180000,
+		"duration": 23480000,
 		"name": {
 			"en": "Silurian",
 			"fr": "Silurien"
@@ -530,7 +530,7 @@
 		"parentPeriodId": 28,
 		"start": -419620000,
 		"end": -358860000,
-		"startUncertainty": 1360000,
+		"startUncertainty": 2720000,
 		"endUncertainty": 0,
 		"duration": 60760000,
 		"name": {
@@ -548,7 +548,7 @@
 		"parentPeriodId": 28,
 		"start": -358860000,
 		"end": -298900000,
-		"startUncertainty": 190000,
+		"startUncertainty": 380000,
 		"endUncertainty": 0,
 		"duration": 59960000,
 		"name": {
@@ -566,7 +566,7 @@
 		"parentPeriodId": 28,
 		"start": -298900000,
 		"end": -251902000,
-		"startUncertainty": 150000,
+		"startUncertainty": 300000,
 		"endUncertainty": 0,
 		"duration": 46998000,
 		"name": {
@@ -584,7 +584,7 @@
 		"parentPeriodId": 29,
 		"start": -251902000,
 		"end": -201400000,
-		"startUncertainty": 24000,
+		"startUncertainty": 48000,
 		"endUncertainty": 0,
 		"duration": 50502000,
 		"name": {
@@ -602,7 +602,7 @@
 		"parentPeriodId": 29,
 		"start": -201400000,
 		"end": -143100000,
-		"startUncertainty": 200000,
+		"startUncertainty": 400000,
 		"endUncertainty": 0,
 		"duration": 58300000,
 		"name": {
@@ -620,7 +620,7 @@
 		"parentPeriodId": 29,
 		"start": -143100000,
 		"end": -66000000,
-		"startUncertainty": 600000,
+		"startUncertainty": 1200000,
 		"endUncertainty": 0,
 		"duration": 77100000,
 		"name": {
@@ -692,7 +692,7 @@
 		"parentPeriodId": 31,
 		"start": -538800000,
 		"end": -521000000,
-		"startUncertainty": 600000,
+		"startUncertainty": 1200000,
 		"endUncertainty": 0,
 		"duration": 17800000,
 		"name": {
@@ -709,10 +709,10 @@
 		"id": 44,
 		"parentPeriodId": 31,
 		"start": -521000000,
-		"end": -509000000,
+		"end": -506500000,
 		"startUncertainty": 0,
 		"endUncertainty": 0,
-		"duration": 12000000,
+		"duration": 14500000,
 		"name": {
 			"en": "Series 2",
 			"fr": "Série 2"
@@ -726,11 +726,11 @@
 	{
 		"id": 45,
 		"parentPeriodId": 31,
-		"start": -509000000,
+		"start": -506500000,
 		"end": -497000000,
 		"startUncertainty": 0,
 		"endUncertainty": 0,
-		"duration": 12000000,
+		"duration": 9500000,
 		"name": {
 			"en": "Series 3",
 			"fr": "Série 3"
@@ -745,10 +745,10 @@
 		"id": 46,
 		"parentPeriodId": 31,
 		"start": -497000000,
-		"end": -485400000,
+		"end": -486850000,
 		"startUncertainty": 0,
 		"endUncertainty": 0,
-		"duration": 11600000,
+		"duration": 10150000,
 		"name": {
 			"en": "Furongian",
 			"fr": "Furongien"
@@ -780,11 +780,11 @@
 	{
 		"id": 51,
 		"parentPeriodId": 32,
-		"start": -470000000,
-		"end": -458400000,
-		"startUncertainty": 1400000,
+		"start": -471300000,
+		"end": -458200000,
+		"startUncertainty": 2800000,
 		"endUncertainty": 0,
-		"duration": 11600000,
+		"duration": 13100000,
 		"name": {
 			"en": "Middle Ordovician",
 			"fr": "Ordovicien Moyen"
@@ -798,11 +798,11 @@
 	{
 		"id": 52,
 		"parentPeriodId": 32,
-		"start": -485400000,
-		"end": -470000000,
-		"startUncertainty": 1900000,
+		"start": -486850000,
+		"end": -471300000,
+		"startUncertainty": 3000000,
 		"endUncertainty": 0,
-		"duration": 15400000,
+		"duration": 15550000,
 		"name": {
 			"en": "Lower Ordovician",
 			"fr": "Ordovicien Inférieur"
@@ -816,11 +816,11 @@
 	{
 		"id": 53,
 		"parentPeriodId": 32,
-		"start": -458400000,
-		"end": -443800000,
-		"startUncertainty": 900000,
+		"start": -458200000,
+		"end": -443100000,
+		"startUncertainty": 1400000,
 		"endUncertainty": 0,
-		"duration": 14600000,
+		"duration": 15100000,
 		"name": {
 			"en": "Upper Ordovician",
 			"fr": "Ordovicien Supérieur"
@@ -852,11 +852,11 @@
 	{
 		"id": 54,
 		"parentPeriodId": 33,
-		"start": -443800000,
-		"end": -433400000,
-		"startUncertainty": 1500000,
+		"start": -443100000,
+		"end": -432900000,
+		"startUncertainty": 1800000,
 		"endUncertainty": 0,
-		"duration": 10400000,
+		"duration": 10200000,
 		"name": {
 			"en": "Llandovery",
 			"fr": "Llandovien"
@@ -870,11 +870,11 @@
 	{
 		"id": 55,
 		"parentPeriodId": 33,
-		"start": -433400000,
-		"end": -427400000,
-		"startUncertainty": 800000,
+		"start": -432900000,
+		"end": -426700000,
+		"startUncertainty": 2400000,
 		"endUncertainty": 0,
-		"duration": 6000000,
+		"duration": 6200000,
 		"name": {
 			"en": "Wenlock",
 			"fr": "Wenlockien"
@@ -888,11 +888,11 @@
 	{
 		"id": 56,
 		"parentPeriodId": 33,
-		"start": -427400000,
-		"end": -423000000,
-		"startUncertainty": 500000,
+		"start": -426700000,
+		"end": -422700000,
+		"startUncertainty": 3000000,
 		"endUncertainty": 0,
-		"duration": 4400000,
+		"duration": 4000000,
 		"name": {
 			"en": "Ludlow",
 			"fr": "Ludlowien"
@@ -906,11 +906,11 @@
 	{
 		"id": 57,
 		"parentPeriodId": 33,
-		"start": -423000000,
+		"start": -422700000,
 		"end": -419620000,
-		"startUncertainty": 1500000,
+		"startUncertainty": 3200000,
 		"endUncertainty": 0,
-		"duration": 3380000,
+		"duration": 3080000,
 		"name": {
 			"en": "Pridoli",
 			"fr": "Pridolien"
@@ -926,7 +926,7 @@
 		"parentPeriodId": 34,
 		"start": -419620000,
 		"end": -393470000,
-		"startUncertainty": 1360000,
+		"startUncertainty": 2720000,
 		"endUncertainty": 0,
 		"duration": 26150000,
 		"name": {
@@ -944,7 +944,7 @@
 		"parentPeriodId": 34,
 		"start": -393470000,
 		"end": -382310000,
-		"startUncertainty": 990000,
+		"startUncertainty": 1980000,
 		"endUncertainty": 0,
 		"duration": 11160000,
 		"name": {
@@ -962,7 +962,7 @@
 		"parentPeriodId": 34,
 		"start": -382310000,
 		"end": -358860000,
-		"startUncertainty": 1360000,
+		"startUncertainty": 2720000,
 		"endUncertainty": 0,
 		"duration": 23450000,
 		"name": {
@@ -980,7 +980,7 @@
 		"parentPeriodId": 35,
 		"start": -358860000,
 		"end": -323400000,
-		"startUncertainty": 190000,
+		"startUncertainty": 380000,
 		"endUncertainty": 0,
 		"duration": 35460000,
 		"name": {
@@ -998,7 +998,7 @@
 		"parentPeriodId": 35,
 		"start": -323400000,
 		"end": -298900000,
-		"startUncertainty": 400000,
+		"startUncertainty": 800000,
 		"endUncertainty": 0,
 		"duration": 24500000,
 		"name": {
@@ -1015,10 +1015,10 @@
 		"id": 63,
 		"parentPeriodId": 36,
 		"start": -298900000,
-		"end": -273010000,
-		"startUncertainty": 150000,
+		"end": -274400000,
+		"startUncertainty": 300000,
 		"endUncertainty": 0,
-		"duration": 25890000,
+		"duration": 24500000,
 		"name": {
 			"en": "Cisuralian",
 			"fr": "Cisuralien"
@@ -1032,11 +1032,11 @@
 	{
 		"id": 64,
 		"parentPeriodId": 36,
-		"start": -273010000,
-		"end": -259510000,
-		"startUncertainty": 140000,
+		"start": -274400000,
+		"end": -259857000,
+		"startUncertainty": 800000,
 		"endUncertainty": 0,
-		"duration": 13500000,
+		"duration": 14543000,
 		"name": {
 			"en": "Guadalupian",
 			"fr": "Guadalupien"
@@ -1050,11 +1050,11 @@
 	{
 		"id": 65,
 		"parentPeriodId": 36,
-		"start": -259510000,
+		"start": -259857000,
 		"end": -251902000,
-		"startUncertainty": 210000,
+		"startUncertainty": 168000,
 		"endUncertainty": 0,
-		"duration": 7608000,
+		"duration": 7955000,
 		"name": {
 			"en": "Lopingian",
 			"fr": "Lopingien"
@@ -1069,10 +1069,10 @@
 		"id": 66,
 		"parentPeriodId": 37,
 		"start": -251902000,
-		"end": -247200000,
-		"startUncertainty": 24000,
+		"end": -247000000,
+		"startUncertainty": 48000,
 		"endUncertainty": 0,
-		"duration": 4702000,
+		"duration": 4902000,
 		"name": {
 			"en": "Early Triassic",
 			"fr": "Trias inférieur"
@@ -1086,11 +1086,11 @@
 	{
 		"id": 67,
 		"parentPeriodId": 37,
-		"start": -247200000,
+		"start": -247000000,
 		"end": -237000000,
 		"startUncertainty": 1000000,
 		"endUncertainty": 0,
-		"duration": 10200000,
+		"duration": 10000000,
 		"name": {
 			"en": "Middle Triassic",
 			"fr": "Trias moyen"
@@ -1123,10 +1123,10 @@
 		"id": 69,
 		"parentPeriodId": 38,
 		"start": -201400000,
-		"end": -174100000,
-		"startUncertainty": 200000,
+		"end": -174700000,
+		"startUncertainty": 400000,
 		"endUncertainty": 0,
-		"duration": 27300000,
+		"duration": 26700000,
 		"name": {
 			"en": "Lower Jurassic",
 			"fr": "Jurassique inférieur"
@@ -1140,11 +1140,11 @@
 	{
 		"id": 70,
 		"parentPeriodId": 38,
-		"start": -174100000,
-		"end": -163500000,
-		"startUncertainty": 1000000,
+		"start": -174700000,
+		"end": -161500000,
+		"startUncertainty": 1600000,
 		"endUncertainty": 0,
-		"duration": 10600000,
+		"duration": 13200000,
 		"name": {
 			"en": "Middle Jurassic",
 			"fr": "Jurassique moyen"
@@ -1158,11 +1158,11 @@
 	{
 		"id": 71,
 		"parentPeriodId": 38,
-		"start": -163500000,
+		"start": -161500000,
 		"end": -143100000,
-		"startUncertainty": 1000000,
+		"startUncertainty": 2000000,
 		"endUncertainty": 0,
-		"duration": 20400000,
+		"duration": 18400000,
 		"name": {
 			"en": "Upper Jurassic",
 			"fr": "Jurassique supérieur"
@@ -1178,7 +1178,7 @@
 		"parentPeriodId": 39,
 		"start": -143100000,
 		"end": -100500000,
-		"startUncertainty": 600000,
+		"startUncertainty": 1200000,
 		"endUncertainty": 0,
 		"duration": 42600000,
 		"name": {
@@ -1196,7 +1196,7 @@
 		"parentPeriodId": 39,
 		"start": -100500000,
 		"end": -66000000,
-		"startUncertainty": 100000,
+		"startUncertainty": 200000,
 		"endUncertainty": 0,
 		"duration": 34500000,
 		"name": {
