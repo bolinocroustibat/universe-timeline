@@ -2,58 +2,56 @@
 
 An interactive web application for exploring and visualizing the complete history of the universe from the Big Bang to present day through a zoomable timeline interface.
 
+**👉 [universe-timeline.adriencarpentier.com](https://universe-timeline.adriencarpentier.com)**
+
 ## 📦 Tech stack
 
-- [Bun](https://bun.sh) — package manager and production runtime
-- [Svelte 5](https://svelte.dev) + [SvelteKit](https://kit.svelte.dev) — frontend
+- [Bun](https://bun.sh) - package manager and production runtime
+- [Svelte 5](https://svelte.dev) + [SvelteKit](https://kit.svelte.dev) - frontend
 - [TypeScript](https://www.typescriptlang.org) - programming language
-- [Vite](https://vite.dev) — build tool
-- [Tailwind CSS](https://tailwindcss.com) — styling
-- [Sentry](https://sentry.io) — error tracking
-- [Biome](https://biomejs.dev) — linting and formatting
+- [Vite](https://vite.dev) - build tool
+- [Tailwind CSS](https://tailwindcss.com) - styling
+- [Sentry](https://sentry.io) - error tracking
+- [Biome](https://biomejs.dev) - linting and formatting
 
 ## 🔧 Environment Variables
 
 Copy [`.env.example`](.env.example) to `.env` and adjust values as needed.
 
-## 🤖 Coding modern Svelte with AI assistants like Cursor
-
-[svelte-llm](https://svelte-llm.khromov.se) provides an up-to-date Svelte 5 and SvelteKit documentation via a Model Context Protocol (MCP) server.
-Connect the MCP Server to your IDE / Coding Assistant following [svelte-llm](https://svelte-llm.khromov.se) documentation.
-
-## 🤝 Contributing
-
-Lint and format the code with [Biome](https://biome.sh) with:
-```bash
-bunx biome check --write src
-```
-
-On every PR to `main`, the [check-lint-and-build workflow](.github/workflows/check-lint-and-build.yaml) runs `bun run check`, `bunx biome check src`, and `bun run build`.
-
 ## 🚀 Developing
 
-Once you've created a project and installed dependencies with `bun install` (or `npm install`), start a development server:
+Install the dependencies with `bun install`, copy `.env.example` to `.env`, then start a development server on [http://localhost:5173](http://localhost:5173):
 
 ```bash
 bun run dev
 
 # or start the server and open the app in a new browser tab
-bun run dev -- --open
+bun run dev --open
+```
+
+The URL follows the view, so any position can be shared: `?at=<centre year>&zoom=<level>`, plus `&event=<id>` or `&period=<id>` when a card is open.
+
+### Timeline data
+
+Events live in [`static/events.jsonc`](static/events.jsonc) and geological periods in [`static/geologicalPeriods.jsonc`](static/geologicalPeriods.jsonc), with every text in English and French. Run the tests after editing them: they check the data too.
+
+## 🧪 Testing
+
+```bash
+bun test
 ```
 
 ## 🏗️ Building
 
 ### Without Docker
 
-To create a production version of your app:
+To create a production version of the app (the build targets Bun through `@sveltejs/adapter-bun`):
 
 ```bash
 bun run build
 ```
 
 You can preview the production build with `bun run preview`.
-
-> To deploy your app, you may need to install an [adapter](https://svelte.dev/docs/kit/adapters) for your target environment.
 
 ### 🐳 With Docker
 
@@ -66,6 +64,28 @@ docker compose up --build
 The app is available at [http://localhost:3000](http://localhost:3000) (override with `APP_PORT` in `.env`). Timeline data files from `static/` are mounted over the production client assets so they can be updated without rebuilding.
 
 Production releases are triggered by pushing a version tag. The [deploy workflow](.github/workflows/deploy.yaml) bumps the version, builds and pushes the Docker image to GHCR, redeploys via `docker compose`, then creates a GitHub Release and a Sentry release.
+
+## 🤝 Contributing
+
+Lint and format the code with [Biome](https://biomejs.dev):
+
+```bash
+bunx biome check --write src
+```
+
+On every PR to `main`, the [check-lint-and-build workflow](.github/workflows/check-lint-and-build.yaml) runs `bun run check`, `bunx biome check src`, and `bun run build`.
+
+## 📄 License
+
+Copyright © Adrien Carpentier. All rights reserved.
+
+The source code and the timeline data are public so they can be read and improved, but this is not an open-source project:
+
+- **Contributions are welcome** through issues and pull requests on this repository. By submitting a contribution, you agree that it may be included in the project and distributed with it.
+- **No commercial use** of any kind.
+- **No redistribution, republication or reuse** of the code or the data, in whole or in part, without prior written permission.
+
+To ask for permission, open an issue.
 
 ## TODO
 
