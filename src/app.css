@@ -189,31 +189,21 @@
 		height: 100%;
 	}
 
+	/* Sized on the dynamic viewport (dvh, dvw): the area left visible by the browser's
+	   toolbars, so none of the turned app hides under them */
 	.landscape-required {
 		position: fixed;
 		top: 0;
-		left: 100vw;
-		width: 100vh;
-		height: 100vw;
-		min-width: 100vh;
-		max-width: 100vh;
-		min-height: 100vw;
-		max-height: 100vw;
+		left: 100dvw;
+		width: 100dvh;
+		height: 100dvw;
+		min-width: 100dvh;
+		max-width: 100dvh;
+		min-height: 100dvw;
+		max-height: 100dvw;
 		transform: rotate(90deg);
 		transform-origin: top left;
 		overflow: hidden;
-	}
-
-	@supports (height: 100lvh) {
-		.landscape-required {
-			left: 100svw;
-			width: 100lvh;
-			height: 100svw;
-			min-width: 100lvh;
-			max-width: 100lvh;
-			min-height: 100svw;
-			max-height: 100svw;
-		}
 	}
 
 	/* Fills the turned container (it is already a flex column, see +layout.svelte) */

@@ -19,7 +19,9 @@ onMount(() => {
 	<meta name="description" content={SITE_DESCRIPTION[$currentLocale]} />
 </svelte:head>
 
-<div class="landscape-required main-container min-h-screen bg-background flex flex-col">
+<!-- As high as the visible viewport (h-dvh), so the browser's toolbars on a phone hide
+     nothing of the page -->
+<div class="landscape-required main-container h-dvh bg-background flex flex-col">
 	<Header />
 	<slot />
 	<Footer />
