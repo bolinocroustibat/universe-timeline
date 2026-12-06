@@ -23,7 +23,7 @@
 		"parentPeriodId": null,
 		"start": -4031000000,
 		"end": -2500000000,
-		"startUncertainty": 0,
+		"startUncertainty": 6000000,
 		"endUncertainty": 0,
 		"duration": 1531000000,
 		"name": {
@@ -206,7 +206,7 @@
 		"parentPeriodId": 2,
 		"start": -4031000000,
 		"end": -3600000000,
-		"startUncertainty": 0,
+		"startUncertainty": 6000000,
 		"endUncertainty": 0,
 		"duration": 431000000,
 		"name": {
@@ -382,42 +382,6 @@
 		"image": null
 	},
 	{
-		"id": 26,
-		"parentPeriodId": 24,
-		"start": -720000000,
-		"end": -650000000,
-		"startUncertainty": 0,
-		"endUncertainty": 0,
-		"duration": 70000000,
-		"name": {
-			"en": "Sturtian",
-			"fr": "Sturtien"
-		},
-		"description": {
-			"en": "The first major glaciation of the Cryogenian period, when ice sheets likely reached the equator. Volcanic activity may have eventually released enough greenhouse gases to thaw the frozen Earth.",
-			"fr": "Première grande glaciation du Cryogénien, durant laquelle les calottes glaciaires atteignent probablement l'équateur. L'activité volcanique libère peut-être assez de gaz à effet de serre pour dégeler la planète."
-		},
-		"image": null
-	},
-	{
-		"id": 27,
-		"parentPeriodId": 24,
-		"start": -650000000,
-		"end": -635000000,
-		"startUncertainty": 0,
-		"endUncertainty": 0,
-		"duration": 15000000,
-		"name": {
-			"en": "Varangian",
-			"fr": "Varangien"
-		},
-		"description": {
-			"en": "The final and shortest glaciation of the Cryogenian, closing the Snowball Earth era. As ice retreated, conditions improved and set the stage for the emergence of the first complex multicellular organisms.",
-			"fr": "Dernière et plus brève glaciation du Cryogénien, qui clôt l'ère de la Terre boule de neige. À la fonte des glaces, les conditions s'améliorent et préparent l'émergence des premiers organismes multicellulaires complexes."
-		},
-		"image": null
-	},
-	{
 		"id": 28,
 		"parentPeriodId": 4,
 		"start": -538800000,
@@ -458,7 +422,7 @@
 		"parentPeriodId": 4,
 		"start": -66000000,
 		"end": 2015,
-		"startUncertainty": 0,
+		"startUncertainty": 86000,
 		"endUncertainty": 0,
 		"duration": 66002015,
 		"name": {
@@ -638,7 +602,7 @@
 		"parentPeriodId": 30,
 		"start": -66000000,
 		"end": -23040000,
-		"startUncertainty": 0,
+		"startUncertainty": 86000,
 		"endUncertainty": 0,
 		"duration": 42960000,
 		"name": {
@@ -732,8 +696,8 @@
 		"endUncertainty": 0,
 		"duration": 9500000,
 		"name": {
-			"en": "Series 3",
-			"fr": "Série 3"
+			"en": "Miaolingian",
+			"fr": "Miaolingien"
 		},
 		"description": {
 			"en": "A middle Cambrian subdivision marked by fierce predator-prey interactions in increasingly complex marine ecosystems. Iconic fossils like Anomalocaris illustrate the bizarre forms life took during this burst of evolution.",
@@ -762,11 +726,11 @@
 	{
 		"id": 47,
 		"parentPeriodId": 42,
-		"start": -11700,
+		"start": -9700,
 		"end": 2015,
-		"startUncertainty": 0,
+		"startUncertainty": 198,
 		"endUncertainty": 0,
-		"duration": 13715,
+		"duration": 11715,
 		"name": {
 			"en": "Holocene",
 			"fr": "Holocène"
@@ -835,10 +799,10 @@
 		"id": 48,
 		"parentPeriodId": 42,
 		"start": -2580000,
-		"end": -11700,
-		"startUncertainty": 10000,
+		"end": -9700,
+		"startUncertainty": 0,
 		"endUncertainty": 0,
-		"duration": 2568300,
+		"duration": 2570300,
 		"name": {
 			"en": "Pleistocene",
 			"fr": "Pléistocène"
@@ -1088,7 +1052,7 @@
 		"parentPeriodId": 37,
 		"start": -247000000,
 		"end": -237000000,
-		"startUncertainty": 1000000,
+		"startUncertainty": 170000,
 		"endUncertainty": 0,
 		"duration": 10000000,
 		"name": {
@@ -1106,7 +1070,7 @@
 		"parentPeriodId": 37,
 		"start": -237000000,
 		"end": -201400000,
-		"startUncertainty": 2000000,
+		"startUncertainty": 0,
 		"endUncertainty": 0,
 		"duration": 35600000,
 		"name": {
@@ -1214,7 +1178,7 @@
 		"parentPeriodId": 40,
 		"start": -66000000,
 		"end": -56000000,
-		"startUncertainty": 10000,
+		"startUncertainty": 86000,
 		"endUncertainty": 0,
 		"duration": 10000000,
 		"name": {
@@ -1250,7 +1214,7 @@
 		"parentPeriodId": 40,
 		"start": -33900000,
 		"end": -23040000,
-		"startUncertainty": 100000,
+		"startUncertainty": 200000,
 		"endUncertainty": 0,
 		"duration": 10860000,
 		"name": {
@@ -1268,7 +1232,7 @@
 		"parentPeriodId": 41,
 		"start": -23040000,
 		"end": -5333000,
-		"startUncertainty": 50000,
+		"startUncertainty": 0,
 		"endUncertainty": 0,
 		"duration": 17707000,
 		"name": {
@@ -1286,7 +1250,7 @@
 		"parentPeriodId": 41,
 		"start": -5333000,
 		"end": -2580000,
-		"startUncertainty": 5000,
+		"startUncertainty": 0,
 		"endUncertainty": 0,
 		"duration": 2753000,
 		"name": {
