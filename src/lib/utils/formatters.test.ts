@@ -2,6 +2,7 @@ import { describe, expect, test } from "bun:test"
 import {
 	CSS_PX_PER_CM,
 	formatDate,
+	formatGeologicalPeriodSpan,
 	formatTimelineScale,
 	formatUncertaintyMargin,
 } from "#lib/utils/formatters.js"
@@ -71,5 +72,45 @@ describe("formatDate", () => {
 	test("groups longer years", () => {
 		expect(formatDate(-30_500, "en")).toBe("30,500 BCE")
 		expect(formatDate(-30_500, "fr")).toBe("30 500 av. J.-C.")
+	})
+})
+
+describe("formatGeologicalPeriodSpan", () => {
+	test("gives both bounds in one unit, with their margins", () => {
+		const span = {
+			start: -443_800_000,
+			startUncertainty: 1_500_000,
+			end: -419_620_000,
+			endUncertainty: 0,
+			presentYear: 2026,
+		}
+		expect(formatGeologicalPeriodSpan(span)).toBe(
+			"443.8 ± 0.75 – 419.62 million years ago",
+		)
+		expect(formatGeologicalPeriodSpan({ ...span, locale: "fr" })).toBe(
+			"il y a 443,8 ± 0,75 – 419,62 millions d'années",
+		)
+	})
+
+	test("gives each bound its unit when they differ, and today for the present", () => {
+		expect(
+			formatGeologicalPeriodSpan({
+				start: -2_578_000,
+				startUncertainty: 0,
+				end: -9_700,
+				endUncertainty: 0,
+				presentYear: 2026,
+			}),
+		).toBe("2.58 million – 11,700 years ago")
+		expect(
+			formatGeologicalPeriodSpan({
+				start: -9_700,
+				startUncertainty: 0,
+				end: 2026,
+				endUncertainty: 0,
+				presentYear: 2026,
+				locale: "fr",
+			}),
+		).toBe("il y a 11\u202f700 ans – aujourd'hui")
 	})
 })

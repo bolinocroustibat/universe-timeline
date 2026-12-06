@@ -3,7 +3,7 @@ import { onMount } from "svelte"
 import { fetchEvents, fetchGeologicalPeriods } from "#lib/api.js"
 import EventCard from "#lib/components/main/content/events/EventCard.svelte"
 import GeologicalPeriodCard from "#lib/components/main/content/GeologicalPeriodCard.svelte"
-import GeologicalPeriodPopover from "#lib/components/main/content/GeologicalPeriodPopover.svelte"
+import GeologicalPeriodUnfolded from "#lib/components/main/content/GeologicalPeriodUnfolded.svelte"
 import TimelineGrid from "#lib/components/main/content/TimelineGrid.svelte"
 import {
 	EVENTS_ZONE_AXIS_PX,
@@ -24,7 +24,12 @@ import { getExpandedEventCardGeometry } from "#lib/utils/eventCardExpansion.js"
 import { assignEventInks } from "#lib/utils/eventInks.js"
 import { buildEventLayouts } from "#lib/utils/eventLayout.js"
 import { getEventDateRange, isEventRangeVisible } from "#lib/utils/eventSpan.js"
-import { buildVisibleGeologicalPeriodLayouts } from "#lib/utils/geologicalPeriodLayout.js"
+import {
+	buildVisibleGeologicalPeriodLayouts,
+	getGeologicalPeriodCardGeometry,
+	getGeologicalPeriodUnfoldedGeometry,
+} from "#lib/utils/geologicalPeriodLayout.js"
+import { getClampedSpanPosition } from "#lib/utils/spanPosition.js"
 
 interface Props {
 	zoomLevel: number
@@ -221,6 +226,38 @@ $effect(() => {
 	return () => contentDebug.set({})
 })
 
+// The selected period unfolded in place: from its band's top edge, over the events below
+const selectedGeologicalPeriodUnfolded = $derived.by(() => {
+	const layout = selectedGeologicalPeriodLayout
+	if (!layout || geologicalPeriodsZoneHeight <= 0 || viewportWidth <= 0) {
+		return null
+	}
+	const band = getGeologicalPeriodCardGeometry({
+		depth: layout.depth,
+		zoneHeight: geologicalPeriodsZoneHeight,
+		isSelected: true,
+		hasVisibleDescendants: layout.hasVisibleDescendants,
+	})
+	const span = getClampedSpanPosition({
+		start: layout.start,
+		end: layout.end,
+		leftEdgeYear,
+		rightEdgeYear,
+		yearsPerPixel,
+	})
+	return getGeologicalPeriodUnfoldedGeometry({
+		bandX: span.x,
+		bandWidth: span.width,
+		bandTop:
+			ZONE_GAP_PX + geologicalPeriodsZoneHeight - band.bottom - band.height,
+		bandHeight: band.height,
+		viewportWidth,
+		roomBottom: contentHeight - zonesBottomPx,
+		title: layout.name[$currentLocale],
+		description: layout.description[$currentLocale],
+	})
+})
+
 // Clicking the selected card again puts it back in the pile
 function handleEventClick(eventId: number) {
 	if (topCardType === "event" && topCardEventId === eventId) {
@@ -326,15 +363,10 @@ const messages = {
 			</div>
 		</div>
 
-		{#if selectedGeologicalPeriodLayout && $displaySettings.showGeologicalPeriods}
-			<GeologicalPeriodPopover
+		{#if selectedGeologicalPeriodLayout && selectedGeologicalPeriodUnfolded && $displaySettings.showGeologicalPeriods}
+			<GeologicalPeriodUnfolded
 				layout={selectedGeologicalPeriodLayout}
-				zoneHeight={geologicalPeriodsZoneHeight}
-				{contentHeight}
-				{leftEdgeYear}
-				{rightEdgeYear}
-				{yearsPerPixel}
-				{viewportWidth}
+				geometry={selectedGeologicalPeriodUnfolded}
 				onClose={deselectCards}
 			/>
 		{/if}

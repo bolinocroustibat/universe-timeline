@@ -1,12 +1,10 @@
 <script lang="ts">
-import DetailPanel from "#lib/components/main/content/DetailPanel.svelte"
 import { currentLocale } from "#lib/stores/localeStore.js"
 import { detailTitleFitsInContainer } from "#lib/utils/detailContentFit.js"
 import {
 	type GeologicalPeriodWithLayout,
-	geologicalPeriodDetailFitsInline,
 	getGeologicalPeriodCardGeometry,
-	getGeologicalPeriodSelectionTransform,
+	getGeologicalPeriodStartFadeWidth,
 } from "#lib/utils/geologicalPeriodLayout.js"
 import { bindPointerClick } from "#lib/utils/pointerClickOrDrag.js"
 import { getClampedSpanPosition } from "#lib/utils/spanPosition.js"
@@ -61,33 +59,27 @@ const cardGeometry = $derived(
 
 const isSelected = $derived(isTopCard)
 
-const selectionTransform = $derived(
-	getGeologicalPeriodSelectionTransform({
-		zoneHeight,
-		cardHeight: cardGeometry.height,
-		bottom: cardGeometry.bottom,
-		isSelected,
-	}),
-)
-
 const cardWidth = $derived(spanPosition.width)
 const cardHeight = $derived(cardGeometry.height)
 const label = $derived(layout.name[$currentLocale])
-const description = $derived(layout.description[$currentLocale])
 
-const detailParts = $derived(
-	description
-		? {
-				title: label,
-				description,
-			}
-		: null,
+const tintOf = (color: string | undefined): string =>
+	`color-mix(in srgb, ${color || "#3d4558"} var(--theme-period-tint), var(--theme-background))`
+
+// Uncertain start: the previous period's colour fades into this one across the boundary
+const startFadeWidth = $derived(
+	getGeologicalPeriodStartFadeWidth({
+		start: layout.start,
+		startUncertainty: layout.startUncertainty,
+		leftEdgeYear,
+		yearsPerPixel,
+		hasLeftNeighbour: layout.leftGeologicalPeriod !== null,
+	}),
 )
-
-const inlineDetail = $derived(
-	isSelected &&
-		detailParts != null &&
-		geologicalPeriodDetailFitsInline(detailParts, cardWidth, cardHeight),
+const startFade = $derived(
+	startFadeWidth && layout.leftGeologicalPeriod
+		? `linear-gradient(to right, ${tintOf(layout.leftGeologicalPeriod.color)}, ${tintedBackground})`
+		: null,
 )
 
 const titleFits = $derived(
@@ -123,18 +115,10 @@ function handleKeydown(e: KeyboardEvent) {
 		<div
 			class="absolute top-0 right-0 -left-px {restsOnZoneFloor
 				? 'bottom-0'
-				: '-bottom-px'} flex items-center justify-center overflow-hidden text-foreground origin-center transition-transform duration-200 ease-out motion-reduce:transition-none {isSelected
-				? 'border-2 border-accent shadow-[5px_5px_0_var(--theme-offset-shadow)]'
-				: 'border border-foreground'}"
-			style="background-color: {tintedBackground}; transform: translateY({selectionTransform.translateY}px) scale({selectionTransform.scaleX}, {selectionTransform.scaleY});"
+				: '-bottom-px'} flex items-center justify-center overflow-hidden text-foreground border border-foreground"
+			style="background-color: {tintedBackground};"
 		>
-			{#if inlineDetail && detailParts}
-				<DetailPanel
-					parts={detailParts}
-					variant="on-media"
-					class="h-full w-full overflow-y-auto p-4"
-				/>
-			{:else if titleFits}
+			{#if titleFits}
 				<span
 					class="block w-full min-w-0 px-2 font-serif text-center whitespace-nowrap overflow-hidden text-ellipsis {layout.depth ===
 					0
@@ -145,5 +129,26 @@ function handleKeydown(e: KeyboardEvent) {
 				</span>
 			{/if}
 		</div>
+		{#if startFadeWidth && startFade}
+			<!-- Across the uncertain boundary, over both borders, between the row's top and bottom lines -->
+			<div
+				class="absolute top-px pointer-events-none {restsOnZoneFloor
+					? 'bottom-px'
+					: 'bottom-0'}"
+				style="left: {-startFadeWidth / 2}px; width: {startFadeWidth}px; background: {startFade};"
+				aria-hidden="true"
+			>
+				<!-- The boundary's reference date: the outline goes on, faint, so exact
+				     boundaries (full ink) still stand out -->
+				<div class="period-fade-line absolute inset-y-0 left-1/2 w-0"></div>
+			</div>
+		{/if}
 	</div>
 {/if}
+
+<style>
+	.period-fade-line {
+		border-left: 1px solid
+			color-mix(in srgb, var(--theme-foreground) 40%, transparent);
+	}
+</style>

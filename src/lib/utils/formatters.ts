@@ -242,3 +242,83 @@ export function formatTimelineScale(
 
 	return `1 cm ≈ ${formatted} ${isPlural ? plural : singular}`
 }
+
+/** Reference year for "years ago" in geological ages (b2k, as for the Holocene's start). */
+const GEOLOGICAL_PRESENT_YEAR = 2000
+
+const AGE_WORDS: Record<
+	SupportedLocales,
+	{
+		billion: string
+		million: string
+		/** Whole phrase around the bounds; `inUnit` is false when the last bound is in plain years */
+		ago: (bounds: string, inUnit: boolean) => string
+		today: string
+	}
+> = {
+	en: {
+		billion: "billion",
+		million: "million",
+		ago: (bounds) => `${bounds} years ago`,
+		today: "today",
+	},
+	fr: {
+		billion: "milliards",
+		million: "millions",
+		ago: (bounds, inUnit) => `il y a ${bounds} ${inUnit ? "d'années" : "ans"}`,
+		today: "aujourd'hui",
+	},
+}
+
+/**
+ * Span of a geological period as an age, with each bound's margin: "443.8 ± 0.75 –
+ * 419.6 million years ago", "il y a 2,58 millions – 11 700 ans". `start`/`end` are
+ * calendar years and the uncertainties full widths, as in geologicalPeriods.jsonc; an
+ * end at or after `presentYear` reads "today".
+ */
+export function formatGeologicalPeriodSpan({
+	start,
+	startUncertainty,
+	end,
+	endUncertainty,
+	presentYear,
+	locale = "en",
+}: {
+	start: number
+	startUncertainty: number
+	end: number
+	endUncertainty: number
+	presentYear: number
+	locale?: SupportedLocales
+}): string {
+	const words = AGE_WORDS[locale]
+	const bound = (year: number, uncertainty: number) => {
+		const ago = GEOLOGICAL_PRESENT_YEAR - year
+		const [divisor, unit] =
+			ago >= 1_000_000_000
+				? [1_000_000_000, words.billion]
+				: ago >= 1_000_000
+					? [1_000_000, words.million]
+					: [1, ""]
+		const options = { maximumFractionDigits: divisor === 1 ? 0 : 2 }
+		const value = formatLargeNumber(ago / divisor, locale, options)
+		const margin =
+			uncertainty > 0
+				? ` ± ${formatLargeNumber(uncertainty / 2 / divisor, locale, options)}`
+				: ""
+		return { text: `${value}${margin}`, unit }
+	}
+	const withUnit = ({ text, unit }: { text: string; unit: string }): string =>
+		unit ? `${text} ${unit}` : text
+
+	const from = bound(start, startUncertainty)
+	if (end >= presentYear) {
+		return `${words.ago(withUnit(from), from.unit !== "")} – ${words.today}`
+	}
+	const to = bound(end, endUncertainty)
+	const bounds =
+		from.unit === to.unit
+			? withUnit({ text: `${from.text} – ${to.text}`, unit: to.unit })
+			: `${withUnit(from)} – ${withUnit(to)}`
+	return words.ago(bounds, to.unit !== "")
+}

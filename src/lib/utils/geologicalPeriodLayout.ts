@@ -1,16 +1,6 @@
 import { GEOLOGICAL_PERIOD_CHILD_HEIGHT_RATIO } from "#lib/constants/index.js"
 import type { GeologicalPeriod } from "#lib/types/index.js"
-import {
-	type DetailContentParts,
-	detailContentFitsInContainer,
-} from "#lib/utils/detailContentFit.js"
-import {
-	type DetailPopoverLayout,
-	estimateDetailPopoverHeight,
-	getDetailPopoverWidth,
-	getTopAnchoredDetailPopoverLayout,
-} from "#lib/utils/detailPopoverLayout.js"
-import { getClampedSpanPosition } from "#lib/utils/spanPosition.js"
+import { estimateLineCount } from "#lib/utils/detailContentFit.js"
 
 export type GeologicalPeriodIndex = {
 	byId: Map<number, GeologicalPeriod>
@@ -33,54 +23,131 @@ export type GeologicalPeriodCardGeometry = {
 const Z_INDEX_SELECTED = 1000
 const Z_INDEX_BASE = 100
 
-export const GEOLOGICAL_PERIOD_SELECTED_SCALE = 1.07
+/**
+ * Below this on-screen width (px), a boundary's uncertainty is drawn as the plain line
+ * between two bands, as for an exact date.
+ */
+export const GEOLOGICAL_PERIOD_FADE_MIN_WIDTH_PX = 3
 
-export type GeologicalPeriodSelectionTransform = {
-	scaleX: number
-	scaleY: number
-	translateY: number
+/**
+ * The fade drawn across the boundary where a period starts: over its start uncertainty,
+ * the colour of the period before it blends into its own. In the data, a boundary's
+ * uncertainty is carried by the later period's start, so each boundary is drawn once.
+ *
+ * @returns the fade's width in px, centred on the period's left edge, or null when the
+ * boundary is off-screen, has no neighbour on its left, or is too narrow to show
+ */
+export function getGeologicalPeriodStartFadeWidth({
+	start,
+	startUncertainty,
+	leftEdgeYear,
+	yearsPerPixel,
+	hasLeftNeighbour,
+}: {
+	start: number
+	startUncertainty: number
+	leftEdgeYear: number
+	yearsPerPixel: number
+	hasLeftNeighbour: boolean
+}): number | null {
+	if (!hasLeftNeighbour || yearsPerPixel <= 0 || start < leftEdgeYear) {
+		return null
+	}
+	const width = startUncertainty / yearsPerPixel
+	return width >= GEOLOGICAL_PERIOD_FADE_MIN_WIDTH_PX ? width : null
 }
 
-export function getGeologicalPeriodSelectionTransform({
-	zoneHeight,
-	cardHeight,
-	bottom,
-	isSelected,
+/** Minimum width of an unfolded period, so its description reads (px). */
+export const GEOLOGICAL_PERIOD_UNFOLDED_MIN_WIDTH_PX = 320
+/** Gap kept between an unfolded period and the viewport sides / its room's bottom (px). */
+export const GEOLOGICAL_PERIOD_UNFOLDED_MARGIN_PX = 8
+
+/** Unfolded period text: padding, title, dates and description lines (px). Matches GeologicalPeriodUnfolded. */
+const UNFOLDED_PADDING_Y = 32
+const UNFOLDED_TITLE_LINE_PX = 24
+const UNFOLDED_DATES_LINE_PX = 22
+const UNFOLDED_DESCRIPTION_GAP_PX = 8
+const UNFOLDED_DESCRIPTION_LINE_PX = 20.5
+
+export type GeologicalPeriodUnfoldedGeometry = {
+	x: number
+	/** From the top of the content area (px) */
+	top: number
+	width: number
+	height: number
+	/** The description doesn't fit the room and scrolls inside the band */
+	scrolls: boolean
+}
+
+/**
+ * Geometry of a selected period unfolded in place: the band itself, at its own place and
+ * top edge, with its own sides (pulled a margin in where the screen edge cuts it, so its
+ * text is never cut), widened around its centre to at least
+ * GEOLOGICAL_PERIOD_UNFOLDED_MIN_WIDTH_PX when narrower, growing down over the
+ * bands and events below until its title, dates and description fit. Past `roomBottom`,
+ * the description scrolls.
+ */
+export function getGeologicalPeriodUnfoldedGeometry({
+	bandX,
+	bandWidth,
+	bandTop,
+	bandHeight,
+	viewportWidth,
+	roomBottom,
+	title,
+	description,
 }: {
-	zoneHeight: number
-	cardHeight: number
-	bottom: number
-	isSelected: boolean
-}): GeologicalPeriodSelectionTransform {
-	if (!isSelected || zoneHeight <= 0 || cardHeight <= 0) {
-		return { scaleX: 1, scaleY: 1, translateY: 0 }
+	/** Visible part of the band (clamped to the viewport) */
+	bandX: number
+	bandWidth: number
+	/** From the top of the content area (px) */
+	bandTop: number
+	bandHeight: number
+	viewportWidth: number
+	/** Lowest point the unfolded band may reach, from the top of the content area (px) */
+	roomBottom: number
+	title: string
+	description: string
+}): GeologicalPeriodUnfoldedGeometry {
+	const margin = GEOLOGICAL_PERIOD_UNFOLDED_MARGIN_PX
+	// The band's own edges, pulled in only where the screen edge cuts it
+	let left = Math.max(bandX, margin)
+	let right = Math.min(bandX + bandWidth, viewportWidth - margin)
+	const minWidth = Math.min(
+		GEOLOGICAL_PERIOD_UNFOLDED_MIN_WIDTH_PX,
+		viewportWidth - margin * 2,
+	)
+	if (right - left < minWidth) {
+		// Too narrow to read: widen around its centre, kept on screen
+		const centre = (left + right) / 2
+		left = Math.max(
+			margin,
+			Math.min(viewportWidth - margin - minWidth, centre - minWidth / 2),
+		)
+		right = left + minWidth
 	}
+	const x = left
+	const width = right - left
 
-	const topGap = zoneHeight - bottom - cardHeight
-	const bottomGap = bottom
-
-	if (topGap <= 0 && bottomGap <= 0) {
-		return {
-			scaleX: GEOLOGICAL_PERIOD_SELECTED_SCALE,
-			scaleY: 1,
-			translateY: 0,
-		}
-	}
-
-	const overflow = (cardHeight * (GEOLOGICAL_PERIOD_SELECTED_SCALE - 1)) / 2
-	let translateY = 0
-
-	if (topGap < overflow) {
-		translateY += overflow - topGap
-	}
-	if (bottomGap < overflow) {
-		translateY -= overflow - bottomGap
-	}
+	const titleLines = Math.min(2, Math.max(1, estimateLineCount(title, width)))
+	const descriptionHeight = description
+		? UNFOLDED_DESCRIPTION_GAP_PX +
+			estimateLineCount(description, width) * UNFOLDED_DESCRIPTION_LINE_PX
+		: 0
+	const contentHeight =
+		UNFOLDED_PADDING_Y +
+		titleLines * UNFOLDED_TITLE_LINE_PX +
+		UNFOLDED_DATES_LINE_PX +
+		descriptionHeight
+	const fullHeight = Math.max(bandHeight, contentHeight)
+	const available = Math.max(bandHeight, roomBottom - margin - bandTop)
 
 	return {
-		scaleX: GEOLOGICAL_PERIOD_SELECTED_SCALE,
-		scaleY: GEOLOGICAL_PERIOD_SELECTED_SCALE,
-		translateY,
+		x,
+		top: bandTop,
+		width,
+		height: Math.min(fullHeight, available),
+		scrolls: fullHeight > available,
 	}
 }
 
@@ -229,133 +296,6 @@ export function getAdjacentGeologicalPeriodsInBand(
 		left: index > 0 ? sorted[index - 1] : null,
 		right: index < sorted.length - 1 ? sorted[index + 1] : null,
 	}
-}
-
-export function getGeologicalPeriodHorizontalPosition({
-	start,
-	end,
-	leftEdgeYear,
-	rightEdgeYear,
-	yearsPerPixel,
-}: {
-	start: number
-	end: number
-	leftEdgeYear: number
-	rightEdgeYear: number
-	yearsPerPixel: number
-}): { x: number; width: number; centerX: number } {
-	const { x, width, centerX } = getClampedSpanPosition({
-		start,
-		end,
-		leftEdgeYear,
-		rightEdgeYear,
-		yearsPerPixel,
-	})
-
-	return { x, width, centerX }
-}
-
-export function geologicalPeriodDetailFitsInline(
-	parts: DetailContentParts,
-	cardWidth: number,
-	cardHeight: number,
-): boolean {
-	return detailContentFitsInContainer(parts, cardWidth, cardHeight)
-}
-
-export function getGeologicalPeriodPopoverLayout({
-	layout,
-	zoneHeight,
-	leftEdgeYear,
-	rightEdgeYear,
-	yearsPerPixel,
-	viewportWidth,
-	contentHeight,
-	isSelected,
-	detailParts,
-}: {
-	layout: GeologicalPeriodWithLayout
-	zoneHeight: number
-	leftEdgeYear: number
-	rightEdgeYear: number
-	yearsPerPixel: number
-	viewportWidth: number
-	contentHeight: number
-	isSelected: boolean
-	detailParts: DetailContentParts | null
-}): DetailPopoverLayout | null {
-	if (
-		zoneHeight <= 0 ||
-		contentHeight <= 0 ||
-		viewportWidth <= 0 ||
-		!isGeologicalPeriodVisible(layout, leftEdgeYear, rightEdgeYear) ||
-		!detailParts?.description
-	) {
-		return null
-	}
-
-	const { centerX: anchorX, width: cardWidth } =
-		getGeologicalPeriodHorizontalPosition({
-			start: layout.start,
-			end: layout.end,
-			leftEdgeYear,
-			rightEdgeYear,
-			yearsPerPixel,
-		})
-
-	const cardGeometry = getGeologicalPeriodCardGeometry({
-		depth: layout.depth,
-		zoneHeight,
-		isSelected,
-		hasVisibleDescendants: layout.hasVisibleDescendants,
-	})
-
-	if (cardGeometry.height <= 0) {
-		return null
-	}
-
-	if (
-		geologicalPeriodDetailFitsInline(
-			detailParts,
-			cardWidth,
-			cardGeometry.height,
-		)
-	) {
-		return null
-	}
-
-	const selectionTransform = getGeologicalPeriodSelectionTransform({
-		zoneHeight,
-		cardHeight: cardGeometry.height,
-		bottom: cardGeometry.bottom,
-		isSelected,
-	})
-
-	const outerTop = zoneHeight - cardGeometry.bottom - cardGeometry.height
-	const visualTop =
-		outerTop +
-		(cardGeometry.height * (1 - selectionTransform.scaleY)) / 2 +
-		selectionTransform.translateY
-	const visualBottom =
-		visualTop + cardGeometry.height * selectionTransform.scaleY
-
-	const popoverWidth = getDetailPopoverWidth(viewportWidth)
-	const estimatedPopoverHeight = estimateDetailPopoverHeight(
-		detailParts.title,
-		detailParts.subtitle,
-		detailParts.description,
-		popoverWidth,
-	)
-
-	return getTopAnchoredDetailPopoverLayout({
-		anchorX,
-		anchorTop: visualTop,
-		anchorBottom: visualBottom,
-		zoneTop: 0,
-		popoverWidth,
-		viewportWidth,
-		estimatedPopoverHeight,
-	})
 }
 
 export function buildVisibleGeologicalPeriodLayouts(
