@@ -9,6 +9,8 @@ interface Props {
 	/** When false, only title (and optional subtitle) render — description omitted. */
 	showDescription?: boolean
 	descriptionMaxHeight?: number
+	/** Keep the title clear of a close button in the top-right corner */
+	reserveCloseSpace?: boolean
 	class?: string
 }
 
@@ -17,6 +19,7 @@ let {
 	variant = "on-media",
 	showDescription = true,
 	descriptionMaxHeight,
+	reserveCloseSpace = false,
 	class: className = "p-4",
 }: Props = $props()
 
@@ -25,7 +28,9 @@ const isOnMedia = $derived(variant === "on-media")
 
 <div class="box-border {className}">
 	<div
-		class="font-serif font-semibold mb-2 text-[17px] leading-[1.3] line-clamp-2 {isOnMedia
+		class="font-serif font-semibold mb-2 text-[17px] leading-[1.3] line-clamp-2 {reserveCloseSpace
+			? 'pr-6'
+			: ''} {isOnMedia
 			? 'text-on-media'
 			: 'text-foreground'}"
 	>

@@ -335,6 +335,7 @@ const messages = {
 				{rightEdgeYear}
 				{yearsPerPixel}
 				{viewportWidth}
+				onClose={deselectCards}
 			/>
 		{/if}
 	{/if}

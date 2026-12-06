@@ -1,4 +1,5 @@
 <script lang="ts">
+import CloseButton from "#lib/components/main/content/CloseButton.svelte"
 import DetailPanel from "#lib/components/main/content/DetailPanel.svelte"
 import type { DetailContentParts } from "#lib/utils/detailContentFit.js"
 import type { DetailPopoverLayout } from "#lib/utils/detailPopoverLayout.js"
@@ -13,6 +14,8 @@ interface Props {
 	dataGeologicalPeriodPopover?: boolean
 	descriptionMaxHeight?: number
 	onCardClick?: () => void
+	/** Shows a close button (×) in the corner */
+	onClose?: () => void
 	onPointerEnter?: () => void
 	onPointerLeave?: () => void
 }
@@ -26,6 +29,7 @@ let {
 	dataGeologicalPeriodPopover = false,
 	descriptionMaxHeight,
 	onCardClick,
+	onClose,
 	onPointerEnter,
 	onPointerLeave,
 }: Props = $props()
@@ -49,10 +53,14 @@ let {
 	<div
 		class="detail-popover-panel overflow-hidden border border-foreground bg-surface-raised shadow-[6px_6px_0_var(--theme-offset-shadow)]"
 	>
+		{#if onClose}
+			<CloseButton {onClose} />
+		{/if}
 		<DetailPanel
 			{parts}
 			variant="surface"
 			{descriptionMaxHeight}
+			reserveCloseSpace={!!onClose}
 		/>
 	</div>
 </div>

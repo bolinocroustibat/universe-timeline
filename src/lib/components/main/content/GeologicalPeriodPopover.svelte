@@ -18,6 +18,7 @@ interface Props {
 	rightEdgeYear: number
 	yearsPerPixel: number
 	viewportWidth: number
+	onClose: () => void
 }
 
 let {
@@ -28,6 +29,7 @@ let {
 	rightEdgeYear,
 	yearsPerPixel,
 	viewportWidth,
+	onClose,
 }: Props = $props()
 
 const label = $derived(layout.name[$currentLocale])
@@ -67,5 +69,6 @@ const descriptionMaxHeight = DETAIL_POPOVER_MAX_SCROLL_HEIGHT
 		ariaLabel={label}
 		dataGeologicalPeriodPopover
 		{descriptionMaxHeight}
+		{onClose}
 	/>
 {/if}
