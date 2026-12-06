@@ -665,22 +665,6 @@
 		"image": ""
 	},
 	{
-		"id": 41,
-		"parentPeriodId": null,
-		"ink": "vermilion",
-		"date": -753,
-		"dateUncertainty": 10,
-		"name": {
-			"en": "Foundation of Rome",
-			"fr": "Fondation de Rome"
-		},
-		"description": {
-			"en": "According to legend, Romulus founds Rome on the Palatine Hill on 21 April 753 BC, a date set by Roman scholars centuries later. Archaeology shows that villages already occupied the hills of Rome before then and gradually merged into a city.",
-			"fr": "Selon la légende, Romulus fonde Rome sur le mont Palatin le 21 avril 753 av. J.-C., une date fixée par des érudits romains des siècles plus tard. L'archéologie montre que des villages occupaient déjà les collines de Rome auparavant et se sont peu à peu réunis en une ville."
-		},
-		"image": ""
-	},
-	{
 		"id": 42,
 		"parentPeriodId": null,
 		"ink": "vermilion",
