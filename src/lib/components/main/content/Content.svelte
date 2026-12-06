@@ -189,6 +189,7 @@ $effect(() => {
 						isInterval: layout.shape === "interval",
 						talonX: layout.dateMarkerX,
 						bottom: layout.bottom,
+						hasHill: layout.hill !== null,
 						roomHeight: eventExpansionRoomPx,
 						viewportWidth,
 						title: layout.event.name[$currentLocale],

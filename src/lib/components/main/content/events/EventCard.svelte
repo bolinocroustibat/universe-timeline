@@ -147,8 +147,35 @@ const cardDate = $derived.by(() => {
 	return formatDate(event.date, $currentLocale)
 })
 
+// Unfolded card: the description opens above the title, or below it when there isn't
+// room above (see getExpandedEventCardGeometry); the title stays in place
+const expanded = $derived(isSelected && !!description && roomHeight > 0)
+const expandedGeometry = $derived(
+	expanded
+		? getExpandedEventCardGeometry({
+				cardX: layout.card.x,
+				cardWidth: layout.card.width,
+				isInterval: shape === "interval",
+				talonX: layout.dateMarkerX,
+				bottom: layout.bottom,
+				hasHill: layout.hill !== null,
+				roomHeight,
+				viewportWidth,
+				title: label,
+				description,
+			})
+		: null,
+)
+const cardX = $derived(expandedGeometry?.x ?? layout.card.x)
+const cardWidth = $derived(expandedGeometry?.width ?? layout.card.width)
+
+const cardHeight = $derived(expandedGeometry?.height ?? EVENT_CARD_HEIGHT)
+const cardBottom = $derived(expandedGeometry?.bottom ?? layout.bottom)
+const opensDown = $derived(expandedGeometry?.direction === "down")
+
 const markerX = $derived(layout.dateMarkerX)
-const talonHeights = $derived(getTalonHeights(layout.bottom))
+// The talon ends at the card's bottom edge, which moves down when it opens downwards
+const talonHeights = $derived(getTalonHeights(cardBottom))
 const talonHeight = $derived(talonHeights.fromAxis)
 
 // Hill, drawn only over its visible part (it can be far wider than the screen)
@@ -164,28 +191,6 @@ const talonHitBottom = $derived(
 	hillView ? EVENTS_ZONE_AXIS_PX + EVENT_HILL_HEIGHT_PX : EVENTS_ZONE_AXIS_PX,
 )
 const talonHitLength = $derived(hillView ? hangHeight : talonHeight)
-
-// Unfolded card: grows upwards from its bottom edge, which stays on the talon
-const expanded = $derived(isSelected && !!description && roomHeight > 0)
-const expandedGeometry = $derived(
-	expanded
-		? getExpandedEventCardGeometry({
-				cardX: layout.card.x,
-				cardWidth: layout.card.width,
-				isInterval: shape === "interval",
-				talonX: layout.dateMarkerX,
-				bottom: layout.bottom,
-				roomHeight,
-				viewportWidth,
-				title: label,
-				description,
-			})
-		: null,
-)
-const cardX = $derived(expandedGeometry?.x ?? layout.card.x)
-const cardWidth = $derived(expandedGeometry?.width ?? layout.card.width)
-
-const cardHeight = $derived(expandedGeometry?.height ?? EVENT_CARD_HEIGHT)
 
 /** Duration of the unfold/fold animation (ms); matches the `.is-folding` transition. */
 const FOLD_ANIMATION_MS = 220
@@ -327,14 +332,16 @@ function handlePointerLeave(): void {
 	data-event-card
 	role="group"
 	aria-label={label}
-	class="event-card absolute flex flex-col justify-end overflow-hidden"
+	class="event-card absolute flex justify-end overflow-hidden {opensDown
+		? 'flex-col-reverse'
+		: 'flex-col'}"
 	class:is-lifted={lift > 0}
 	class:is-selected={isSelected}
 	class:is-receded={isDimmed}
 	class:is-folding={folding}
 	class:border-l-dashed={shape === "interval" && clipped.left && !expanded}
 	class:border-r-dashed={shape === "interval" && clipped.right && !expanded}
-	style="--ink: {inkColor}; --lift: {lift}px; left: {cardX}px; width: {cardWidth}px; bottom: {layout.bottom}px; height: {cardHeight}px; z-index: {zIndex}; filter: {cardFilter};"
+	style="--ink: {inkColor}; --lift: {lift}px; left: {cardX}px; width: {cardWidth}px; bottom: {cardBottom}px; height: {cardHeight}px; z-index: {zIndex}; filter: {cardFilter};"
 	onpointerenter={handlePointerEnter}
 	onpointerleave={handlePointerLeave}
 >
@@ -350,7 +357,8 @@ function handlePointerLeave(): void {
 	<button
 		type="button"
 		class="event-card-footer w-full shrink-0 pl-3 pr-2.5 py-1.5 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-foreground {cardAlign}"
-		class:is-folded-open={expanded}
+		class:is-folded-open={expanded && !opensDown}
+		class:is-folded-open-down={expanded && opensDown}
 		aria-expanded={isSelected}
 		use:bindPointerClick={select}
 		onclick={handleKeyboardClick}
@@ -395,6 +403,7 @@ function handlePointerLeave(): void {
 			transform 0.18s ease,
 			box-shadow 0.18s ease,
 			left 0.22s ease,
+			bottom 0.22s ease,
 			width 0.22s ease,
 			height 0.22s ease;
 	}
@@ -414,6 +423,11 @@ function handlePointerLeave(): void {
 	/* The fold: a dotted ink line where the folded card used to end */
 	.event-card-footer.is-folded-open {
 		border-top: 1px dashed color-mix(in srgb, var(--ink) 60%, transparent);
+	}
+
+	/* Opening downwards, the description is below the title: the fold is under it */
+	.event-card-footer.is-folded-open-down {
+		border-bottom: 1px dashed color-mix(in srgb, var(--ink) 60%, transparent);
 	}
 
 	@media (prefers-reduced-motion: reduce) {

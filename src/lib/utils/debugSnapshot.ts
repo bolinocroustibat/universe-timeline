@@ -83,6 +83,8 @@ export function describeEventLayout(
 		unfoldedX: expanded ? roundForDebug(expanded.x, 2) : null,
 		unfoldedWidth: expanded ? roundForDebug(expanded.width, 2) : null,
 		unfoldedHeight: expanded ? roundForDebug(expanded.height) : null,
+		unfoldedBottom: expanded ? roundForDebug(expanded.bottom) : null,
+		unfoldedDirection: expanded ? expanded.direction : null,
 		unfoldedScrolls: expanded ? expanded.scrolls : null,
 	}
 }

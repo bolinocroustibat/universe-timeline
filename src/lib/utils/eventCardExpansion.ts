@@ -1,4 +1,9 @@
-import { EVENT_CARD_EXPANDED_WIDTH } from "#lib/constants/index.js"
+import {
+	EVENT_CARD_EXPANDED_WIDTH,
+	EVENT_CARD_HEIGHT,
+	EVENT_HILL_HEIGHT_PX,
+	EVENTS_ZONE_AXIS_PX,
+} from "#lib/constants/index.js"
 import { estimateLineCount } from "#lib/utils/detailContentFit.js"
 import { clampCardToViewport } from "#lib/utils/eventLayout.js"
 
@@ -20,9 +25,21 @@ const DESCRIPTION_LINE_PX = 20.5
 export type ExpandedEventCardGeometry = {
 	x: number
 	width: number
-	/** Total height, from the card's bottom edge (which stays on the talon) upwards */
+	/** Total height of the unfolded card */
 	height: number
-	/** Title + date block at the bottom of the card */
+	/**
+	 * Distance from the events zone floor to the unfolded card's bottom edge (px): the
+	 * folded card's when it opens upwards, lower when it opens downwards. The talon ends
+	 * there.
+	 */
+	bottom: number
+	/**
+	 * Where the description opens: above the title (the card keeps its bottom edge), or,
+	 * when there isn't room above, below it (the card keeps its top edge). Either way the
+	 * title and date stay where they were on the folded card.
+	 */
+	direction: "up" | "down"
+	/** Title + date block, at the bottom (opening up) or the top (opening down) */
 	footerHeight: number
 	/** The description doesn't fit the available height and scrolls inside the card */
 	scrolls: boolean
@@ -35,8 +52,10 @@ type ExpandedEventCardParams = {
 	isInterval: boolean
 	/** X of the card's talon (its date): the card always keeps it inside */
 	talonX: number
-	/** Distance from the events zone floor to the card's bottom edge (px) */
+	/** Distance from the events zone floor to the folded card's bottom edge (px) */
 	bottom: number
+	/** The event has a hill: a card opening downwards stops above it, not just above the axis */
+	hasHill: boolean
 	/** Room above the events zone floor the card may grow into (px) */
 	roomHeight: number
 	viewportWidth: number
@@ -47,12 +66,14 @@ type ExpandedEventCardParams = {
 /**
  * Geometry of an event card unfolded in place to show its description.
  *
- * The card keeps its bottom edge (on its talon) and grows upwards: title and date stay
- * in a footer at the bottom, the description opens above it. It widens to at least
+ * The title and date stay where they are on the folded card. The description opens
+ * above them (the card keeps its bottom edge, on its talon) when it fits there or there
+ * is more room above; otherwise below them (the card keeps its top edge, and its talon
+ * shortens), down to a margin above its hill or the axis. It widens to at least
  * EVENT_CARD_EXPANDED_WIDTH, centred on the folded card and kept inside the viewport
  * with its talon inside it;
  * an interval already wider keeps its width and position, still spanning its duration.
- * The height is capped by the room above the card; past that, the description scrolls.
+ * The height is capped by the room on that side; past that, the description scrolls.
  */
 export function getExpandedEventCardGeometry(
 	params: ExpandedEventCardParams,
@@ -63,6 +84,7 @@ export function getExpandedEventCardGeometry(
 		isInterval,
 		talonX,
 		bottom,
+		hasHill,
 		roomHeight,
 		viewportWidth,
 		title,
@@ -99,15 +121,31 @@ export function getExpandedEventCardGeometry(
 			estimateLineCount(description, width) * DESCRIPTION_LINE_PX
 		: 0
 	const fullHeight = footerHeight + descriptionHeight
+
+	// Room to grow upwards (up to the top of the zones) and downwards (from the folded
+	// card's top edge down to a margin above the hill, or the axis)
+	const roomAbove = roomHeight - bottom - EXPANDED_CARD_MARGIN_PX
+	const top = bottom + EVENT_CARD_HEIGHT
+	const floor =
+		EVENTS_ZONE_AXIS_PX +
+		(hasHill ? EVENT_HILL_HEIGHT_PX : 0) +
+		EXPANDED_CARD_MARGIN_PX
+	const roomBelow = top - floor
+	const direction =
+		fullHeight > roomAbove && roomBelow > roomAbove ? "down" : "up"
+
 	const available = Math.max(
 		footerHeight,
-		roomHeight - bottom - EXPANDED_CARD_MARGIN_PX,
+		direction === "up" ? roomAbove : roomBelow,
 	)
+	const height = Math.min(fullHeight, available)
 
 	return {
 		x,
 		width,
-		height: Math.min(fullHeight, available),
+		height,
+		bottom: direction === "up" ? bottom : top - height,
+		direction,
 		footerHeight,
 		scrolls: fullHeight > available,
 	}

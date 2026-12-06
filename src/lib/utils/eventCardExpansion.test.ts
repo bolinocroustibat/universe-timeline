@@ -3,7 +3,9 @@ import {
 	EVENT_CARD_BORDER_PX,
 	EVENT_CARD_EXPANDED_WIDTH,
 	EVENT_CARD_HEIGHT,
+	EVENT_HILL_HEIGHT_PX,
 	EVENT_TALON_WIDTH_PX,
+	EVENTS_ZONE_AXIS_PX,
 } from "#lib/constants/index.js"
 import {
 	EXPANDED_CARD_MARGIN_PX,
@@ -22,6 +24,7 @@ const base = {
 	isInterval: false,
 	talonX: 500,
 	bottom: 60,
+	hasHill: false,
 	roomHeight: 500,
 	viewportWidth: 1200,
 	title: "Cambrian explosion",
@@ -119,13 +122,50 @@ describe("getExpandedEventCardGeometry", () => {
 		expect(g.height).toBe(300 - 100 - EXPANDED_CARD_MARGIN_PX)
 	})
 
-	test("is never shorter than its footer, even with no room above", () => {
+	test("is never shorter than its footer, even with no room above or below", () => {
 		const g = getExpandedEventCardGeometry({
 			...base,
 			description: LONG,
-			roomHeight: 120,
-			bottom: 100,
+			roomHeight: 40,
+			bottom: EVENTS_ZONE_AXIS_PX,
 		})
 		expect(g.height).toBe(g.footerHeight)
+	})
+
+	describe("direction", () => {
+		const long = { ...base, description: LONG, roomHeight: 800 }
+
+		test("opens upwards, on its talon, when there is room above", () => {
+			const g = getExpandedEventCardGeometry({ ...long, bottom: 60 })
+			expect(g.direction).toBe("up")
+			expect(g.bottom).toBe(60)
+		})
+
+		test("opens downwards when the card is high and there is more room below", () => {
+			const bottom = 640
+			const g = getExpandedEventCardGeometry({ ...long, bottom })
+			expect(g.direction).toBe("down")
+			// The folded card's top edge stays put: the title doesn't move
+			expect(g.bottom + g.height).toBe(bottom + EVENT_CARD_HEIGHT)
+			expect(g.bottom).toBeGreaterThanOrEqual(
+				EVENTS_ZONE_AXIS_PX + EXPANDED_CARD_MARGIN_PX,
+			)
+		})
+
+		test("stops above the hill when there is one", () => {
+			const g = getExpandedEventCardGeometry({
+				...long,
+				bottom: 640,
+				hasHill: true,
+			})
+			expect(g.bottom).toBeGreaterThanOrEqual(
+				EVENTS_ZONE_AXIS_PX + EVENT_HILL_HEIGHT_PX + EXPANDED_CARD_MARGIN_PX,
+			)
+		})
+
+		test("stays upwards for a short description that fits above", () => {
+			const g = getExpandedEventCardGeometry({ ...base, bottom: 300 })
+			expect(g.direction).toBe("up")
+		})
 	})
 })
