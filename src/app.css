@@ -86,6 +86,32 @@
 		0 1px 1px rgb(31 27 22 / 0.06), 0 4px 10px -4px rgb(31 27 22 / 0.14);
 }
 
+/*
+  Layout tokens: sizes that shrink on small screens (a phone, either way round), set
+  with the `large` variant.
+*/
+:root {
+	/* Neatline (below): its graduated band, its sides (a single line on small screens) */
+	--neatline-band: 4px;
+	--neatline-side: 0px;
+	--neatline-inner-line: 0px;
+	/* Around the navigation dock: the margin above it, the credits line's height below
+	   it (kept equal), and its side margins */
+	--dock-gap: 16px;
+	--dock-inline: 12px;
+	/* The header's height; its side margins are the dock's */
+	--header-height: 40px;
+
+	@variant large {
+		--neatline-band: 6px;
+		--neatline-side: 5px;
+		--neatline-inner-line: 1px;
+		--dock-gap: 24px;
+		--dock-inline: 24px;
+		--header-height: 56px;
+	}
+}
+
 /* Registers Tailwind utilities (bg-background, text-accent, …) */
 @theme inline {
 	--color-background: var(--theme-background);
@@ -142,31 +168,8 @@
   graduated scale along the top and bottom edges, drawn by TimelineGrid; blank paper on
   the sides), then an inner line. The top and bottom bands lie in space the layout
   already leaves free (STAGE_GAP_PX above the stage, under the tick labels); only the
-  sides take width. On small screens (a phone, either way round) the sides are a single
-  line, and the navigation dock's margins and the header are smaller (the `large`
-  variant, above).
+  sides take width. Its sizes are layout tokens, above.
 */
-:root {
-	--neatline-band: 4px;
-	--neatline-side: 0px;
-	--neatline-inner-line: 0px;
-	/* Around the navigation dock: the margin above it, the credits line's height below
-	   it (kept equal), and its side margins */
-	--dock-gap: 16px;
-	--dock-inline: 12px;
-	/* The header's height; its side margins are the dock's */
-	--header-height: 40px;
-
-	@variant large {
-		--neatline-band: 6px;
-		--neatline-side: 5px;
-		--neatline-inner-line: 1px;
-		--dock-gap: 24px;
-		--dock-inline: 24px;
-		--header-height: 56px;
-	}
-}
-
 .neatline {
 	border: 1px solid var(--theme-foreground);
 	padding-inline: var(--neatline-side);
@@ -178,7 +181,7 @@
 
 /* Force landscape layout on mobile devices held in portrait.
    Media query must stay in sync with FORCED_LANDSCAPE_MEDIA in src/lib/constants/display.ts */
-@media screen and (max-width: 1024px) and (orientation: portrait) {
+@media (max-width: 1024px) and (orientation: portrait) {
 	html,
 	body {
 		overflow: hidden;
@@ -213,10 +216,9 @@
 		}
 	}
 
+	/* Fills the turned container (it is already a flex column, see +layout.svelte) */
 	.main-container {
 		width: 100%;
 		height: 100%;
-		display: flex;
-		flex-direction: column;
 	}
 }
