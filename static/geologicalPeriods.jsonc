@@ -788,7 +788,7 @@
 		"duration": 13100000,
 		"name": {
 			"en": "Middle Ordovician",
-			"fr": "Ordovicien Moyen"
+			"fr": "Ordovicien moyen"
 		},
 		"description": {
 			"en": "The middle phase of the Ordovician, when marine biodiversity reached one of its highest peaks in Earth's history. Plankton blooms and reef communities thrived in warm, widely connected oceans.",
@@ -807,7 +807,7 @@
 		"duration": 15550000,
 		"name": {
 			"en": "Lower Ordovician",
-			"fr": "Ordovicien Inférieur"
+			"fr": "Ordovicien inférieur"
 		},
 		"description": {
 			"en": "The early phase of the Ordovician, following the Cambrian explosion with a continued rise in marine animal diversity. Nautiloid cephalopods became important predators in the expanding shallow seas.",
@@ -826,7 +826,7 @@
 		"duration": 15100000,
 		"name": {
 			"en": "Upper Ordovician",
-			"fr": "Ordovicien Supérieur"
+			"fr": "Ordovicien supérieur"
 		},
 		"description": {
 			"en": "The final phase of the Ordovician, ending with a severe mass extinction that wiped out many marine species. Rapid cooling and falling sea levels are thought to have triggered this dramatic loss of biodiversity.",
@@ -1091,7 +1091,7 @@
 		"endUncertainty": 0,
 		"duration": 4902000,
 		"name": {
-			"en": "Early Triassic",
+			"en": "Lower Triassic",
 			"fr": "Trias inférieur"
 		},
 		"description": {
@@ -1129,7 +1129,7 @@
 		"endUncertainty": 0,
 		"duration": 35600000,
 		"name": {
-			"en": "Late Triassic",
+			"en": "Upper Triassic",
 			"fr": "Trias supérieur"
 		},
 		"description": {

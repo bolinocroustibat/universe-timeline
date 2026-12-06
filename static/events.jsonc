@@ -173,8 +173,8 @@
 			"fr": "Premières traces de vie"
 		},
 		"description": {
-			"en": "The oldest known traces of life on Earth, in Western Australia. Life itself most likely emerged earlier, between about 4.3 and 3.5 billion years ago, from chemical processes in the early oceans.",
-			"fr": "Les plus anciennes traces de vie connues sur Terre, en Australie-Occidentale. La vie elle-même est sans doute apparue plus tôt, entre environ 4,3 et 3,5 milliards d'années, par des processus chimiques dans les océans primitifs."
+			"en": "The oldest proposed traces of life on Earth, in the rocks of Isua, in Greenland: graphite whose carbon may come from living cells, and mounds that may be stromatolites. They are debated; the first traces most scientists accept are younger, about 3.48 billion years old. Life itself most likely emerged earlier, between about 4.3 and 3.5 billion years ago, from chemical processes in the early oceans.",
+			"fr": "Les plus anciennes traces de vie proposées sur Terre, dans les roches d'Isua, au Groenland : du graphite dont le carbone pourrait venir de cellules vivantes, et des dômes qui pourraient être des stromatolithes. Elles sont discutées ; les premières traces admises par la plupart des scientifiques sont plus récentes, vieilles d'environ 3,48 milliards d'années. La vie elle-même est sans doute apparue plus tôt, entre environ 4,3 et 3,5 milliards d'années, par des processus chimiques dans les océans primitifs."
 		},
 		"image": ""
 	},
@@ -275,7 +275,7 @@
 			"fr": "Vie de Siddhārtha Gautama (Bouddha)"
 		},
 		"description": {
-			"en": "Born in Lumbini, in today's Nepal, Siddhartha Gautama leaves a princely life to seek an end to suffering. After his awakening, he teaches across northern India until his death at Kushinagar, at about 80. His teachings, the Four Noble Truths and the Eightfold Path, found Buddhism. His dates are uncertain: around 563 to 483 BC, or, as most historians now think, around 480 to 400 BC.",
+			"en": "Born in Lumbini, in today's Nepal, Siddhartha Gautama leaves a princely life to seek an end to suffering. After his awakening, he teaches across northern India until his death at Kushinagar, at about 80. His teachings, the Four Noble Truths and the Eightfold Path, found Buddhism. His dates are uncertain: around 563 to 483 BCE, or, as most historians now think, around 480 to 400 BCE.",
 			"fr": "Né à Lumbini, dans l'actuel Népal, Siddhārtha Gautama quitte une vie princière pour chercher la fin de la souffrance. Après son éveil, il enseigne dans le nord de l'Inde jusqu'à sa mort à Kushinagar, vers 80 ans. Ses enseignements, les Quatre Nobles Vérités et le Noble Chemin octuple, fondent le bouddhisme. Ses dates sont incertaines : vers 563 à 483 av. J.-C., ou, comme le pensent aujourd'hui la plupart des historiens, vers 480 à 400 av. J.-C."
 		},
 		"image": ""
@@ -293,7 +293,7 @@
 			"fr": "Vie de Jésus"
 		},
 		"description": {
-			"en": "Jesus of Nazareth, a Jewish preacher from Galilee, is born around 6 to 4 BC and crucified in Jerusalem around AD 30 to 33, under the Roman governor Pontius Pilate. His followers' belief in his resurrection gives rise to Christianity, today the world's largest religion.",
+			"en": "Jesus of Nazareth, a Jewish preacher from Galilee, is born around 6 to 4 BCE and crucified in Jerusalem around 30 to 33 CE, under the Roman governor Pontius Pilate. His followers' belief in his resurrection gives rise to Christianity, today the world's largest religion.",
 			"fr": "Jésus de Nazareth, prédicateur juif de Galilée, naît vers 6 à 4 av. J.-C. et meurt crucifié à Jérusalem vers 30 à 33 apr. J.-C., sous le gouverneur romain Ponce Pilate. La croyance de ses disciples en sa résurrection donne naissance au christianisme, aujourd'hui la première religion du monde."
 		},
 		"image": ""
@@ -311,7 +311,7 @@
 			"fr": "Empire d'Alexandre et royaumes hellénistiques"
 		},
 		"description": {
-			"en": "Alexander the Great, king of Macedon from 336 BC, conquers the Persian Empire and reaches the Indus. At his death in Babylon, in 323 BC, his generals share out his empire into kingdoms (Ptolemaic Egypt, the Seleucid Empire, Macedonia) where Greek culture spreads. Alexandria, the city he founded, becomes the centre of science of the ancient world. The era ends with the death of Cleopatra and the Roman conquest of Egypt, in 30 BC.",
+			"en": "Alexander the Great, king of Macedon from 336 BCE, conquers the Persian Empire and reaches the Indus. At his death in Babylon, in 323 BCE, his generals share out his empire into kingdoms (Ptolemaic Egypt, the Seleucid Empire, Macedonia) where Greek culture spreads. Alexandria, the city he founded, becomes the centre of science of the ancient world. The era ends with the death of Cleopatra and the Roman conquest of Egypt, in 30 BCE.",
 			"fr": "Alexandre le Grand, roi de Macédoine à partir de 336 av. J.-C., conquiert l'Empire perse et atteint l'Indus. À sa mort à Babylone, en 323 av. J.-C., ses généraux se partagent son empire en royaumes (l'Égypte des Ptolémées, l'Empire séleucide, la Macédoine) où se diffuse la culture grecque. Alexandrie, la ville qu'il a fondée, devient le centre scientifique du monde antique. L'époque s'achève avec la mort de Cléopâtre et la conquête de l'Égypte par Rome, en 30 av. J.-C."
 		},
 		"image": ""
@@ -407,8 +407,8 @@
 		"date": -66000000,
 		"dateUncertainty": 1000000,
 		"name": {
-			"en": "Cretaceous-Tertiary Extinction",
-			"fr": "Extinction Crétacé-Tertiaire"
+			"en": "Cretaceous–Paleogene Extinction",
+			"fr": "Extinction Crétacé-Paléogène"
 		},
 		"description": {
 			"en": "About 66 million years ago, an asteroid roughly 10 km wide strikes Chicxulub, in the Yucatán, while the Deccan Traps erupt in India. About three quarters of species disappear, including all non-avian dinosaurs. Birds, the descendants of dinosaurs, survive, and mammals diversify in the space left free.",
@@ -618,7 +618,7 @@
 		"ink": "indigo",
 		"startDate": -113000,
 		"startUncertainty": 10000,
-		"endDate": -9750,
+		"endDate": -9700,
 		"endUncertainty": 200,
 		"name": {
 			"en": "Last Glacial Period",
@@ -659,7 +659,7 @@
 			"fr": "Premiers Jeux Olympiques"
 		},
 		"description": {
-			"en": "According to tradition, the first Olympic Games are held in 776 BC at Olympia, in honour of Zeus, with a single footrace, the stadion. Every four years, Greek cities declare a truce to take part. The ancient Games last more than a thousand years, until the end of the 4th century AD.",
+			"en": "According to tradition, the first Olympic Games are held in 776 BCE at Olympia, in honour of Zeus, with a single footrace, the stadion. Every four years, Greek cities declare a truce to take part. The ancient Games last more than a thousand years, until the end of the 4th century CE.",
 			"fr": "Selon la tradition, les premiers Jeux olympiques se tiennent en 776 av. J.-C. à Olympie, en l'honneur de Zeus, avec une seule épreuve de course, le stade. Tous les quatre ans, les cités grecques observent une trêve pour y participer. Les Jeux antiques durent plus de mille ans, jusqu'à la fin du IVe siècle apr. J.-C."
 		},
 		"image": ""
@@ -669,7 +669,7 @@
 		"parentPeriodId": null,
 		"ink": "vermilion",
 		"date": -221,
-		"dateUncertainty": 10,
+		"dateUncertainty": null,
 		"name": {
 			"en": "Unification of China",
 			"fr": "Unification de la Chine"
@@ -906,7 +906,7 @@
 		"ink": "indigo",
 		"startDate": -10920,
 		"startUncertainty": 60,
-		"endDate": -9750,
+		"endDate": -9700,
 		"endUncertainty": 200,
 		"name": {
 			"en": "Younger Dryas",
@@ -945,7 +945,7 @@
 			"fr": "Éruption du Vésuve"
 		},
 		"description": {
-			"en": "In 79 AD, Vesuvius buries the Roman towns of Pompeii and Herculaneum under ash and pyroclastic flows. Pliny the Younger describes the eruption, in which his uncle Pliny the Elder dies. Preserved under the ash, the towns give an exceptional picture of daily life in the Roman Empire.",
+			"en": "In 79 CE, Vesuvius buries the Roman towns of Pompeii and Herculaneum under ash and pyroclastic flows. Pliny the Younger describes the eruption, in which his uncle Pliny the Elder dies. Preserved under the ash, the towns give an exceptional picture of daily life in the Roman Empire.",
 			"fr": "En 79 apr. J.-C., le Vésuve ensevelit les villes romaines de Pompéi et d'Herculanum sous les cendres et les nuées ardentes. Pline le Jeune décrit l'éruption, au cours de laquelle meurt son oncle Pline l'Ancien. Préservées sous les cendres, ces villes offrent une image exceptionnelle de la vie quotidienne dans l'Empire romain."
 		},
 		"image": ""
@@ -1142,7 +1142,7 @@
 		"ink": "ochre",
 		"startDate": -13787000000,
 		"startUncertainty": 0,
-		"endDate": -13786630000,
+		"endDate": -13786620000,
 		"endUncertainty": 20000,
 		"name": {
 			"en": "Photon epoch",
@@ -1174,7 +1174,7 @@
 		"id": 91,
 		"parentPeriodId": null,
 		"ink": "graphite",
-		"startDate": -13786630000,
+		"startDate": -13786620000,
 		"startUncertainty": 20000,
 		"endDate": -13537000000,
 		"endUncertainty": 300000000,
@@ -1438,9 +1438,9 @@
 		"id": 107,
 		"parentPeriodId": null,
 		"ink": "indigo",
-		"startDate": -428050,
+		"startDate": -428000,
 		"startUncertainty": 50000,
-		"endDate": -38050,
+		"endDate": -38000,
 		"endUncertainty": 10000,
 		"name": {
 			"en": "Neanderthals",
@@ -1456,7 +1456,7 @@
 		"id": 108,
 		"parentPeriodId": null,
 		"ink": "bistre",
-		"date": -58050,
+		"date": -58000,
 		"dateUncertainty": 20000,
 		"name": {
 			"en": "Homo sapiens leaves Africa",
@@ -1504,7 +1504,7 @@
 		"id": 111,
 		"parentPeriodId": null,
 		"ink": "madder",
-		"date": -13050,
+		"date": -13000,
 		"dateUncertainty": 2000,
 		"name": {
 			"en": "Peopling of the Americas",
@@ -1529,7 +1529,7 @@
 			"fr": "Göbekli Tepe"
 		},
 		"description": {
-			"en": "In south-eastern Turkey, hunter-gatherers raise circles of carved stone pillars, up to 5.5 metres high, decorated with animals. Built from about 9500 BC, the site is among the oldest known monumental constructions, older than farming in the region.",
+			"en": "In south-eastern Turkey, hunter-gatherers raise circles of carved stone pillars, up to 5.5 metres high, decorated with animals. Built from about 9500 BCE, the site is among the oldest known monumental constructions, older than farming in the region.",
 			"fr": "Dans le sud-est de la Turquie, des chasseurs-cueilleurs dressent des cercles de piliers de pierre sculptés, hauts jusqu'à 5,5 mètres et ornés d'animaux. Bâti à partir de 9500 av. J.-C. environ, le site compte parmi les plus anciennes constructions monumentales connues, antérieures à l'agriculture dans la région."
 		},
 		"image": ""
@@ -1545,7 +1545,7 @@
 			"fr": "Invention de la roue"
 		},
 		"description": {
-			"en": "The first wheeled vehicles appear around 3500 BC, almost at the same time in Mesopotamia, the Caucasus and central Europe. The Bronocice pot, in Poland, bears one of the oldest known images of a wagon.",
+			"en": "The first wheeled vehicles appear around 3500 BCE, almost at the same time in Mesopotamia, the Caucasus and central Europe. The Bronocice pot, in Poland, bears one of the oldest known images of a wagon.",
 			"fr": "Les premiers véhicules à roues apparaissent vers 3500 av. J.-C., presque en même temps en Mésopotamie, dans le Caucase et en Europe centrale. Le vase de Bronocice, en Pologne, porte l'une des plus anciennes représentations connues d'un chariot."
 		},
 		"image": ""
@@ -1554,14 +1554,14 @@
 		"id": 114,
 		"parentPeriodId": null,
 		"ink": "bistre",
-		"date": -1753,
+		"date": -1754,
 		"dateUncertainty": 120,
 		"name": {
 			"en": "Code of Hammurabi",
 			"fr": "Code de Hammurabi"
 		},
 		"description": {
-			"en": "Hammurabi, king of Babylon, has 282 laws engraved on a basalt stele, around 1754 BC. It is one of the oldest and most complete legal codes known. The stele is now in the Louvre. Its date depends on which Mesopotamian chronology is used.",
+			"en": "Hammurabi, king of Babylon, has 282 laws engraved on a basalt stele, around 1754 BCE. It is one of the oldest and most complete legal codes known. The stele is now in the Louvre. Its date depends on which Mesopotamian chronology is used.",
 			"fr": "Hammurabi, roi de Babylone, fait graver 282 lois sur une stèle de basalte, vers 1754 av. J.-C. C'est l'un des codes de lois les plus anciens et les plus complets connus. La stèle est aujourd'hui au Louvre. Sa date dépend de la chronologie mésopotamienne retenue."
 		},
 		"image": ""

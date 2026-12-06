@@ -35,6 +35,8 @@ The URL follows the view, so any position can be shared: `?at=<centre year>&zoom
 
 Events live in [`static/events.jsonc`](static/events.jsonc) and geological periods in [`static/geologicalPeriods.jsonc`](static/geologicalPeriods.jsonc), with every text in English and French. Run the tests after editing them: they check the data too.
 
+Dates are calendar years, negative before the Common Era, with no year 0 (776 BCE is `-776`). Ages before present follow two rules: up to a million years they are counted from 2000 (b2k), so 11,700 years ago is `-9700`; beyond, a published age is simply negated (538.8 Ma is `-538800000`), since the 2000 years between year 0 and today are far below its precision. In English texts, write BCE/CE, as the dates on the cards do.
+
 ## 🧪 Testing
 
 ```bash

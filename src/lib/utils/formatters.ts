@@ -42,7 +42,7 @@ const TIME_LOCALES: Record<SupportedLocales, TimeLocale> = {
 		},
 		era: {
 			before: " av. J.-C.",
-			after: " ap. J.-C.",
+			after: " apr. J.-C.",
 		},
 	},
 }
@@ -359,8 +359,19 @@ export function getTimelineScaleBar(
 	}
 }
 
-/** Reference year for "years ago" in geological ages (b2k, as for the Holocene's start). */
+/**
+ * The data's convention for ages before present: recent ages are counted from 2000 (b2k,
+ * as for the Holocene's start, 11,700 b2k = year -9700), deep-time ages are written as
+ * negative years (538.8 Ma = -538,800,000), the 2000 years between year 0 and the
+ * present being far below their precision.
+ */
 const GEOLOGICAL_PRESENT_YEAR = 2000
+const DEEP_TIME_AGE = 1_000_000
+
+/** Age before present of a data year (see GEOLOGICAL_PRESENT_YEAR). */
+export function geologicalAgeOf(year: number): number {
+	return year <= -DEEP_TIME_AGE ? -year : GEOLOGICAL_PRESENT_YEAR - year
+}
 
 const AGE_WORDS: Record<
 	SupportedLocales,
@@ -403,14 +414,19 @@ export function formatGeologicalPeriodSpan({
 	locale?: SupportedLocales
 }): string {
 	const words = AGE_WORDS[locale]
-	const ageOf = (year: number): number => GEOLOGICAL_PRESENT_YEAR - year
+	const ageOf = geologicalAgeOf
+	// Ages keep their published precision (251.902 million, 4.567 billion); margins keep
+	// 2 significant digits, however small in the bound's unit (4.031 ± 0.003 billion)
 	const bound = (age: number, uncertainty: number, unit: YearUnit): string => {
 		const divisor = YEAR_UNIT_DIVISORS[unit]
-		const options = { maximumFractionDigits: unit === "year" ? 0 : 2 }
-		const value = formatLargeNumber(age / divisor, locale, options)
+		const value = formatLargeNumber(age / divisor, locale, {
+			maximumFractionDigits: unit === "year" ? 0 : 3,
+		})
 		const margin =
 			uncertainty > 0
-				? ` ± ${formatLargeNumber(uncertainty / 2 / divisor, locale, options)}`
+				? ` ± ${formatLargeNumber(uncertainty / 2 / divisor, locale, {
+						maximumSignificantDigits: 2,
+					})}`
 				: ""
 		return `${value}${margin}`
 	}

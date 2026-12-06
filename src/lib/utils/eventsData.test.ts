@@ -65,6 +65,14 @@ describe("static/events.jsonc", () => {
 			}
 		})
 
+		test(`${label} has texts in both locales`, () => {
+			for (const key of ["name", "description"]) {
+				const text = event[key] as Record<string, unknown> | undefined
+				expect(typeof text?.en === "string" && text.en.trim() !== "").toBe(true)
+				expect(typeof text?.fr === "string" && text.fr.trim() !== "").toBe(true)
+			}
+		})
+
 		test(`${label} has a known ink, if any`, () => {
 			if ("ink" in event) {
 				expect(EVENT_INKS).toContain(event.ink as EventInk)
