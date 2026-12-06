@@ -36,15 +36,15 @@
 		"id": 76,
 		"parentPeriodId": null,
 		"ink": "vermilion",
-		"date": -13500000000,
-		"dateUncertainty": 400000000,
+		"date": -13534000000,
+		"dateUncertainty": 300000000,
 		"name": {
 			"en": "First supernovae and heavy element formation",
 			"fr": "Premières supernovae et formation des éléments lourds"
 		},
 		"description": {
-			"en": "The first massive stars explode as supernovae, creating the first heavy elements like carbon, oxygen, and iron. These elements are scattered into space, enriching the interstellar medium for future generations of stars.",
-			"fr": "Les premières étoiles massives explosent en supernovae, créant les premiers éléments lourds comme le carbone, l'oxygène et le fer. Ces éléments sont dispersés dans l'espace, enrichissant le milieu interstellaire pour les générations futures d'étoiles."
+			"en": "The first massive stars explode as supernovae, creating the first heavy elements like carbon, oxygen, and iron. These elements are scattered into space, enriching the interstellar medium for future generations of stars. These stars live only 2 to 5 million years: the first supernovae follow the first stars by a few million years, and their date is as uncertain as theirs.",
+			"fr": "Les premières étoiles massives explosent en supernovae, créant les premiers éléments lourds comme le carbone, l'oxygène et le fer. Ces éléments sont dispersés dans l'espace, enrichissant le milieu interstellaire pour les générations futures d'étoiles. Ces étoiles ne vivent que 2 à 5 millions d'années : les premières supernovae suivent l'allumage des premières étoiles de quelques millions d'années, et leur date est aussi incertaine que la leur."
 		},
 		"image": ""
 	},
@@ -68,8 +68,8 @@
 		"id": 78,
 		"parentPeriodId": null,
 		"ink": "verdigris",
-		"startDate": -13650000000,
-		"startUncertainty": 100000000,
+		"startDate": -13537000000,
+		"startUncertainty": 300000000,
 		"endDate": -12800000000,
 		"endUncertainty": 100000000,
 		"name": {
@@ -77,8 +77,8 @@
 			"fr": "Réionisation de l'univers"
 		},
 		"description": {
-			"en": "The intense radiation from the first stars and galaxies ionizes the neutral hydrogen gas that fills the universe. This process transforms the universe from opaque to transparent, allowing light to travel freely through space. It runs from about 150 million to 1 billion years after the Big Bang.",
-			"fr": "Le rayonnement intense des premières étoiles et galaxies ionise le gaz d'hydrogène neutre qui remplit l'univers. Ce processus transforme l'univers d'opaque à transparent, permettant à la lumière de voyager librement dans l'espace. Elle s'étend d'environ 150 millions à 1 milliard d'années après le Big Bang."
+			"en": "The intense radiation from the first stars and galaxies ionizes the neutral hydrogen gas that fills the universe. This process transforms the universe from opaque to transparent, allowing light to travel freely through space. It begins with the first stars, between 150 and 330 million years after the Big Bang depending on the estimate, and ends around 1 billion years.",
+			"fr": "Le rayonnement intense des premières étoiles et galaxies ionise le gaz d'hydrogène neutre qui remplit l'univers. Ce processus transforme l'univers d'opaque à transparent, permettant à la lumière de voyager librement dans l'espace. Elle commence avec les premières étoiles, entre 150 et 330 millions d'années après le Big Bang selon les estimations, et s'achève vers 1 milliard d'années."
 		},
 		"image": ""
 	},
