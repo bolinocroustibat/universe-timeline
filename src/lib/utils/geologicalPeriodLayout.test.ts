@@ -4,8 +4,11 @@ import {
 	buildGeologicalPeriodIndex,
 	buildVisibleGeologicalPeriodLayouts,
 	GEOLOGICAL_PERIOD_FADE_MIN_WIDTH_PX,
+	GEOLOGICAL_PERIOD_TITLE_MIN_HEIGHT_PX,
+	GEOLOGICAL_PERIOD_TITLE_MIN_WIDTH_PX,
 	GEOLOGICAL_PERIOD_UNFOLDED_MARGIN_PX,
 	GEOLOGICAL_PERIOD_UNFOLDED_MIN_WIDTH_PX,
+	geologicalPeriodTitleFits,
 	getGeologicalPeriodStartFadeWidth,
 	getGeologicalPeriodUnfoldedGeometry,
 } from "#lib/utils/geologicalPeriodLayout.js"
@@ -158,5 +161,20 @@ describe("buildVisibleGeologicalPeriodLayouts", () => {
 		expect(byId.get(1)?.hasVisibleDescendants).toBe(true)
 		expect(byId.get(12)?.hasVisibleDescendants).toBe(false)
 		expect(byId.has(121)).toBe(false)
+	})
+})
+
+describe("geologicalPeriodTitleFits", () => {
+	test("names a thin but wide band (one line of title fits)", () => {
+		expect(geologicalPeriodTitleFits(203, 33)).toBe(true)
+	})
+
+	test("leaves a band unnamed below the minimum height or width", () => {
+		expect(
+			geologicalPeriodTitleFits(300, GEOLOGICAL_PERIOD_TITLE_MIN_HEIGHT_PX - 1),
+		).toBe(false)
+		expect(
+			geologicalPeriodTitleFits(GEOLOGICAL_PERIOD_TITLE_MIN_WIDTH_PX - 1, 100),
+		).toBe(false)
 	})
 })

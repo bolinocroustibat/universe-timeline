@@ -1,8 +1,8 @@
 <script lang="ts">
 import { currentLocale } from "#lib/stores/localeStore.js"
-import { detailTitleFitsInContainer } from "#lib/utils/detailContentFit.js"
 import {
 	type GeologicalPeriodWithLayout,
+	geologicalPeriodTitleFits,
 	getGeologicalPeriodCardGeometry,
 	getGeologicalPeriodStartFadeWidth,
 } from "#lib/utils/geologicalPeriodLayout.js"
@@ -82,9 +82,8 @@ const startFade = $derived(
 		: null,
 )
 
-const titleFits = $derived(
-	detailTitleFitsInContainer(label, cardWidth, cardHeight),
-)
+// The name shows wherever one line of it fits; its size follows the level (eons larger)
+const titleFits = $derived(geologicalPeriodTitleFits(cardWidth, cardHeight))
 
 // Bands at the bottom of the periods zone (no row below to share a border with)
 const restsOnZoneFloor = $derived(cardGeometry.bottom <= 0)

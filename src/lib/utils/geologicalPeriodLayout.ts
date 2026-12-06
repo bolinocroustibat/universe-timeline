@@ -63,6 +63,26 @@ export function getGeologicalPeriodStartFadeWidth({
 	return width >= GEOLOGICAL_PERIOD_FADE_MIN_WIDTH_PX ? width : null
 }
 
+/**
+ * Smallest band that shows its name (px): one line of the title (15px for an eon, 13px
+ * below, at a 1.25 line height) with a little air, and room for a few letters before the
+ * ellipsis. Narrower or lower bands stay unnamed; their name is in the tooltip and in the
+ * unfolded band.
+ */
+export const GEOLOGICAL_PERIOD_TITLE_MIN_HEIGHT_PX = 22
+export const GEOLOGICAL_PERIOD_TITLE_MIN_WIDTH_PX = 44
+
+/** Whether a band of this size shows its name. */
+export function geologicalPeriodTitleFits(
+	width: number,
+	height: number,
+): boolean {
+	return (
+		width >= GEOLOGICAL_PERIOD_TITLE_MIN_WIDTH_PX &&
+		height >= GEOLOGICAL_PERIOD_TITLE_MIN_HEIGHT_PX
+	)
+}
+
 /** Minimum width of an unfolded period, so its description reads (px). */
 export const GEOLOGICAL_PERIOD_UNFOLDED_MIN_WIDTH_PX = 320
 /** Gap kept between an unfolded period and the viewport sides / its room's bottom (px). */
