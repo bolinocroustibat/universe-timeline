@@ -99,6 +99,18 @@ export const EVENT_CARD_HEIGHT = 50
  */
 export const EVENT_LANE_PEEK_GAP_PX = 8
 /**
+ * How far a pile that has room may stretch its lane step to use the free height, as a
+ * multiple of the natural step (card height + EVENT_LANE_PEEK_GAP_PX): large piles
+ * breathe and show more of each talon, while panning only causes small jumps (which
+ * glide, see --event-settle in EventCard.svelte).
+ *
+ * Setting it to Infinity gives "full fill": every pile spread evenly over the whole
+ * height. Not chosen for now (TODO #27): a pile then rescales whenever an event enters
+ * or leaves it while panning, two-card piles end up far apart with very long talons,
+ * unfolded cards high up have less room, and side-by-side piles get different steps.
+ */
+export const EVENT_LANE_MAX_STRETCH = 1.5
+/**
  * Minimum talon length under a lane-0 card. In a pile, the band it leaves under the
  * cards is where each talon is seen reaching its date; for points and ranges, the talon
  * is what locates the date under a 200px card. An interval in the bottom lane rests on

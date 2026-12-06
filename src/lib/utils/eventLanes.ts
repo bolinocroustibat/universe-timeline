@@ -1,6 +1,7 @@
 import {
 	EVENT_CONNECTOR_MIN_HEIGHT_PX,
 	EVENT_HILL_HEIGHT_PX,
+	EVENT_LANE_MAX_STRETCH,
 	EVENTS_ZONE_AXIS_PX,
 } from "#lib/constants/index.js"
 import type { EventShape } from "#lib/utils/eventLayout.js"
@@ -98,8 +99,10 @@ function assignLanes(drafts: LaneDraft[]): number[] {
 }
 
 /**
- * Lane step within one collision group. Uses the natural card height + peek gap
- * when the group fits; compresses only when this group's stack exceeds zone height.
+ * Lane step within one pile. When the pile fits, the step stretches to use the free
+ * height, up to EVENT_LANE_MAX_STRETCH times the natural step (card height + peek gap);
+ * when it doesn't, it compresses just enough to fit, cards overlapping like a deck.
+ * (EVENT_LANE_MAX_STRETCH = Infinity would fill the whole height: see its comment.)
  */
 function computeLaneStep(
 	zoneHeight: number,
@@ -119,12 +122,12 @@ function computeLaneStep(
 		return naturalLaneStep
 	}
 
-	const requiredHeight = maxLane * naturalLaneStep + cardHeight
-	if (requiredHeight <= usableZoneHeight) {
-		return naturalLaneStep
+	// The step that makes the pile exactly fill the usable height
+	const fillStep = Math.max(0, (usableZoneHeight - cardHeight) / maxLane)
+	if (fillStep >= naturalLaneStep) {
+		return Math.min(fillStep, naturalLaneStep * EVENT_LANE_MAX_STRETCH)
 	}
-
-	return Math.max(0, (usableZoneHeight - cardHeight) / maxLane)
+	return fillStep
 }
 
 /**

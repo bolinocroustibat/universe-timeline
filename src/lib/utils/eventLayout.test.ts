@@ -7,6 +7,7 @@ import {
 	EVENT_CONNECTOR_MIN_HEIGHT_PX,
 	EVENT_HILL_HEIGHT_PX,
 	EVENT_HILL_MIN_WIDTH_PX,
+	EVENT_LANE_MAX_STRETCH,
 	EVENT_LANE_PEEK_GAP_PX,
 	EVENT_TALON_WIDTH_PX,
 	EVENT_Z_INDEX_MAX_DEFAULT,
@@ -293,7 +294,7 @@ describe("buildEventLayouts", () => {
 		)
 	})
 
-	test("keeps stacked cards apart when there is room", () => {
+	test("stretches the gap between stacked cards when there is room, up to a cap", () => {
 		// Point event at 4000 (lane 0), wide span starting after it (lane 1)
 		const layouts = buildEventLayouts({
 			events: [
@@ -312,9 +313,11 @@ describe("buildEventLayouts", () => {
 		expect(point?.markerHeight).toBe(EVENT_CONNECTOR_MIN_HEIGHT_PX)
 		expect(span?.markerHeight).toBeGreaterThan(EVENT_CONNECTOR_MIN_HEIGHT_PX)
 
-		// Whole cards, one gap apart: the upper one starts above the lower one's top
+		// Whole cards, apart: plenty of room, so the step stretches to its cap
 		const laneStep = (span?.bottom ?? 0) - (point?.bottom ?? 0)
-		expect(laneStep).toBe(EVENT_CARD_HEIGHT + EVENT_LANE_PEEK_GAP_PX)
+		expect(laneStep).toBe(
+			(EVENT_CARD_HEIGHT + EVENT_LANE_PEEK_GAP_PX) * EVENT_LANE_MAX_STRETCH,
+		)
 		expect(laneStep).toBeGreaterThan(EVENT_CARD_HEIGHT)
 	})
 
@@ -465,8 +468,11 @@ describe("buildEventLayouts", () => {
 		const naturalRaisedBottom =
 			EVENTS_ZONE_AXIS_PX + EVENT_CONNECTOR_MIN_HEIGHT_PX + naturalLaneStep
 
-		// Left group keeps natural spacing because it only needs two lanes.
-		expect(leftGroup[1]?.bottom).toBe(naturalRaisedBottom)
+		// Left group is not compressed because it only needs two lanes (it even
+		// stretches into the 1px to spare).
+		expect(leftGroup[1]?.bottom ?? 0).toBeGreaterThanOrEqual(
+			naturalRaisedBottom,
+		)
 
 		// Right group is compressed to fit three lanes in the same zone height.
 		expect(rightGroup[1]?.bottom ?? 0).toBeLessThan(naturalRaisedBottom)
@@ -509,11 +515,13 @@ describe("buildEventLayouts", () => {
 		const overlap = (a: EventLayout, b: EventLayout): boolean =>
 			a.collisionLeft < b.collisionRight && b.collisionLeft < a.collisionRight
 
-		test("the cluster keeps its natural spacing", () => {
+		test("the cluster is not compressed, and stretches into its room", () => {
 			const lower = byId.get(1)
 			const upper = byId.get(2)
 			expect(upper?.lane).toBe(1)
-			expect((upper?.bottom ?? 0) - (lower?.bottom ?? 0)).toBe(naturalLaneStep)
+			const step = (upper?.bottom ?? 0) - (lower?.bottom ?? 0)
+			expect(step).toBeGreaterThanOrEqual(naturalLaneStep)
+			expect(step).toBeLessThanOrEqual(naturalLaneStep * EVENT_LANE_MAX_STRETCH)
 		})
 
 		test("the deep pile is compressed to fit the zone", () => {
