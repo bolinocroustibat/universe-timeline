@@ -1,4 +1,5 @@
 <script lang="ts">
+import * as Sentry from "@sentry/sveltekit"
 import { onMount } from "svelte"
 import { fetchEvents, fetchGeologicalPeriods } from "#lib/api.js"
 import EventCard from "#lib/components/main/content/events/EventCard.svelte"
@@ -78,7 +79,10 @@ let topCardEventId = $state<number | null>(null)
 let topCardGeologicalPeriodId = $state<number | null>(null)
 let hoveredCardEventId = $state<number | null>(null)
 
-// Load events and geological periods on component mount
+let loadFailed = $state(false)
+
+// Load events and geological periods on mount. On failure, show a message instead of
+// an empty timeline, and report the error to Sentry.
 onMount(async () => {
 	try {
 		const [loadedEvents, loadedGeologicalPeriods] = await Promise.all([
@@ -91,6 +95,8 @@ onMount(async () => {
 		openInitialSelection()
 	} catch (error) {
 		console.error("Content: Failed to load data:", error)
+		Sentry.captureException(error, { tags: { area: "data-load" } })
+		loadFailed = true
 	} finally {
 		isLoading = false
 	}
@@ -336,9 +342,13 @@ export function deselectCards() {
 const messages = {
 	en: {
 		loading: "Loading...",
+		loadFailed:
+			"The timeline's data could not be loaded. Please reload the page.",
 	},
 	fr: {
 		loading: "Chargement...",
+		loadFailed:
+			"Les données de la frise n'ont pas pu être chargées. Rechargez la page.",
 	},
 }
 </script>
@@ -362,6 +372,14 @@ const messages = {
 			style="bottom: {zonesBottomPx}px"
 		>
 			<div class="font-serif italic text-sm text-muted">{messages[$currentLocale].loading}</div>
+		</div>
+	{:else if loadFailed}
+		<div
+			class="absolute inset-x-0 top-0 flex items-center justify-center"
+			style="bottom: {zonesBottomPx}px"
+			role="alert"
+		>
+			<div class="font-serif italic text-sm text-muted">{messages[$currentLocale].loadFailed}</div>
 		</div>
 	{:else}
 		<div

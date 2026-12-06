@@ -7,33 +7,28 @@ import {
 import { parseJsonc } from "#lib/utils/jsonc.js"
 import { extendPresentDayPeriods } from "#lib/utils/presentDayPeriods.js"
 
-export async function fetchGeologicalPeriods(): Promise<GeologicalPeriod[]> {
-	try {
-		const response = await fetch("/geologicalPeriods.jsonc")
-		if (!response.ok) {
-			throw new Error("Failed to fetch geological periods")
-		}
-		const raw = parseJsonc<GeologicalPeriodSource[]>(await response.text())
-		return extendPresentDayPeriods(
-			resolveGeologicalPeriodColors(raw),
-			TIME_CONSTANTS.END_YEAR,
-		)
-	} catch (error) {
-		console.error("Error loading geological periods:", error)
-		return []
+/**
+ * Fetches and parses a data file from static/. Throws on a network failure, an HTTP
+ * error or invalid JSONC, so the caller can show an error state and report it.
+ */
+async function fetchDataFile<T>(path: string): Promise<T> {
+	const response = await fetch(path)
+	if (!response.ok) {
+		throw new Error(`Failed to fetch ${path}: HTTP ${response.status}`)
 	}
+	return parseJsonc<T>(await response.text())
+}
+
+export async function fetchGeologicalPeriods(): Promise<GeologicalPeriod[]> {
+	const raw = await fetchDataFile<GeologicalPeriodSource[]>(
+		"/geologicalPeriods.jsonc",
+	)
+	return extendPresentDayPeriods(
+		resolveGeologicalPeriodColors(raw),
+		TIME_CONSTANTS.END_YEAR,
+	)
 }
 
 export async function fetchEvents(): Promise<Event[]> {
-	try {
-		const response = await fetch("/events.jsonc")
-		if (!response.ok) {
-			throw new Error("Failed to fetch events")
-		}
-		// Parsed here (not returned as a promise) so a syntax error is caught below
-		return parseJsonc<Event[]>(await response.text())
-	} catch (error) {
-		console.error("Error loading events:", error)
-		return []
-	}
+	return fetchDataFile<Event[]>("/events.jsonc")
 }
