@@ -14,7 +14,7 @@ import {
 } from "#lib/constants/index.js"
 import { currentLocale } from "#lib/stores/localeStore.js"
 import { DETAIL_POPOVER_Z_INDEX } from "#lib/utils/detailPopoverLayout.js"
-import { getExpandedEventCardGeometry } from "#lib/utils/eventCardExpansion.js"
+import type { ExpandedEventCardGeometry } from "#lib/utils/eventCardExpansion.js"
 import type { EventLayout } from "#lib/utils/eventLayout.js"
 import { getEventBounds, isLastingEvent } from "#lib/utils/eventSpan.js"
 import {
@@ -58,8 +58,8 @@ interface Props {
 	ink: number
 	/** Index of the event's hatch pattern (angle), so neighbours cross-hatch */
 	hatch: number
-	/** Room above the stage floor for an unfolded card (up to the top of the stage) */
-	roomHeight: number
+	/** The card unfolded in place (selected, with a description); null when folded */
+	expandedGeometry: ExpandedEventCardGeometry | null
 	viewportWidth: number
 	isTopCard: boolean
 	isHovered: boolean
@@ -73,7 +73,7 @@ let {
 	layout,
 	ink,
 	hatch,
-	roomHeight,
+	expandedGeometry,
 	viewportWidth,
 	isTopCard,
 	isHovered,
@@ -160,24 +160,9 @@ const cardDate = $derived.by(() => {
 })
 
 // Unfolded card: the description opens above the title, or below it when there isn't
-// room above (see getExpandedEventCardGeometry); the title stays in place
-const expanded = $derived(isSelected && !!description && roomHeight > 0)
-const expandedGeometry = $derived(
-	expanded
-		? getExpandedEventCardGeometry({
-				cardX: layout.card.x,
-				cardWidth: layout.card.width,
-				isInterval: shape === "interval",
-				talonX: layout.dateMarkerX,
-				bottom: layout.bottom,
-				hasHill: layout.hill !== null,
-				roomHeight,
-				viewportWidth,
-				title: label,
-				description,
-			})
-		: null,
-)
+// room above (see unfoldEventCard, which also pushes the cards it would cover); the
+// title stays in place
+const expanded = $derived(expandedGeometry !== null)
 const cardX = $derived(expandedGeometry?.x ?? layout.card.x)
 const cardWidth = $derived(expandedGeometry?.width ?? layout.card.width)
 

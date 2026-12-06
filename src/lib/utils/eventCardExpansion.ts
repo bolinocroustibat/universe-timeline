@@ -1,11 +1,18 @@
 import {
 	EVENT_CARD_EXPANDED_WIDTH,
 	EVENT_CARD_HEIGHT,
+	EVENT_CARD_HOVER_LIFT_PX,
 	EVENT_HILL_HEIGHT_PX,
+	EVENT_LANE_PEEK_GAP_PX,
 	STAGE_AXIS_PX,
 } from "#lib/constants/index.js"
+import type { SupportedLocales } from "#lib/types/index.js"
 import { estimateLineCount } from "#lib/utils/detailContentFit.js"
-import { clampCardToViewport } from "#lib/utils/eventLayout.js"
+import { makeRoomForUnfoldedCard } from "#lib/utils/eventLanes.js"
+import {
+	clampCardToViewport,
+	type EventLayout,
+} from "#lib/utils/eventLayout.js"
 
 /**
  * Gap kept between an unfolded card and the viewport sides / zone top (px). On the
@@ -148,5 +155,123 @@ export function getExpandedEventCardGeometry(
 		direction,
 		footerHeight,
 		scrolls: fullHeight > available,
+	}
+}
+
+/**
+ * How far above an unfolded card the cards it pushes go (from its top edge to their
+ * bottom edge, px). Preferred: the gap seen under it, down to the next card of its pile
+ * or, at the bottom of the pile, to the hill band, so it sits in the middle. At least a
+ * peek gap. Both count the lift of the unfolded card, which rises like a hovered one
+ * while the cards around it stay down.
+ */
+function getUnfoldedCardClearance(
+	layouts: EventLayout[],
+	unfolded: EventLayout,
+): { preferred: number; min: number } {
+	const left = unfolded.card.x
+	const right = left + unfolded.card.width
+	// The hill band's top, or the top of the highest card below it in its pile
+	let floor = STAGE_AXIS_PX + EVENT_HILL_HEIGHT_PX
+	for (const other of layouts) {
+		if (
+			other !== unfolded &&
+			other.bottom < unfolded.bottom &&
+			other.card.x < right &&
+			other.card.x + other.card.width > left
+		) {
+			floor = Math.max(floor, other.bottom + EVENT_CARD_HEIGHT)
+		}
+	}
+	const pileGap = unfolded.bottom - floor
+	const min = EVENT_CARD_HOVER_LIFT_PX + EVENT_LANE_PEEK_GAP_PX
+	// Seen under the lifted card: the pile's gap plus the lift; the same above it
+	const preferred =
+		2 * EVENT_CARD_HOVER_LIFT_PX + Math.max(EVENT_LANE_PEEK_GAP_PX, pileGap)
+	return { preferred: Math.max(min, preferred), min }
+}
+
+type UnfoldEventCardParams = {
+	/** The selected event, if any */
+	eventId: number | null
+	locale: SupportedLocales
+	/** Room above the stage floor the unfolded card may grow into (px) */
+	roomHeight: number
+	viewportWidth: number
+	/** Pile ceilings, as given to buildEventLayouts */
+	openCeiling: number
+	ceilingUnderPeriods: number
+	periodsStartX: number
+}
+
+/**
+ * Unfolds the selected event's card (when it has a description) and makes room for it:
+ * when it opens upwards without filling the stage, the cards it would cover rise above
+ * it (see makeRoomForUnfoldedCard). Returns the layouts with the pushed cards' new
+ * bottoms and talon heights, and the unfolded card's geometry (null when none unfolds).
+ */
+export function unfoldEventCard(
+	layouts: EventLayout[],
+	params: UnfoldEventCardParams,
+): { layouts: EventLayout[]; expanded: ExpandedEventCardGeometry | null } {
+	const { eventId, locale, roomHeight, viewportWidth } = params
+	const index = layouts.findIndex((layout) => layout.event.id === eventId)
+	const layout = layouts[index]
+	const description = layout?.event.description[locale]
+	if (!layout || !description || roomHeight <= 0) {
+		return { layouts, expanded: null }
+	}
+
+	const expanded = getExpandedEventCardGeometry({
+		cardX: layout.card.x,
+		cardWidth: layout.card.width,
+		isInterval: layout.shape === "interval",
+		talonX: layout.dateMarkerX,
+		bottom: layout.bottom,
+		hasHill: layout.hill !== null,
+		roomHeight,
+		viewportWidth,
+		title: layout.event.name[locale],
+		description,
+	})
+	// Opening downwards or scrolling, the card already has all the room there is
+	if (expanded.direction === "down" || expanded.scrolls) {
+		return { layouts, expanded }
+	}
+
+	const bottoms = makeRoomForUnfoldedCard(
+		layouts.map((other) => ({
+			shape: other.shape,
+			collisionLeft: other.collisionLeft,
+			collisionRight: other.collisionRight,
+			cardLeft: other.card.x,
+			cardRight: other.card.x + other.card.width,
+			bottom: other.bottom,
+		})),
+		index,
+		{
+			left: expanded.x,
+			right: expanded.x + expanded.width,
+			bottom: expanded.bottom,
+			top: expanded.bottom + expanded.height,
+		},
+		getUnfoldedCardClearance(layouts, layout),
+		{
+			openCeiling: params.openCeiling,
+			ceilingUnderPeriods: params.ceilingUnderPeriods,
+			periodsStartX: params.periodsStartX,
+			cardHeight: EVENT_CARD_HEIGHT,
+			peekGap: EVENT_LANE_PEEK_GAP_PX,
+		},
+	)
+
+	return {
+		layouts: layouts.map((other, otherIndex) => {
+			const bottom = bottoms[otherIndex] ?? other.bottom
+			return bottom === other.bottom
+				? other
+				: { ...other, bottom, markerHeight: bottom - STAGE_AXIS_PX }
+		}),
+		expanded,
 	}
 }

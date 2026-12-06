@@ -134,11 +134,13 @@ export const EVENT_LANE_PEEK_GAP_PX = 8
  */
 export const EVENT_LANE_MAX_STRETCH = 1.5
 /**
- * Minimum talon length under a lane-0 card, the same for every shape: every card hangs
- * on a talon, above its hill when it has one. In a pile, the band it leaves under the
- * cards is where each talon is seen reaching its date.
+ * Minimum talon length under a lane-0 card, the same for every shape: the hill band,
+ * then a peek gap. Every card hangs on a talon, above its hill when it has one; a pile
+ * with room stretches that gap like the others (see computePileSpacing). In a pile, the
+ * band it leaves under the cards is where each talon is seen reaching its date.
  */
-export const EVENT_CONNECTOR_MIN_HEIGHT_PX = 44
+export const EVENT_CONNECTOR_MIN_HEIGHT_PX =
+	EVENT_HILL_HEIGHT_PX + EVENT_LANE_PEEK_GAP_PX
 /**
  * Stacking of event cards: every card at rest shares EVENT_Z_INDEX_BASE, and the pile's
  * depth comes from the painting order (see sortLayoutsForPainting), so it holds however

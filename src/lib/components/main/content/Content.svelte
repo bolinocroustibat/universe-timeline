@@ -17,7 +17,7 @@ import {
 	describeEventLayout,
 	summarizeEventLayouts,
 } from "#lib/utils/debugSnapshot.js"
-import { getExpandedEventCardGeometry } from "#lib/utils/eventCardExpansion.js"
+import { unfoldEventCard } from "#lib/utils/eventCardExpansion.js"
 import { assignEventInks } from "#lib/utils/eventInks.js"
 import {
 	buildEventLayouts,
@@ -158,8 +158,23 @@ const geologicalPeriodIndex = $derived(
 	buildGeologicalPeriodIndex(geologicalPeriods),
 )
 
+// The selected card unfolded, and the cards it would cover pushed above it
+const unfolded = $derived(
+	unfoldEventCard(eventLayouts, {
+		eventId: selectedEventId,
+		locale: $currentLocale,
+		roomHeight: stage.height,
+		viewportWidth,
+		openCeiling: stage.openCeiling,
+		ceilingUnderPeriods: stage.ceilingUnderPeriods,
+		periodsStartX: stage.periodsStartX,
+	}),
+)
+
 // Highest lanes first, so lower cards are painted on top (see sortLayoutsForPainting)
-const eventLayoutsForPainting = $derived(sortLayoutsForPainting(eventLayouts))
+const eventLayoutsForPainting = $derived(
+	sortLayoutsForPainting(unfolded.layouts),
+)
 
 const visibleGeologicalPeriodLayouts = $derived(
 	buildVisibleGeologicalPeriodLayouts(
@@ -181,27 +196,12 @@ const selectedGeologicalPeriodLayout = $derived(
 $effect(() => {
 	if (!$debugEnabled) return
 	const layoutById = new Map(
-		eventLayouts.map((layout) => [layout.event.id, layout]),
+		unfolded.layouts.map((layout) => [layout.event.id, layout]),
 	)
 	const describe = (eventId: number | null): DebugSection | null => {
 		const layout = eventId != null ? layoutById.get(eventId) : undefined
 		if (!layout) return null
-		const description = layout.event.description[$currentLocale]
-		const expanded =
-			eventId === selectedEventId && description && stage.height > 0
-				? getExpandedEventCardGeometry({
-						cardX: layout.card.x,
-						cardWidth: layout.card.width,
-						isInterval: layout.shape === "interval",
-						talonX: layout.dateMarkerX,
-						bottom: layout.bottom,
-						hasHill: layout.hill !== null,
-						roomHeight: stage.height,
-						viewportWidth,
-						title: layout.event.name[$currentLocale],
-						description,
-					})
-				: null
+		const expanded = eventId === selectedEventId ? unfolded.expanded : null
 		return describeEventLayout(layout, expanded)
 	}
 	const sections: DebugSections = {
@@ -384,7 +384,9 @@ const messages = {
 					{layout}
 					ink={eventInkById.get(layout.event.id)?.ink ?? 0}
 					hatch={eventInkById.get(layout.event.id)?.hatch ?? 0}
-					roomHeight={stage.height}
+					expandedGeometry={selectedEventId === layout.event.id
+						? unfolded.expanded
+						: null}
 					{viewportWidth}
 					isTopCard={selectedEventId === layout.event.id}
 					isDimmed={selectedEventId !== null &&

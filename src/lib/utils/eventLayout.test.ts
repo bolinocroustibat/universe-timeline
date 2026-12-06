@@ -133,6 +133,12 @@ function lasting(
 	}
 }
 
+/** Talon of a lane-0 card with room: the hill band plus a gap stretched to its cap */
+const STRETCHED_TALON_PX =
+	EVENT_HILL_HEIGHT_PX +
+	(EVENT_CARD_HEIGHT + EVENT_LANE_PEEK_GAP_PX) * EVENT_LANE_MAX_STRETCH -
+	EVENT_CARD_HEIGHT
+
 describe("buildEventLayouts", () => {
 	const baseParams = {
 		leftEdgeYear: 0,
@@ -163,7 +169,7 @@ describe("buildEventLayouts", () => {
 		expect(layouts[0]?.card.width).toBe(EVENT_CARD_WIDTH)
 		expect(layouts[0]?.anchor.width).toBeGreaterThanOrEqual(1)
 		expect(layouts[0]?.anchor.width).toBeLessThan(EVENT_CARD_WIDTH)
-		expect(layouts[0]?.markerHeight).toBe(EVENT_CONNECTOR_MIN_HEIGHT_PX)
+		expect(layouts[0]?.markerHeight).toBe(STRETCHED_TALON_PX)
 	})
 
 	test("hangs a lone interval above its hill, its card spanning the duration", () => {
@@ -177,10 +183,8 @@ describe("buildEventLayouts", () => {
 		expect(layouts[0]?.card.width).toBe(layouts[0]?.anchor.width)
 		expect(layouts[0]?.card.x).toBe(layouts[0]?.anchor.x)
 		expect(layouts[0]?.hill).not.toBeNull()
-		expect(layouts[0]?.markerHeight).toBe(EVENT_CONNECTOR_MIN_HEIGHT_PX)
-		expect(layouts[0]?.bottom).toBe(
-			STAGE_AXIS_PX + EVENT_CONNECTOR_MIN_HEIGHT_PX,
-		)
+		expect(layouts[0]?.markerHeight).toBe(STRETCHED_TALON_PX)
+		expect(layouts[0]?.bottom).toBe(STAGE_AXIS_PX + STRETCHED_TALON_PX)
 		// A visible line between the card and the top of its hill
 		expect(EVENT_CONNECTOR_MIN_HEIGHT_PX).toBeGreaterThan(EVENT_HILL_HEIGHT_PX)
 	})
@@ -208,7 +212,7 @@ describe("buildEventLayouts", () => {
 		const interval = layouts[0]
 		expect(interval?.card.width).toBeGreaterThan(EVENT_CARD_WIDTH)
 		expect(interval?.lane).toBe(0)
-		expect(interval?.markerHeight).toBe(EVENT_CONNECTOR_MIN_HEIGHT_PX)
+		expect(interval?.markerHeight).toBe(STRETCHED_TALON_PX)
 	})
 
 	test("gives no hill to a margin narrower than the minimum width", () => {
@@ -259,7 +263,7 @@ describe("buildEventLayouts", () => {
 		})
 
 		expect(layouts[0]?.card.width).toBe(EVENT_CARD_WIDTH)
-		expect(layouts[0]?.markerHeight).toBe(EVENT_CONNECTOR_MIN_HEIGHT_PX)
+		expect(layouts[0]?.markerHeight).toBe(STRETCHED_TALON_PX)
 	})
 
 	test("stacks overlapping wide spans like the other cards", () => {
@@ -308,7 +312,7 @@ describe("buildEventLayouts", () => {
 		expect(point?.lane).toBe(0)
 		expect(span?.lane).toBe(1)
 		expect(span?.card.width).toBeGreaterThan(EVENT_CARD_WIDTH)
-		expect(point?.markerHeight).toBe(EVENT_CONNECTOR_MIN_HEIGHT_PX)
+		expect(point?.markerHeight).toBe(STRETCHED_TALON_PX)
 		expect(span?.markerHeight).toBeGreaterThan(EVENT_CONNECTOR_MIN_HEIGHT_PX)
 
 		// Whole cards, apart: plenty of room, so the step stretches to its cap
@@ -317,6 +321,10 @@ describe("buildEventLayouts", () => {
 			(EVENT_CARD_HEIGHT + EVENT_LANE_PEEK_GAP_PX) * EVENT_LANE_MAX_STRETCH,
 		)
 		expect(laneStep).toBeGreaterThan(EVENT_CARD_HEIGHT)
+		// The gap under the lane-0 card, above the hill band, is the same as between cards
+		expect((point?.markerHeight ?? 0) - EVENT_HILL_HEIGHT_PX).toBe(
+			laneStep - EVENT_CARD_HEIGHT,
+		)
 	})
 
 	test("overlaps cards like a deck only when the pile doesn't fit", () => {
@@ -360,10 +368,9 @@ describe("buildEventLayouts", () => {
 			...baseParams,
 		})
 
-		expect(layouts[0]?.bottom).toBe(
-			STAGE_AXIS_PX + EVENT_CONNECTOR_MIN_HEIGHT_PX,
-		)
-		expect(layouts[0]?.markerHeight).toBe(EVENT_CONNECTOR_MIN_HEIGHT_PX)
+		// A lone card with room: its gap above the hill band stretched to the cap
+		expect(layouts[0]?.bottom).toBe(STAGE_AXIS_PX + STRETCHED_TALON_PX)
+		expect(layouts[0]?.markerHeight).toBe(STRETCHED_TALON_PX)
 		expect(layouts[0]?.anchor.width).toBe(1)
 	})
 

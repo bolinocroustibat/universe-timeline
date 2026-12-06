@@ -1,5 +1,6 @@
 import {
 	EVENT_CONNECTOR_MIN_HEIGHT_PX,
+	EVENT_HILL_HEIGHT_PX,
 	EVENT_LANE_MAX_STRETCH,
 	STAGE_AXIS_PX,
 } from "#lib/constants/index.js"
@@ -113,36 +114,45 @@ function assignLanes(drafts: LaneDraft[]): number[] {
 	return drafts.map((_, index) => laneByIndex.get(index) ?? 0)
 }
 
+/** Spacing of one pile: the step between lanes, and the gap under its lane-0 card. */
+type PileSpacing = { step: number; firstGap: number }
+
 /**
- * Lane step within one pile. When the pile fits, the step stretches to use the free
- * height, up to EVENT_LANE_MAX_STRETCH times the natural step (card height + peek gap);
- * when it doesn't, it compresses just enough to fit, cards overlapping like a deck.
+ * Spacing of one pile, measured from the top of the hill band (EVENT_HILL_HEIGHT_PX
+ * above the axis, reserved for every shape): its lanes are separated by equal gaps, the
+ * first one between the hill band and the lane-0 card. When the pile has room, the
+ * gaps stretch to fill the height, up to EVENT_LANE_MAX_STRETCH times the natural step
+ * (card height + peek gap); when it doesn't, the first gap stays a peek gap and the
+ * step compresses just enough to fit, cards overlapping like a deck. Both meet at the
+ * natural step, so a pile never jumps from one to the other.
  * (EVENT_LANE_MAX_STRETCH = Infinity would fill the whole height: see its comment.)
  */
-function computeLaneStep(
+function computePileSpacing(
 	ceiling: number,
 	maxLane: number,
 	cardHeight: number,
 	peekGap: number,
-	minBottomOffset = STAGE_AXIS_PX,
-	minConnectorHeight = EVENT_CONNECTOR_MIN_HEIGHT_PX,
-): number {
-	const naturalLaneStep = cardHeight + peekGap
-	const usableZoneHeight = Math.max(
-		0,
-		ceiling - minBottomOffset - minConnectorHeight,
-	)
+): PileSpacing {
+	const naturalStep = cardHeight + peekGap
+	const usableHeight = ceiling - STAGE_AXIS_PX - EVENT_HILL_HEIGHT_PX
+	const cardCount = maxLane + 1
 
-	if (usableZoneHeight <= 0 || maxLane <= 0) {
-		return naturalLaneStep
+	// The gap that makes the pile exactly fill the usable height
+	const fillGap = (usableHeight - cardCount * cardHeight) / cardCount
+	if (fillGap >= peekGap) {
+		const gap = Math.min(
+			fillGap,
+			naturalStep * EVENT_LANE_MAX_STRETCH - cardHeight,
+		)
+		return { step: cardHeight + gap, firstGap: gap }
 	}
-
-	// The step that makes the pile exactly fill the usable height
-	const fillStep = Math.max(0, (usableZoneHeight - cardHeight) / maxLane)
-	if (fillStep >= naturalLaneStep) {
-		return Math.min(fillStep, naturalLaneStep * EVENT_LANE_MAX_STRETCH)
+	if (maxLane <= 0) {
+		return { step: naturalStep, firstGap: peekGap }
 	}
-	return fillStep
+	return {
+		step: Math.max(0, (usableHeight - peekGap - cardHeight) / maxLane),
+		firstGap: peekGap,
+	}
 }
 
 /**
@@ -227,7 +237,8 @@ function draftsOverlap(a: LaneDraft, b: LaneDraft): boolean {
 /**
  * Height of each card's talon (its bottom above the axis) within one collision group.
  *
- * Spacing follows the pile at each card's own place, not the whole group: a group can
+ * Heights start from the hill band: the gap under a lane-0 card is one of its pile's
+ * gaps (see computePileSpacing). Spacing follows the pile at each card's own place, not the whole group: a group can
  * chain a small cluster to a deep pile far away, and only the deep pile must be
  * compressed. Each card gets the lane step its local pile needs (the highest lane among
  * the cards it directly overlaps, under the lowest ceiling among them), then a bottom-up
@@ -263,16 +274,14 @@ function computeGroupMarkerHeights(
 				localCeiling = Math.min(localCeiling, ceilingOver(otherDraft, params))
 			}
 		}
-		const step = computeLaneStep(
+		const { step, firstGap } = computePileSpacing(
 			localCeiling,
 			localMaxLane,
 			cardHeight,
 			peekGap,
-			STAGE_AXIS_PX,
-			EVENT_CONNECTOR_MIN_HEIGHT_PX,
 		)
 
-		let height = EVENT_CONNECTOR_MIN_HEIGHT_PX + cardLane * step
+		let height = EVENT_HILL_HEIGHT_PX + firstGap + cardLane * step
 		// Never below a lower-lane card it overlaps (where a spaced-out cluster meets a
 		// compressed pile)
 		for (const [other, otherHeight] of heights) {
@@ -294,4 +303,119 @@ function computeGroupMarkerHeights(
 	}
 
 	return heights
+}
+
+/** A card an unfolded card may push: its lane draft, its own box and its bottom edge. */
+export type PushableCard = LaneDraft & {
+	cardLeft: number
+	cardRight: number
+	/** Distance from the stage floor to the card's bottom edge (px) */
+	bottom: number
+}
+
+/** The unfolded card's box: its sides (viewport px) and its edges above the stage floor. */
+export type UnfoldedCardBox = {
+	left: number
+	right: number
+	bottom: number
+	top: number
+}
+
+function overlapsHorizontally(
+	aLeft: number,
+	aRight: number,
+	bLeft: number,
+	bRight: number,
+): boolean {
+	return aLeft < bRight && bLeft < aRight
+}
+
+/**
+ * Bottom edges of the cards once an unfolded card has made room for itself.
+ *
+ * Every card it would cover (across its unfolded width, at or above its bottom edge)
+ * rises above it, `clearance.preferred` higher when the ceilings leave room, down to
+ * `clearance.min`; the cards resting on a pushed card rise with it and keep
+ * their spacing to it. Each card is placed from the cards just below it, so the gap
+ * above the unfolded card is the same whatever else is pushed. Under a ceiling, the
+ * spacing above that gap compresses like a deck. A card never moves down, and nothing
+ * moves when there isn't room for even the lowest pushed card above the unfolded one.
+ */
+export function makeRoomForUnfoldedCard(
+	cards: PushableCard[],
+	unfoldedIndex: number,
+	box: UnfoldedCardBox,
+	clearance: { preferred: number; min: number },
+	params: LaneParams,
+): number[] {
+	const bottoms = cards.map((card) => card.bottom)
+	const covers = (card: PushableCard): boolean =>
+		card.bottom >= box.bottom &&
+		overlapsHorizontally(card.cardLeft, card.cardRight, box.left, box.right)
+
+	// Candidates, bottom first: every card at or above the unfolded card's bottom edge
+	const order = cards
+		.map((_, index) => index)
+		.filter(
+			(index) =>
+				index !== unfoldedIndex && (cards[index]?.bottom ?? 0) >= box.bottom,
+		)
+		.sort((a, b) => (cards[a]?.bottom ?? 0) - (cards[b]?.bottom ?? 0))
+
+	const capOf = (card: PushableCard): number =>
+		ceilingOver(card, params) - params.cardHeight
+	const covered = order.flatMap((index) => {
+		const card = cards[index]
+		return card && covers(card) ? [card] : []
+	})
+	const lowestCap = Math.min(...covered.map(capOf))
+	if (covered.length === 0 || box.top + clearance.min > lowestCap) {
+		return bottoms
+	}
+	const floor =
+		box.top +
+		Math.max(clearance.min, Math.min(clearance.preferred, lowestCap - box.top))
+
+	// Where each card would go with room enough: above the unfolded card if it covers
+	// it, and keeping its spacing to every pushed card below it that it overlaps
+	const wanted = new Map<number, number>()
+	for (const index of order) {
+		const card = cards[index]
+		if (!card) continue
+		let target = covers(card) ? floor : card.bottom
+		for (const [other, otherWanted] of wanted) {
+			const below = cards[other]
+			if (
+				below &&
+				below.bottom < card.bottom &&
+				overlapsHorizontally(
+					card.cardLeft,
+					card.cardRight,
+					below.cardLeft,
+					below.cardRight,
+				)
+			) {
+				target = Math.max(target, otherWanted + card.bottom - below.bottom)
+			}
+		}
+		if (target > card.bottom) wanted.set(index, target)
+	}
+
+	// Shared compression of the spacing above the floor, so each stays under its ceiling
+	let squeeze = 1
+	for (const [index, target] of wanted) {
+		const card = cards[index]
+		if (card && target > capOf(card) && target > floor) {
+			squeeze = Math.min(squeeze, (capOf(card) - floor) / (target - floor))
+		}
+	}
+	squeeze = Math.max(0, squeeze)
+
+	for (const [index, target] of wanted) {
+		const card = cards[index]
+		if (!card) continue
+		const compressed = Math.max(floor, floor + (target - floor) * squeeze)
+		bottoms[index] = Math.max(card.bottom, Math.min(compressed, capOf(card)))
+	}
+	return bottoms
 }
