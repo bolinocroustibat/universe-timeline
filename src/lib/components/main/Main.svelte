@@ -578,41 +578,46 @@ function handleNavigatorTrackWidthChange(width: number) {
 		/>
 	{/if}
 
-	<!-- svelte-ignore a11y_no_static_element_interactions -->
-	<div
-		bind:this={containerElement}
-		onpointerdown={handlePointerDown}
-		onpointerup={handlePointerUp}
-		onpointercancel={handlePointerCancel}
-		onwheel={handleWheel}
-		class="pan-container flex-1 w-full flex flex-col overflow-hidden cursor-grab select-none relative mb-6"
-	>
-		<Content
-			bind:this={contentInstance}
-			zoomLevel={$zoomLevel}
-			{viewportWidth}
-			{viewportYearSpan}
-			{yearsPerPixel}
-			{leftEdgeYear}
-			{rightEdgeYear}
-			initialSelection={{
-				eventId: initialUrlState.eventId,
-				periodId: initialUrlState.periodId,
-			}}
-			onSelectionChange={handleSelectionChange}
-			onCenterOn={centerOn}
-		/>
+	<!-- Neatline: the frame's outer line and sides (its graduated top and bottom bands
+	     are drawn by TimelineGrid); see .neatline in app.css -->
+	<div class="neatline flex-1 flex flex-col min-h-0 mb-6">
+		<!-- svelte-ignore a11y_no_static_element_interactions -->
+		<div
+			bind:this={containerElement}
+			onpointerdown={handlePointerDown}
+			onpointerup={handlePointerUp}
+			onpointercancel={handlePointerCancel}
+			onwheel={handleWheel}
+			class="pan-container flex-1 w-full flex flex-col overflow-hidden cursor-grab select-none relative"
+		>
+			<Content
+				bind:this={contentInstance}
+				zoomLevel={$zoomLevel}
+				{viewportWidth}
+				{viewportYearSpan}
+				{yearsPerPixel}
+				{leftEdgeYear}
+				{rightEdgeYear}
+				initialSelection={{
+					eventId: initialUrlState.eventId,
+					periodId: initialUrlState.periodId,
+				}}
+				onSelectionChange={handleSelectionChange}
+				onCenterOn={centerOn}
+			/>
 
-		<!-- Navigation arrows -->
-		<LeftArrow disabled={!canPanEarlier} onPointerDown={startPanEarlier} />
-		<RightArrow disabled={!canPanLater} onPointerDown={startPanLater} />
+			<!-- Navigation arrows -->
+			<LeftArrow disabled={!canPanEarlier} onPointerDown={startPanEarlier} />
+			<RightArrow disabled={!canPanLater} onPointerDown={startPanLater} />
+		</div>
 	</div>
 
 	<!-- Navigation dock: the two navigation instruments, the navigator and the zoom, side
-	     by side in framed panels, set apart from the timeline (stacked on narrow screens,
-	     zoom first) -->
+	     by side in framed panels (stacked on narrow screens, zoom first). Centred between
+	     the neatline and the page bottom: the neatline's mb-6 above, the credits line
+	     (h-6, Footer.svelte) below; keep the two equal -->
 	<div
-		class="flex flex-shrink-0 flex-col-reverse gap-3 border-t border-foreground px-4 pt-3 sm:px-6 md:flex-row md:items-stretch md:gap-4 lg:px-7"
+		class="flex flex-shrink-0 flex-col-reverse gap-3 px-4 sm:px-6 md:flex-row md:items-stretch md:gap-4 lg:px-7"
 	>
 		<div class="min-w-0 flex-1 border border-foreground">
 			<TimelineNavigator

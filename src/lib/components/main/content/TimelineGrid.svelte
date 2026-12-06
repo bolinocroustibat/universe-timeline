@@ -10,6 +10,7 @@ import {
 import { currentLocale } from "#lib/stores/localeStore.js"
 import type { TimelineTick } from "#lib/types/index.js"
 import { formatDate } from "#lib/utils/formatters.js"
+import { getNeatlineSegments } from "#lib/utils/timelineNeatline.js"
 
 interface Props {
 	zoomLevel: number
@@ -74,6 +75,18 @@ const visibleMajorTicks: TimelineTick[] = $derived(
 	})(),
 )
 
+// The neatline's graduated bands, inked every other major interval
+const neatlineSegments = $derived(
+	getNeatlineSegments({
+		leftEdgeYear,
+		yearsPerPixel,
+		majorTickInterval,
+		viewportWidth,
+		startYear: TIME_CONSTANTS.START_YEAR,
+		endYear: TIME_CONSTANTS.END_YEAR,
+	}),
+)
+
 // Generate visible minor ticks based on current year position
 const visibleMinorTicks: TimelineTick[] = $derived(
 	(() => {
@@ -115,6 +128,22 @@ const visibleMinorTicks: TimelineTick[] = $derived(
 		></div>
 	{/each}
 
+	<!-- Neatline: graduated bands along the top and bottom edges, each closed by the
+	     frame's inner line (the outer line is the frame around the timeline, in Main) -->
+	{#each ["top-0 border-b", "bottom-0 border-t"] as edge (edge)}
+		<div
+			class="absolute inset-x-0 {edge} border-foreground"
+			style="height: calc(var(--neatline-band) + 1px);"
+		>
+			{#each neatlineSegments as segment}
+				<div
+					class="absolute inset-y-0 bg-foreground"
+					style="transform: translateX({segment.x}px); width: {segment.width}px;"
+				></div>
+			{/each}
+		</div>
+	{/each}
+
 	<!-- Time axis -->
 	<div
 		class="absolute inset-x-0 h-px bg-foreground"
@@ -130,7 +159,7 @@ const visibleMinorTicks: TimelineTick[] = $derived(
 		{#if showMinorLabels}
 			<div
 				class="absolute -translate-x-1/2 font-serif text-[11px] leading-none text-muted text-center whitespace-nowrap"
-				style="left: {tick.position}px; bottom: 4px;"
+				style="left: {tick.position}px; bottom: calc(var(--neatline-band) + 3px);"
 			>
 				{formatDate(tick.year, $currentLocale, false)}
 			</div>
@@ -145,7 +174,7 @@ const visibleMinorTicks: TimelineTick[] = $derived(
 		></div>
 		<div
 			class="absolute -translate-x-1/2 font-serif text-[13px] leading-none text-foreground text-center whitespace-nowrap"
-			style="left: {tick.position}px; bottom: 4px;"
+			style="left: {tick.position}px; bottom: calc(var(--neatline-band) + 3px);"
 		>
 			{formatDate(tick.year, $currentLocale, false)}
 		</div>

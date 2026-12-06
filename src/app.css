@@ -128,6 +128,37 @@
 	touch-action: none;
 }
 
+/*
+  Neatline: the atlas-plate frame around the timeline. An outer line, then a band (the
+  graduated scale along the top and bottom edges, drawn by TimelineGrid; blank paper on
+  the sides), then an inner line. The top and bottom bands lie in space the layout
+  already leaves free (STAGE_GAP_PX above the stage, under the tick labels); only the
+  sides take width. On small screens (a phone, either way round) the sides are a single
+  line.
+*/
+:root {
+	--neatline-band: 4px;
+	--neatline-side: 0px;
+	--neatline-inner-line: 0px;
+}
+
+@media (min-width: 40rem) and (min-height: 30rem) {
+	:root {
+		--neatline-band: 6px;
+		--neatline-side: 5px;
+		--neatline-inner-line: 1px;
+	}
+}
+
+.neatline {
+	border: 1px solid var(--theme-foreground);
+	padding-inline: var(--neatline-side);
+}
+
+.neatline > .pan-container {
+	border-inline: var(--neatline-inner-line) solid var(--theme-foreground);
+}
+
 /* Force landscape layout on mobile devices held in portrait.
    Media query must stay in sync with FORCED_LANDSCAPE_MEDIA in src/lib/constants/display.ts */
 @media screen and (max-width: 1024px) and (orientation: portrait) {

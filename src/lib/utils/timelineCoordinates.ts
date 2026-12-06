@@ -13,14 +13,18 @@ interface TimelineMetrics {
  * screen Y axis; otherwise it follows screen X.
  *
  * @param container - Timeline container element whose `clientWidth` is the layout axis length
+ *   (its side borders excluded)
  * @returns Axis projection weights, visible screen span, and layout pixels per screen pixel
  */
 function getTimelineMetrics(container: HTMLElement): TimelineMetrics {
 	const layoutWidth = container.clientWidth
 	const screenRect = container.getBoundingClientRect()
+	// The rect includes the container's side borders (the neatline's inner line), which
+	// clientWidth leaves out
+	const borders = container.clientLeft * 2
 
 	if (isForcedLandscape()) {
-		const screenSpan = screenRect.height
+		const screenSpan = screenRect.height - borders
 		return {
 			screenAxisX: 0,
 			screenAxisY: 1,
@@ -29,7 +33,7 @@ function getTimelineMetrics(container: HTMLElement): TimelineMetrics {
 		}
 	}
 
-	const screenSpan = screenRect.width
+	const screenSpan = screenRect.width - borders
 	return {
 		screenAxisX: 1,
 		screenAxisY: 0,
@@ -57,7 +61,8 @@ export function screenToTimelineX(
 	const screenRect = container.getBoundingClientRect()
 	const sx = clientX - screenRect.left
 	const sy = clientY - screenRect.top
-	const projected = sx * screenAxisX + sy * screenAxisY
+	// From the inside of the left border, where layout X starts
+	const projected = sx * screenAxisX + sy * screenAxisY - container.clientLeft
 
 	return projected * layoutPerScreenPx
 }
