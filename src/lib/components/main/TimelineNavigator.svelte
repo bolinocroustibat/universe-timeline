@@ -1,4 +1,5 @@
 <script lang="ts">
+import NavigatorMilestoneIcon from "#lib/components/main/NavigatorMilestoneIcon.svelte"
 import {
 	NAVIGATOR_MILESTONE_ICON_SIZE_PX,
 	TIME_CONSTANTS,
@@ -259,17 +260,20 @@ $effect(() => {
 
 	<div class="pointer-events-none absolute inset-0 z-20 overflow-hidden">
 		{#each navigatorMilestones as { milestone, centerX } (milestone.id)}
-			<img
-				src={milestone.icon}
-				alt={milestone.label[$currentLocale]}
+			<!-- The Big Bang sits on the left edge, cut in half: the track's origin -->
+			<div
+				class="absolute text-foreground"
+				role="img"
+				aria-label={milestone.label[$currentLocale]}
 				title={milestone.label[$currentLocale]}
-				class="absolute object-contain saturate-[.7]"
 				style:left="{centerX}px"
 				style:top="{milestoneCenterYPx}px"
 				style:width="{NAVIGATOR_MILESTONE_ICON_SIZE_PX}px"
 				style:height="{NAVIGATOR_MILESTONE_ICON_SIZE_PX}px"
 				style:transform="translate(-50%, -50%)"
-			/>
+			>
+				<NavigatorMilestoneIcon icon={milestone.icon} />
+			</div>
 		{/each}
 	</div>
 </div>

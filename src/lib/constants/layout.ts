@@ -41,7 +41,7 @@ export const TIMELINE_NAVIGATOR_MAJOR_TICK_INTERVAL = 1_000_000_000
 export const TIMELINE_NAVIGATOR_MINOR_TICK_INTERVAL = 100_000_000
 
 /** Display size of milestone icons on the navigator track (px). */
-export const NAVIGATOR_MILESTONE_ICON_SIZE_PX = 34
+export const NAVIGATOR_MILESTONE_ICON_SIZE_PX = 30
 
 /**
  * Event inks, in the order of `--ink-0` … `--ink-7` in app.css. An event names its ink

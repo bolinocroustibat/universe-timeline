@@ -151,13 +151,34 @@ export interface NavigatorMilestonePosition {
 	centerX: number
 }
 
+/** Closest two milestone icons may be on the track before one gives way (px). */
+export const NAVIGATOR_MILESTONE_MIN_GAP_PX = 30
+
+/**
+ * Milestones placed on the track, in their order. On a narrow track, a milestone that
+ * would come closer than NAVIGATOR_MILESTONE_MIN_GAP_PX to a more important one (lower
+ * priority number) is left out, so icons never overlap.
+ */
 export function buildNavigatorMilestonePositions(
 	trackWidth: number,
+	milestones: readonly NavigatorMilestone[] = NAVIGATOR_MILESTONES,
 ): NavigatorMilestonePosition[] {
 	if (trackWidth <= 0) return []
 
-	return NAVIGATOR_MILESTONES.map((milestone) => ({
+	const placed = milestones.map((milestone) => ({
 		milestone,
 		centerX: yearToTrackX(milestone.year, trackWidth),
 	}))
+	const kept: NavigatorMilestonePosition[] = []
+	for (const position of [...placed].sort(
+		(a, b) => a.milestone.priority - b.milestone.priority,
+	)) {
+		const overlaps = kept.some(
+			(other) =>
+				Math.abs(other.centerX - position.centerX) <
+				NAVIGATOR_MILESTONE_MIN_GAP_PX,
+		)
+		if (!overlaps) kept.push(position)
+	}
+	return placed.filter((position) => kept.includes(position))
 }
