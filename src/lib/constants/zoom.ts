@@ -23,6 +23,8 @@ type TickTier = {
 }
 
 // 29 zoom levels. Level 1 span is derived from TIME_CONSTANTS in buildZoomScales().
+// Each tier starts where the screen spans 10 of its major ticks (as the next tiers do),
+// so its name matches the labels read on the axis.
 const TICK_TIERS: TickTier[] = [
 	{
 		id: "universe",
@@ -30,14 +32,13 @@ const TICK_TIERS: TickTier[] = [
 		minorTickInterval: 100_000_000,
 		viewportYearSpans: [
 			13_800_000_000, 8_306_623_863, 5_000_000_000, 2_236_067_977,
-			1_000_000_000, 547_722_558,
 		],
 	},
 	{
 		id: "hundred-million",
 		majorTickInterval: 100_000_000,
 		minorTickInterval: 10_000_000,
-		viewportYearSpans: [300_000_000, 173_205_081],
+		viewportYearSpans: [1_000_000_000, 547_722_558, 300_000_000, 173_205_081],
 	},
 	{
 		id: "ten-million",
