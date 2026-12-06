@@ -8,9 +8,9 @@ const labels = {
 </script>
 
 <!-- Credits: a tiny line under the navigation dock, out of the way -->
-<!-- As high as the neatline's margin above the navigation dock (mb-6, Main.svelte) -->
-<footer class="h-6 bg-background flex-shrink-0">
-	<div class="h-full px-4 sm:px-6 lg:px-7 flex items-center justify-end gap-4">
+<!-- As high as the margin above the navigation dock: --dock-gap (app.css) -->
+<footer class="h-[var(--dock-gap)] bg-background flex-shrink-0">
+	<div class="h-full px-[var(--dock-inline)] flex items-center justify-end gap-4">
 		<div class="flex items-center gap-3 sm:gap-4 font-serif italic text-[11px] text-muted whitespace-nowrap min-w-0 overflow-hidden">
 			<span>
 				By

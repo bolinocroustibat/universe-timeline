@@ -580,7 +580,7 @@ function handleNavigatorTrackWidthChange(width: number) {
 
 	<!-- Neatline: the frame's outer line and sides (its graduated top and bottom bands
 	     are drawn by TimelineGrid); see .neatline in app.css -->
-	<div class="neatline flex-1 flex flex-col min-h-0 mb-6">
+	<div class="neatline flex-1 flex flex-col min-h-0 mb-[var(--dock-gap)]">
 		<!-- svelte-ignore a11y_no_static_element_interactions -->
 		<div
 			bind:this={containerElement}
@@ -616,10 +616,10 @@ function handleNavigatorTrackWidthChange(width: number) {
 	     by side in framed panels, on every screen: never stacked, which would take height
 	     from the timeline (a phone held upright is turned sideways by CSS, but media
 	     queries still see its narrow portrait width). Centred between
-	     the neatline and the page bottom: the neatline's mb-6 above, the credits line
-	     (h-6, Footer.svelte) below; keep the two equal -->
+	     the neatline and the page bottom: --dock-gap above (app.css), as
+	     high as the credits line below (Footer.svelte) -->
 	<div
-		class="flex flex-shrink-0 flex-row items-stretch gap-3 px-4 sm:px-6 md:gap-4 lg:px-7"
+		class="flex flex-shrink-0 flex-row items-stretch gap-3 px-[var(--dock-inline)] md:gap-4"
 	>
 		<div class="min-w-0 flex-1 border border-foreground">
 			<TimelineNavigator

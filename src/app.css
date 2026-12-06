@@ -134,12 +134,18 @@
   the sides), then an inner line. The top and bottom bands lie in space the layout
   already leaves free (STAGE_GAP_PX above the stage, under the tick labels); only the
   sides take width. On small screens (a phone, either way round) the sides are a single
-  line.
+  line, and the navigation dock's margins are smaller. One media query for both, on
+  width and height: a phone held upright is turned sideways by CSS, but media queries
+  still see its portrait width.
 */
 :root {
 	--neatline-band: 4px;
 	--neatline-side: 0px;
 	--neatline-inner-line: 0px;
+	/* Around the navigation dock: the margin above it, the credits line's height below
+	   it (kept equal), and its side margins */
+	--dock-gap: 16px;
+	--dock-inline: 12px;
 }
 
 @media (min-width: 40rem) and (min-height: 30rem) {
@@ -147,6 +153,8 @@
 		--neatline-band: 6px;
 		--neatline-side: 5px;
 		--neatline-inner-line: 1px;
+		--dock-gap: 24px;
+		--dock-inline: 24px;
 	}
 }
 
