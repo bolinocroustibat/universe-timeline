@@ -5,6 +5,7 @@ import {
 	formatGeologicalPeriodSpan,
 	formatTimelineScale,
 	formatUncertaintyMargin,
+	getTimelineScaleBar,
 } from "#lib/utils/formatters.js"
 
 const perPixel = (yearsPerCm: number) => yearsPerCm / CSS_PX_PER_CM
@@ -42,6 +43,31 @@ describe("formatTimelineScale", () => {
 	test("returns an empty string for an unknown scale", () => {
 		expect(formatTimelineScale(0, "fr")).toBe("")
 		expect(formatTimelineScale(Number.NaN, "fr")).toBe("")
+	})
+})
+
+describe("getTimelineScaleBar", () => {
+	test("picks the roundest duration that fits, and its width", () => {
+		// 1px = 1 Myr: up to 120 Myr fits, the roundest is 100 Myr
+		expect(getTimelineScaleBar(1_000_000, "en")).toEqual({
+			years: 100_000_000,
+			widthPx: 100,
+			label: "100 million years",
+		})
+		// 1px = 3 years: up to 360 years, the roundest is 200 years
+		expect(getTimelineScaleBar(3, "fr")).toEqual({
+			years: 200,
+			widthPx: 200 / 3,
+			label: "200 ans",
+		})
+		expect(getTimelineScaleBar(10_000_000, "fr")?.label).toBe(
+			"1 milliard d'années",
+		)
+	})
+
+	test("is null for an unknown scale", () => {
+		expect(getTimelineScaleBar(0)).toBeNull()
+		expect(getTimelineScaleBar(Number.NaN)).toBeNull()
 	})
 })
 

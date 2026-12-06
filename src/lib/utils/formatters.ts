@@ -212,9 +212,34 @@ function roundToSignificant(value: number, digits: number): number {
 }
 
 /**
- * Human-readable map scale for the timeline, e.g. "1 cm ≈ 150 millions d'années".
- * @param yearsPerPixel - Years represented by one CSS pixel
- * @param locale - Display locale
+ * A duration in years in the largest fitting unit: "150 million years", "1,5 milliard
+ * d'années", "2 500 ans" (below a million, digits with the locale's grouping).
+ */
+export function formatYearsAmount(
+	years: number,
+	locale: SupportedLocales = "en",
+): string {
+	const units = SCALE_UNITS[locale]
+	const [divisor, [singular, plural]] =
+		years >= 1_000_000_000
+			? [1_000_000_000, units.billion]
+			: years >= 1_000_000
+				? [1_000_000, units.million]
+				: [1, units.year]
+
+	const amount = years / divisor
+	const formatted = formatLargeNumber(amount, locale, {
+		maximumFractionDigits: 1,
+	})
+	// French uses the singular below 2 ("1,5 milliard"); English below or at 1
+	const isPlural = locale === "fr" ? amount >= 2 : amount !== 1
+	return `${formatted} ${isPlural ? plural : singular}`
+}
+
+/**
+ * Timeline scale as "1 cm ≈ 150 million years", rounded to 2 significant digits (used
+ * as the scale bar's accessible label).
+ *
  * @returns The scale label, or an empty string when the scale is unknown
  */
 export function formatTimelineScale(
@@ -222,25 +247,35 @@ export function formatTimelineScale(
 	locale: SupportedLocales = "en",
 ): string {
 	const yearsPerCm = roundToSignificant(yearsPerPixel * CSS_PX_PER_CM, 2)
-	if (yearsPerCm <= 0) return ""
+	if (!(yearsPerCm > 0)) return ""
+	return `1 cm ≈ ${formatYearsAmount(yearsPerCm, locale)}`
+}
 
-	const units = SCALE_UNITS[locale]
-	const [divisor, [singular, plural]] =
-		yearsPerCm >= 1_000_000_000
-			? [1_000_000_000, units.billion]
-			: yearsPerCm >= 1_000_000
-				? [1_000_000, units.million]
-				: // Below a million, digits with the locale's grouping ("2 500 ans", "450,000 years")
-					[1, units.year]
+/** Longest scale bar drawn in the footer (px). */
+export const SCALE_BAR_MAX_WIDTH_PX = 120
 
-	const amount = yearsPerCm / divisor
-	const formatted = formatLargeNumber(amount, locale, {
-		maximumFractionDigits: 1,
-	})
-	// French uses the singular below 2 ("1,5 milliard"); English below or at 1
-	const isPlural = locale === "fr" ? amount >= 2 : amount !== 1
-
-	return `1 cm ≈ ${formatted} ${isPlural ? plural : singular}`
+/**
+ * A cartographer's scale bar for the timeline: the roundest duration (1, 2 or 5 × 10ⁿ
+ * years) whose length fits in `maxWidthPx`, with its label. Its width follows the zoom.
+ *
+ * @returns null when the scale is unknown
+ */
+export function getTimelineScaleBar(
+	yearsPerPixel: number,
+	locale: SupportedLocales = "en",
+	maxWidthPx: number = SCALE_BAR_MAX_WIDTH_PX,
+): { years: number; widthPx: number; label: string } | null {
+	if (!(yearsPerPixel > 0)) return null
+	const maxYears = yearsPerPixel * maxWidthPx
+	const power = 10 ** Math.floor(Math.log10(maxYears))
+	const years =
+		[5, 2, 1].map((step) => step * power).find((value) => value <= maxYears) ??
+		power
+	return {
+		years,
+		widthPx: years / yearsPerPixel,
+		label: formatYearsAmount(years, locale),
+	}
 }
 
 /** Reference year for "years ago" in geological ages (b2k, as for the Holocene's start). */

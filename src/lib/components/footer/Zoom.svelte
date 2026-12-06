@@ -10,6 +10,7 @@ import { zoomLevel } from "#lib/stores/zoomStore.js"
 import {
 	formatTimelineScale,
 	formatZoomTierLabel,
+	getTimelineScaleBar,
 } from "#lib/utils/formatters.js"
 
 // Engraved wedge: thin at "Universe", thick at "Centuries" (more detail to the right)
@@ -57,6 +58,10 @@ const tierLabel = $derived(
 	formatZoomTierLabel(getZoomScale($zoomLevel).tierId, $currentLocale),
 )
 const scaleLabel = $derived(formatTimelineScale($yearsPerPixel, $currentLocale))
+// Cartographer's scale bar: a round duration, its length following the zoom, drawn as
+// four alternating ink and paper segments
+const scaleBar = $derived(getTimelineScaleBar($yearsPerPixel, $currentLocale))
+const SCALE_BAR_SEGMENTS = 4
 
 function dispatchZoomRequest(newZoomLevel: number) {
 	window.dispatchEvent(
@@ -81,10 +86,31 @@ function handleSliderInput(e: Event) {
 </script>
 
 <div class="flex items-center gap-3">
-	{#if scaleLabel}
-		<span class="hidden md:inline font-serif text-[13px] text-foreground whitespace-nowrap">
-			{scaleLabel}
-		</span>
+	{#if scaleBar}
+		<div
+			class="hidden md:flex items-center gap-2 text-foreground"
+			role="img"
+			aria-label={scaleLabel}
+			title={scaleLabel}
+		>
+			<svg width={scaleBar.widthPx + 1} height="14" class="overflow-visible" aria-hidden="true">
+				{#each { length: SCALE_BAR_SEGMENTS }, i}
+					<rect
+						x={0.5 + (i * scaleBar.widthPx) / SCALE_BAR_SEGMENTS}
+						y="4.5"
+						width={scaleBar.widthPx / SCALE_BAR_SEGMENTS}
+						height="5"
+						fill={i % 2 === 0 ? "currentColor" : "var(--theme-background)"}
+						stroke="currentColor"
+						stroke-width="1"
+					/>
+				{/each}
+				<!-- End ticks, as on a map's scale -->
+				<line x1="0.5" y1="1.5" x2="0.5" y2="12.5" stroke="currentColor" />
+				<line x1={scaleBar.widthPx + 0.5} y1="1.5" x2={scaleBar.widthPx + 0.5} y2="12.5" stroke="currentColor" />
+			</svg>
+			<span class="font-serif text-[13px] whitespace-nowrap">{scaleBar.label}</span>
+		</div>
 		<span class="hidden md:inline w-px h-5 bg-border" aria-hidden="true"></span>
 	{/if}
 
