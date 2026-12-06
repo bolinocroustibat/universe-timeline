@@ -25,6 +25,7 @@ import { assignEventInks } from "#lib/utils/eventInks.js"
 import { buildEventLayouts } from "#lib/utils/eventLayout.js"
 import { getEventDateRange, isEventRangeVisible } from "#lib/utils/eventSpan.js"
 import {
+	buildGeologicalPeriodIndex,
 	buildVisibleGeologicalPeriodLayouts,
 	getGeologicalPeriodCardGeometry,
 	getGeologicalPeriodUnfoldedGeometry,
@@ -160,9 +161,14 @@ const eventLayouts = $derived(
 	}),
 )
 
+// Built once per data load, not on every frame while panning
+const geologicalPeriodIndex = $derived(
+	buildGeologicalPeriodIndex(geologicalPeriods),
+)
+
 const visibleGeologicalPeriodLayouts = $derived(
 	buildVisibleGeologicalPeriodLayouts(
-		geologicalPeriods,
+		geologicalPeriodIndex,
 		leftEdgeYear,
 		rightEdgeYear,
 	),

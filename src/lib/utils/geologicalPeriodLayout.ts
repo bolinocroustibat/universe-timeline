@@ -2,9 +2,15 @@ import { GEOLOGICAL_PERIOD_CHILD_HEIGHT_RATIO } from "#lib/constants/index.js"
 import type { GeologicalPeriod } from "#lib/types/index.js"
 import { estimateLineCount } from "#lib/utils/detailContentFit.js"
 
+/**
+ * What the periods' layout needs from the data, built once when it loads (not on every
+ * frame while panning): lookups by id, each period's depth, and each band (depth) sorted
+ * by start.
+ */
 export type GeologicalPeriodIndex = {
 	byId: Map<number, GeologicalPeriod>
 	depthById: Map<number, number>
+	bandsByDepth: Map<number, GeologicalPeriod[]>
 }
 
 export type GeologicalPeriodWithLayout = GeologicalPeriod & {
@@ -184,14 +190,19 @@ export function buildGeologicalPeriodIndex(
 	)
 	const depthById = new Map<number, number>()
 
+	const bandsByDepth = new Map<number, GeologicalPeriod[]>()
 	for (const geologicalPeriod of geologicalPeriods) {
-		depthById.set(
-			geologicalPeriod.id,
-			getGeologicalPeriodDepth(geologicalPeriod, byId),
-		)
+		const depth = getGeologicalPeriodDepth(geologicalPeriod, byId)
+		depthById.set(geologicalPeriod.id, depth)
+		const band = bandsByDepth.get(depth) ?? []
+		band.push(geologicalPeriod)
+		bandsByDepth.set(depth, band)
+	}
+	for (const band of bandsByDepth.values()) {
+		band.sort((a, b) => a.start - b.start)
 	}
 
-	return { byId, depthById }
+	return { byId, depthById, bandsByDepth }
 }
 
 export function isGeologicalPeriodVisible(
@@ -202,37 +213,6 @@ export function isGeologicalPeriodVisible(
 	return (
 		geologicalPeriod.end >= leftEdgeYear &&
 		geologicalPeriod.start <= rightEdgeYear
-	)
-}
-
-export function isDescendantOf(
-	geologicalPeriod: GeologicalPeriod,
-	ancestorId: number,
-	byId: Map<number, GeologicalPeriod>,
-): boolean {
-	let current: GeologicalPeriod | undefined = geologicalPeriod
-	const visited = new Set<number>()
-
-	while (current.parentPeriodId != null) {
-		if (visited.has(current.id)) break
-		visited.add(current.id)
-
-		if (current.parentPeriodId === ancestorId) return true
-
-		current = byId.get(current.parentPeriodId)
-		if (!current) break
-	}
-
-	return false
-}
-
-export function hasVisibleDescendants(
-	geologicalPeriodId: number,
-	visibleGeologicalPeriods: GeologicalPeriod[],
-	byId: Map<number, GeologicalPeriod>,
-): boolean {
-	return visibleGeologicalPeriods.some((geologicalPeriod) =>
-		isDescendantOf(geologicalPeriod, geologicalPeriodId, byId),
 	)
 }
 
@@ -279,61 +259,49 @@ export function getGeologicalPeriodCardGeometry({
 	}
 }
 
-export function getAdjacentGeologicalPeriodsInBand(
-	geologicalPeriod: GeologicalPeriod,
-	bandGeologicalPeriods: GeologicalPeriod[],
-): { left: GeologicalPeriod | null; right: GeologicalPeriod | null } {
-	const sorted = [...bandGeologicalPeriods].sort((a, b) => a.start - b.start)
-	const index = sorted.findIndex(
-		(candidate) => candidate.id === geologicalPeriod.id,
-	)
-
-	if (index === -1) {
-		return { left: null, right: null }
-	}
-
-	return {
-		left: index > 0 ? sorted[index - 1] : null,
-		right: index < sorted.length - 1 ? sorted[index + 1] : null,
-	}
-}
-
+/**
+ * The periods on screen, with their depth, their visible neighbours in their band and
+ * whether any of their descendants is visible. Uses the index built once from the data,
+ * so a frame only filters and walks the visible periods.
+ */
 export function buildVisibleGeologicalPeriodLayouts(
-	geologicalPeriods: GeologicalPeriod[],
+	index: GeologicalPeriodIndex,
 	leftEdgeYear: number,
 	rightEdgeYear: number,
 ): GeologicalPeriodWithLayout[] {
-	const { byId, depthById } = buildGeologicalPeriodIndex(geologicalPeriods)
-	const visible = geologicalPeriods.filter((geologicalPeriod) =>
-		isGeologicalPeriodVisible(geologicalPeriod, leftEdgeYear, rightEdgeYear),
+	const visibleBands = [...index.bandsByDepth].map(
+		([depth, band]) =>
+			[
+				depth,
+				band.filter((geologicalPeriod) =>
+					isGeologicalPeriodVisible(
+						geologicalPeriod,
+						leftEdgeYear,
+						rightEdgeYear,
+					),
+				),
+			] as const,
 	)
 
-	const byDepth = new Map<number, GeologicalPeriod[]>()
-	for (const geologicalPeriod of visible) {
-		const depth = depthById.get(geologicalPeriod.id) ?? 0
-		const band = byDepth.get(depth) ?? []
-		band.push(geologicalPeriod)
-		byDepth.set(depth, band)
+	// Every ancestor of a visible period has a visible descendant
+	const withVisibleDescendants = new Set<number>()
+	for (const [, band] of visibleBands) {
+		for (const geologicalPeriod of band) {
+			let parentId = geologicalPeriod.parentPeriodId
+			while (parentId != null && !withVisibleDescendants.has(parentId)) {
+				withVisibleDescendants.add(parentId)
+				parentId = index.byId.get(parentId)?.parentPeriodId ?? null
+			}
+		}
 	}
 
-	return visible.map((geologicalPeriod) => {
-		const depth = depthById.get(geologicalPeriod.id) ?? 0
-		const bandGeologicalPeriods = byDepth.get(depth) ?? []
-		const { left, right } = getAdjacentGeologicalPeriodsInBand(
-			geologicalPeriod,
-			bandGeologicalPeriods,
-		)
-
-		return {
+	return visibleBands.flatMap(([depth, band]) =>
+		band.map((geologicalPeriod, i) => ({
 			...geologicalPeriod,
 			depth,
-			leftGeologicalPeriod: left,
-			rightGeologicalPeriod: right,
-			hasVisibleDescendants: hasVisibleDescendants(
-				geologicalPeriod.id,
-				visible,
-				byId,
-			),
-		}
-	})
+			leftGeologicalPeriod: band[i - 1] ?? null,
+			rightGeologicalPeriod: band[i + 1] ?? null,
+			hasVisibleDescendants: withVisibleDescendants.has(geologicalPeriod.id),
+		})),
+	)
 }

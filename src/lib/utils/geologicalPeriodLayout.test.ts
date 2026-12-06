@@ -1,5 +1,8 @@
 import { describe, expect, test } from "bun:test"
+import type { GeologicalPeriod } from "#lib/types/index.js"
 import {
+	buildGeologicalPeriodIndex,
+	buildVisibleGeologicalPeriodLayouts,
 	GEOLOGICAL_PERIOD_FADE_MIN_WIDTH_PX,
 	GEOLOGICAL_PERIOD_UNFOLDED_MARGIN_PX,
 	GEOLOGICAL_PERIOD_UNFOLDED_MIN_WIDTH_PX,
@@ -110,5 +113,50 @@ describe("getGeologicalPeriodUnfoldedGeometry", () => {
 		})
 		expect(g.scrolls).toBe(true)
 		expect(g.top + g.height).toBe(260 - GEOLOGICAL_PERIOD_UNFOLDED_MARGIN_PX)
+	})
+})
+
+describe("buildVisibleGeologicalPeriodLayouts", () => {
+	const period = (
+		id: number,
+		parentPeriodId: number | null,
+		start: number,
+		end: number,
+	): GeologicalPeriod => ({
+		id,
+		parentPeriodId,
+		start,
+		end,
+		startUncertainty: 0,
+		endUncertainty: 0,
+		duration: end - start,
+		name: { en: `P${id}`, fr: `P${id}` },
+		description: { en: "", fr: "" },
+		color: "#888888",
+		image: null,
+	})
+	// Data order on purpose not sorted: the index sorts each band once
+	const index = buildGeologicalPeriodIndex([
+		period(1, null, -1000, 0),
+		period(12, 1, -500, -200),
+		period(11, 1, -1000, -500),
+		period(13, 1, -200, 0),
+		period(121, 12, -500, -300),
+	])
+
+	test("gives each visible period its visible neighbours in its band", () => {
+		const layouts = buildVisibleGeologicalPeriodLayouts(index, -600, -100)
+		const middle = layouts.find((layout) => layout.id === 12)
+		expect(middle?.depth).toBe(1)
+		expect(middle?.leftGeologicalPeriod?.id).toBe(11)
+		expect(middle?.rightGeologicalPeriod?.id).toBe(13)
+	})
+
+	test("marks every ancestor of a visible period, and only those", () => {
+		const layouts = buildVisibleGeologicalPeriodLayouts(index, -250, -100)
+		const byId = new Map(layouts.map((layout) => [layout.id, layout]))
+		expect(byId.get(1)?.hasVisibleDescendants).toBe(true)
+		expect(byId.get(12)?.hasVisibleDescendants).toBe(false)
+		expect(byId.has(121)).toBe(false)
 	})
 })
