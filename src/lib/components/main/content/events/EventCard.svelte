@@ -112,8 +112,9 @@ const zIndex = $derived(
 				? EVENT_Z_INDEX_HOVERED
 				: restingZIndex,
 )
-// Talons stay behind every resting card; a hovered/selected one comes to the front
-// with its card, so you can follow it down to the axis.
+// Hills and talon hit areas stay behind every resting card; a hovered/selected one comes
+// to the front with its card, so you can follow it down to the axis. (The talon line
+// itself uses the card's own z-index: see the markup after the card.)
 const talonZIndex = $derived(
 	isSelected || isHovered ? zIndex : EVENT_Z_INDEX_BASE - 100,
 )
@@ -277,18 +278,6 @@ function handlePointerLeave(): void {
 			></path>
 		</g>
 	</svg>
-	<div
-		class="event-talon-line absolute pointer-events-none"
-		style="--lift: {lift}px; left: {markerX - EVENT_TALON_WIDTH_PX / 2}px; width: {EVENT_TALON_WIDTH_PX}px; bottom: {EVENTS_ZONE_AXIS_PX +
-			EVENT_HILL_HEIGHT_PX}px; height: calc({hangHeight}px + var(--lift)); background: {inkColor}; z-index: {talonZIndex};"
-		aria-hidden="true"
-	></div>
-{:else}
-	<div
-		class="event-talon-line absolute pointer-events-none"
-		style="--lift: {lift}px; left: {markerX - EVENT_TALON_WIDTH_PX / 2}px; width: {EVENT_TALON_WIDTH_PX}px; bottom: {EVENTS_ZONE_AXIS_PX}px; height: calc({talonHeight}px + var(--lift)); background: {inkColor}; z-index: {talonZIndex};"
-		aria-hidden="true"
-	></div>
 {/if}
 <!-- Hill hit area: the hatched margin selects its event too. Invisible copy of the hill,
      clickable on its exact shape and stacked by width (narrower on top), so it does not
@@ -384,6 +373,18 @@ function handlePointerLeave(): void {
 		</span>
 	</button>
 </div>
+
+<!-- Talon line, drawn after its card at the card's z-index: above the card's own shadow
+     (which falls downwards and would dim the talon where it meets the card), still under
+     the lower cards of the pile. It ends at the card's bottom edge, so it never covers
+     the card. The hill and the hit areas stay behind every card. -->
+{#if talonHitLength > 0}
+	<div
+		class="event-talon-line absolute pointer-events-none"
+		style="--lift: {lift}px; left: {markerX - EVENT_TALON_WIDTH_PX / 2}px; width: {EVENT_TALON_WIDTH_PX}px; bottom: {talonHitBottom}px; height: calc({talonHitLength}px + var(--lift)); background: {inkColor}; z-index: {zIndex};"
+		aria-hidden="true"
+	></div>
+{/if}
 
 <style>
 	/* Duration of every vertical move of a card and its talon; matches FOLD_ANIMATION_MS */
