@@ -9,10 +9,10 @@ import { currentLocale } from "#lib/stores/localeStore.js"
      --dock-inline (app.css) -->
 <header class="h-[var(--header-height)] bg-background border-b border-foreground flex-shrink-0">
 	<nav class="h-full mx-auto px-[var(--dock-inline)] flex items-center justify-between gap-4">
-		<h1 class="font-serif text-xl sm:text-2xl font-semibold tracking-tight text-foreground whitespace-nowrap">
+		<h1 class="font-serif text-xl large:text-2xl font-semibold tracking-tight text-foreground whitespace-nowrap">
 			{SITE_TITLE[$currentLocale]}
 		</h1>
-		<div class="flex items-center gap-5 sm:gap-6">
+		<div class="flex items-center gap-5 large:gap-6">
 			<DisplayToggles />
 			<LocaleSelector />
 		</div>

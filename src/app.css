@@ -1,6 +1,15 @@
 @import "tailwindcss";
 
 /*
+  The app's one screen-size breakpoint, on width and height: a large screen is at least
+  40rem wide and 30rem high, so a phone is small whichever way it is held (held upright
+  it is turned sideways by CSS, but media queries still see its portrait width). Use
+  `large:` instead of Tailwind's width-only sm/md/lg. Negated as SMALL_SCREEN_MEDIA in
+  src/lib/constants/display.ts: keep the two in sync.
+*/
+@custom-variant large (@media (min-width: 40rem) and (min-height: 30rem));
+
+/*
   Semantic theme tokens. Set via data-theme on <html> (see themeStore.ts).
 */
 :root,
@@ -134,9 +143,8 @@
   the sides), then an inner line. The top and bottom bands lie in space the layout
   already leaves free (STAGE_GAP_PX above the stage, under the tick labels); only the
   sides take width. On small screens (a phone, either way round) the sides are a single
-  line, and the navigation dock's margins are smaller. One media query for both, on
-  width and height: a phone held upright is turned sideways by CSS, but media queries
-  still see its portrait width.
+  line, and the navigation dock's margins and the header are smaller (the `large`
+  variant, above).
 */
 :root {
 	--neatline-band: 4px;
@@ -148,11 +156,8 @@
 	--dock-inline: 12px;
 	/* The header's height; its side margins are the dock's */
 	--header-height: 40px;
-}
 
-/* Large screens; negated as SMALL_SCREEN_MEDIA in src/lib/constants/display.ts */
-@media (min-width: 40rem) and (min-height: 30rem) {
-	:root {
+	@variant large {
 		--neatline-band: 6px;
 		--neatline-side: 5px;
 		--neatline-inner-line: 1px;

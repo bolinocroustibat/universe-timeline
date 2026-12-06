@@ -7,9 +7,8 @@ export function isForcedLandscape(): boolean {
 }
 
 /**
- * A small screen: a phone, held either way round. The opposite of the "large screen"
- * media query in app.css, `(min-width: 40rem) and (min-height: 30rem)`; must stay in
- * sync with it. (A list rather than `not (…)`, which older browsers don't read.)
+ * A small screen: a phone, held either way round. The opposite of the `large` variant
+ * in app.css, `(min-width: 40rem) and (min-height: 30rem)`; must stay in sync with it. (A list rather than `not (…)`, which older browsers don't read.)
  */
 export const SMALL_SCREEN_MEDIA =
 	"(max-width: 39.99rem), (max-height: 29.99rem)"

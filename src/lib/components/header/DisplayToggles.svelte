@@ -26,7 +26,7 @@ function toggleGeologicalPeriods() {
 }
 </script>
 
-<div class="flex items-center gap-4 sm:gap-6">
+<div class="flex items-center gap-4 large:gap-6">
 	{#if debugAvailable}
 		<ToggleSwitch
 			label={labels.debug[$currentLocale]}

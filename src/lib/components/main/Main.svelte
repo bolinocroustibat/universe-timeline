@@ -619,7 +619,7 @@ function handleNavigatorTrackWidthChange(width: number) {
 	     the neatline and the page bottom: --dock-gap above (app.css), as
 	     high as the credits line below (Footer.svelte) -->
 	<div
-		class="flex flex-shrink-0 flex-row items-stretch gap-3 px-[var(--dock-inline)] md:gap-4"
+		class="flex flex-shrink-0 flex-row items-stretch gap-3 px-[var(--dock-inline)] large:gap-4"
 	>
 		<div class="min-w-0 flex-1 border border-foreground">
 			<TimelineNavigator
