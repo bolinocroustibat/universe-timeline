@@ -7,6 +7,29 @@ export type GeologicalPeriodSource = Omit<GeologicalPeriod, "color"> & {
 
 const DEFAULT_EON_COLOR = "#3d4558"
 
+/** Highest OKLCH chroma and lightness a period colour keeps (see adaptToAtlas). */
+const ATLAS_MAX_CHROMA = 0.16
+const ATLAS_MAX_LIGHTNESS = 0.9
+
+/**
+ * Fits a colour of the ICS chart to the timeline's printed "Atlas" look: same hue,
+ * with its chroma and lightness capped, so the chart's pure yellows and hot magentas
+ * read as inks instead of neon. Colours already within the caps are left as they are.
+ */
+export function adaptToAtlas(color: string): string {
+	const [lightness, chromaValue, hue] = chroma(color).oklch()
+	if (chromaValue <= ATLAS_MAX_CHROMA && lightness <= ATLAS_MAX_LIGHTNESS) {
+		return color
+	}
+	return chroma
+		.oklch(
+			Math.min(lightness, ATLAS_MAX_LIGHTNESS),
+			Math.min(chromaValue, ATLAS_MAX_CHROMA),
+			Number.isNaN(hue) ? 0 : hue,
+		)
+		.hex()
+}
+
 /** N variations around parentColor in LCH space, symmetrically centered on the parent. */
 export function deriveSiblingColors(
 	parentColor: string,
@@ -64,14 +87,15 @@ export function resolveGeologicalPeriodColors(
 		}
 
 		if (period.parentPeriodId === null) {
-			const color = period.color ?? DEFAULT_EON_COLOR
+			const color = adaptToAtlas(period.color ?? DEFAULT_EON_COLOR)
 			resolvedColors.set(periodId, color)
 			return color
 		}
 
 		if (period.color) {
-			resolvedColors.set(periodId, period.color)
-			return period.color
+			const color = adaptToAtlas(period.color)
+			resolvedColors.set(periodId, color)
+			return color
 		}
 
 		const parentColor = resolveColor(period.parentPeriodId)

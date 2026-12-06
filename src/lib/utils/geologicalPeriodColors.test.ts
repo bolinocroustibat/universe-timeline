@@ -1,6 +1,8 @@
 import { describe, expect, test } from "bun:test"
+import chroma from "chroma-js"
 import type { GeologicalPeriodSource } from "#lib/utils/geologicalPeriodColors.js"
 import {
+	adaptToAtlas,
 	deriveSiblingColors,
 	getLightness,
 	resolveGeologicalPeriodColors,
@@ -57,7 +59,7 @@ describe("resolveGeologicalPeriodColors", () => {
 				parentPeriodId: null,
 				start: -4000,
 				end: -3000,
-				color: "#991B1B",
+				color: "#7a3b3b",
 			},
 			{
 				...basePeriod,
@@ -65,14 +67,14 @@ describe("resolveGeologicalPeriodColors", () => {
 				parentPeriodId: null,
 				start: -3000,
 				end: -2000,
-				color: "#C2410C",
+				color: "#3b5f7a",
 			},
 		]
 
 		const resolved = resolveGeologicalPeriodColors(periods)
 
-		expect(resolved[0]?.color).toBe("#991B1B")
-		expect(resolved[1]?.color).toBe("#C2410C")
+		expect(resolved[0]?.color).toBe("#7a3b3b")
+		expect(resolved[1]?.color).toBe("#3b5f7a")
 	})
 
 	test("derives distinct sibling colors from the parent", () => {
@@ -173,7 +175,7 @@ describe("resolveGeologicalPeriodColors", () => {
 				parentPeriodId: 1,
 				start: -4000,
 				end: -2000,
-				color: "#FF0000",
+				color: "#b04a3c",
 			},
 			{
 				...basePeriod,
@@ -197,7 +199,7 @@ describe("resolveGeologicalPeriodColors", () => {
 			resolved.find((period) => period.id === 4)?.color,
 		]
 
-		expect(resolved.find((period) => period.id === 2)?.color).toBe("#FF0000")
+		expect(resolved.find((period) => period.id === 2)?.color).toBe("#b04a3c")
 		expect(grandchildColors[0]).not.toBe("#15803D")
 		expect(grandchildColors[1]).not.toBe("#15803D")
 		expect(grandchildColors[0]).not.toBe(grandchildColors[1])
@@ -246,5 +248,18 @@ describe("resolveGeologicalPeriodColors", () => {
 		expect(children).toHaveLength(2)
 		expect(children.every((color) => color !== "#15803D")).toBe(true)
 		expect(new Set(children).size).toBe(2)
+	})
+})
+
+describe("adaptToAtlas", () => {
+	test("keeps a colour already within the caps", () => {
+		expect(adaptToAtlas("#7a3b3b")).toBe("#7a3b3b")
+	})
+
+	test("tones down neon chart colours without changing their hue", () => {
+		const yellow = chroma(adaptToAtlas("#FFFF00")).oklch()
+		expect(yellow[1]).toBeLessThanOrEqual(0.161)
+		expect(yellow[0]).toBeLessThanOrEqual(0.901)
+		expect(Math.abs(yellow[2] - chroma("#FFFF00").oklch()[2])).toBeLessThan(2)
 	})
 })
