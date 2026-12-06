@@ -1,6 +1,8 @@
 export {
 	FORCED_LANDSCAPE_MEDIA,
 	isForcedLandscape,
+	isSmallScreen,
+	SMALL_SCREEN_MEDIA,
 } from "./display"
 export {
 	EVENT_CARD_BORDER_PX,

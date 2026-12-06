@@ -150,6 +150,7 @@
 	--header-height: 40px;
 }
 
+/* Large screens; negated as SMALL_SCREEN_MEDIA in src/lib/constants/display.ts */
 @media (min-width: 40rem) and (min-height: 30rem) {
 	:root {
 		--neatline-band: 6px;

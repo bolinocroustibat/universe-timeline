@@ -1,7 +1,9 @@
 import { writable } from "svelte/store"
+import { isSmallScreen } from "#lib/constants/index.js"
 import { safeGetItem, safeSetItem } from "#lib/utils/safeStorage.js"
 
-// Get initial display settings from localStorage or default to showing both
+// Initial display settings: the saved ones, or else geological periods shown, except on
+// a small screen, where their band would leave too little height for the events
 const getInitialDisplaySettings = () => {
 	if (typeof window !== "undefined") {
 		const saved = safeGetItem("displaySettings")
@@ -18,7 +20,7 @@ const getInitialDisplaySettings = () => {
 		}
 	}
 	return {
-		showGeologicalPeriods: true,
+		showGeologicalPeriods: typeof window === "undefined" || !isSmallScreen(),
 	}
 }
 
