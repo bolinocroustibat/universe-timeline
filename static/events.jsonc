@@ -299,6 +299,24 @@
 		"image": ""
 	},
 	{
+		"id": 126,
+		"parentPeriodId": null,
+		"ink": "ochre",
+		"startDate": -336,
+		"startUncertainty": 0,
+		"endDate": -30,
+		"endUncertainty": 0,
+		"name": {
+			"en": "Empire of Alexander and Hellenistic kingdoms",
+			"fr": "Empire d'Alexandre et royaumes hellénistiques"
+		},
+		"description": {
+			"en": "Alexander the Great, king of Macedon from 336 BC, conquers the Persian Empire and reaches the Indus. At his death in Babylon, in 323 BC, his generals share out his empire into kingdoms (Ptolemaic Egypt, the Seleucid Empire, Macedonia) where Greek culture spreads. Alexandria, the city he founded, becomes the centre of science of the ancient world. The era ends with the death of Cleopatra and the Roman conquest of Egypt, in 30 BC.",
+			"fr": "Alexandre le Grand, roi de Macédoine à partir de 336 av. J.-C., conquiert l'Empire perse et atteint l'Indus. À sa mort à Babylone, en 323 av. J.-C., ses généraux se partagent son empire en royaumes (l'Égypte des Ptolémées, l'Empire séleucide, la Macédoine) où se diffuse la culture grecque. Alexandrie, la ville qu'il a fondée, devient le centre scientifique du monde antique. L'époque s'achève avec la mort de Cléopâtre et la conquête de l'Égypte par Rome, en 30 av. J.-C."
+		},
+		"image": ""
+	},
+	{
 		"id": 14,
 		"parentPeriodId": null,
 		"ink": "violet",
@@ -713,38 +731,6 @@
 		"image": ""
 	},
 	{
-		"id": 45,
-		"parentPeriodId": null,
-		"ink": "indigo",
-		"date": 1789,
-		"dateUncertainty": null,
-		"name": {
-			"en": "French Revolution",
-			"fr": "Révolution française"
-		},
-		"description": {
-			"en": "On 14 July 1789, the people of Paris storm the Bastille. Within weeks, the National Assembly abolishes feudal privileges and adopts the Declaration of the Rights of Man and of the Citizen. The Revolution ends absolute monarchy in France and spreads the ideas of popular sovereignty and equality before the law.",
-			"fr": "Le 14 juillet 1789, le peuple de Paris prend la Bastille. En quelques semaines, l'Assemblée nationale abolit les privilèges et adopte la Déclaration des droits de l'homme et du citoyen. La Révolution met fin à la monarchie absolue en France et diffuse les idées de souveraineté populaire et d'égalité devant la loi."
-		},
-		"image": ""
-	},
-	{
-		"id": 46,
-		"parentPeriodId": null,
-		"ink": "graphite",
-		"date": 1903,
-		"dateUncertainty": null,
-		"name": {
-			"en": "First powered flight",
-			"fr": "Premier vol motorisé"
-		},
-		"description": {
-			"en": "On 17 December 1903, near Kitty Hawk, in North Carolina, Orville and Wilbur Wright make the first controlled, sustained flight of a powered aircraft heavier than air. The first flight lasts 12 seconds and covers 37 metres.",
-			"fr": "Le 17 décembre 1903, près de Kitty Hawk, en Caroline du Nord, Orville et Wilbur Wright réalisent le premier vol contrôlé et soutenu d'un avion motorisé plus lourd que l'air. Le premier vol dure 12 secondes et couvre 37 mètres."
-		},
-		"image": ""
-	},
-	{
 		"id": 47,
 		"parentPeriodId": null,
 		"ink": "indigo",
@@ -949,22 +935,6 @@
 		"image": ""
 	},
 	{
-		"id": 61,
-		"parentPeriodId": null,
-		"ink": "graphite",
-		"date": -5100,
-		"dateUncertainty": 520,
-		"name": {
-			"en": "Hekla 5 eruption",
-			"fr": "Éruption Hekla 5"
-		},
-		"description": {
-			"en": "One of the largest eruptions of Hekla, in Iceland, about 7,000 years ago. Its ash layer, found across Iceland and beyond, serves geologists as a time marker to date other deposits.",
-			"fr": "L'une des plus grandes éruptions de l'Hekla, en Islande, il y a environ 7 000 ans. Sa couche de cendres, retrouvée dans toute l'Islande et au-delà, sert aux géologues de repère chronologique pour dater d'autres dépôts."
-		},
-		"image": ""
-	},
-	{
 		"id": 62,
 		"parentPeriodId": null,
 		"ink": "indigo",
@@ -997,18 +967,18 @@
 		"image": ""
 	},
 	{
-		"id": 64,
+		"id": 125,
 		"parentPeriodId": null,
 		"ink": "bistre",
-		"date": 1883,
+		"date": 1815,
 		"dateUncertainty": null,
 		"name": {
-			"en": "Krakatoa eruption",
-			"fr": "Éruption du Krakatoa"
+			"en": "Tambora eruption",
+			"fr": "Éruption du Tambora"
 		},
 		"description": {
-			"en": "On 26 and 27 August 1883, the Krakatoa volcano, between Java and Sumatra, explodes. Its tsunamis kill about 36,000 people, and the sound is heard almost 4,800 km away, probably the loudest ever recorded. Its ash lowers global temperatures and colours sunsets around the world for months.",
-			"fr": "Les 26 et 27 août 1883, le volcan Krakatoa, entre Java et Sumatra, explose. Ses tsunamis tuent environ 36 000 personnes, et la détonation s'entend à près de 4 800 km, probablement le son le plus fort jamais enregistré. Ses cendres font baisser les températures mondiales et colorent les couchers de soleil du monde entier pendant des mois."
+			"en": "In April 1815, Mount Tambora, on the island of Sumbawa in Indonesia, explodes: the most powerful eruption in recorded history, ten times larger than Krakatoa in 1883. It kills tens of thousands of people, directly and through the famine that follows. Its ash and sulphur veil the planet: 1816 becomes the \"year without a summer\", with snow in June, lost harvests and famines in Europe and North America.",
+			"fr": "En avril 1815, le volcan Tambora, sur l'île de Sumbawa en Indonésie, explose : c'est l'éruption la plus puissante de l'histoire connue, dix fois plus importante que celle du Krakatoa en 1883. Elle tue des dizaines de milliers de personnes, directement puis par la famine qui suit. Ses cendres et son soufre voilent la planète : 1816 devient « l'année sans été », avec de la neige en juin, des récoltes perdues et des famines en Europe et en Amérique du Nord."
 		},
 		"image": ""
 	},
@@ -1073,22 +1043,6 @@
 		"description": {
 			"en": "Tycho Brahe observes a new star in Cassiopeia and shows that it does not move against the other stars, so it lies far beyond the Moon. This contradicts the ancient idea, inherited from Aristotle, that the heavens never change. His book De nova stella gives the word nova to astronomy.",
 			"fr": "Tycho Brahe observe une nouvelle étoile dans Cassiopée et montre qu'elle ne se déplace pas par rapport aux autres étoiles : elle se trouve donc bien au-delà de la Lune. Cela contredit l'idée antique, héritée d'Aristote, d'un ciel immuable. Son livre De nova stella donne le mot nova à l'astronomie."
-		},
-		"image": ""
-	},
-	{
-		"id": 74,
-		"parentPeriodId": null,
-		"ink": "indigo",
-		"date": 1604,
-		"dateUncertainty": null,
-		"name": {
-			"en": "Kepler's Supernova",
-			"fr": "Supernova de Kepler"
-		},
-		"description": {
-			"en": "A new star appears in Ophiuchus, studied by Johannes Kepler, who publishes De stella nova in 1606. It is the last supernova in our galaxy seen with the naked eye. Galileo uses it to argue, like Tycho before him, that the heavens can change.",
-			"fr": "Une nouvelle étoile apparaît dans Ophiuchus, étudiée par Johannes Kepler, qui publie De stella nova en 1606. C'est la dernière supernova de notre galaxie observée à l'œil nu. Galilée s'en sert pour défendre, comme Tycho avant lui, l'idée d'un ciel changeant."
 		},
 		"image": ""
 	},
@@ -1195,42 +1149,6 @@
 		"description": {
 			"en": "Genghis Khan unites the Mongol tribes and founds the largest contiguous land empire in history, which splits into khanates before the fall of the Yuan dynasty.",
 			"fr": "Gengis Khan unit les tribus mongoles et fonde le plus grand empire continu de l'histoire, qui se divise en khanats avant la chute de la dynastie Yuan."
-		},
-		"image": ""
-	},
-	{
-		"id": 87,
-		"parentPeriodId": null,
-		"ink": "vermilion",
-		"startDate": 1914,
-		"startUncertainty": 0,
-		"endDate": 1918,
-		"endUncertainty": 0,
-		"name": {
-			"en": "World War I",
-			"fr": "Première Guerre mondiale"
-		},
-		"description": {
-			"en": "From the declaration of war on Serbia, on 28 July 1914, to the Armistice of 11 November 1918.",
-			"fr": "De la déclaration de guerre à la Serbie, le 28 juillet 1914, à l'armistice du 11 novembre 1918."
-		},
-		"image": ""
-	},
-	{
-		"id": 88,
-		"parentPeriodId": null,
-		"ink": "madder",
-		"startDate": 1939,
-		"startUncertainty": 0,
-		"endDate": 1945,
-		"endUncertainty": 0,
-		"name": {
-			"en": "World War II",
-			"fr": "Seconde Guerre mondiale"
-		},
-		"description": {
-			"en": "From the German invasion of Poland, on 1 September 1939, to the surrender of Japan on 2 September 1945.",
-			"fr": "De l'invasion de la Pologne par l'Allemagne, le 1er septembre 1939, à la capitulation du Japon, le 2 septembre 1945."
 		},
 		"image": ""
 	},
