@@ -386,9 +386,20 @@ function handlePointerLeave(): void {
 </div>
 
 <style>
-	/* Same timing as the card's lift, so the talon's top follows the card's bottom */
+	/* Duration of every vertical move of a card and its talon; matches FOLD_ANIMATION_MS */
+	.event-card,
 	.event-talon-line {
-		transition: height 0.18s ease;
+		--event-settle: 0.22s;
+	}
+
+	/*
+	 * Vertical moves glide: the card's bottom edge (lane changes and pile compression
+	 * while panning or zooming, the hover lift) and the talon's height share one timing,
+	 * so the talon's top follows the card's bottom. Horizontal position (left) is not
+	 * animated: it follows the pan every frame, and the card must never lag its talon.
+	 */
+	.event-talon-line {
+		transition: height var(--event-settle) ease;
 	}
 
 	/* Paper card washed with its ink, floating on a soft shadow */
@@ -398,18 +409,19 @@ function handlePointerLeave(): void {
 		box-shadow: var(--theme-card-shadow);
 		transform: translateY(calc(-1 * var(--lift)));
 		transition:
-			transform 0.18s ease,
+			transform var(--event-settle) ease,
+			bottom var(--event-settle) ease,
 			box-shadow 0.18s ease;
 	}
 
 	.event-card.is-folding {
 		transition:
-			transform 0.18s ease,
+			transform var(--event-settle) ease,
+			bottom var(--event-settle) ease,
 			box-shadow 0.18s ease,
-			left 0.22s ease,
-			bottom 0.22s ease,
-			width 0.22s ease,
-			height 0.22s ease;
+			left var(--event-settle) ease,
+			width var(--event-settle) ease,
+			height var(--event-settle) ease;
 	}
 
 	.event-card.is-lifted {
