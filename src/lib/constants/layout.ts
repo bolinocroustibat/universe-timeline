@@ -37,6 +37,17 @@ export const STAGE_AXIS_PX = 14
 /** Total height of the timeline navigator strip below the content area (px). */
 export const TIMELINE_NAVIGATOR_HEIGHT_PX = 80
 
+/**
+ * Grip at the end of the handle hanging from the navigator's window, among the date
+ * labels, like the handle of a hand lens (px).
+ */
+export const TIMELINE_NAVIGATOR_GRIP_WIDTH_PX = 18
+export const TIMELINE_NAVIGATOR_GRIP_HEIGHT_PX = 13
+/** Gap between the grip and the navigator's bottom edge (px). */
+export const TIMELINE_NAVIGATOR_GRIP_BOTTOM_PX = 4
+/** Date labels closer than this to the grip's centre are hidden under it (px). */
+export const TIMELINE_NAVIGATOR_GRIP_LABEL_CLEARANCE_PX = 32
+
 /** Share of navigator height used by the draggable thumb (0–1). */
 export const TIMELINE_NAVIGATOR_THUMB_HEIGHT_RATIO = 2 / 3
 

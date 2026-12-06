@@ -3,6 +3,10 @@ import NavigatorMilestoneIcon from "#lib/components/main/NavigatorMilestoneIcon.
 import {
 	NAVIGATOR_MILESTONE_ICON_SIZE_PX,
 	TIME_CONSTANTS,
+	TIMELINE_NAVIGATOR_GRIP_BOTTOM_PX,
+	TIMELINE_NAVIGATOR_GRIP_HEIGHT_PX,
+	TIMELINE_NAVIGATOR_GRIP_LABEL_CLEARANCE_PX,
+	TIMELINE_NAVIGATOR_GRIP_WIDTH_PX,
 	TIMELINE_NAVIGATOR_HEIGHT_PX,
 	TIMELINE_NAVIGATOR_MAJOR_TICK_INTERVAL,
 	TIMELINE_NAVIGATOR_MINOR_TICK_INTERVAL,
@@ -41,6 +45,12 @@ let {
 const thumbHeightPx =
 	TIMELINE_NAVIGATOR_HEIGHT_PX * TIMELINE_NAVIGATOR_THUMB_HEIGHT_RATIO
 const milestoneCenterYPx = $derived(thumbHeightPx / 2)
+// The handle's stem, from the ruler down to the grip
+const handleStemPx =
+	TIMELINE_NAVIGATOR_HEIGHT_PX -
+	TIMELINE_NAVIGATOR_GRIP_BOTTOM_PX -
+	TIMELINE_NAVIGATOR_GRIP_HEIGHT_PX -
+	thumbHeightPx
 
 let trackElement: HTMLDivElement | undefined = $state()
 let trackWidth = $state(0)
@@ -224,7 +234,7 @@ $effect(() => {
 				class="absolute w-px h-1.5 bg-foreground"
 				style="transform: translateX({tick.position}px); top: {thumbHeightPx}px;"
 			></div>
-			{#if Math.round(tick.year / TIMELINE_NAVIGATOR_MAJOR_TICK_INTERVAL) % navLabelEvery === 0}
+			{#if Math.round(tick.year / TIMELINE_NAVIGATOR_MAJOR_TICK_INTERVAL) % navLabelEvery === 0 && Math.abs(tick.position - thumbGeometry.centerX) >= TIMELINE_NAVIGATOR_GRIP_LABEL_CLEARANCE_PX}
 				<div
 					class="absolute -translate-x-1/2 font-serif text-[11px] leading-none text-muted text-center whitespace-nowrap"
 					style:left="{tick.position}px"
@@ -236,7 +246,8 @@ $effect(() => {
 		{/each}
 	</div>
 
-	<!-- Visible window: a vermilion frame resting on the ruler; drag it to pan.
+	<!-- Visible window: a vermilion frame resting on the ruler, with a handle hanging to
+	     a grip among the dates; drag it to pan.
 	     Its grab zone (::before) runs down the whole navigator height and a little
 	     wider than the frame, so a narrow frame stays easy to catch. -->
 	<div
@@ -256,7 +267,24 @@ $effect(() => {
 		aria-valuenow={Math.round(centerYear)}
 		aria-valuetext={formatDate(Math.round(centerYear), $currentLocale)}
 		onpointerdown={handleThumbPointerDown}
-	></div>
+	>
+		<!-- Positioned from the padding box: + 2px for the frame's bottom border -->
+		<div
+			class="pointer-events-none absolute left-1/2 w-0.5 -translate-x-1/2 bg-accent"
+			style:top="calc(100% + 2px)"
+			style:height="{handleStemPx}px"
+		></div>
+		<div
+			class="pointer-events-none absolute left-1/2 flex -translate-x-1/2 items-center justify-center gap-0.5 rounded-full bg-accent"
+			style:top="calc(100% + 2px + {handleStemPx}px)"
+			style:width="{TIMELINE_NAVIGATOR_GRIP_WIDTH_PX}px"
+			style:height="{TIMELINE_NAVIGATOR_GRIP_HEIGHT_PX}px"
+		>
+			<i class="h-1.5 w-px bg-surface"></i>
+			<i class="h-1.5 w-px bg-surface"></i>
+			<i class="h-1.5 w-px bg-surface"></i>
+		</div>
+	</div>
 
 	<div class="pointer-events-none absolute inset-0 z-20 overflow-hidden">
 		{#each navigatorMilestones as { milestone, centerX } (milestone.id)}
