@@ -133,8 +133,11 @@ const cardFilter = $derived(
 const shape = $derived(layout.shape)
 
 const bounds = $derived(getEventBounds(layout.event))
+// The date's own margin, or else its age's (the Big Bang's, shown but not drawn)
 const halfUncertainty = $derived(
-	isLastingEvent(layout.event) ? 0 : (layout.event.dateUncertainty ?? 0) / 2,
+	isLastingEvent(layout.event)
+		? 0
+		: (layout.event.dateUncertainty || layout.event.ageUncertainty || 0) / 2,
 )
 const marginText = $derived(
 	halfUncertainty > 0

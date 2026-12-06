@@ -67,6 +67,13 @@ interface EventBase {
 export interface PointEvent extends EventBase {
 	date: number
 	dateUncertainty: number | null
+	/**
+	 * Uncertainty of the event's distance to the present, not of its place among its
+	 * neighbours (full width, in years): shown as "± …" on the card, without a hill. The
+	 * Big Bang's: the age of the universe is known to ± 20 million years, but the early
+	 * universe's events are dated from it, so they would shift with it.
+	 */
+	ageUncertainty?: number
 	startDate?: never
 	endDate?: never
 }

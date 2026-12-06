@@ -48,6 +48,11 @@ describe("static/events.jsonc", () => {
 			if (isPoint) {
 				expect(typeof event.date).toBe("number")
 				expect(isUncertainty(event.dateUncertainty)).toBe(true)
+				// An age's margin is shown instead of the date's, never with it
+				if ("ageUncertainty" in event) {
+					expect(event.ageUncertainty as number).toBeGreaterThan(0)
+					expect(event.dateUncertainty || 0).toBe(0)
+				}
 			} else {
 				expect(typeof event.startDate).toBe("number")
 				expect(typeof event.endDate).toBe("number")
@@ -56,6 +61,7 @@ describe("static/events.jsonc", () => {
 				)
 				expect(isUncertainty(event.startUncertainty)).toBe(true)
 				expect(isUncertainty(event.endUncertainty)).toBe(true)
+				expect("ageUncertainty" in event).toBe(false)
 			}
 		})
 

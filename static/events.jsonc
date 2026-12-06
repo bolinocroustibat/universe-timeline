@@ -4,14 +4,15 @@
 		"parentPeriodId": null,
 		"ink": "violet",
 		"date": -13787000000,
-		"dateUncertainty": 40000000,
+		"dateUncertainty": 0,
+		"ageUncertainty": 40000000,
 		"name": {
 			"en": "Big Bang",
 			"fr": "Big-bang"
 		},
 		"description": {
-			"en": "The universe begins expanding from an extremely hot and dense state. This moment marks the birth of space, time, and all matter in the cosmos. The first instants are too short to show on the timeline: the Planck epoch (before 10⁻⁴³ s), cosmic inflation (around 10⁻³⁶ to 10⁻³² s), the quark epoch (up to 10⁻⁵ s), when quarks then bind into protons and neutrons, the lepton epoch (1 to 10 s), and primordial nucleosynthesis, which forms the first hydrogen, helium and lithium nuclei between about 3 and 20 minutes.",
-			"fr": "L'univers commence à s'étendre à partir d'un état extrêmement chaud et dense. Ce moment marque la naissance de l'espace, du temps et de toute la matière dans le cosmos. Les premiers instants sont trop brefs pour apparaître sur la frise : l'ère de Planck (avant 10⁻⁴³ s), l'inflation cosmique (vers 10⁻³⁶ à 10⁻³² s), l'ère des quarks (jusqu'à 10⁻⁵ s), après laquelle les quarks s'assemblent en protons et neutrons, l'ère des leptons (de 1 à 10 s), puis la nucléosynthèse primordiale, qui forme les premiers noyaux d'hydrogène, d'hélium et de lithium entre 3 et 20 minutes environ."
+			"en": "The universe begins expanding from an extremely hot and dense state. This moment marks the birth of space, time, and all matter in the cosmos. The first instants are too short to show on the timeline: the Planck epoch (before 10⁻⁴³ s), cosmic inflation (around 10⁻³⁶ to 10⁻³² s), the quark epoch (up to 10⁻⁵ s), when quarks then bind into protons and neutrons, the lepton epoch (1 to 10 s), and primordial nucleosynthesis, which forms the first hydrogen, helium and lithium nuclei between about 3 and 20 minutes. The age of the universe, 13.787 billion years, is known to ± 20 million years: the Big Bang is the origin of the timeline, and the events of the early universe are dated from it.",
+			"fr": "L'univers commence à s'étendre à partir d'un état extrêmement chaud et dense. Ce moment marque la naissance de l'espace, du temps et de toute la matière dans le cosmos. Les premiers instants sont trop brefs pour apparaître sur la frise : l'ère de Planck (avant 10⁻⁴³ s), l'inflation cosmique (vers 10⁻³⁶ à 10⁻³² s), l'ère des quarks (jusqu'à 10⁻⁵ s), après laquelle les quarks s'assemblent en protons et neutrons, l'ère des leptons (de 1 à 10 s), puis la nucléosynthèse primordiale, qui forme les premiers noyaux d'hydrogène, d'hélium et de lithium entre 3 et 20 minutes environ. L'âge de l'univers, 13,787 milliards d'années, est connu à ± 20 millions d'années près : le big-bang est l'origine de la frise, et les événements de l'univers primordial sont datés à partir de lui."
 		},
 		"image": "bigbang.png"
 	},
