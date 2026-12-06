@@ -1,5 +1,4 @@
 <script lang="ts">
-import CloseButton from "#lib/components/main/content/CloseButton.svelte"
 import { TIME_CONSTANTS } from "#lib/constants/index.js"
 import { currentLocale } from "#lib/stores/localeStore.js"
 import { DETAIL_POPOVER_Z_INDEX } from "#lib/utils/detailPopoverLayout.js"
@@ -8,6 +7,7 @@ import type {
 	GeologicalPeriodUnfoldedGeometry,
 	GeologicalPeriodWithLayout,
 } from "#lib/utils/geologicalPeriodLayout.js"
+import { bindDismissClick } from "#lib/utils/pointerClickOrDrag.js"
 
 /**
  * A selected geological period, unfolded in place: the band itself, in its own tint, at
@@ -19,6 +19,7 @@ import type {
 interface Props {
 	layout: GeologicalPeriodWithLayout
 	geometry: GeologicalPeriodUnfoldedGeometry
+	/** Any click inside closes it, as a click outside does (see bindDismissClick) */
 	onClose: () => void
 }
 
@@ -46,10 +47,10 @@ const span = $derived(
 	role="dialog"
 	aria-label={label}
 	class="period-unfolded absolute flex flex-col border-2 border-accent pointer-events-auto"
+	use:bindDismissClick={onClose}
 	style="--tint: {tint}; left: {geometry.x}px; top: {geometry.top}px; width: {geometry.width}px; height: {geometry.height}px; z-index: {DETAIL_POPOVER_Z_INDEX};"
 >
-	<CloseButton {onClose} />
-	<div class="shrink-0 px-4 pt-4 pr-9">
+	<div class="shrink-0 px-4 pt-4">
 		<div class="font-serif font-semibold text-[17px] leading-[1.4] line-clamp-2 text-foreground">
 			{label}
 		</div>

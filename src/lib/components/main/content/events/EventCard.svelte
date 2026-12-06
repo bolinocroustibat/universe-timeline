@@ -1,5 +1,4 @@
 <script lang="ts">
-import CloseButton from "#lib/components/main/content/CloseButton.svelte"
 import {
 	EVENT_CARD_HEIGHT,
 	EVENT_CARD_HOVER_LIFT_PX,
@@ -26,7 +25,10 @@ import {
 	getVisibleHill,
 } from "#lib/utils/eventTalon.js"
 import { formatDate, formatUncertaintyMargin } from "#lib/utils/formatters.js"
-import { bindPointerClick } from "#lib/utils/pointerClickOrDrag.js"
+import {
+	bindDismissClick,
+	bindPointerClick,
+} from "#lib/utils/pointerClickOrDrag.js"
 
 /**
  * Atlas "lavis" event: a card washed with the event's ink, linked to the time axis:
@@ -334,10 +336,10 @@ function handlePointerLeave(): void {
 	onpointerleave={handlePointerLeave}
 >
 	{#if expanded}
-		<CloseButton onClose={select} color={inkColor} />
 		<div
 			data-scrollable
-			class="min-h-0 flex-1 overflow-y-auto pl-3 pr-8 pt-3 pb-2 text-[12.5px] leading-relaxed text-foreground/90"
+			class="min-h-0 flex-1 overflow-y-auto px-3 pt-3 pb-2 text-[12.5px] leading-relaxed text-foreground/90"
+			use:bindDismissClick={select}
 		>
 			{description}
 		</div>
@@ -345,9 +347,7 @@ function handlePointerLeave(): void {
 
 	<button
 		type="button"
-		class="event-card-footer w-full shrink-0 pl-3 {opensDown
-			? 'pr-8'
-			: 'pr-2.5'} py-1.5 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-foreground {cardAlign}"
+		class="event-card-footer w-full shrink-0 pl-3 pr-2.5 py-1.5 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-foreground {cardAlign}"
 		class:is-folded-open={expanded && !opensDown}
 		class:is-folded-open-down={expanded && opensDown}
 		aria-expanded={isSelected}
