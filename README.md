@@ -71,7 +71,6 @@ Production releases are triggered by pushing a version tag. The [deploy workflow
 
 Future improvements to tackle (in priority order). Done items are removed: see the git history and the GitHub releases.
 
-- [ ] **25 — Abbreviate large dates** — `formatDate` only abbreviates exact multiples of a million or billion: 538,800,000 BCE stays in full instead of reading 538.8 million BCE.
 - [ ] **18 — Readability of dense event clusters** — Zoomed out over recent history, dozens of events share a few pixels and their cards/labels stack too tightly to read (e.g. group or summarise them at low zoom).
 - [ ] **12 — Keyboard support for pan arrows and navigator thumb** — The on-screen pan arrows only react to `pointerdown` (Enter/Space do nothing), and the navigator thumb (`role="slider"`, with `aria-valuemin`/`aria-valuemax`) has no arrow-key handling of its own when focused. (The left/right arrow keys already pan the timeline from anywhere on the page.)
 - [ ] **10 — Touch scrolling of descriptions** — The wheel scrolls the description of an unfolded event card or geological period (`[data-scrollable]`), but a touch drag inside it pans the timeline instead.

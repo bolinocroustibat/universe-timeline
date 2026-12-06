@@ -69,6 +69,22 @@ describe("formatDate", () => {
 		expect(formatDate(-5000, "en", false)).toBe("-5000")
 	})
 
+	test("abbreviates large years in billions or millions, up to 3 decimals", () => {
+		expect(formatDate(-538_800_000, "en")).toBe("538.8 million BCE")
+		expect(formatDate(-13_787_000_000, "en")).toBe("13.787 billion BCE")
+		expect(formatDate(-4_540_000_000, "fr")).toBe("4,54 milliards av. J.-C.")
+		expect(formatDate(-1_500_000_000, "fr")).toBe("1,5 milliard av. J.-C.")
+		expect(formatDate(-2_900_000_000, "en", false)).toBe("-2.9 billion")
+		expect(formatDate(-250_000_000, "en", false)).toBe("-250 million")
+	})
+
+	test("never rounds a large year into another one", () => {
+		// 380,000 years after the Big Bang: not 13.787 billion
+		expect(formatDate(-13_786_620_000, "en")).toBe("13,786.62 million BCE")
+		// Not a whole number of thousands: stays in full
+		expect(formatDate(-2_466_411_833, "en")).toBe("2,466,411,833 BCE")
+	})
+
 	test("groups longer years", () => {
 		expect(formatDate(-30_500, "en")).toBe("30,500 BCE")
 		expect(formatDate(-30_500, "fr")).toBe("30 500 av. J.-C.")

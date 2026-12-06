@@ -117,26 +117,26 @@ export function formatDate(
 
 	let baseString: string
 
-	// Very round numbers should use higher-level units
-	// Check if the year is exactly divisible by a higher unit
-	if (absYear >= 1_000_000_000 && absYear % 1_000_000_000 === 0) {
-		// Year is exactly divisible by 1 billion - use billion formatting
-		const billions = absYear / 1_000_000_000
-		const formatted = formatLargeNumber(billions, locale, {
-			maximumFractionDigits: 0,
+	// Large years read in billions or millions with up to 3 decimals (13.787 billion,
+	// 538.8 million), as long as that loses nothing: a year that isn't a whole number
+	// of millions (or thousands) stays in full. 13,786,620,000 reads 13,786.62 million,
+	// not 13.787 billion, which would merge it with the Big Bang.
+	const sign = withEra ? "" : year < 0 ? "-" : ""
+	const inUnit = (
+		divisor: number,
+		words: { singular: string; plural: string },
+	) => {
+		const value = absYear / divisor
+		const formatted = formatLargeNumber(value, locale, {
+			maximumFractionDigits: 3,
 		})
-		const form = billions === 1 ? "singular" : "plural"
-		// Add "-" sign if not using era suffix (to indicate negative years)
-		baseString = `${withEra ? "" : year < 0 ? "-" : ""}${formatted} ${localeStrings.numbers.billion[form]}`
-	} else if (absYear >= 1_000_000 && absYear % 1_000_000 === 0) {
-		// Year is exactly divisible by 1 million - use million formatting
-		const millions = absYear / 1_000_000
-		const formatted = formatLargeNumber(millions, locale, {
-			maximumFractionDigits: 0,
-		})
-		const form = millions === 1 ? "singular" : "plural"
-		// Add "-" sign if not using era suffix (to indicate negative years)
-		baseString = `${withEra ? "" : year < 0 ? "-" : ""}${formatted} ${localeStrings.numbers.million[form]}`
+		// "1.5 milliard" in French: singular below 2
+		return `${sign}${formatted} ${value < 2 ? words.singular : words.plural}`
+	}
+	if (absYear >= 1_000_000_000 && absYear % 1_000_000 === 0) {
+		baseString = inUnit(1_000_000_000, localeStrings.numbers.billion)
+	} else if (absYear >= 1_000_000 && absYear % 1_000 === 0) {
+		baseString = inUnit(1_000_000, localeStrings.numbers.million)
 	} else {
 		// Default format for years
 		// Add "-" sign if not using era suffix (to indicate negative years)
