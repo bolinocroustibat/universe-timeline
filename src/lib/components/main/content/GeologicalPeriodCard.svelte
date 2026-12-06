@@ -149,6 +149,6 @@ function handleKeydown(e: KeyboardEvent) {
 <style>
 	.period-fade-line {
 		border-left: 1px solid
-			color-mix(in srgb, var(--theme-foreground) 40%, transparent);
+			color-mix(in srgb, var(--theme-foreground) 25%, transparent);
 	}
 </style>
