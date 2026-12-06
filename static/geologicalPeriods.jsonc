@@ -12,8 +12,8 @@
 			"fr": "Hadéen"
 		},
 		"description": {
-			"en": "Formation of oceans through condensation of water from an atmosphere rich in nitrogen, carbon dioxide, and methane",
-			"fr": "Formation des océans par condensation de l'eau d'une atmosphère riche en azote, en dioxyde de carbone et en méthane"
+			"en": "Earth's first eon, from the formation of the planet to the oldest known rocks. A giant impact forms the Moon, a magma ocean covers the surface, then the crust cools and water condenses into the first oceans. Almost no rock survives from this time, only a few zircon crystals over 4.4 billion years old.",
+			"fr": "Premier éon de la Terre, de la formation de la planète jusqu'aux plus anciennes roches connues. Un impact géant forme la Lune, un océan de magma recouvre la surface, puis la croûte refroidit et l'eau se condense en premiers océans. Presque aucune roche n'a survécu à cette époque, seulement quelques cristaux de zircon vieux de plus de 4,4 milliards d'années."
 		},
 		"color": "#AE027E",
 		"image": null
@@ -31,8 +31,8 @@
 			"fr": "Archéen"
 		},
 		"description": {
-			"en": "Emergence of life",
-			"fr": "Émergence de la vie"
+			"en": "The eon of the first continents and the first life. Small cratons form and slowly grow, in an atmosphere almost free of oxygen. Microbes leave the oldest widely accepted traces of life, stromatolites about 3.5 billion years old, and some of them, cyanobacteria, begin to release oxygen by photosynthesis.",
+			"fr": "L'éon des premiers continents et de la première vie. De petits cratons se forment et grandissent lentement, sous une atmosphère presque sans oxygène. Des microbes laissent les plus anciennes traces de vie largement admises, des stromatolithes d'environ 3,5 milliards d'années, et certains d'entre eux, les cyanobactéries, commencent à libérer de l'oxygène par photosynthèse."
 		},
 		"color": "#F0047F",
 		"image": null
@@ -50,8 +50,8 @@
 			"fr": "Protérozoïque"
 		},
 		"description": {
-			"en": "Development of complex life forms, including the first multicellular organisms and the emergence of sexual reproduction. Major geological events include the formation of supercontinents and significant atmospheric changes.",
-			"fr": "Développement de formes de vie complexes, incluant les premiers organismes multicellulaires et l'émergence de la reproduction sexuée. Événements géologiques majeurs incluent la formation de supercontinents et des changements atmosphériques significatifs."
+			"en": "The eon of oxygen and of complex cells. Oxygen builds up in the atmosphere during the Great Oxidation Event, cells with a nucleus (eukaryotes) appear, and two supercontinents, Columbia then Rodinia, assemble and break apart. It ends with global glaciations and the first animals, the Ediacaran biota.",
+			"fr": "L'éon de l'oxygène et des cellules complexes. L'oxygène s'accumule dans l'atmosphère lors de la Grande Oxydation, les cellules à noyau (eucaryotes) apparaissent, et deux supercontinents, Columbia puis Rodinia, se forment et se disloquent. Il s'achève par des glaciations planétaires et les premiers animaux, le biote de l'Édiacarien."
 		},
 		"color": "#F73563",
 		"image": null
@@ -88,8 +88,8 @@
 			"fr": "Paléoprotérozoïque"
 		},
 		"description": {
-			"en": "First eukaryotes. Oxygen-rich atmosphere, cause of the Great Oxidation Event. Huronian glaciation.",
-			"fr": "Premiers eucaryotes. Atmosphère riche en dioxygène, cause de la grande oxydation. Glaciation huronienne."
+			"en": "The era of the Great Oxidation Event: oxygen released by cyanobacteria finally accumulates in the atmosphere, about 2.4 billion years ago. The Huronian glaciation, possibly global, follows. Continents gather into the supercontinent Columbia, and the first cells with a nucleus (eukaryotes) appear near the end of the era.",
+			"fr": "L'ère de la Grande Oxydation : l'oxygène libéré par les cyanobactéries s'accumule enfin dans l'atmosphère, il y a environ 2,4 milliards d'années. Suit la glaciation huronienne, peut-être planétaire. Les continents se rassemblent en un supercontinent, Columbia, et les premières cellules à noyau (eucaryotes) apparaissent vers la fin de l'ère."
 		},
 		"color": "#F74370",
 		"image": null
@@ -107,8 +107,8 @@
 			"fr": "Mésoprotérozoïque"
 		},
 		"description": {
-			"en": "Formation of the supercontinent Rodinia. Development of sexual reproduction in eukaryotes. Stable oxygen levels in the atmosphere. First evidence of complex multicellular life.",
-			"fr": "Formation du supercontinent Rodinia. Développement de la reproduction sexuée chez les eucaryotes. Niveaux d'oxygène stables dans l'atmosphère. Premières preuves de vie multicellulaire complexe."
+			"en": "An era of slow change, sometimes nicknamed the \"boring billion\": the climate stays stable and oxygen low. Columbia breaks up, then Rodinia assembles through the Grenville mountain building. Eukaryotes diversify, and the first multicellular algae reproducing sexually appear, about 1.05 billion years ago.",
+			"fr": "Une ère de changements lents, parfois surnommée le « milliard ennuyeux » : le climat reste stable et l'oxygène rare. Columbia se disloque, puis Rodinia se forme lors de l'orogenèse grenvillienne. Les eucaryotes se diversifient, et les premières algues multicellulaires à reproduction sexuée apparaissent, il y a environ 1,05 milliard d'années."
 		},
 		"color": "#FDB462",
 		"image": null
@@ -126,8 +126,8 @@
 			"fr": "Néoprotérozoïque"
 		},
 		"description": {
-			"en": "Breakup of Rodinia supercontinent. Multiple global glaciations including Snowball Earth events. Emergence of complex multicellular life including the Ediacaran biota. Precursor to the Cambrian explosion.",
-			"fr": "Fragmentation du supercontinent Rodinia. Multiples glaciations globales incluant les événements Terre boule de neige. Émergence de vie multicellulaire complexe incluant la biote de l'Édiacarien. Précurseur de l'explosion cambrienne."
+			"en": "The era of great upheavals before the age of animals. Rodinia breaks apart, ice may cover the whole planet during the Snowball Earth glaciations, and oxygen rises again. The first animals appear, sponges then the Ediacaran biota, just before the Cambrian explosion.",
+			"fr": "L'ère des grands bouleversements qui précèdent l'âge des animaux. Rodinia se disloque, la glace recouvre peut-être toute la planète lors des glaciations de la Terre boule de neige, et l'oxygène augmente de nouveau. Les premiers animaux apparaissent, les éponges puis le biote de l'Édiacarien, juste avant l'explosion cambrienne."
 		},
 		"color": "#FEB342",
 		"image": null
@@ -183,8 +183,8 @@
 			"fr": "Orosirien"
 		},
 		"description": {
-			"en": "A relatively stable period of the early Paleoproterozoic before the great Huronian glaciation. Continents continued to grow and cluster, while oxygen levels remained high in the atmosphere.",
-			"fr": "Période relativement stable du début du Paléoprotérozoïque, avant la grande glaciation huronienne. Les continents continuent de croître et de se regrouper, tandis que l'atmosphère reste riche en oxygène."
+			"en": "A late period of the Paleoproterozoic, marked by intense mountain building as continents collide to form the supercontinent Columbia. Two of the largest known impact craters date from it: Vredefort, in South Africa (about 2.02 billion years ago), and Sudbury, in Canada (about 1.85 billion years ago).",
+			"fr": "Période de la fin du Paléoprotérozoïque, marquée par d'intenses formations de montagnes, à mesure que les continents entrent en collision pour former le supercontinent Columbia. Deux des plus grands cratères d'impact connus en datent : Vredefort, en Afrique du Sud (il y a environ 2,02 milliards d'années), et Sudbury, au Canada (il y a environ 1,85 milliard d'années)."
 		},
 		"color": "#F76898",
 		"image": null
@@ -202,8 +202,8 @@
 			"fr": "Stathérien"
 		},
 		"description": {
-			"en": "Emergence of the Columbia continent",
-			"fr": "Émergence du continent Columbia"
+			"en": "The last period of the Paleoproterozoic, when the supercontinent Columbia (or Nuna) is complete. The oldest widely accepted fossils of eukaryotes, cells with a nucleus, appear in its rocks, about 1.65 billion years old.",
+			"fr": "Dernière période du Paléoprotérozoïque, durant laquelle le supercontinent Columbia (ou Nuna) est achevé. Les plus anciens fossiles largement admis d'eucaryotes, des cellules à noyau, apparaissent dans ses roches, vieilles d'environ 1,65 milliard d'années."
 		},
 		"color": "#F875A7",
 		"image": null
@@ -240,8 +240,8 @@
 			"fr": "Paléoarchéen"
 		},
 		"description": {
-			"en": "A period when the first stable continental crust formed and volcanic activity shaped the young landmasses. Isotopic evidence suggests that life may have emerged in the oceans during this time.",
-			"fr": "Période durant laquelle se forme la première croûte continentale stable et l'activité volcanique façonne les jeunes terres émergées. Des indices isotopiques suggèrent que la vie serait apparue dans les océans à cette époque."
+			"en": "The era of the oldest widely accepted fossils: stromatolites and microbial mats about 3.48 billion years old in the Pilbara, Western Australia. The first stable pieces of continental crust form, and volcanic islands rise from a global ocean.",
+			"fr": "L'ère des plus anciens fossiles largement reconnus : des stromatolithes et des tapis microbiens d'environ 3,48 milliards d'années dans le Pilbara, en Australie-Occidentale. Les premiers fragments stables de croûte continentale se forment, et des îles volcaniques émergent d'un océan mondial."
 		},
 		"color": "#F4449F",
 		"image": null
@@ -278,8 +278,8 @@
 			"fr": "Néoarchéen"
 		},
 		"description": {
-			"en": "The final period of the Archean, when continents grew larger and the oldest widely accepted evidence of life appears in the fossil record. At its end, the planet was ready to enter the oxygen-rich Proterozoic era.",
-			"fr": "Dernière période de l'Archéen, lorsque les continents s'agrandissent et que les plus anciennes traces de vie largement acceptées apparaissent dans le registre fossile. À sa fin, la planète est prête à entrer dans le Protérozoïque."
+			"en": "The last era of the Archean, when cratons merge into larger continents, perhaps a first supercontinent. Cyanobacteria spread and release oxygen, which is still absorbed by iron in the seas and rocks: its first brief traces in the atmosphere announce the Great Oxidation Event.",
+			"fr": "Dernière ère de l'Archéen, durant laquelle les cratons s'assemblent en continents plus vastes, peut-être un premier supercontinent. Les cyanobactéries se répandent et libèrent de l'oxygène, encore absorbé par le fer des mers et des roches : ses premières traces fugaces dans l'atmosphère annoncent la Grande Oxydation."
 		},
 		"color": "#F99BC1",
 		"image": null
@@ -335,8 +335,8 @@
 			"fr": "Sténien"
 		},
 		"description": {
-			"en": "Multicellular eukaryotes",
-			"fr": "Eucaryotes multicellulaires"
+			"en": "The last period of the Mesoproterozoic, when the Grenville mountain building welds the continents into the supercontinent Rodinia. Bangiomorpha, a red alga about 1.05 billion years old, is the oldest known organism to reproduce sexually and the oldest multicellular one with specialised cells.",
+			"fr": "Dernière période du Mésoprotérozoïque, durant laquelle l'orogenèse grenvillienne soude les continents en un supercontinent, Rodinia. Bangiomorpha, une algue rouge d'environ 1,05 milliard d'années, est le plus ancien organisme connu à se reproduire de façon sexuée et le plus ancien organisme multicellulaire aux cellules spécialisées."
 		},
 		"color": "#FED99A",
 		"image": null
@@ -354,8 +354,8 @@
 			"fr": "Tonien"
 		},
 		"description": {
-			"en": "Formation of the Rodinia continent",
-			"fr": "Formation du continent Rodinia"
+			"en": "The first period of the Neoproterozoic, when the supercontinent Rodinia reaches its full size and then begins to rift apart, around 750 million years ago. Green and red algae spread in the oceans, and molecular clocks place the origin of the first animals, sponge-like, in this period.",
+			"fr": "Première période du Néoprotérozoïque, durant laquelle le supercontinent Rodinia atteint sa taille maximale puis commence à se fracturer, il y a environ 750 millions d'années. Les algues vertes et rouges se répandent dans les océans, et les horloges moléculaires placent dans cette période l'origine des premiers animaux, proches des éponges."
 		},
 		"color": "#FEBF4E",
 		"image": null
@@ -393,7 +393,7 @@
 		},
 		"description": {
 			"en": "The final period of the Neoproterozoic and the Precambrian, when a warmer Earth followed the great Cryogenian glaciations. Enigmatic soft-bodied organisms—the Ediacaran biota—colonized shallow seas, representing life's first major experiment with large multicellular forms before the Cambrian explosion.",
-			"fr": "Dernière période du Néoprotérozoïque et du Précambrien, après le réchauffement qui suit les grandes glaciations du Cryogénien. Des organismes à corps mou et d'aspect mystérieux — la biote de l'Édiacarien — colonisent les mers peu profondes, inaugurant la première grande vague de vie multicellulaire complexe avant l'explosion cambrienne."
+			"fr": "Dernière période du Néoprotérozoïque et du Précambrien, après le réchauffement qui suit les grandes glaciations du Cryogénien. Des organismes à corps mou et d'aspect mystérieux — le biote de l'Édiacarien — colonisent les mers peu profondes, inaugurant la première grande vague de vie multicellulaire complexe avant l'explosion cambrienne."
 		},
 		"color": "#FED96A",
 		"image": null
@@ -487,8 +487,8 @@
 			"fr": "Ordovicien"
 		},
 		"description": {
-			"en": "A period of thriving marine life when seas teemed with trilobites, mollusks, and the first reef-building organisms. It ended with a major mass extinction caused by rapid climate and sea-level changes.",
-			"fr": "Période de vie marine florissante, où les mers grouillent de trilobites, de mollusques et des premiers organismes constructeurs de récifs. Elle s'achève par une extinction de masse due à des changements rapides de climat et de niveau marin."
+			"en": "A period of thriving marine life when seas teemed with trilobites, mollusks and the first great reefs built by corals and bryozoans. It ended with a major mass extinction caused by rapid climate and sea-level changes.",
+			"fr": "Période de vie marine florissante, où les mers grouillent de trilobites, de mollusques et des premiers grands récifs bâtis par les coraux et les bryozoaires. Elle s'achève par une extinction de masse due à des changements rapides de climat et de niveau marin."
 		},
 		"color": "#009270",
 		"image": null
@@ -526,7 +526,7 @@
 		},
 		"description": {
 			"en": "Often called the Age of Fish, this period saw the rise of diverse jawed vertebrates and the first tetrapods crawling onto land. Lush forests of early trees transformed landscapes and enriched the atmosphere with oxygen.",
-			"fr": "Souvent appelé l'âge du poisson, cette période voit l'essor de vertébrés à mâchoires diversifiés et les premiers tétrapodes gagner la terre ferme. De luxuriantes forêts d'arbres primitifs transforment les paysages et enrichissent l'atmosphère en oxygène."
+			"fr": "Souvent appelée « âge des poissons », cette période voit l'essor de vertébrés à mâchoires très divers et les premiers tétrapodes gagner la terre ferme. De luxuriantes forêts d'arbres primitifs transforment les paysages et enrichissent l'atmosphère en oxygène."
 		},
 		"color": "#CB8C37",
 		"image": null
@@ -563,8 +563,8 @@
 			"fr": "Permien"
 		},
 		"description": {
-			"en": "The last period of the Paleozoic, dominated on land by mammal-like reptiles called synapsids. It ended with the Permian-Triassic extinction, the most severe loss of life Earth has ever experienced.",
-			"fr": "Dernière période du Paléozoïque, dominée sur terre par des reptiles proches des mammifères appelés synapsides. Elle s'achève par l'extinction Permien-Trias, la plus grave perte de vie que la Terre ait connue."
+			"en": "The last period of the Paleozoic, dominated on land by synapsids, the group that includes the ancestors of mammals. It ended with the Permian-Triassic extinction, the most severe loss of life Earth has ever experienced.",
+			"fr": "Dernière période du Paléozoïque, dominée sur terre par les synapsides, le groupe auquel appartiennent les ancêtres des mammifères. Elle s'achève par l'extinction Permien-Trias, la plus grave perte de vie que la Terre ait connue."
 		},
 		"color": "#F04028",
 		"image": null
@@ -639,8 +639,8 @@
 			"fr": "Paléogène"
 		},
 		"description": {
-			"en": "The opening period of the Cenozoic, when mammals rapidly diversified to fill niches left by extinct dinosaurs. Early whales returned to the sea and the first grasses spread across the continents.",
-			"fr": "Période d'ouverture du Cénozoïque, durant laquelle les mammifères se diversifient rapidement pour occuper les niches laissées par les dinosaures. Les premières baleines retournent à la mer et les graminées commencent à s'étendre sur les continents."
+			"en": "The opening period of the Cenozoic, when mammals rapidly diversified to fill niches left by extinct dinosaurs. Early whales returned to the sea and primates and many modern mammal groups appeared, while a very warm climate slowly cooled until ice formed on Antarctica.",
+			"fr": "Période d'ouverture du Cénozoïque, durant laquelle les mammifères se diversifient rapidement pour occuper les niches laissées par les dinosaures. Les premières baleines retournent à la mer, les primates et de nombreux groupes de mammifères modernes apparaissent, tandis qu'un climat très chaud se refroidit lentement jusqu'à la formation des glaces de l'Antarctique."
 		},
 		"color": "#FD9A52",
 		"image": null
@@ -848,8 +848,8 @@
 			"fr": "Pléistocène"
 		},
 		"description": {
-			"en": "The longer subdivision of the Quaternary, dominated by repeated glacial cycles that carved landscapes and drove the evolution of cold-adapted mammals. Early humans and their close relatives emerged and spread across Africa, Asia, and Europe during this time.",
-			"fr": "Plus longue subdivision du Quaternaire, dominée par des cycles glaciaires répétés qui sculptent les paysages et favorisent l'évolution de mammifères adaptés au froid. Les premiers humains et leurs proches parents émergent et se répandent en Afrique, en Asie et en Europe."
+			"en": "The longer subdivision of the Quaternary, dominated by repeated glacial cycles that carved landscapes and drove the evolution of cold-adapted mammals such as mammoths. Homo erectus, then the Neanderthals and finally our own species, Homo sapiens, appeared and spread across Africa, Asia and Europe.",
+			"fr": "Plus longue subdivision du Quaternaire, dominée par des cycles glaciaires répétés qui sculptent les paysages et favorisent l'évolution de mammifères adaptés au froid comme les mammouths. Homo erectus, puis les Néandertaliens et enfin notre espèce, Homo sapiens, apparaissent et se répandent en Afrique, en Asie et en Europe."
 		},
 		"color": "#FFEFAF",
 		"image": null
@@ -963,7 +963,7 @@
 		},
 		"description": {
 			"en": "The middle phase of the Devonian, famous for the rise of armored placoderm fishes and the spread of tall tree-like plants. Reef-building corals and ammonite ancestors thrived in tropical oceans.",
-			"fr": "Phase médiane du Dévonien, célèbre pour l'essor des poissons plombiers cuirassés et l'expansion de grandes plantes arborescentes. Les coraux constructeurs de récifs et les ancêtres des ammonites prospèrent dans les océans tropicaux."
+			"fr": "Phase médiane du Dévonien, célèbre pour l'essor des placodermes, des poissons cuirassés, et l'expansion de grandes plantes arborescentes. Les coraux constructeurs de récifs et les ancêtres des ammonites prospèrent dans les océans tropicaux."
 		},
 		"color": "#F1C868",
 		"image": null
@@ -1114,8 +1114,8 @@
 			"fr": "Trias moyen"
 		},
 		"description": {
-			"en": "The middle epoch of the Triassic, when marine reptiles like ichthyosaurs and nothosaurs diversified in the seas. On land, the first dinosaurs and mammals appeared alongside expanding conifer forests.",
-			"fr": "Époque du Trias moyen, durant laquelle les reptiles marins comme les ichthyosaures et les nothosaures se diversifient dans les mers. Sur terre, les premiers dinosaures et mammifères apparaissent tandis que les forêts de conifères s'étendent."
+			"en": "The middle epoch of the Triassic, when life recovered from the Permian extinction: marine reptiles such as ichthyosaurs and nothosaurs diversified in the seas. On land, archosaurs spread among conifer forests, and the closest relatives of dinosaurs appeared, perhaps along with the first dinosaurs.",
+			"fr": "Époque du Trias moyen, durant laquelle la vie se remet de l'extinction permienne : les reptiles marins comme les ichthyosaures et les nothosaures se diversifient dans les mers. Sur terre, les archosaures se répandent parmi les forêts de conifères, et les plus proches parents des dinosaures apparaissent, peut-être avec les premiers dinosaures."
 		},
 		"color": "#B168B1",
 		"image": null
@@ -1171,8 +1171,8 @@
 			"fr": "Jurassique moyen"
 		},
 		"description": {
-			"en": "The middle epoch of the Jurassic, famous for the peak diversity of marine reptiles and the spread of cycad forests across warm continents. Iconic dinosaurs like Allosaurus and Stegosaurus roamed the land.",
-			"fr": "Époque du Jurassique moyen, célèbre pour l'apogée de diversité des reptiles marins et l'expansion des forêts de cycadales sur des continents chauds. Des dinosaures emblématiques comme Allosaurus et Stegosaurus parcourent la terre ferme."
+			"en": "The middle epoch of the Jurassic, when Pangaea's breakup opened the young central Atlantic. Megalosaurus, the first dinosaur ever named, and early relatives of tyrannosaurs lived on land, while ichthyosaurs, plesiosaurs and ammonites thrived in warm seas.",
+			"fr": "Époque du Jurassique moyen, durant laquelle la dislocation de la Pangée ouvre un jeune Atlantique central. Megalosaurus, le premier dinosaure jamais nommé, et les premiers parents des tyrannosaures vivent sur terre, tandis qu'ichthyosaures, plésiosaures et ammonites prospèrent dans des mers chaudes."
 		},
 		"color": "#80CFD8",
 		"image": null
