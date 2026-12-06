@@ -1,44 +1,23 @@
 import { writable } from "svelte/store"
 import type { SupportedLocales } from "#lib/types/index.js"
-import { safeGetItem, safeSetItem } from "#lib/utils/safeStorage.js"
-
-const STORAGE_KEY = "locale"
-
-const isSupportedLocale = (value: unknown): value is SupportedLocales =>
-	value === "fr" || value === "en"
+import { LOCALE_COOKIE } from "#lib/utils/locale.js"
 
 /**
- * First supported language among the browser's preferred ones ("fr-CA" counts as
- * French), or English. Mirrors the inline script in app.html, which picks the same
- * locale before the app loads.
+ * The page's locale. The `/fr` or `/en` path decides it: +layout.svelte sets it from
+ * the route, on the server (before anything renders) and after each navigation.
  */
-export function detectLocale(
-	languages: readonly string[] | undefined,
-): SupportedLocales {
-	for (const language of languages ?? []) {
-		const code = language.slice(0, 2).toLowerCase()
-		if (isSupportedLocale(code)) return code
-	}
-	return "en"
-}
+export const currentLocale = writable<SupportedLocales>("en")
 
-// The locale the user picked, if any, else the browser's language
-const getInitialLocale = (): SupportedLocales => {
-	if (typeof window === "undefined") return "en"
-	const saved = safeGetItem(STORAGE_KEY)
-	if (isSupportedLocale(saved)) return saved
-	return detectLocale(navigator.languages ?? [navigator.language])
-}
-
-export const currentLocale = writable<SupportedLocales>(getInitialLocale())
+const ONE_YEAR_S = 60 * 60 * 24 * 365
 
 /**
- * Switch to a locale chosen by the user and remember it. A detected locale is not
- * saved, so it keeps following the browser until the user picks one.
+ * Remember the locale the user picked, so `/` sends them back to it. A cookie, not
+ * localStorage: the server reads it to redirect.
  */
-export function selectLocale(locale: SupportedLocales): void {
-	safeSetItem(STORAGE_KEY, locale)
-	currentLocale.set(locale)
+export function rememberLocale(locale: SupportedLocales): void {
+	if (typeof document === "undefined") return
+	// biome-ignore lint/suspicious/noDocumentCookie: one plain cookie, no need for the Cookie Store API (not in every browser)
+	document.cookie = `${LOCALE_COOKIE}=${locale}; path=/; max-age=${ONE_YEAR_S}; samesite=lax`
 }
 
 if (typeof window !== "undefined") {

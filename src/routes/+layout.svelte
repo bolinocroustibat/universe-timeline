@@ -1,29 +1,51 @@
 <script lang="ts">
-import { onMount } from "svelte"
+import type { Snippet } from "svelte"
 import Footer from "#lib/components/footer/Footer.svelte"
 import Header from "#lib/components/header/Header.svelte"
 import RotateHint from "#lib/components/RotateHint.svelte"
 import { SITE_DESCRIPTION, SITE_TITLE } from "#lib/constants/site.js"
 import { currentLocale } from "#lib/stores/localeStore.js"
+import type { SupportedLocales } from "#lib/types/index.js"
+import {
+	isSupportedLocale,
+	localePath,
+	SUPPORTED_LOCALES,
+} from "#lib/utils/locale.js"
+import { page } from "$app/state"
 import "../app.css"
 
-// The app now shows the right locale: reveal the page app.html hid to avoid a flash
-// of the English server render
-onMount(() => {
-	document.documentElement.removeAttribute("data-locale-pending")
+let { children }: { children: Snippet } = $props()
+
+// The /fr or /en path decides the locale (an error page, without one, is in English)
+const routeLocale = (): SupportedLocales => {
+	const lang = page.params.lang
+	return isSupportedLocale(lang) ? lang : "en"
+}
+
+// Set before the page renders, so the server renders the right language. The store is
+// a module singleton, but a server render is synchronous: each request sets it before
+// reading it, and no other request runs in between
+currentLocale.set(routeLocale())
+// After a client-side navigation to the other locale
+$effect.pre(() => {
+	currentLocale.set(routeLocale())
 })
 </script>
 
 <svelte:head>
 	<title>{SITE_TITLE[$currentLocale]}</title>
 	<meta name="description" content={SITE_DESCRIPTION[$currentLocale]} />
+	{#each SUPPORTED_LOCALES as locale}
+		<link rel="alternate" hreflang={locale} href="{page.url.origin}{localePath(locale)}" />
+	{/each}
+	<link rel="alternate" hreflang="x-default" href="{page.url.origin}/" />
 </svelte:head>
 
 <!-- As high as the visible viewport (h-dvh), so the browser's toolbars on a phone hide
      nothing of the page -->
 <div class="landscape-required main-container h-dvh bg-background flex flex-col">
 	<Header />
-	<slot />
+	{@render children()}
 	<Footer />
 </div>
 

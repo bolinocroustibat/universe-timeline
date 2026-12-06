@@ -2,22 +2,32 @@
 import {
 	currentLocale,
 	getLocaleName,
-	selectLocale as saveLocale,
+	rememberLocale,
 } from "#lib/stores/localeStore.js"
 import type { SupportedLocales } from "#lib/types/index.js"
+import { localePath, SUPPORTED_LOCALES } from "#lib/utils/locale.js"
+import { goto } from "$app/navigation"
 
 let isOpen = $state(false)
 let dropdownRef: HTMLDivElement | undefined
 
-const locales: SupportedLocales[] = ["en", "fr"]
+const locales = SUPPORTED_LOCALES
 
 function toggleDropdown() {
 	isOpen = !isOpen
 }
 
-function selectLocale(locale: SupportedLocales) {
-	saveLocale(locale)
+// Go to the same view in the other locale's path. The same route, so the timeline is
+// not remounted and keeps its view. The address bar, not page.url, holds the current
+// query string (Main.svelte writes it with a shallow replaceState)
+function selectLocale(locale: SupportedLocales): void {
 	isOpen = false
+	if (locale === $currentLocale) return
+	rememberLocale(locale)
+	goto(localePath(locale, window.location.search), {
+		replace: true,
+		reset: false,
+	})
 }
 
 // Close dropdown when clicking outside
