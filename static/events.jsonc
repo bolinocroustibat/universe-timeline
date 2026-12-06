@@ -265,15 +265,17 @@
 		"id": 12,
 		"parentPeriodId": null,
 		"ink": "vermilion",
-		"date": -520,
-		"dateUncertainty": 90,
+		"startDate": -520,
+		"startUncertainty": 120,
+		"endDate": -440,
+		"endUncertainty": 100,
 		"name": {
-			"en": "Birth of Siddhartha Gautama (Buddha)",
-			"fr": "Naissance de Siddhārtha Gautama (Bouddha)"
+			"en": "Life of Siddhartha Gautama (Buddha)",
+			"fr": "Vie de Siddhārtha Gautama (Bouddha)"
 		},
 		"description": {
-			"en": "Siddhartha Gautama is born in Lumbini (modern Nepal). His teachings on the Four Noble Truths and the Eightfold Path will become the foundation of Buddhism, one of the world's major religions.",
-			"fr": "Siddhartha Gautama naît à Lumbini (Népal moderne). Ses enseignements sur les Quatre Nobles Vérités et le Noble Chemin Octuple deviendront la fondation du bouddhisme, l'une des principales religions du monde."
+			"en": "Born in Lumbini, in today's Nepal, Siddhartha Gautama leaves a princely life to seek an end to suffering. After his awakening, he teaches across northern India until his death at Kushinagar, at about 80. His teachings, the Four Noble Truths and the Eightfold Path, found Buddhism. His dates are uncertain: around 563 to 483 BC, or, as most historians now think, around 480 to 400 BC.",
+			"fr": "Né à Lumbini, dans l'actuel Népal, Siddhārtha Gautama quitte une vie princière pour chercher la fin de la souffrance. Après son éveil, il enseigne dans le nord de l'Inde jusqu'à sa mort à Kushinagar, vers 80 ans. Ses enseignements, les Quatre Nobles Vérités et le Noble Chemin octuple, fondent le bouddhisme. Ses dates sont incertaines : vers 563 à 483 av. J.-C., ou, comme le pensent aujourd'hui la plupart des historiens, vers 480 à 400 av. J.-C."
 		},
 		"image": ""
 	},
@@ -281,15 +283,17 @@
 		"id": 13,
 		"parentPeriodId": null,
 		"ink": "ochre",
-		"date": -5,
-		"dateUncertainty": 2,
+		"startDate": -5,
+		"startUncertainty": 2,
+		"endDate": 31,
+		"endUncertainty": 4,
 		"name": {
-			"en": "Birth of Jesus Christ",
-			"fr": "Naissance de Jésus Christ"
+			"en": "Life of Jesus",
+			"fr": "Vie de Jésus"
 		},
 		"description": {
-			"en": "Jesus of Nazareth is born in Bethlehem. His life, teachings, death, and resurrection will become the foundation of Christianity, which will grow to become the world's largest religion.",
-			"fr": "Jésus de Nazareth naît à Bethléem. Sa vie, ses enseignements, sa mort et sa résurrection deviendront la fondation du christianisme, qui deviendra la plus grande religion du monde."
+			"en": "Jesus of Nazareth, a Jewish preacher from Galilee, is born around 6 to 4 BC and crucified in Jerusalem around AD 30 to 33, under the Roman governor Pontius Pilate. His followers' belief in his resurrection gives rise to Christianity, today the world's largest religion.",
+			"fr": "Jésus de Nazareth, prédicateur juif de Galilée, naît vers 6 à 4 av. J.-C. et meurt crucifié à Jérusalem vers 30 à 33 apr. J.-C., sous le gouverneur romain Ponce Pilate. La croyance de ses disciples en sa résurrection donne naissance au christianisme, aujourd'hui la première religion du monde."
 		},
 		"image": ""
 	},
