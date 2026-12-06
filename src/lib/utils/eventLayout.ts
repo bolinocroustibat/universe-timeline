@@ -7,7 +7,7 @@ import {
 	EVENT_HILL_MIN_WIDTH_PX,
 	EVENT_LANE_PEEK_GAP_PX,
 	EVENT_TALON_WIDTH_PX,
-	EVENTS_ZONE_AXIS_PX,
+	STAGE_AXIS_PX,
 } from "#lib/constants/index.js"
 import type { Event } from "#lib/types/index.js"
 import { isRestingInterval, placeEventsInLanes } from "#lib/utils/eventLanes.js"
@@ -78,7 +78,12 @@ type BuildEventLayoutsParams = {
 	rightEdgeYear: number
 	yearsPerPixel: number
 	viewportWidth: number
-	zoneHeight: number
+	/** Highest a pile may reach where nothing hangs above it (px, see LaneParams) */
+	openCeiling: number
+	/** Highest a pile may reach under the geological periods band; openCeiling if none */
+	ceilingUnderPeriods?: number
+	/** Where the periods band starts (viewport px); none when omitted */
+	periodsStartX?: number
 	cardWidth?: number
 	cardHeight?: number
 	peekGap?: number
@@ -217,18 +222,22 @@ export function buildEventLayouts(
 ): EventLayout[] {
 	const {
 		events,
-		zoneHeight,
+		openCeiling,
+		ceilingUnderPeriods = openCeiling,
+		periodsStartX = Number.POSITIVE_INFINITY,
 		cardHeight = EVENT_CARD_HEIGHT,
 		peekGap = EVENT_LANE_PEEK_GAP_PX,
 	} = params
 
-	if (events.length === 0 || zoneHeight <= 0) {
+	if (events.length === 0 || openCeiling <= 0) {
 		return []
 	}
 
 	const drafts = events.map((event) => buildEventLayoutDraft(event, params))
 	const { laneByIndex, markerHeightByIndex } = placeEventsInLanes(drafts, {
-		zoneHeight,
+		openCeiling,
+		ceilingUnderPeriods,
+		periodsStartX,
 		cardHeight,
 		peekGap,
 	})
@@ -239,7 +248,7 @@ export function buildEventLayouts(
 			markerHeightByIndex.get(index) ?? EVENT_CONNECTOR_MIN_HEIGHT_PX
 		// Every event hangs on a talon above its date, except an interval resting on its hill
 		const resting = isRestingInterval(draft.shape, lane)
-		const bottom = EVENTS_ZONE_AXIS_PX + markerHeight
+		const bottom = STAGE_AXIS_PX + markerHeight
 
 		return {
 			...draft,

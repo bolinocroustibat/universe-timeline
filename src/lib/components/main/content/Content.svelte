@@ -6,11 +6,7 @@ import EventCard from "#lib/components/main/content/events/EventCard.svelte"
 import GeologicalPeriodCard from "#lib/components/main/content/GeologicalPeriodCard.svelte"
 import GeologicalPeriodUnfolded from "#lib/components/main/content/GeologicalPeriodUnfolded.svelte"
 import TimelineGrid from "#lib/components/main/content/TimelineGrid.svelte"
-import {
-	EVENTS_ZONE_AXIS_PX,
-	GEOLOGICAL_PERIODS_ZONE_HEIGHT_RATIO,
-	TIMELINE_AXIS_BOTTOM_PX,
-} from "#lib/constants/index.js"
+import { STAGE_GAP_PX } from "#lib/constants/index.js"
 import { contentDebug, debugEnabled } from "#lib/stores/debugStore.js"
 import { displaySettings } from "#lib/stores/displayStore.js"
 import { currentLocale } from "#lib/stores/localeStore.js"
@@ -35,6 +31,7 @@ import {
 	getGeologicalPeriodUnfoldedGeometry,
 } from "#lib/utils/geologicalPeriodLayout.js"
 import { getClampedSpanPosition } from "#lib/utils/spanPosition.js"
+import { computeTimelineStage } from "#lib/utils/timelineStage.js"
 
 interface Props {
 	zoomLevel: number
@@ -67,10 +64,6 @@ let {
 }: Props = $props()
 
 let contentElement: HTMLDivElement | undefined = $state()
-let geologicalPeriodsZoneElement: HTMLDivElement | undefined = $state()
-let eventsZoneElement: HTMLDivElement | undefined = $state()
-let geologicalPeriodsZoneHeight = $state(0)
-let eventsZoneHeight = $state(0)
 let contentHeight = $state(0)
 
 let events: Event[] = $state([])
@@ -106,31 +99,6 @@ onMount(async () => {
 })
 
 $effect(() => {
-	if (!geologicalPeriodsZoneElement) return
-
-	const observer = new ResizeObserver(() => {
-		geologicalPeriodsZoneHeight =
-			geologicalPeriodsZoneElement?.clientHeight ?? 0
-	})
-	observer.observe(geologicalPeriodsZoneElement)
-	geologicalPeriodsZoneHeight = geologicalPeriodsZoneElement.clientHeight
-
-	return () => observer.disconnect()
-})
-
-$effect(() => {
-	if (!eventsZoneElement) return
-
-	const observer = new ResizeObserver(() => {
-		eventsZoneHeight = eventsZoneElement?.clientHeight ?? 0
-	})
-	observer.observe(eventsZoneElement)
-	eventsZoneHeight = eventsZoneElement.clientHeight
-
-	return () => observer.disconnect()
-})
-
-$effect(() => {
 	if (!contentElement) return
 
 	const observer = new ResizeObserver(() => {
@@ -142,21 +110,21 @@ $effect(() => {
 	return () => observer.disconnect()
 })
 
-// The zones stop just under the time axis, so talons end exactly on it
-const zonesBottomPx = TIMELINE_AXIS_BOTTOM_PX - EVENTS_ZONE_AXIS_PX
-/**
- * Gap above the geological periods band (from the top of the content area) and,
- * symmetrically, between that band and the events below it, so even a full pile of
- * events never touches the periods (px).
- */
-const ZONE_GAP_PX = 16
+// Earliest geological period: the periods band starts there
+const periodsStartYear = $derived(
+	geologicalPeriods.length > 0 && $displaySettings.showGeologicalPeriods
+		? Math.min(...geologicalPeriods.map((period) => period.start))
+		: null,
+)
 
-/**
- * Room above the events zone floor, up to the top of the zones: an unfolded event
- * card may grow over the geological periods band, not just within the events zone.
- */
-const eventExpansionRoomPx = $derived(
-	Math.max(0, contentHeight - zonesBottomPx - ZONE_GAP_PX),
+// The stage's height, the periods band and the ceilings of the event piles
+const stage = $derived(
+	computeTimelineStage({
+		contentHeight,
+		periodsStartYear,
+		leftEdgeYear,
+		yearsPerPixel,
+	}),
 )
 
 /** Ink (named in the data or cycled) and hatch pattern of every event */
@@ -179,7 +147,9 @@ const eventLayouts = $derived(
 		rightEdgeYear,
 		yearsPerPixel,
 		viewportWidth,
-		zoneHeight: eventsZoneHeight,
+		openCeiling: stage.openCeiling,
+		ceilingUnderPeriods: stage.ceilingUnderPeriods,
+		periodsStartX: stage.periodsStartX,
 	}),
 )
 
@@ -218,7 +188,7 @@ $effect(() => {
 		if (!layout) return null
 		const description = layout.event.description[$currentLocale]
 		const expanded =
-			eventId === selectedEventId && description && eventExpansionRoomPx > 0
+			eventId === selectedEventId && description && stage.height > 0
 				? getExpandedEventCardGeometry({
 						cardX: layout.card.x,
 						cardWidth: layout.card.width,
@@ -226,7 +196,7 @@ $effect(() => {
 						talonX: layout.dateMarkerX,
 						bottom: layout.bottom,
 						hasHill: layout.hill !== null,
-						roomHeight: eventExpansionRoomPx,
+						roomHeight: stage.height,
 						viewportWidth,
 						title: layout.event.name[$currentLocale],
 						description,
@@ -235,11 +205,7 @@ $effect(() => {
 		return describeEventLayout(layout, expanded)
 	}
 	const sections: DebugSections = {
-		Events: summarizeEventLayouts(
-			eventLayouts,
-			events.length,
-			eventsZoneHeight,
-		),
+		Events: summarizeEventLayouts(eventLayouts, events.length, stage.height),
 		"Geological periods": {
 			shown: $displaySettings.showGeologicalPeriods,
 			visible: visibleGeologicalPeriodLayouts.length,
@@ -260,12 +226,12 @@ $effect(() => {
 // The selected period unfolded in place: from its band's top edge, over the events below
 const selectedGeologicalPeriodUnfolded = $derived.by(() => {
 	const layout = selectedGeologicalPeriodLayout
-	if (!layout || geologicalPeriodsZoneHeight <= 0 || viewportWidth <= 0) {
+	if (!layout || stage.periodsBandHeight <= 0 || viewportWidth <= 0) {
 		return null
 	}
 	const band = getGeologicalPeriodCardGeometry({
 		depth: layout.depth,
-		zoneHeight: geologicalPeriodsZoneHeight,
+		zoneHeight: stage.periodsBandHeight,
 		isSelected: true,
 		hasVisibleDescendants: layout.hasVisibleDescendants,
 	})
@@ -279,11 +245,10 @@ const selectedGeologicalPeriodUnfolded = $derived.by(() => {
 	return getGeologicalPeriodUnfoldedGeometry({
 		bandX: span.x,
 		bandWidth: span.width,
-		bandTop:
-			ZONE_GAP_PX + geologicalPeriodsZoneHeight - band.bottom - band.height,
+		bandTop: STAGE_GAP_PX + stage.periodsBandHeight - band.bottom - band.height,
 		bandHeight: band.height,
 		viewportWidth,
-		roomBottom: contentHeight - zonesBottomPx,
+		roomBottom: contentHeight - stage.bottom,
 		title: layout.name[$currentLocale],
 		description: layout.description[$currentLocale],
 	})
@@ -375,33 +340,34 @@ const messages = {
 	{#if isLoading}
 		<div
 			class="absolute inset-x-0 top-0 flex items-center justify-center"
-			style="bottom: {zonesBottomPx}px"
+			style="bottom: {stage.bottom}px"
 		>
 			<div class="font-serif italic text-sm text-muted">{messages[$currentLocale].loading}</div>
 		</div>
 	{:else if loadFailed}
 		<div
 			class="absolute inset-x-0 top-0 flex items-center justify-center"
-			style="bottom: {zonesBottomPx}px"
+			style="bottom: {stage.bottom}px"
 			role="alert"
 		>
 			<div class="font-serif italic text-sm text-muted">{messages[$currentLocale].loadFailed}</div>
 		</div>
 	{:else}
+		<!-- The stage: event cards over its whole height, the periods band hanging at its
+		     top (full width so its cards keep their X; only the cards take clicks) -->
 		<div
-			class="absolute inset-x-0 flex flex-col"
-			style="top: {ZONE_GAP_PX}px; bottom: {zonesBottomPx}px"
+			class="absolute inset-x-0"
+			style="top: {STAGE_GAP_PX}px; bottom: {stage.bottom}px"
 		>
-			{#if $displaySettings.showGeologicalPeriods}
+			{#if stage.periodsBandHeight > 0}
 				<div
-					bind:this={geologicalPeriodsZoneElement}
-					class="relative w-full overflow-hidden"
-					style="flex: 0 0 {GEOLOGICAL_PERIODS_ZONE_HEIGHT_RATIO * 100}%; margin-bottom: {ZONE_GAP_PX}px"
+					class="pointer-events-none absolute inset-x-0 top-0 overflow-hidden"
+					style="height: {stage.periodsBandHeight}px"
 				>
 					{#each visibleGeologicalPeriodLayouts as layout (layout.id)}
 						<GeologicalPeriodCard
 							{layout}
-							zoneHeight={geologicalPeriodsZoneHeight}
+							zoneHeight={stage.periodsBandHeight}
 							{leftEdgeYear}
 							{rightEdgeYear}
 							{yearsPerPixel}
@@ -413,28 +379,21 @@ const messages = {
 				</div>
 			{/if}
 
-			<div
-				bind:this={eventsZoneElement}
-				class="relative min-h-0 w-full flex-1"
-			>
-				<div class="absolute inset-0">
-					{#each eventLayoutsForPainting as layout (layout.event.id)}
-						<EventCard
-							{layout}
-							ink={eventInkById.get(layout.event.id)?.ink ?? 0}
-							hatch={eventInkById.get(layout.event.id)?.hatch ?? 0}
-							roomHeight={eventExpansionRoomPx}
-							{viewportWidth}
-							isTopCard={selectedEventId === layout.event.id}
-							isDimmed={selectedEventId !== null &&
-								selectedEventId !== layout.event.id}
-							isHovered={hoveredCardEventId === layout.event.id}
-							onCardClick={handleEventClick}
-							onCardHover={handleEventHover}
-						/>
-					{/each}
-				</div>
-			</div>
+			{#each eventLayoutsForPainting as layout (layout.event.id)}
+				<EventCard
+					{layout}
+					ink={eventInkById.get(layout.event.id)?.ink ?? 0}
+					hatch={eventInkById.get(layout.event.id)?.hatch ?? 0}
+					roomHeight={stage.height}
+					{viewportWidth}
+					isTopCard={selectedEventId === layout.event.id}
+					isDimmed={selectedEventId !== null &&
+						selectedEventId !== layout.event.id}
+					isHovered={hoveredCardEventId === layout.event.id}
+					onCardClick={handleEventClick}
+					onCardHover={handleEventHover}
+				/>
+			{/each}
 		</div>
 
 		{#if selectedGeologicalPeriodLayout && selectedGeologicalPeriodUnfolded && $displaySettings.showGeologicalPeriods}

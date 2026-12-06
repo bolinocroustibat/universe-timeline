@@ -10,7 +10,7 @@ import {
 	EVENT_LANE_MAX_STRETCH,
 	EVENT_LANE_PEEK_GAP_PX,
 	EVENT_TALON_WIDTH_PX,
-	EVENTS_ZONE_AXIS_PX,
+	STAGE_AXIS_PX,
 } from "#lib/constants/index.js"
 import type { LastingEvent, PointEvent } from "#lib/types/index.js"
 import {
@@ -139,7 +139,7 @@ describe("buildEventLayouts", () => {
 		rightEdgeYear: 10_000,
 		yearsPerPixel: 10,
 		viewportWidth: 1000,
-		zoneHeight: 300,
+		openCeiling: 300,
 	}
 
 	test("draws a margin narrower than 1px as a point", () => {
@@ -179,7 +179,7 @@ describe("buildEventLayouts", () => {
 		expect(layouts[0]?.hill).not.toBeNull()
 		expect(layouts[0]?.resting).toBe(true)
 		expect(layouts[0]?.markerHeight).toBe(EVENT_HILL_HEIGHT_PX)
-		expect(layouts[0]?.bottom).toBe(EVENTS_ZONE_AXIS_PX + EVENT_HILL_HEIGHT_PX)
+		expect(layouts[0]?.bottom).toBe(STAGE_AXIS_PX + EVENT_HILL_HEIGHT_PX)
 	})
 
 	test("rests an interval exactly as wide as the card on its hill", () => {
@@ -263,10 +263,10 @@ describe("buildEventLayouts", () => {
 
 	test("stacks overlapping wide spans like the other cards", () => {
 		const naturalLaneStep = EVENT_CARD_HEIGHT + EVENT_LANE_PEEK_GAP_PX
-		const zoneHeight =
+		const openCeiling =
 			naturalLaneStep +
 			EVENT_CARD_HEIGHT +
-			EVENTS_ZONE_AXIS_PX +
+			STAGE_AXIS_PX +
 			EVENT_CONNECTOR_MIN_HEIGHT_PX
 
 		const layouts = buildEventLayouts({
@@ -275,7 +275,7 @@ describe("buildEventLayouts", () => {
 				createEvent({ id: 2, date: 5200, dateUncertainty: 5000 }),
 			],
 			...baseParams,
-			zoneHeight,
+			openCeiling,
 		})
 
 		expect(layouts).toHaveLength(2)
@@ -289,7 +289,7 @@ describe("buildEventLayouts", () => {
 			EVENT_CONNECTOR_MIN_HEIGHT_PX + naturalLaneStep,
 		)
 		expect(layouts[1]?.bottom).toBe(
-			EVENTS_ZONE_AXIS_PX + EVENT_CONNECTOR_MIN_HEIGHT_PX + naturalLaneStep,
+			STAGE_AXIS_PX + EVENT_CONNECTOR_MIN_HEIGHT_PX + naturalLaneStep,
 		)
 	})
 
@@ -301,7 +301,7 @@ describe("buildEventLayouts", () => {
 				createEvent({ id: 2, date: 6500, dateUncertainty: 5000 }),
 			],
 			...baseParams,
-			zoneHeight: 1000,
+			openCeiling: 1000,
 		})
 
 		const point = layouts[0]
@@ -327,18 +327,17 @@ describe("buildEventLayouts", () => {
 		)
 		// Room for the talon plus 150px: too little for 4 natural steps + one card
 		const usable = 150
-		const zoneHeight =
-			EVENTS_ZONE_AXIS_PX + EVENT_CONNECTOR_MIN_HEIGHT_PX + usable
+		const openCeiling = STAGE_AXIS_PX + EVENT_CONNECTOR_MIN_HEIGHT_PX + usable
 
-		const layouts = buildEventLayouts({ events, ...baseParams, zoneHeight })
+		const layouts = buildEventLayouts({ events, ...baseParams, openCeiling })
 		const byLane = [...layouts].sort((a, b) => a.lane - b.lane)
 		const top = byLane[byLane.length - 1]
 		const laneStep = (byLane[1]?.bottom ?? 0) - (byLane[0]?.bottom ?? 0)
 
 		expect(top?.lane).toBe(4)
 		expect(laneStep).toBeLessThan(EVENT_CARD_HEIGHT)
-		// The pile fits exactly: the top card ends at the zone's top
-		expect((top?.bottom ?? 0) + EVENT_CARD_HEIGHT).toBeCloseTo(zoneHeight, 5)
+		// The pile fits exactly: the top card ends at the ceiling
+		expect((top?.bottom ?? 0) + EVENT_CARD_HEIGHT).toBeCloseTo(openCeiling, 5)
 	})
 
 	test("assigns overlapping cards to separate lanes", () => {
@@ -356,14 +355,14 @@ describe("buildEventLayouts", () => {
 		expect(layouts[1]?.bottom).toBeGreaterThan(layouts[0]?.bottom ?? 0)
 	})
 
-	test("keeps lane-0 cards above the events zone floor", () => {
+	test("keeps lane-0 cards above the stage floor", () => {
 		const layouts = buildEventLayouts({
 			events: [createEvent({ date: 5000 })],
 			...baseParams,
 		})
 
 		expect(layouts[0]?.bottom).toBe(
-			EVENTS_ZONE_AXIS_PX + EVENT_CONNECTOR_MIN_HEIGHT_PX,
+			STAGE_AXIS_PX + EVENT_CONNECTOR_MIN_HEIGHT_PX,
 		)
 		expect(layouts[0]?.markerHeight).toBe(EVENT_CONNECTOR_MIN_HEIGHT_PX)
 		expect(layouts[0]?.anchor.width).toBe(1)
@@ -372,10 +371,10 @@ describe("buildEventLayouts", () => {
 	test("uses natural lane step from collapsed card height", () => {
 		const peekGap = EVENT_LANE_PEEK_GAP_PX
 		const naturalLaneStep = EVENT_CARD_HEIGHT + peekGap
-		const zoneHeight =
+		const openCeiling =
 			naturalLaneStep +
 			EVENT_CARD_HEIGHT +
-			EVENTS_ZONE_AXIS_PX +
+			STAGE_AXIS_PX +
 			EVENT_CONNECTOR_MIN_HEIGHT_PX
 
 		const layouts = buildEventLayouts({
@@ -387,14 +386,14 @@ describe("buildEventLayouts", () => {
 			rightEdgeYear: 10_000,
 			yearsPerPixel: 10,
 			viewportWidth: 1000,
-			zoneHeight,
+			openCeiling,
 		})
 
 		expect(layouts[0]?.bottom).toBe(
-			EVENTS_ZONE_AXIS_PX + EVENT_CONNECTOR_MIN_HEIGHT_PX,
+			STAGE_AXIS_PX + EVENT_CONNECTOR_MIN_HEIGHT_PX,
 		)
 		expect(layouts[1]?.bottom).toBe(
-			EVENTS_ZONE_AXIS_PX + EVENT_CONNECTOR_MIN_HEIGHT_PX + naturalLaneStep,
+			STAGE_AXIS_PX + EVENT_CONNECTOR_MIN_HEIGHT_PX + naturalLaneStep,
 		)
 	})
 
@@ -402,8 +401,8 @@ describe("buildEventLayouts", () => {
 		const cardHeight = EVENT_CARD_HEIGHT
 		const peekGap = EVENT_LANE_PEEK_GAP_PX
 		// Room for the talon and one card plus 10px: too little for a second card at natural spacing
-		const zoneHeight =
-			EVENTS_ZONE_AXIS_PX + EVENT_CONNECTOR_MIN_HEIGHT_PX + cardHeight + 10
+		const openCeiling =
+			STAGE_AXIS_PX + EVENT_CONNECTOR_MIN_HEIGHT_PX + cardHeight + 10
 
 		const layouts = buildEventLayouts({
 			events: [
@@ -414,7 +413,7 @@ describe("buildEventLayouts", () => {
 			rightEdgeYear: 10_000,
 			yearsPerPixel: 10,
 			viewportWidth: 1000,
-			zoneHeight,
+			openCeiling,
 			cardHeight,
 			peekGap,
 		})
@@ -428,11 +427,11 @@ describe("buildEventLayouts", () => {
 		const peekGap = EVENT_LANE_PEEK_GAP_PX
 		const naturalLaneStep = cardHeight + peekGap
 		// Fits a 2-lane group at natural spacing, but not a 3-lane group.
-		const zoneHeight =
+		const openCeiling =
 			naturalLaneStep +
 			cardHeight +
 			1 +
-			EVENTS_ZONE_AXIS_PX +
+			STAGE_AXIS_PX +
 			EVENT_CONNECTOR_MIN_HEIGHT_PX
 
 		const layouts = buildEventLayouts({
@@ -449,7 +448,7 @@ describe("buildEventLayouts", () => {
 			rightEdgeYear: 10_000,
 			yearsPerPixel: 10,
 			viewportWidth: 1000,
-			zoneHeight,
+			openCeiling,
 			cardHeight,
 			peekGap,
 		})
@@ -465,7 +464,7 @@ describe("buildEventLayouts", () => {
 		expect(rightGroup).toHaveLength(3)
 
 		const naturalRaisedBottom =
-			EVENTS_ZONE_AXIS_PX + EVENT_CONNECTOR_MIN_HEIGHT_PX + naturalLaneStep
+			STAGE_AXIS_PX + EVENT_CONNECTOR_MIN_HEIGHT_PX + naturalLaneStep
 
 		// Left group is not compressed because it only needs two lanes (it even
 		// stretches into the 1px to spare).
@@ -476,7 +475,7 @@ describe("buildEventLayouts", () => {
 		// Right group is compressed to fit three lanes in the same zone height.
 		expect(rightGroup[1]?.bottom ?? 0).toBeLessThan(naturalRaisedBottom)
 		expect(rightGroup[2]?.bottom ?? 0).toBeLessThan(
-			EVENTS_ZONE_AXIS_PX + EVENT_CONNECTOR_MIN_HEIGHT_PX + naturalLaneStep * 2,
+			STAGE_AXIS_PX + EVENT_CONNECTOR_MIN_HEIGHT_PX + naturalLaneStep * 2,
 		)
 	})
 
@@ -484,8 +483,8 @@ describe("buildEventLayouts", () => {
 		const cardHeight = EVENT_CARD_HEIGHT
 		const naturalLaneStep = cardHeight + EVENT_LANE_PEEK_GAP_PX
 		// Room for three lanes at natural spacing, not for the seven of the deep pile
-		const zoneHeight =
-			EVENTS_ZONE_AXIS_PX +
+		const openCeiling =
+			STAGE_AXIS_PX +
 			EVENT_CONNECTOR_MIN_HEIGHT_PX +
 			2 * naturalLaneStep +
 			cardHeight +
@@ -508,7 +507,7 @@ describe("buildEventLayouts", () => {
 			rightEdgeYear: 10_000,
 			yearsPerPixel: 10,
 			viewportWidth: 1000,
-			zoneHeight,
+			openCeiling,
 		})
 		const byId = new Map(layouts.map((layout) => [layout.event.id, layout]))
 		const overlap = (a: EventLayout, b: EventLayout): boolean =>
@@ -523,7 +522,7 @@ describe("buildEventLayouts", () => {
 			expect(step).toBeLessThanOrEqual(naturalLaneStep * EVENT_LANE_MAX_STRETCH)
 		})
 
-		test("the deep pile is compressed to fit the zone", () => {
+		test("the deep pile is compressed to fit under the ceiling", () => {
 			const pile = layouts.filter((layout) => layout.event.id >= 10)
 			const steps = pile
 				.sort((a, b) => a.lane - b.lane)
@@ -532,9 +531,9 @@ describe("buildEventLayouts", () => {
 			expect(Math.max(...steps)).toBeLessThan(naturalLaneStep)
 		})
 
-		test("every card stays inside the zone", () => {
+		test("every card stays under the ceiling", () => {
 			for (const layout of layouts) {
-				expect(layout.bottom + cardHeight).toBeLessThanOrEqual(zoneHeight)
+				expect(layout.bottom + cardHeight).toBeLessThanOrEqual(openCeiling)
 			}
 		})
 
@@ -559,7 +558,7 @@ describe("buildEventLayouts", () => {
 			rightEdgeYear: 10_000,
 			yearsPerPixel: 10,
 			viewportWidth: 1000,
-			zoneHeight: 300,
+			openCeiling: 300,
 		})
 
 		const lanes = sortLayoutsForPainting(layouts).map((layout) => layout.lane)
@@ -567,5 +566,50 @@ describe("buildEventLayouts", () => {
 		expect(lanes.at(-1)).toBe(0)
 		// A copy: the layouts keep their chronological order
 		expect(layouts[0]?.event.id).toBe(1)
+	})
+})
+
+describe("buildEventLayouts under the geological periods band", () => {
+	// Five cards on nearly the same date: lanes 0 to 4
+	const pileAt = (date: number, firstId: number) =>
+		[0, 10, 20, 30, 40].map((offset, i) =>
+			createEvent({ id: firstId + i, date: date + offset }),
+		)
+	const params = {
+		leftEdgeYear: 0,
+		rightEdgeYear: 10_000,
+		yearsPerPixel: 10,
+		viewportWidth: 1000,
+		openCeiling: 600,
+		ceilingUnderPeriods: 250,
+		periodsStartX: 500,
+	}
+	const topOf = (layouts: ReturnType<typeof buildEventLayouts>) =>
+		Math.max(...layouts.map((layout) => layout.bottom + EVENT_CARD_HEIGHT))
+
+	test("a pile in the open reaches higher than one under the band", () => {
+		const open = buildEventLayouts({ events: pileAt(1500, 1), ...params })
+		const under = buildEventLayouts({ events: pileAt(8000, 1), ...params })
+		expect(topOf(under)).toBeLessThanOrEqual(params.ceilingUnderPeriods + 1e-6)
+		expect(topOf(open)).toBeGreaterThan(params.ceilingUnderPeriods)
+		expect(topOf(open)).toBeLessThanOrEqual(params.openCeiling + 1e-6)
+	})
+
+	test("a pile straddling where the band starts stays under it", () => {
+		// Card centred on x=500: its box reaches past periodsStartX
+		const layouts = buildEventLayouts({ events: pileAt(5000, 1), ...params })
+		expect(topOf(layouts)).toBeLessThanOrEqual(
+			params.ceilingUnderPeriods + 1e-6,
+		)
+	})
+
+	test("without a band, both ceilings are the open one", () => {
+		const { ceilingUnderPeriods, periodsStartX, ...withoutBand } = params
+		const layouts = buildEventLayouts({
+			events: pileAt(8000, 1),
+			...withoutBand,
+		})
+		expect(topOf(layouts)).toBeGreaterThan(ceilingUnderPeriods)
+		expect(periodsStartX).toBe(500)
 	})
 })

@@ -3,7 +3,7 @@ import {
 	EVENT_HILL_HIT_Z_INDEX_MAX,
 	EVENT_HILL_HIT_Z_INDEX_MIN,
 	EVENT_HILL_VIEW_MARGIN_PX,
-	EVENTS_ZONE_AXIS_PX,
+	STAGE_AXIS_PX,
 } from "#lib/constants/index.js"
 import { buildEventHillPath } from "#lib/utils/eventHill.js"
 import type { EventHill, EventShape } from "#lib/utils/eventLayout.js"
@@ -60,7 +60,7 @@ export function getHillHitZIndex(hillWidth: number): number {
 }
 
 /**
- * Talon lengths for a card whose bottom edge is at `cardBottom` above the zone floor:
+ * Talon lengths for a card whose bottom edge is at `cardBottom` above the stage floor:
  * from the axis (a point's talon), and from the top of the hill (a hanging card's line,
  * 0 when it rests on its hill).
  */
@@ -69,11 +69,8 @@ export function getTalonHeights(cardBottom: number): {
 	fromHill: number
 } {
 	return {
-		fromAxis: Math.max(0, cardBottom - EVENTS_ZONE_AXIS_PX),
-		fromHill: Math.max(
-			0,
-			cardBottom - EVENTS_ZONE_AXIS_PX - EVENT_HILL_HEIGHT_PX,
-		),
+		fromAxis: Math.max(0, cardBottom - STAGE_AXIS_PX),
+		fromHill: Math.max(0, cardBottom - STAGE_AXIS_PX - EVENT_HILL_HEIGHT_PX),
 	}
 }
 

@@ -5,7 +5,7 @@ import {
 	EVENT_CARD_HEIGHT,
 	EVENT_HILL_HEIGHT_PX,
 	EVENT_TALON_WIDTH_PX,
-	EVENTS_ZONE_AXIS_PX,
+	STAGE_AXIS_PX,
 } from "#lib/constants/index.js"
 import {
 	EXPANDED_CARD_MARGIN_PX,
@@ -127,7 +127,7 @@ describe("getExpandedEventCardGeometry", () => {
 			...base,
 			description: LONG,
 			roomHeight: 40,
-			bottom: EVENTS_ZONE_AXIS_PX,
+			bottom: STAGE_AXIS_PX,
 		})
 		expect(g.height).toBe(g.footerHeight)
 	})
@@ -148,7 +148,7 @@ describe("getExpandedEventCardGeometry", () => {
 			// The folded card's top edge stays put: the title doesn't move
 			expect(g.bottom + g.height).toBe(bottom + EVENT_CARD_HEIGHT)
 			expect(g.bottom).toBeGreaterThanOrEqual(
-				EVENTS_ZONE_AXIS_PX + EXPANDED_CARD_MARGIN_PX,
+				STAGE_AXIS_PX + EXPANDED_CARD_MARGIN_PX,
 			)
 		})
 
@@ -159,7 +159,7 @@ describe("getExpandedEventCardGeometry", () => {
 				hasHill: true,
 			})
 			expect(g.bottom).toBeGreaterThanOrEqual(
-				EVENTS_ZONE_AXIS_PX + EVENT_HILL_HEIGHT_PX + EXPANDED_CARD_MARGIN_PX,
+				STAGE_AXIS_PX + EVENT_HILL_HEIGHT_PX + EXPANDED_CARD_MARGIN_PX,
 			)
 		})
 

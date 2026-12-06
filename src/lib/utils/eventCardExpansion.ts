@@ -2,7 +2,7 @@ import {
 	EVENT_CARD_EXPANDED_WIDTH,
 	EVENT_CARD_HEIGHT,
 	EVENT_HILL_HEIGHT_PX,
-	EVENTS_ZONE_AXIS_PX,
+	STAGE_AXIS_PX,
 } from "#lib/constants/index.js"
 import { estimateLineCount } from "#lib/utils/detailContentFit.js"
 import { clampCardToViewport } from "#lib/utils/eventLayout.js"
@@ -28,7 +28,7 @@ export type ExpandedEventCardGeometry = {
 	/** Total height of the unfolded card */
 	height: number
 	/**
-	 * Distance from the events zone floor to the unfolded card's bottom edge (px): the
+	 * Distance from the stage floor to the unfolded card's bottom edge (px): the
 	 * folded card's when it opens upwards, lower when it opens downwards. The talon ends
 	 * there.
 	 */
@@ -52,11 +52,11 @@ type ExpandedEventCardParams = {
 	isInterval: boolean
 	/** X of the card's talon (its date): the card always keeps it inside */
 	talonX: number
-	/** Distance from the events zone floor to the folded card's bottom edge (px) */
+	/** Distance from the stage floor to the folded card's bottom edge (px) */
 	bottom: number
 	/** The event has a hill: a card opening downwards stops above it, not just above the axis */
 	hasHill: boolean
-	/** Room above the events zone floor the card may grow into (px) */
+	/** Room above the stage floor the card may grow into (px) */
 	roomHeight: number
 	viewportWidth: number
 	title: string
@@ -122,12 +122,12 @@ export function getExpandedEventCardGeometry(
 		: 0
 	const fullHeight = footerHeight + descriptionHeight
 
-	// Room to grow upwards (up to the top of the zones) and downwards (from the folded
+	// Room to grow upwards (up to the top of the stage) and downwards (from the folded
 	// card's top edge down to a margin above the hill, or the axis)
 	const roomAbove = roomHeight - bottom - EXPANDED_CARD_MARGIN_PX
 	const top = bottom + EVENT_CARD_HEIGHT
 	const floor =
-		EVENTS_ZONE_AXIS_PX +
+		STAGE_AXIS_PX +
 		(hasHill ? EVENT_HILL_HEIGHT_PX : 0) +
 		EXPANDED_CARD_MARGIN_PX
 	const roomBelow = top - floor

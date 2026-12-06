@@ -85,7 +85,7 @@ const startFade = $derived(
 // The name shows wherever one line of it fits; its size follows the level (eons larger)
 const titleFits = $derived(geologicalPeriodTitleFits(cardWidth, cardHeight))
 
-// Bands at the bottom of the periods zone (no row below to share a border with)
+// Bands at the bottom of the periods band (no row below to share a border with)
 const restsOnZoneFloor = $derived(cardGeometry.bottom <= 0)
 
 function handleKeydown(e: KeyboardEvent) {
@@ -99,7 +99,7 @@ function handleKeydown(e: KeyboardEvent) {
 {#if isVisible && cardHeight > 0}
 	<div
 		data-geological-period-card
-		class="absolute overflow-visible cursor-pointer focus:outline-none focus-visible:z-[1001]"
+		class="pointer-events-auto absolute overflow-visible cursor-pointer focus:outline-none focus-visible:z-[1001]"
 		style="left: {spanPosition.x}px; width: {spanPosition.width}px; bottom: {cardGeometry.bottom}px; height: {cardHeight}px; z-index: {cardGeometry.zIndex};"
 		title={label}
 		role="button"
@@ -110,7 +110,7 @@ function handleKeydown(e: KeyboardEvent) {
 		onkeydown={handleKeydown}
 	>
 		<!-- -1px offsets let neighbouring borders overlap into a single ink line. The
-		     bottom row keeps its own bottom border: the zone clips anything below it. -->
+		     bottom row keeps its own bottom border: the band clips anything below it. -->
 		<div
 			class="absolute top-0 right-0 -left-px {restsOnZoneFloor
 				? 'bottom-0'

@@ -10,7 +10,7 @@ import {
 	EVENT_Z_INDEX_BASE,
 	EVENT_Z_INDEX_HOVERED,
 	EVENT_Z_INDEX_SELECTED,
-	EVENTS_ZONE_AXIS_PX,
+	STAGE_AXIS_PX,
 } from "#lib/constants/index.js"
 import { currentLocale } from "#lib/stores/localeStore.js"
 import { DETAIL_POPOVER_Z_INDEX } from "#lib/utils/detailPopoverLayout.js"
@@ -55,7 +55,7 @@ interface Props {
 	ink: number
 	/** Index of the event's hatch pattern (angle), so neighbours cross-hatch */
 	hatch: number
-	/** Room above the events zone floor for an unfolded card (up to the top of the zones) */
+	/** Room above the stage floor for an unfolded card (up to the top of the stage) */
 	roomHeight: number
 	viewportWidth: number
 	isTopCard: boolean
@@ -190,7 +190,7 @@ const hillHitZIndex = $derived(
 const hangHeight = $derived(talonHeights.fromHill)
 // The visible talon, from its foot (the axis, or the top of the hill) up to the card
 const talonHitBottom = $derived(
-	hillView ? EVENTS_ZONE_AXIS_PX + EVENT_HILL_HEIGHT_PX : EVENTS_ZONE_AXIS_PX,
+	hillView ? STAGE_AXIS_PX + EVENT_HILL_HEIGHT_PX : STAGE_AXIS_PX,
 )
 const talonHitLength = $derived(hillView ? hangHeight : talonHeight)
 
@@ -251,7 +251,7 @@ function handlePointerLeave(): void {
 {#if hillView}
 	<svg
 		class="absolute pointer-events-none overflow-visible"
-		style="left: {hillView.left}px; bottom: {EVENTS_ZONE_AXIS_PX}px; width: {hillView.width}px; height: {EVENT_HILL_HEIGHT_PX}px; z-index: {talonZIndex};"
+		style="left: {hillView.left}px; bottom: {STAGE_AXIS_PX}px; width: {hillView.width}px; height: {EVENT_HILL_HEIGHT_PX}px; z-index: {talonZIndex};"
 		viewBox="0 0 {hillView.width} {EVENT_HILL_HEIGHT_PX}"
 		aria-hidden="true"
 	>
@@ -285,7 +285,7 @@ function handlePointerLeave(): void {
 {#if hillView}
 	<svg
 		class="absolute pointer-events-none overflow-visible"
-		style="left: {hillView.left}px; bottom: {EVENTS_ZONE_AXIS_PX}px; width: {hillView.width}px; height: {EVENT_HILL_HEIGHT_PX}px; z-index: {hillHitZIndex};"
+		style="left: {hillView.left}px; bottom: {STAGE_AXIS_PX}px; width: {hillView.width}px; height: {EVENT_HILL_HEIGHT_PX}px; z-index: {hillHitZIndex};"
 		viewBox="0 0 {hillView.width} {EVENT_HILL_HEIGHT_PX}"
 		aria-hidden="true"
 	>

@@ -2,7 +2,7 @@ import {
 	EVENT_CONNECTOR_MIN_HEIGHT_PX,
 	EVENT_HILL_HEIGHT_PX,
 	EVENT_LANE_MAX_STRETCH,
-	EVENTS_ZONE_AXIS_PX,
+	STAGE_AXIS_PX,
 } from "#lib/constants/index.js"
 import type { EventShape } from "#lib/utils/eventLayout.js"
 
@@ -18,10 +18,26 @@ type LaneDraft = {
 	collisionRight: number
 }
 
-type LaneParams = {
-	zoneHeight: number
+/**
+ * Ceilings are heights above the stage floor (the axis included) that a pile may reach:
+ * the full stage in the open, less where the geological periods band hangs above.
+ */
+export type LaneParams = {
+	/** Highest a pile may reach where nothing hangs above it (px) */
+	openCeiling: number
+	/** Highest a pile may reach under the geological periods band (px) */
+	ceilingUnderPeriods: number
+	/** Where the periods band starts (viewport px): a card reaching past it is under it */
+	periodsStartX: number
 	cardHeight: number
 	peekGap: number
+}
+
+/** The ceiling over one card: lower as soon as part of it is under the periods band. */
+function ceilingOver(draft: LaneDraft, params: LaneParams): number {
+	return draft.collisionRight > params.periodsStartX
+		? params.ceilingUnderPeriods
+		: params.openCeiling
 }
 
 /**
@@ -105,17 +121,17 @@ function assignLanes(drafts: LaneDraft[]): number[] {
  * (EVENT_LANE_MAX_STRETCH = Infinity would fill the whole height: see its comment.)
  */
 function computeLaneStep(
-	zoneHeight: number,
+	ceiling: number,
 	maxLane: number,
 	cardHeight: number,
 	peekGap: number,
-	minBottomOffset = EVENTS_ZONE_AXIS_PX,
+	minBottomOffset = STAGE_AXIS_PX,
 	minConnectorHeight = EVENT_CONNECTOR_MIN_HEIGHT_PX,
 ): number {
 	const naturalLaneStep = cardHeight + peekGap
 	const usableZoneHeight = Math.max(
 		0,
-		zoneHeight - minBottomOffset - minConnectorHeight,
+		ceiling - minBottomOffset - minConnectorHeight,
 	)
 
 	if (usableZoneHeight <= 0 || maxLane <= 0) {
@@ -220,8 +236,9 @@ function draftsOverlap(a: LaneDraft, b: LaneDraft): boolean {
  * Spacing follows the pile at each card's own place, not the whole group: a group can
  * chain a small cluster to a deep pile far away, and only the deep pile must be
  * compressed. Each card gets the lane step its local pile needs (the highest lane among
- * the cards it directly overlaps), then a bottom-up pass keeps every card above the
- * lower-lane cards it overlaps, and the result is capped to the zone.
+ * the cards it directly overlaps, under the lowest ceiling among them), then a bottom-up
+ * pass keeps every card above the lower-lane cards it overlaps, and the result is capped
+ * to the card's own ceiling.
  */
 function computeGroupMarkerHeights(
 	drafts: LaneDraft[],
@@ -229,12 +246,8 @@ function computeGroupMarkerHeights(
 	laneByIndex: Map<number, number>,
 	params: LaneParams,
 ): Map<number, number> {
-	const { zoneHeight, cardHeight, peekGap } = params
+	const { cardHeight, peekGap } = params
 	const lane = (index: number): number => laneByIndex.get(index) ?? 0
-	const maxHeight = Math.max(
-		EVENT_CONNECTOR_MIN_HEIGHT_PX,
-		zoneHeight - EVENTS_ZONE_AXIS_PX - cardHeight,
-	)
 
 	// Bottom lanes first, so each card can be placed above those it overlaps
 	const ordered = [...groupIndices].sort((a, b) => lane(a) - lane(b))
@@ -252,19 +265,23 @@ function computeGroupMarkerHeights(
 			continue
 		}
 
+		// The local pile: the cards it overlaps, spaced to fit under the lowest ceiling
+		const ownCeiling = ceilingOver(draft, params)
 		let localMaxLane = cardLane
+		let localCeiling = ownCeiling
 		for (const other of groupIndices) {
 			const otherDraft = drafts[other]
 			if (otherDraft && draftsOverlap(draft, otherDraft)) {
 				localMaxLane = Math.max(localMaxLane, lane(other))
+				localCeiling = Math.min(localCeiling, ceilingOver(otherDraft, params))
 			}
 		}
 		const step = computeLaneStep(
-			zoneHeight,
+			localCeiling,
 			localMaxLane,
 			cardHeight,
 			peekGap,
-			EVENTS_ZONE_AXIS_PX,
+			STAGE_AXIS_PX,
 			EVENT_CONNECTOR_MIN_HEIGHT_PX,
 		)
 
@@ -282,6 +299,10 @@ function computeGroupMarkerHeights(
 			}
 		}
 
+		const maxHeight = Math.max(
+			EVENT_CONNECTOR_MIN_HEIGHT_PX,
+			ownCeiling - STAGE_AXIS_PX - cardHeight,
+		)
 		heights.set(index, Math.min(height, maxHeight))
 	}
 

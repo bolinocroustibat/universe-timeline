@@ -3,7 +3,7 @@ import {
 	EVENT_HILL_HEIGHT_PX,
 	EVENT_HILL_HIT_Z_INDEX_MAX,
 	EVENT_HILL_HIT_Z_INDEX_MIN,
-	EVENTS_ZONE_AXIS_PX,
+	STAGE_AXIS_PX,
 } from "#lib/constants/index.js"
 import {
 	getCardTextAlign,
@@ -39,7 +39,7 @@ describe("getVisibleHill", () => {
 
 describe("getTalonHeights", () => {
 	test("from the axis, and from the top of the hill", () => {
-		const bottom = EVENTS_ZONE_AXIS_PX + 100
+		const bottom = STAGE_AXIS_PX + 100
 		expect(getTalonHeights(bottom)).toEqual({
 			fromAxis: 100,
 			fromHill: 100 - EVENT_HILL_HEIGHT_PX,
@@ -47,7 +47,7 @@ describe("getTalonHeights", () => {
 	})
 
 	test("never negative for a card resting on its hill", () => {
-		const bottom = EVENTS_ZONE_AXIS_PX + EVENT_HILL_HEIGHT_PX
+		const bottom = STAGE_AXIS_PX + EVENT_HILL_HEIGHT_PX
 		expect(getTalonHeights(bottom).fromHill).toBe(0)
 	})
 })

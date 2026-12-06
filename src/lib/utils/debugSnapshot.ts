@@ -24,7 +24,7 @@ export function roundForDebug(value: number, decimals: number = 1): number {
 export function summarizeEventLayouts(
 	layouts: EventLayout[],
 	totalEvents: number,
-	zoneHeight: number,
+	stageHeight: number,
 ): DebugSection {
 	const naturalStep = EVENT_CARD_HEIGHT + EVENT_LANE_PEEK_GAP_PX
 	const overlap = (a: EventLayout, b: EventLayout): boolean =>
@@ -47,7 +47,7 @@ export function summarizeEventLayouts(
 		total: totalEvents,
 		visible: layouts.length,
 		lanes,
-		zoneHeightPx: roundForDebug(zoneHeight),
+		stageHeightPx: roundForDebug(stageHeight),
 		pileCompressed: compressed,
 	}
 }

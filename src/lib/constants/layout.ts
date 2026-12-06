@@ -3,8 +3,20 @@ import type { EventInk } from "#lib/types/index.js"
 /** Each child geological period occupies this fraction of its parent's height (0–1). */
 export const GEOLOGICAL_PERIOD_CHILD_HEIGHT_RATIO = 0.5
 
-/** Share of the content area height used by the geological periods zone (0–1). The events zone fills the remainder. */
-export const GEOLOGICAL_PERIODS_ZONE_HEIGHT_RATIO = 0.4
+/**
+ * The stage is the area where event cards and geological periods are drawn, from just
+ * under the time axis up to STAGE_GAP_PX below the top of the content area. Events may
+ * use its whole height, except under the geological periods band hanging at its top.
+ */
+
+/** Share of the stage height taken by the geological periods band (0–1). */
+export const PERIODS_BAND_HEIGHT_RATIO = 0.4
+
+/**
+ * Gap above the stage (from the top of the content area) and, symmetrically, between
+ * the periods band and the events under it, so even a full pile never touches it (px).
+ */
+export const STAGE_GAP_PX = 16
 
 /** Distance from the bottom of the content area to the time axis line (px). Tick labels sit below it. */
 export const TIMELINE_AXIS_BOTTOM_PX = 30
@@ -16,11 +28,11 @@ export const TIMELINE_MINOR_TICK_HEIGHT_PX = 4
 export const TIMELINE_MAJOR_TICK_HEIGHT_PX = 8
 
 /**
- * Height of the time axis above the events zone floor (px): event markers sit on it,
- * labels and interval bands start from it. The zones end this far below the axis so
+ * Height of the time axis above the stage floor (px): event markers sit on it,
+ * labels and interval bands start from it. The stage ends this far below the axis so
  * markers centred on the axis are not clipped.
  */
-export const EVENTS_ZONE_AXIS_PX = 14
+export const STAGE_AXIS_PX = 14
 
 /** Total height of the timeline navigator strip below the content area (px). */
 export const TIMELINE_NAVIGATOR_HEIGHT_PX = 80

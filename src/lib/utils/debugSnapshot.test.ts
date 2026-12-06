@@ -17,14 +17,14 @@ const event = (id: number, date: number): PointEvent => ({
 	image: "",
 })
 
-const layoutsOf = (events: PointEvent[], zoneHeight: number) =>
+const layoutsOf = (events: PointEvent[], openCeiling: number) =>
 	buildEventLayouts({
 		events,
 		leftEdgeYear: 0,
 		rightEdgeYear: 10_000,
 		yearsPerPixel: 10,
 		viewportWidth: 1000,
-		zoneHeight,
+		openCeiling,
 	})
 
 describe("roundForDebug", () => {
