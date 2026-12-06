@@ -613,11 +613,13 @@ function handleNavigatorTrackWidthChange(width: number) {
 	</div>
 
 	<!-- Navigation dock: the two navigation instruments, the navigator and the zoom, side
-	     by side in framed panels (stacked on narrow screens, zoom first). Centred between
+	     by side in framed panels, on every screen: never stacked, which would take height
+	     from the timeline (a phone held upright is turned sideways by CSS, but media
+	     queries still see its narrow portrait width). Centred between
 	     the neatline and the page bottom: the neatline's mb-6 above, the credits line
 	     (h-6, Footer.svelte) below; keep the two equal -->
 	<div
-		class="flex flex-shrink-0 flex-col-reverse gap-3 px-4 sm:px-6 md:flex-row md:items-stretch md:gap-4 lg:px-7"
+		class="flex flex-shrink-0 flex-row items-stretch gap-3 px-4 sm:px-6 md:gap-4 lg:px-7"
 	>
 		<div class="min-w-0 flex-1 border border-foreground">
 			<TimelineNavigator
