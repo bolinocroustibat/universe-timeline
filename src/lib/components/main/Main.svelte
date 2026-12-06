@@ -27,10 +27,17 @@ import {
 	getTimelineTotalSpan,
 } from "#lib/utils/timelineNavigator.js"
 import {
+	formatTimelineUrl,
+	parseTimelineUrl,
+	type TimelineUrlState,
+} from "#lib/utils/timelineUrl.js"
+import {
 	canPanEarlier as canPanEarlierInViewport,
 	canPanLater as canPanLaterInViewport,
 	clampLeftEdgeOffset,
 	computeCenteredLeftEdgeOffset,
+	getCenteredLeftEdgeOffset,
+	getMinLeftEdgeOffset,
 } from "#lib/utils/timelineViewport.js"
 import {
 	createWheelZoomState,
@@ -38,6 +45,9 @@ import {
 	stepWheelZoom,
 	type WheelZoomState,
 } from "#lib/utils/wheelZoom.js"
+import { browser } from "$app/env"
+import { replaceState } from "$app/navigation"
+import { page } from "$app/state"
 
 let containerElement: HTMLDivElement | undefined = $state()
 let contentInstance: { deselectCards: () => void } | undefined = $state()
@@ -48,11 +58,47 @@ let startClientX = $state(0)
 let startClientY = $state(0)
 let pointerDownTarget: Element | null = null
 let panStartLeftEdgeYearOffset = $state(0)
-// Current position (left edge of viewport)
-// Starts at the beginning of the timeline, a margin inside the screen
+
+// A shared link (?at=…&zoom=…&event=…) opens on its view. Read in the browser only: the
+// zoom store is a module singleton, and setting it while rendering on the server would
+// leak a request's zoom into the next ones.
+const initialUrlState: TimelineUrlState = browser
+	? parseTimelineUrl(page.url.searchParams)
+	: {}
+if (initialUrlState.zoomLevel !== undefined) {
+	$zoomLevel = initialUrlState.zoomLevel
+}
+
+// Current position (left edge of viewport): the link's centre year, or the beginning of
+// the timeline, a margin inside the screen
 let leftEdgeYearOffset = $state(
-	clampLeftEdgeOffset(0, getZoomScale($zoomLevel).viewportYearSpan),
+	initialUrlState.centerYear !== undefined
+		? getCenteredLeftEdgeOffset(
+				initialUrlState.centerYear,
+				getZoomScale($zoomLevel).viewportYearSpan,
+			)
+		: clampLeftEdgeOffset(0, getZoomScale($zoomLevel).viewportYearSpan),
 )
+
+// Open event or geological period, reported by Content, written to the URL
+// (the link's until Content has loaded its data and applied it)
+let selection = $state<{ eventId: number | null; periodId: number | null }>({
+	eventId: initialUrlState.eventId ?? null,
+	periodId: initialUrlState.periodId ?? null,
+})
+
+function handleSelectionChange(next: {
+	eventId: number | null
+	periodId: number | null
+}): void {
+	selection = next
+}
+
+// A link that opens a card without a position (e.g. ?event=3): centre on its date
+function centerOn(year: number): void {
+	if (initialUrlState.centerYear !== undefined) return
+	leftEdgeYearOffset = getCenteredLeftEdgeOffset(year, viewportYearSpan)
+}
 // Wheel zoom pacing; not reactive, only read by the wheel handler
 let wheelZoomState: WheelZoomState = createWheelZoomState()
 
@@ -218,6 +264,32 @@ let centerYear = $derived(
 		leftEdgeYearOffset +
 		(viewportWidth * yearsPerPixel) / 2,
 )
+
+// Keep the URL in step with the view, so it can be shared and survives a reload:
+// written once the view has settled (not on every frame while panning), replacing the
+// history entry rather than adding one
+const URL_UPDATE_DELAY_MS = 300
+$effect(() => {
+	if (!browser || viewportWidth <= 0 || yearsPerPixel <= 0) return
+	const query = formatTimelineUrl({
+		centerYear,
+		zoomLevel: $zoomLevel,
+		yearsPerPixel,
+		isDefaultPosition:
+			Math.abs(leftEdgeYearOffset - getMinLeftEdgeOffset(viewportYearSpan)) <
+			yearsPerPixel,
+		eventId: selection.eventId,
+		periodId: selection.periodId,
+	})
+	const timer = setTimeout(() => {
+		// The address bar, not page.url: a shallow replaceState doesn't update page.url
+		const url = new URL(window.location.href)
+		if (url.search.replace(/^\?/, "") === query) return
+		url.search = query
+		replaceState(url, page.state)
+	}, URL_UPDATE_DELAY_MS)
+	return () => clearTimeout(timer)
+})
 
 // Calculate years per major tick based on zoom level (for debug info)
 let majorTickInterval: number = $derived(currentScale.majorTickInterval)
@@ -522,6 +594,12 @@ function handleNavigatorTrackWidthChange(width: number) {
 			{yearsPerPixel}
 			{leftEdgeYear}
 			{rightEdgeYear}
+			initialSelection={{
+				eventId: initialUrlState.eventId,
+				periodId: initialUrlState.periodId,
+			}}
+			onSelectionChange={handleSelectionChange}
+			onCenterOn={centerOn}
 		/>
 
 		<!-- Navigation arrows -->

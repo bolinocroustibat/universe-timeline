@@ -39,6 +39,15 @@ interface Props {
 	yearsPerPixel: number
 	leftEdgeYear: number
 	rightEdgeYear: number
+	/** Event or period to open once the data has loaded (from a shared link) */
+	initialSelection?: { eventId?: number; periodId?: number }
+	/** The open event or period changed (null when none), once the data has loaded */
+	onSelectionChange?: (selection: {
+		eventId: number | null
+		periodId: number | null
+	}) => void
+	/** Asks to centre the view on a year (the date of the card opened from a link) */
+	onCenterOn?: (year: number) => void
 }
 
 let {
@@ -48,6 +57,9 @@ let {
 	yearsPerPixel,
 	leftEdgeYear,
 	rightEdgeYear,
+	initialSelection,
+	onSelectionChange,
+	onCenterOn,
 }: Props = $props()
 
 let contentElement: HTMLDivElement | undefined = $state()
@@ -76,6 +88,7 @@ onMount(async () => {
 
 		events = loadedEvents
 		geologicalPeriods = loadedGeologicalPeriods
+		openInitialSelection()
 	} catch (error) {
 		console.error("Content: Failed to load data:", error)
 	} finally {
@@ -261,6 +274,37 @@ const selectedGeologicalPeriodUnfolded = $derived.by(() => {
 		roomBottom: contentHeight - zonesBottomPx,
 		title: layout.name[$currentLocale],
 		description: layout.description[$currentLocale],
+	})
+})
+
+// Opens the card a shared link points to, if it exists in the data, and centres the
+// view on it (Main ignores this when the link also gives a position)
+function openInitialSelection(): void {
+	const { eventId, periodId } = initialSelection ?? {}
+	const event = events.find((candidate) => candidate.id === eventId)
+	if (event) {
+		topCardType = "event"
+		topCardEventId = event.id
+		onCenterOn?.(getEventDateRange(event).center)
+		return
+	}
+	const period = geologicalPeriods.find(
+		(candidate) => candidate.id === periodId,
+	)
+	if (period && $displaySettings.showGeologicalPeriods) {
+		topCardType = "geologicalPeriod"
+		topCardGeologicalPeriodId = period.id
+		onCenterOn?.((period.start + period.end) / 2)
+	}
+}
+
+// Report the open card to Main (for the URL), once the data has loaded
+$effect(() => {
+	if (isLoading) return
+	onSelectionChange?.({
+		eventId: selectedEventId,
+		periodId:
+			topCardType === "geologicalPeriod" ? topCardGeologicalPeriodId : null,
 	})
 })
 

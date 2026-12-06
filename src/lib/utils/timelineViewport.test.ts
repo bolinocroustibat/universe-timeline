@@ -9,6 +9,7 @@ import {
 	canPanLater,
 	clampLeftEdgeOffset,
 	computeCenteredLeftEdgeOffset,
+	getCenteredLeftEdgeOffset,
 	getEdgePaddingYears,
 } from "#lib/utils/timelineViewport.js"
 
@@ -65,5 +66,21 @@ describe("computeCenteredLeftEdgeOffset", () => {
 		)
 
 		expect(Number.isFinite(offset)).toBe(true)
+	})
+})
+
+describe("getCenteredLeftEdgeOffset", () => {
+	test("puts the year at the centre of the screen", () => {
+		const span = 1_000_000
+		const center = -100_000_000
+		const offset = getCenteredLeftEdgeOffset(center, span)
+		expect(TIME_CONSTANTS.START_YEAR + offset + span / 2).toBe(center)
+	})
+
+	test("is clamped to the start of the timeline", () => {
+		const span = ZOOM_SCALES[0]?.viewportYearSpan ?? 0
+		expect(
+			getCenteredLeftEdgeOffset(TIME_CONSTANTS.START_YEAR, span),
+		).toBeCloseTo(-getEdgePaddingYears(span))
 	})
 })
