@@ -2,10 +2,13 @@ import { describe, expect, test } from "bun:test"
 import {
 	CSS_PX_PER_CM,
 	formatDate,
+	formatDateRange,
 	formatGeologicalPeriodSpan,
 	formatTimelineScale,
 	formatUncertaintyMargin,
 	getTimelineScaleBar,
+	pickSharedYearUnit,
+	pickYearUnit,
 } from "#lib/utils/formatters.js"
 
 const perPixel = (yearsPerCm: number) => yearsPerCm / CSS_PX_PER_CM
@@ -154,5 +157,81 @@ describe("formatGeologicalPeriodSpan", () => {
 				locale: "fr",
 			}),
 		).toBe("il y a 11\u202f700 ans – aujourd'hui")
+	})
+})
+
+describe("pickYearUnit / pickSharedYearUnit", () => {
+	test("exact keeps a year in the unit where 3 decimals lose nothing", () => {
+		expect(pickYearUnit(-13_787_000_000, true)).toBe("billion")
+		expect(pickYearUnit(-13_786_630_000, true)).toBe("million")
+		expect(pickYearUnit(-13_786_630_000)).toBe("billion")
+		expect(pickYearUnit(-2_466_411_833, true)).toBe("year")
+	})
+
+	test("bounds share the smaller unit, unless only some read in a unit", () => {
+		expect(pickSharedYearUnit([-13_787_000_000, -13_786_630_000], true)).toBe(
+			"million",
+		)
+		expect(pickSharedYearUnit([-4_100_000_000, -3_800_000_000])).toBe("billion")
+		expect(pickSharedYearUnit([1939, 1945])).toBe("year")
+		expect(pickSharedYearUnit([-2_580_000, -11_700])).toBeNull()
+	})
+})
+
+describe("formatDateRange", () => {
+	test("writes the shared unit and era once (photon epoch)", () => {
+		const span = {
+			start: -13_787_000_000,
+			end: -13_786_630_000,
+			endApprox: true,
+		}
+		expect(formatDateRange(span)).toBe("13,787 – ≈ 13,786.63 million BCE")
+		expect(formatDateRange({ ...span, locale: "fr" })).toBe(
+			"13\u202f787 – ≈ 13\u202f786,63 millions av. J.-C.",
+		)
+	})
+
+	test("shares the era of plain years, and billions when both bounds have them", () => {
+		expect(formatDateRange({ start: 1939, end: 1945 })).toBe("1939 – 1945 CE")
+		expect(
+			formatDateRange({
+				start: -4_100_000_000,
+				end: -3_800_000_000,
+				startApprox: true,
+				endApprox: true,
+				locale: "fr",
+			}),
+		).toBe("≈ 4,1 – ≈ 3,8 milliards av. J.-C.")
+		expect(
+			formatDateRange({
+				start: -1_200_000_000,
+				end: -1_500_000_000,
+				locale: "fr",
+			}),
+		).toBe("1,2 – 1,5 milliard av. J.-C.")
+	})
+
+	test("keeps each bound's unit or era when they differ", () => {
+		expect(formatDateRange({ start: -1_500_000, end: -5_000 })).toBe(
+			"1.5 million – 5000 BCE",
+		)
+		expect(formatDateRange({ start: -500, end: 500, locale: "fr" })).toBe(
+			"500 av. J.-C. – 500 ap. J.-C.",
+		)
+	})
+})
+
+describe("formatGeologicalPeriodSpan shared units", () => {
+	test("a span from billions to millions reads in millions", () => {
+		expect(
+			formatGeologicalPeriodSpan({
+				start: -2_499_998_000,
+				startUncertainty: 0,
+				end: -538_798_000,
+				endUncertainty: 0,
+				presentYear: 2026,
+				locale: "fr",
+			}),
+		).toBe("il y a 2\u202f500 – 538,8 millions d'années")
 	})
 })

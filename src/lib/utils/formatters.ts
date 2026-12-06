@@ -101,56 +101,143 @@ export function formatUncertaintyMargin(
 	})
 }
 
+/** The units years are read in; "year" means plain digits. */
+export type YearUnit = "billion" | "million" | "year"
+
+const YEAR_UNIT_DIVISORS: Record<YearUnit, number> = {
+	billion: 1_000_000_000,
+	million: 1_000_000,
+	year: 1,
+}
+
 /**
- * Formats a year with abbreviated large numbers (million/billion)
+ * The unit an amount of years reads in: the largest one it reaches. With `exact`, the
+ * amount must also be a whole number of thousandths of that unit, so that 3 decimals
+ * lose nothing: 13,786,620,000 reads 13,786.62 million, not 13.787 billion, which would
+ * merge it with the Big Bang.
+ */
+export function pickYearUnit(years: number, exact: boolean = false): YearUnit {
+	const absYears = Math.abs(years)
+	const fits = (unit: YearUnit): boolean => {
+		const divisor = YEAR_UNIT_DIVISORS[unit]
+		return absYears >= divisor && (!exact || absYears % (divisor / 1000) === 0)
+	}
+	if (fits("billion")) return "billion"
+	if (fits("million")) return "million"
+	return "year"
+}
+
+/**
+ * One unit for the bounds of a span, so they read side by side ("13,787 – 13,786.63
+ * million"): the smallest of their own units when they all read in millions or
+ * billions, plain years when they all do, and null when only some do ("2.58 million –
+ * 11,700 years": 2,580,000 in digits would be harder to read).
+ */
+export function pickSharedYearUnit(
+	values: number[],
+	exact: boolean = false,
+): YearUnit | null {
+	const units = values.map((value) => pickYearUnit(value, exact))
+	if (units.includes("year")) {
+		return units.every((unit) => unit === "year") ? "year" : null
+	}
+	return units.includes("million") ? "million" : "billion"
+}
+
+/**
+ * The word for a unit after `amounts` (in that unit): French takes the singular below
+ * 2 ("1,5 milliard"), and so does a span only when all its amounts are below 2.
+ */
+function yearUnitWord(
+	unit: YearUnit,
+	amounts: number[],
+	locale: SupportedLocales,
+): string {
+	if (unit === "year") return ""
+	const words = TIME_LOCALES[locale].numbers[unit]
+	return amounts.every((amount) => Math.abs(amount) < 2)
+		? words.singular
+		: words.plural
+}
+
+/** A year's digits in a unit, without sign or word (up to 3 decimals in a unit). */
+function formatYearDigits(
+	year: number,
+	unit: YearUnit,
+	locale: SupportedLocales,
+): string {
+	const absYear = Math.abs(year)
+	if (unit === "year") return formatYearNumber(absYear, locale)
+	return formatLargeNumber(absYear / YEAR_UNIT_DIVISORS[unit], locale, {
+		maximumFractionDigits: 3,
+	})
+}
+
+function eraSuffix(year: number, locale: SupportedLocales): string {
+	const { era } = TIME_LOCALES[locale]
+	return year < 0 ? era.before : era.after
+}
+
+/**
+ * Formats a year, large ones in billions or millions with up to 3 decimals (13.787
+ * billion, 538.8 million) as long as that loses nothing (see pickYearUnit).
  * @param year - The year to format (negative for BCE/BC)
- * @param locale - The locale to use for formatting (defaults to 'en')
- * @returns Formatted year string with appropriate abbreviation
+ * @param withEra - Era suffix ("BCE"); without it, a negative year takes a "-" sign
  */
 export function formatDate(
 	year: number,
 	locale: SupportedLocales = "en",
 	withEra: boolean = true,
 ): string {
-	const absYear = Math.abs(year)
-	const localeStrings = TIME_LOCALES[locale]
+	const unit = pickYearUnit(year, true)
+	const digits = formatYearDigits(year, unit, locale)
+	const word = yearUnitWord(unit, [year / YEAR_UNIT_DIVISORS[unit]], locale)
+	const amount = word ? `${digits} ${word}` : digits
+	if (withEra) return `${amount}${eraSuffix(year, locale)}`
+	return year < 0 ? `-${amount}` : amount
+}
 
-	let baseString: string
-
-	// Large years read in billions or millions with up to 3 decimals (13.787 billion,
-	// 538.8 million), as long as that loses nothing: a year that isn't a whole number
-	// of millions (or thousands) stays in full. 13,786,620,000 reads 13,786.62 million,
-	// not 13.787 billion, which would merge it with the Big Bang.
-	const sign = withEra ? "" : year < 0 ? "-" : ""
-	const inUnit = (
-		divisor: number,
-		words: { singular: string; plural: string },
-	) => {
-		const value = absYear / divisor
-		const formatted = formatLargeNumber(value, locale, {
-			maximumFractionDigits: 3,
-		})
-		// "1.5 milliard" in French: singular below 2
-		return `${sign}${formatted} ${value < 2 ? words.singular : words.plural}`
+/**
+ * Formats a span of years, the unit and era written once when the bounds share them
+ * ("13,787 – ≈ 13,786.63 million BCE", "1939 – 1945 CE"), each bound with its own
+ * otherwise ("500 BCE – 500 CE"). "≈" marks an uncertain bound.
+ */
+export function formatDateRange({
+	start,
+	end,
+	startApprox = false,
+	endApprox = false,
+	locale = "en",
+}: {
+	start: number
+	end: number
+	startApprox?: boolean
+	endApprox?: boolean
+	locale?: SupportedLocales
+}): string {
+	const sharedUnit = pickSharedYearUnit([start, end], true)
+	const sharedEra = start < 0 === end < 0
+	const bound = (
+		year: number,
+		approx: boolean,
+		withUnitAndEra: { unit: boolean; era: boolean },
+	): string => {
+		const unit = sharedUnit ?? pickYearUnit(year, true)
+		const amounts =
+			sharedUnit && sharedUnit !== "year"
+				? [start, end].map((value) => value / YEAR_UNIT_DIVISORS[sharedUnit])
+				: [year / YEAR_UNIT_DIVISORS[unit]]
+		const word = withUnitAndEra.unit ? yearUnitWord(unit, amounts, locale) : ""
+		const era = withUnitAndEra.era ? eraSuffix(year, locale) : ""
+		const digits = formatYearDigits(year, unit, locale)
+		return `${approx ? "≈ " : ""}${word ? `${digits} ${word}` : digits}${era}`
 	}
-	if (absYear >= 1_000_000_000 && absYear % 1_000_000 === 0) {
-		baseString = inUnit(1_000_000_000, localeStrings.numbers.billion)
-	} else if (absYear >= 1_000_000 && absYear % 1_000 === 0) {
-		baseString = inUnit(1_000_000, localeStrings.numbers.million)
-	} else {
-		// Default format for years
-		// Add "-" sign if not using era suffix (to indicate negative years)
-		baseString = formatYearNumber(withEra ? absYear : year, locale)
-	}
-
-	// Add era suffix if requested
-	if (withEra) {
-		const eraSuffix =
-			year < 0 ? localeStrings.era.before : localeStrings.era.after
-		return `${baseString}${eraSuffix}`
-	}
-
-	return baseString
+	const from = bound(start, startApprox, {
+		unit: sharedUnit === null,
+		era: !sharedEra,
+	})
+	const to = bound(end, endApprox, { unit: true, era: true })
+	return `${from} – ${to}`
 }
 
 // Name of each zoom tier as a duration (the spacing of the timeline's major ticks),
@@ -219,15 +306,9 @@ export function formatYearsAmount(
 	years: number,
 	locale: SupportedLocales = "en",
 ): string {
-	const units = SCALE_UNITS[locale]
-	const [divisor, [singular, plural]] =
-		years >= 1_000_000_000
-			? [1_000_000_000, units.billion]
-			: years >= 1_000_000
-				? [1_000_000, units.million]
-				: [1, units.year]
-
-	const amount = years / divisor
+	const unit = pickYearUnit(years)
+	const [singular, plural] = SCALE_UNITS[locale][unit]
+	const amount = years / YEAR_UNIT_DIVISORS[unit]
 	const formatted = formatLargeNumber(amount, locale, {
 		maximumFractionDigits: 1,
 	})
@@ -284,22 +365,16 @@ const GEOLOGICAL_PRESENT_YEAR = 2000
 const AGE_WORDS: Record<
 	SupportedLocales,
 	{
-		billion: string
-		million: string
 		/** Whole phrase around the bounds; `inUnit` is false when the last bound is in plain years */
 		ago: (bounds: string, inUnit: boolean) => string
 		today: string
 	}
 > = {
 	en: {
-		billion: "billion",
-		million: "million",
 		ago: (bounds) => `${bounds} years ago`,
 		today: "today",
 	},
 	fr: {
-		billion: "milliards",
-		million: "millions",
 		ago: (bounds, inUnit) => `il y a ${bounds} ${inUnit ? "d'années" : "ans"}`,
 		today: "aujourd'hui",
 	},
@@ -309,7 +384,8 @@ const AGE_WORDS: Record<
  * Span of a geological period as an age, with each bound's margin: "443.8 ± 0.75 –
  * 419.6 million years ago", "il y a 2,58 millions – 11 700 ans". `start`/`end` are
  * calendar years and the uncertainties full widths, as in geologicalPeriods.jsonc; an
- * end at or after `presentYear` reads "today".
+ * end at or after `presentYear` reads "today". Both bounds share a unit when they can
+ * (see pickSharedYearUnit).
  */
 export function formatGeologicalPeriodSpan({
 	start,
@@ -327,33 +403,48 @@ export function formatGeologicalPeriodSpan({
 	locale?: SupportedLocales
 }): string {
 	const words = AGE_WORDS[locale]
-	const bound = (year: number, uncertainty: number) => {
-		const ago = GEOLOGICAL_PRESENT_YEAR - year
-		const [divisor, unit] =
-			ago >= 1_000_000_000
-				? [1_000_000_000, words.billion]
-				: ago >= 1_000_000
-					? [1_000_000, words.million]
-					: [1, ""]
-		const options = { maximumFractionDigits: divisor === 1 ? 0 : 2 }
-		const value = formatLargeNumber(ago / divisor, locale, options)
+	const ageOf = (year: number): number => GEOLOGICAL_PRESENT_YEAR - year
+	const bound = (age: number, uncertainty: number, unit: YearUnit): string => {
+		const divisor = YEAR_UNIT_DIVISORS[unit]
+		const options = { maximumFractionDigits: unit === "year" ? 0 : 2 }
+		const value = formatLargeNumber(age / divisor, locale, options)
 		const margin =
 			uncertainty > 0
 				? ` ± ${formatLargeNumber(uncertainty / 2 / divisor, locale, options)}`
 				: ""
-		return { text: `${value}${margin}`, unit }
+		return `${value}${margin}`
 	}
-	const withUnit = ({ text, unit }: { text: string; unit: string }): string =>
-		unit ? `${text} ${unit}` : text
+	const withWord = (text: string, unit: YearUnit, ages: number[]): string => {
+		const word = yearUnitWord(
+			unit,
+			ages.map((age) => age / YEAR_UNIT_DIVISORS[unit]),
+			locale,
+		)
+		return word ? `${text} ${word}` : text
+	}
 
-	const from = bound(start, startUncertainty)
+	const fromAge = ageOf(start)
 	if (end >= presentYear) {
-		return `${words.ago(withUnit(from), from.unit !== "")} – ${words.today}`
+		const unit = pickYearUnit(fromAge)
+		const from = withWord(bound(fromAge, startUncertainty, unit), unit, [
+			fromAge,
+		])
+		return `${words.ago(from, unit !== "year")} – ${words.today}`
 	}
-	const to = bound(end, endUncertainty)
-	const bounds =
-		from.unit === to.unit
-			? withUnit({ text: `${from.text} – ${to.text}`, unit: to.unit })
-			: `${withUnit(from)} – ${withUnit(to)}`
-	return words.ago(bounds, to.unit !== "")
+	const toAge = ageOf(end)
+	const sharedUnit = pickSharedYearUnit([fromAge, toAge])
+	if (sharedUnit) {
+		const bounds = `${bound(fromAge, startUncertainty, sharedUnit)} – ${bound(toAge, endUncertainty, sharedUnit)}`
+		return words.ago(
+			withWord(bounds, sharedUnit, [fromAge, toAge]),
+			sharedUnit !== "year",
+		)
+	}
+	const fromUnit = pickYearUnit(fromAge)
+	const toUnit = pickYearUnit(toAge)
+	const from = withWord(bound(fromAge, startUncertainty, fromUnit), fromUnit, [
+		fromAge,
+	])
+	const to = withWord(bound(toAge, endUncertainty, toUnit), toUnit, [toAge])
+	return words.ago(`${from} – ${to}`, toUnit !== "year")
 }

@@ -24,7 +24,11 @@ import {
 	getTalonHeights,
 	getVisibleHill,
 } from "#lib/utils/eventTalon.js"
-import { formatDate, formatUncertaintyMargin } from "#lib/utils/formatters.js"
+import {
+	formatDate,
+	formatDateRange,
+	formatUncertaintyMargin,
+} from "#lib/utils/formatters.js"
 import {
 	bindDismissClick,
 	bindPointerClick,
@@ -141,9 +145,13 @@ const cardDate = $derived.by(() => {
 	const event = layout.event
 	// A lasting event: start – end, "≈" marking an uncertain bound
 	if (isLastingEvent(event)) {
-		const start = formatDate(event.startDate, $currentLocale)
-		const end = formatDate(event.endDate, $currentLocale)
-		return `${bounds.startFixed ? "" : "≈ "}${start} – ${bounds.endFixed ? "" : "≈ "}${end}`
+		return formatDateRange({
+			start: event.startDate,
+			end: event.endDate,
+			startApprox: !bounds.startFixed,
+			endApprox: !bounds.endFixed,
+			locale: $currentLocale,
+		})
 	}
 	// A single date, even when its card stretches over its margin: date ± margin
 	return formatDate(event.date, $currentLocale)
