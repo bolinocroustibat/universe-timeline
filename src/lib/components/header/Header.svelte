@@ -5,8 +5,10 @@ import { SITE_TITLE } from "#lib/constants/site.js"
 import { currentLocale } from "#lib/stores/localeStore.js"
 </script>
 
-<header class="h-14 bg-background border-b border-foreground flex-shrink-0">
-	<nav class="h-full mx-auto px-4 sm:px-6 lg:px-7 flex items-center justify-between gap-4">
+<!-- Lower on small screens, and aligned with the navigation dock: --header-height and
+     --dock-inline (app.css) -->
+<header class="h-[var(--header-height)] bg-background border-b border-foreground flex-shrink-0">
+	<nav class="h-full mx-auto px-[var(--dock-inline)] flex items-center justify-between gap-4">
 		<h1 class="font-serif text-xl sm:text-2xl font-semibold tracking-tight text-foreground whitespace-nowrap">
 			{SITE_TITLE[$currentLocale]}
 		</h1>

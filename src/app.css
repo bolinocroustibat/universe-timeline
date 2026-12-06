@@ -146,6 +146,8 @@
 	   it (kept equal), and its side margins */
 	--dock-gap: 16px;
 	--dock-inline: 12px;
+	/* The header's height; its side margins are the dock's */
+	--header-height: 40px;
 }
 
 @media (min-width: 40rem) and (min-height: 30rem) {
@@ -155,6 +157,7 @@
 		--neatline-inner-line: 1px;
 		--dock-gap: 24px;
 		--dock-inline: 24px;
+		--header-height: 56px;
 	}
 }
 
