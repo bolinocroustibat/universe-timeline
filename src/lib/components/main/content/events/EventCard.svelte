@@ -41,8 +41,7 @@ import {
  * - range or interval: a hill on the axis, as wide as the margin, hatched in the
  *   event's ink. Uncertain bounds are rounded slopes, fixed bounds vertical walls, and
  *   the part the event surely covers a flat top. The card hangs on a line down to the
- *   top of its hill, or rests on it (interval at the bottom of a group,
- *   `layout.resting`) when it is an interval in the bottom lane, lone or not.
+ *   top of its hill.
  *
  * Hovering (or selecting) lifts the card and stretches its talon by the same amount,
  * so the two never come apart. Selecting unfolds the card in place: its bottom edge
@@ -103,7 +102,7 @@ const hatchAngle = $derived(
 const lift = $derived(isHovered || isSelected ? EVENT_CARD_HOVER_LIFT_PX : 0)
 
 // Cards overlap like a deck: lower lanes sit on top, so each card higher up still
-// shows its title line above the one below. All resting cards share one z-index; the
+// shows its title line above the one below. All cards at rest share one z-index; the
 // depth comes from the painting order (Content renders them highest lane first).
 // An unfolded card is read like a notice: above the pan arrows (z-index 1001) too
 const zIndex = $derived(
@@ -115,7 +114,7 @@ const zIndex = $derived(
 				? EVENT_Z_INDEX_HOVERED
 				: EVENT_Z_INDEX_BASE,
 )
-// Talons, hills and talon hit areas stay behind every resting card; a hovered/selected
+// Talons, hills and talon hit areas stay behind every card at rest; a hovered/selected
 // one comes to the front with its card, so you can follow it down to the axis.
 const talonZIndex = $derived(
 	isSelected || isHovered ? zIndex : EVENT_Z_INDEX_BASE - 100,
@@ -197,7 +196,7 @@ const hatchId = $derived(`event-hatch-${layout.event.id}`)
 const hillHitZIndex = $derived(
 	getHillHitZIndex(layout.hill ? layout.hill.x1 - layout.hill.x0 : 0),
 )
-// Line from the card down to the top of its hill (0 when resting on it)
+// Line from the card down to the top of its hill
 const hangHeight = $derived(talonHeights.fromHill)
 // The visible talon, from its foot (the axis, or the top of the hill) up to the card
 const talonHitBottom = $derived(
@@ -315,7 +314,7 @@ function handlePointerLeave(): void {
 	</svg>
 {/if}
 <!-- Talon hit area: wider than the line, clicking it selects (and unfolds) the event like
-     its card. Behind resting cards like the talon, so it only catches the visible part. -->
+     its card. Behind cards at rest like the talon, so it only catches the visible part. -->
 {#if talonHitLength > 0}
 	<div
 		data-event-talon

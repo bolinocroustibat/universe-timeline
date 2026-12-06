@@ -46,7 +46,7 @@ describe("getTalonHeights", () => {
 		})
 	})
 
-	test("never negative for a card resting on its hill", () => {
+	test("never negative for a card lower than the top of its hill", () => {
 		const bottom = STAGE_AXIS_PX + EVENT_HILL_HEIGHT_PX
 		expect(getTalonHeights(bottom).fromHill).toBe(0)
 	})

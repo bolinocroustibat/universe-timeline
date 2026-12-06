@@ -1,6 +1,5 @@
 import {
 	EVENT_CONNECTOR_MIN_HEIGHT_PX,
-	EVENT_HILL_HEIGHT_PX,
 	EVENT_LANE_MAX_STRETCH,
 	STAGE_AXIS_PX,
 } from "#lib/constants/index.js"
@@ -218,11 +217,6 @@ function assignLanesForGroup(
 	return laneByIndex
 }
 
-/** An interval (card spanning its duration) in the bottom lane rests on its hill. */
-export function isRestingInterval(shape: EventShape, lane: number): boolean {
-	return lane === 0 && shape === "interval"
-}
-
 /** Whether two collision boxes overlap (touching edges don't, as in assignLanes). */
 function draftsOverlap(a: LaneDraft, b: LaneDraft): boolean {
 	return (
@@ -257,13 +251,6 @@ function computeGroupMarkerHeights(
 		const draft = drafts[index]
 		if (!draft) continue
 		const cardLane = lane(index)
-
-		// An interval (card spanning its duration) in the bottom lane rests on top of
-		// its hill, lone or not, so its fixed/uncertain bounds always show.
-		if (isRestingInterval(draft.shape, cardLane)) {
-			heights.set(index, EVENT_HILL_HEIGHT_PX)
-			continue
-		}
 
 		// The local pile: the cards it overlaps, spaced to fit under the lowest ceiling
 		const ownCeiling = ceilingOver(draft, params)

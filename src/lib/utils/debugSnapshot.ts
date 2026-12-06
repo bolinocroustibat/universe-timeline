@@ -73,7 +73,6 @@ export function describeEventLayout(
 		...dates,
 		shape: layout.shape,
 		lane: layout.lane,
-		resting: layout.resting,
 		talonX: roundForDebug(layout.dateMarkerX, 2),
 		cardX: roundForDebug(layout.card.x, 2),
 		cardWidth: roundForDebug(layout.card.width, 2),

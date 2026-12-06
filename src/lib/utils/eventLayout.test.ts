@@ -166,7 +166,7 @@ describe("buildEventLayouts", () => {
 		expect(layouts[0]?.markerHeight).toBe(EVENT_CONNECTOR_MIN_HEIGHT_PX)
 	})
 
-	test("rests a lone interval on top of its hill, its card spanning the duration", () => {
+	test("hangs a lone interval above its hill, its card spanning the duration", () => {
 		const layouts = buildEventLayouts({
 			events: [createEvent({ date: 5000, dateUncertainty: 5000 })],
 			...baseParams,
@@ -177,12 +177,15 @@ describe("buildEventLayouts", () => {
 		expect(layouts[0]?.card.width).toBe(layouts[0]?.anchor.width)
 		expect(layouts[0]?.card.x).toBe(layouts[0]?.anchor.x)
 		expect(layouts[0]?.hill).not.toBeNull()
-		expect(layouts[0]?.resting).toBe(true)
-		expect(layouts[0]?.markerHeight).toBe(EVENT_HILL_HEIGHT_PX)
-		expect(layouts[0]?.bottom).toBe(STAGE_AXIS_PX + EVENT_HILL_HEIGHT_PX)
+		expect(layouts[0]?.markerHeight).toBe(EVENT_CONNECTOR_MIN_HEIGHT_PX)
+		expect(layouts[0]?.bottom).toBe(
+			STAGE_AXIS_PX + EVENT_CONNECTOR_MIN_HEIGHT_PX,
+		)
+		// A visible line between the card and the top of its hill
+		expect(EVENT_CONNECTOR_MIN_HEIGHT_PX).toBeGreaterThan(EVENT_HILL_HEIGHT_PX)
 	})
 
-	test("rests an interval exactly as wide as the card on its hill", () => {
+	test("spans an interval exactly as wide as the card", () => {
 		// 2000 years at 10 years/px = 200px = EVENT_CARD_WIDTH
 		const layouts = buildEventLayouts({
 			events: [createEvent({ date: 5000, dateUncertainty: 2000 })],
@@ -190,10 +193,10 @@ describe("buildEventLayouts", () => {
 		})
 
 		expect(layouts[0]?.anchor.width).toBe(EVENT_CARD_WIDTH)
-		expect(layouts[0]?.resting).toBe(true)
+		expect(layouts[0]?.shape).toBe("interval")
 	})
 
-	test("rests a lane-0 interval that overlaps another event on top of its hill", () => {
+	test("hangs a lane-0 interval that overlaps another event at the same height as a point", () => {
 		const layouts = buildEventLayouts({
 			events: [
 				createEvent({ id: 1, date: 5000, dateUncertainty: 5000 }),
@@ -205,8 +208,7 @@ describe("buildEventLayouts", () => {
 		const interval = layouts[0]
 		expect(interval?.card.width).toBeGreaterThan(EVENT_CARD_WIDTH)
 		expect(interval?.lane).toBe(0)
-		expect(interval?.resting).toBe(true)
-		expect(interval?.markerHeight).toBe(EVENT_HILL_HEIGHT_PX)
+		expect(interval?.markerHeight).toBe(EVENT_CONNECTOR_MIN_HEIGHT_PX)
 	})
 
 	test("gives no hill to a margin narrower than the minimum width", () => {
@@ -250,14 +252,13 @@ describe("buildEventLayouts", () => {
 		expect(layouts[0]?.dateMarkerX).toBe(450)
 	})
 
-	test("never rests a range narrower than its card: it hangs on a talon", () => {
+	test("hangs a range narrower than its card on a talon", () => {
 		const layouts = buildEventLayouts({
 			events: [createEvent({ date: 5000, dateUncertainty: 1000 })],
 			...baseParams,
 		})
 
 		expect(layouts[0]?.card.width).toBe(EVENT_CARD_WIDTH)
-		expect(layouts[0]?.resting).toBe(false)
 		expect(layouts[0]?.markerHeight).toBe(EVENT_CONNECTOR_MIN_HEIGHT_PX)
 	})
 
@@ -281,10 +282,8 @@ describe("buildEventLayouts", () => {
 		expect(layouts).toHaveLength(2)
 		expect(layouts[0]?.lane).toBe(0)
 		expect(layouts[1]?.lane).toBe(1)
-		// The lower interval rests on its hill; the upper one hangs on a talon
-		expect(layouts[0]?.resting).toBe(true)
-		expect(layouts[0]?.markerHeight).toBe(EVENT_HILL_HEIGHT_PX)
-		expect(layouts[1]?.resting).toBe(false)
+		// Both hang on talons, one natural lane step apart
+		expect(layouts[0]?.markerHeight).toBe(EVENT_CONNECTOR_MIN_HEIGHT_PX)
 		expect(layouts[1]?.markerHeight).toBe(
 			EVENT_CONNECTOR_MIN_HEIGHT_PX + naturalLaneStep,
 		)

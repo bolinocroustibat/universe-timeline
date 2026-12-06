@@ -10,7 +10,7 @@ import {
 	STAGE_AXIS_PX,
 } from "#lib/constants/index.js"
 import type { Event } from "#lib/types/index.js"
-import { isRestingInterval, placeEventsInLanes } from "#lib/utils/eventLanes.js"
+import { placeEventsInLanes } from "#lib/utils/eventLanes.js"
 import {
 	getEventBounds,
 	getEventDateRange,
@@ -36,8 +36,8 @@ export function sortLayoutsForPainting(layouts: EventLayout[]): EventLayout[] {
  * How an event is drawn at the current zoom:
  * - point: no visible margin (under EVENT_HILL_MIN_WIDTH_PX), a single talon line
  * - range: a hill narrower than the card, which hangs above it on a talon
- * - interval: a hill at least as wide as the card, which spans it (and rests on it in
- *   the bottom lane)
+ * - interval: a hill at least as wide as the card, which spans it
+ * Every card hangs on a talon, at least EVENT_CONNECTOR_MIN_HEIGHT_PX above the axis.
  */
 export type EventShape = "point" | "range" | "interval"
 
@@ -68,8 +68,6 @@ export type EventLayout = {
 	markerHeight: number
 	/** Hill under the event's margin; null when narrower than EVENT_HILL_MIN_WIDTH_PX */
 	hill: EventHill | null
-	/** Interval at the bottom of its lanes (lone or not): the card rests on top of its hill. */
-	resting: boolean
 }
 
 type BuildEventLayoutsParams = {
@@ -91,7 +89,7 @@ type BuildEventLayoutsParams = {
 
 export type EventLayoutDraft = Omit<
 	EventLayout,
-	"lane" | "bottom" | "markerHeight" | "resting"
+	"lane" | "bottom" | "markerHeight"
 >
 
 /**
@@ -246,8 +244,7 @@ export function buildEventLayouts(
 		const lane = laneByIndex.get(index) ?? 0
 		const markerHeight =
 			markerHeightByIndex.get(index) ?? EVENT_CONNECTOR_MIN_HEIGHT_PX
-		// Every event hangs on a talon above its date, except an interval resting on its hill
-		const resting = isRestingInterval(draft.shape, lane)
+		// Every event hangs on a talon above its date, at least EVENT_CONNECTOR_MIN_HEIGHT_PX
 		const bottom = STAGE_AXIS_PX + markerHeight
 
 		return {
@@ -255,7 +252,6 @@ export function buildEventLayouts(
 			lane,
 			bottom,
 			markerHeight,
-			resting,
 		}
 	})
 }
