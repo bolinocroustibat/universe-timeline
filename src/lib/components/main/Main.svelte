@@ -625,7 +625,7 @@ function handleNavigatorTrackWidthChange(width: number) {
 			/>
 		</div>
 		<div
-			class="flex items-center justify-center border border-foreground bg-surface px-4 py-2"
+			class="paper-grain flex items-center justify-center border border-foreground bg-surface px-4 py-2"
 		>
 			<Zoom />
 		</div>

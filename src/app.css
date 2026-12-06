@@ -41,6 +41,8 @@
 	--theme-faded-ink: 55%;
 	--theme-card-shadow-receded:
 		0 1px 1px rgb(0 0 0 / 0.12), 0 4px 10px -4px rgb(0 0 0 / 0.3);
+	/* Paper grain (see .paper-sheet): light fibres at night, dark specks by day */
+	--theme-paper-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.6' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.92 0 0 0 0 0.89 0 0 0 0 0.84 0 0 0 0.3 -0.1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 [data-theme="light"] {
@@ -75,6 +77,7 @@
 	--theme-faded-ink: 40%;
 	--theme-card-shadow-receded:
 		0 1px 1px rgb(31 27 22 / 0.06), 0 4px 10px -4px rgb(31 27 22 / 0.14);
+	--theme-paper-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.6' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.12 0 0 0 0 0.1 0 0 0 0 0.08 0 0 0 0.55 -0.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 /* Registers Tailwind utilities (bg-background, text-accent, …) */
@@ -171,4 +174,24 @@
 		display: flex;
 		flex-direction: column;
 	}
+}
+
+/*
+  The page's paper, like an old printed atlas plate: a very fine static grain tiled over
+  the background, under everything else. No cost while panning.
+*/
+.paper-sheet {
+	background-color: var(--theme-background);
+	background-image: var(--theme-paper-grain);
+	background-size: 200px 200px;
+}
+
+/*
+  The same grain over an element's own background colour: for flat areas printed on the
+  sheet (the navigation dock's panels, the geological strata), so the paper shows
+  through them. Event cards stay smooth: they float above the sheet.
+*/
+.paper-grain {
+	background-image: var(--theme-paper-grain);
+	background-size: 200px 200px;
 }

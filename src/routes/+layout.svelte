@@ -18,7 +18,7 @@ onMount(() => {
 	<meta name="description" content={SITE_DESCRIPTION[$currentLocale]} />
 </svelte:head>
 
-<div class="landscape-required main-container min-h-screen bg-background flex flex-col">
+<div class="landscape-required main-container paper-sheet min-h-screen flex flex-col">
 	<Header />
 	<slot />
 	<Footer />

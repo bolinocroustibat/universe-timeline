@@ -69,7 +69,9 @@ const span = $derived(
 <style>
 	/* The band raised off the strata: its side is its own colour, darkened */
 	.period-unfolded {
-		background: var(--tint);
+		background-color: var(--tint);
+		background-image: var(--theme-paper-grain);
+		background-size: 200px 200px;
 		box-shadow: 5px 5px 0 color-mix(in srgb, var(--tint) 62%, black);
 	}
 </style>

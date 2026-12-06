@@ -112,7 +112,7 @@ function handleKeydown(e: KeyboardEvent) {
 		<!-- -1px offsets let neighbouring borders overlap into a single ink line. The
 		     bottom row keeps its own bottom border: the zone clips anything below it. -->
 		<div
-			class="absolute top-0 right-0 -left-px {restsOnZoneFloor
+			class="paper-grain absolute top-0 right-0 -left-px {restsOnZoneFloor
 				? 'bottom-0'
 				: '-bottom-px'} flex items-center justify-center overflow-hidden text-foreground border border-foreground"
 			style="background-color: {tintedBackground};"
@@ -136,7 +136,7 @@ function handleKeydown(e: KeyboardEvent) {
 				class="absolute top-px pointer-events-none {restsOnZoneFloor
 					? 'bottom-px'
 					: 'bottom-0'}"
-				style="left: {-startFadeWidth / 2}px; width: {startFadeWidth}px; background: {startFade};"
+				style="left: {-startFadeWidth / 2}px; width: {startFadeWidth}px; background-image: var(--theme-paper-grain), {startFade}; background-size: 200px 200px, 100% 100%;"
 				aria-hidden="true"
 			>
 				<!-- The boundary's reference date: the outline goes on, faint, so exact

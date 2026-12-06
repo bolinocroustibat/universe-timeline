@@ -361,7 +361,7 @@ const messages = {
 
 <div
 	bind:this={contentElement}
-	class="w-full flex-1 bg-background overflow-hidden relative text-xs"
+	class="w-full flex-1 overflow-hidden relative text-xs"
 >
 	<TimelineGrid
 		{zoomLevel}

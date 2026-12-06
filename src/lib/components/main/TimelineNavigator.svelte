@@ -201,7 +201,7 @@ $effect(() => {
 <!-- svelte-ignore a11y_no_static_element_interactions -->
 <div
 	bind:this={trackElement}
-	class="timeline-navigator relative flex-shrink-0 w-full overflow-hidden bg-surface touch-none cursor-pointer"
+	class="timeline-navigator paper-grain relative flex-shrink-0 w-full overflow-hidden bg-surface touch-none cursor-pointer"
 	style:height="{TIMELINE_NAVIGATOR_HEIGHT_PX}px"
 	onpointerdown={handleTrackPointerDown}
 >
