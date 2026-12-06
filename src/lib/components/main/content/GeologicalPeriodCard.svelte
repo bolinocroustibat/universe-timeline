@@ -117,12 +117,14 @@ function handleKeydown(e: KeyboardEvent) {
 				: '-bottom-px'} flex items-center justify-center overflow-hidden text-foreground border border-foreground"
 			style="background-color: {tintedBackground};"
 		>
+			<!-- Map lettering: names in spaced capitals, like regions on an atlas map; eons
+			     larger and bolder than the levels below -->
 			{#if titleFits}
 				<span
-					class="block w-full min-w-0 px-2 font-serif text-center whitespace-nowrap overflow-hidden text-ellipsis {layout.depth ===
+					class="block w-full min-w-0 px-2 font-serif text-center uppercase whitespace-nowrap overflow-hidden text-ellipsis {layout.depth ===
 					0
-						? 'text-[15px] font-semibold'
-						: 'text-[13px] italic'}"
+						? 'text-[14px] font-semibold tracking-[0.2em]'
+						: 'text-[11px] tracking-[0.14em]'}"
 				>
 					{label}
 				</span>

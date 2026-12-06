@@ -66,11 +66,11 @@ export function getGeologicalPeriodStartFadeWidth({
 /**
  * Smallest band that shows its name (px): one line of the title (15px for an eon, 13px
  * below, at a 1.25 line height) with a little air, and room for a few letters before the
- * ellipsis. Narrower or lower bands stay unnamed; their name is in the tooltip and in the
+ * ellipsis (in spaced capitals, at least three). Narrower or lower bands stay unnamed; their name is in the tooltip and in the
  * unfolded band.
  */
 export const GEOLOGICAL_PERIOD_TITLE_MIN_HEIGHT_PX = 22
-export const GEOLOGICAL_PERIOD_TITLE_MIN_WIDTH_PX = 44
+export const GEOLOGICAL_PERIOD_TITLE_MIN_WIDTH_PX = 60
 
 /** Whether a band of this size shows its name. */
 export function geologicalPeriodTitleFits(
