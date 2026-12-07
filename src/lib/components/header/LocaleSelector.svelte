@@ -10,6 +10,9 @@ import { goto } from "$app/navigation"
 
 let isOpen = $state(false)
 let dropdownRef: HTMLDivElement | undefined
+let buttonRef: HTMLButtonElement | undefined
+
+const label = { en: "Language: ", fr: "Langue : " }
 
 const locales = SUPPORTED_LOCALES
 
@@ -37,23 +40,27 @@ function handleClickOutside(event: MouseEvent) {
 	}
 }
 
-// Add event listener when component mounts
-import { onMount } from "svelte"
-
-onMount(() => {
-	document.addEventListener("click", handleClickOutside)
-	return () => {
-		document.removeEventListener("click", handleClickOutside)
+// Escape closes the menu and gives focus back to its button
+function handleKeydown(event: KeyboardEvent) {
+	if (isOpen && event.key === "Escape") {
+		isOpen = false
+		buttonRef?.focus()
 	}
-})
+}
 </script>
+
+<svelte:document onclick={handleClickOutside} onkeydown={handleKeydown} />
 
 <div class="relative" bind:this={dropdownRef}>
 	<!-- Locale Button -->
 	<button
+		type="button"
+		bind:this={buttonRef}
 		onclick={toggleDropdown}
+		aria-expanded={isOpen}
+		aria-controls="locale-menu"
 		class="flex items-center gap-1 py-0.5 text-sm cursor-pointer text-foreground border-b border-foreground transition-colors duration-200 hover:text-accent hover:border-accent"
-		aria-label="Select locale"
+		aria-label="{label[$currentLocale]}{getLocaleName($currentLocale)}"
 	>
 		<span>{getLocaleName($currentLocale)}</span>
 		<svg
@@ -70,18 +77,21 @@ onMount(() => {
 	<!-- Dropdown Menu -->
 	{#if isOpen}
 		<div
+			id="locale-menu"
 			class="absolute right-0 mt-2 min-w-36 bg-surface-raised border border-foreground shadow-[4px_4px_0_var(--theme-offset-shadow)] z-[9999]"
 		>
 			<div class="py-1">
 				{#each locales as locale}
 					<button
+						type="button"
+						lang={locale}
+						aria-current={locale === $currentLocale}
 						onclick={() => selectLocale(locale)}
 						class="w-full flex items-center justify-between px-4 py-2 text-sm cursor-pointer text-muted hover:text-foreground hover:bg-surface transition-colors duration-200 {locale === $currentLocale ? 'text-foreground font-medium' : ''}"
-						aria-label="Switch to {getLocaleName(locale)}"
 					>
 						<span>{getLocaleName(locale)}</span>
 						{#if locale === $currentLocale}
-							<svg class="w-4 h-4 ml-1" fill="currentColor" viewBox="0 0 20 20">
+							<svg class="w-4 h-4 ml-1" aria-hidden="true" fill="currentColor" viewBox="0 0 20 20">
 								<path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
 							</svg>
 						{/if}
