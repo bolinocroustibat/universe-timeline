@@ -1,0 +1,108 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Icônes strates</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: icon review for the app's maintainer
+   IDEA an engraver's plate of candidate glyphs, drawn in the same hand as the sun and moon of the theme toggle
+   PICTURE each icon large, then at true size in a real header, day and night, on and off
+   COLOUR the app's Atlas palette, both themes shown side by side
+   TYPE Fraunces + Inter, as in the app
+   LAYOUT grid of icon plates, 3 columns on laptop, 2 at 720px, 1 on phone */
+:root{color-scheme:light dark;--bg:light-dark(#f4efe6,#15181f);--surface:light-dark(#ebe4d7,#1b1f27);--border:light-dark(#d6ccba,#3c4150);--muted:light-dark(#5c5349,#a8a092);--ink:light-dark(#1f1b16,#ebe4d6);--accent:light-dark(#b4361c,#e8775a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(24px,3.5vw,44px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+h1{font:600 clamp(28px,4vw,42px)/1.05 Fraunces,Georgia,serif;letter-spacing:-.02em;margin:0 0 12px}
+h2{font:600 20px/1.15 Fraunces,Georgia,serif;margin:0}
+p{margin:0 0 10px;max-width:68ch}
+.bar{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;margin-top:14px;font-size:15px}
+.bar label{display:flex;gap:8px;align-items:center;cursor:pointer}
+.bar input{width:18px;height:18px;accent-color:var(--accent)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.plate{border:1px solid var(--ink);background:var(--surface);display:flex;flex-direction:column}
+.big{display:grid;place-items:center;height:150px;border-bottom:1px solid var(--border);color:var(--ink);background:var(--bg)}
+.big svg{width:104px;height:104px}
+.body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.body p{font-size:14px;margin:0;color:var(--muted)}
+.num{font-weight:600;color:var(--accent);margin-right:6px}
+.real{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);margin-top:auto;border:1px solid var(--border)}
+.side{padding:10px;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.side small{font-size:12px}
+.light{--bg:#f4efe6;--border:#d6ccba;--muted:#5c5349;--ink:#1f1b16;--accent:#b4361c;background:#f4efe6;color:#1f1b16}
+.dark{--bg:#15181f;--border:#3c4150;--muted:#a8a092;--ink:#ebe4d6;--accent:#e8775a;background:#15181f;color:#ebe4d6}
+.row{display:flex;gap:8px;align-items:center}
+.btn{width:32px;height:26px;display:grid;place-items:center;border:1px solid var(--border);background:none;padding:0;cursor:pointer;color:var(--muted);opacity:.55}
+.btn:hover{color:var(--ink);opacity:1}
+.btn[aria-pressed=true]{color:var(--ink);opacity:1;background:color-mix(in srgb,var(--accent) 16%,transparent);box-shadow:inset 0 -2px 0 var(--accent)}
+.btn svg{width:18px;height:18px;overflow:visible}
+.theme{display:inline-flex;border:1px solid var(--border)}
+.theme .btn{border:0}
+.theme .btn+.btn{border-left:1px solid var(--border)}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.grid{grid-template-columns:minmax(0,1fr)}}
+</style>
+
+<section class="band"><div class="wrap">
+<h1>Six icônes pour le bouton « Strates géologiques »</h1>
+<p>Toutes sont dessinées comme le soleil et la lune du sélecteur de thème : trait de 1,3, hachures à 45°, boîte de 24 px rendue à 18. Chaque planche montre l'icône en grand, puis à taille réelle dans l'en-tête, de jour et de nuit, à côté du soleil et de la lune. Cliquez sur une icône pour l'activer ou la désactiver.</p>
+<p><b>Décision (7 décembre 2026) : l'ammonite (3)</b>, sans couleurs, dans <code>StrataToggle.svelte</code>.</p>
+<div class="bar">
+<label><input type="checkbox" id="col"> Couleurs des périodes quand le bandeau est affiché</label>
+</div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap grid" id="grid"></div></section>
+
+<script>
+{
+let uid=0;
+const S='stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"';
+const hatch=id=>`<pattern id="${id}" width="2.6" height="2.6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="0.9" height="2.6" fill="currentColor"/></pattern>`;
+const dots=id=>`<pattern id="${id}" width="3" height="3" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="0.55" fill="currentColor"/></pattern>`;
+// period tints (Precambrian pink, Palaeozoic blue-green, Mesozoic orange), as in the band
+const PC=["#F99BC1","#9AD9DD","#FDB462"];
+const tint=c=>`color-mix(in srgb,${c} 55%,transparent)`;
+
+const ICONS=[
+{n:"Coupe de falaise",d:"Un relief découpé, trois couches à plat dessous. La plus proche de ce que montre le bandeau : des couches empilées sous la surface.",
+ f:(h,p,c)=>`<path d="M2.5 13h19v4h-19z" fill="${c?tint(PC[1]):`url(#${h})`}"/><path d="M2.5 17h19v3.5h-19z" fill="${c?tint(PC[2]):`url(#${p})`}"/>${c?`<path d="M2.5 13V10L6.5 7l4 2.5L15 5.5l6.5 4V13z" fill="${tint(PC[0])}"/>`:""}
+ <path d="M2.5 20.5V10L6.5 7l4 2.5L15 5.5l6.5 4v11z" fill="none" ${S}/><path d="M2.5 13h19M2.5 17h19" fill="none" ${S}/>`},
+{n:"Bloc-diagramme",d:"Le cube des manuels de géologie : un dessus, et des faces coupées en couches. Très parlant, un peu chargé à 18 px.",
+ f:(h,p,c)=>`<path d="M3.5 10.7L12 15.2l8.5-4.5v2.7L12 17.9l-8.5-4.5z" fill="${c?tint(PC[1]):`url(#${h})`}"/>${c?`<path d="M3.5 13.4L12 17.9l8.5-4.5V16L12 20.5 3.5 16z" fill="${tint(PC[2])}"/><path d="M12 3.5L20.5 8 12 12.5 3.5 8z" fill="${tint(PC[0])}"/>`:""}
+ <path d="M12 3.5L20.5 8v8L12 20.5 3.5 16V8z" fill="none" ${S}/><path d="M3.5 8L12 12.5 20.5 8M12 12.5v8M3.5 10.7L12 15.2l8.5-4.5M3.5 13.4L12 17.9l8.5-4.5" fill="none" ${S}/>`},
+{n:"Ammonite",d:"Le fossile emblème des temps géologiques. Une silhouette, pas un schéma : se reconnaît d'un coup d'œil, mais évoque « fossiles » autant que « strates ».",
+ f:(h,p,c)=>{const b=8.6/(2.3*2*Math.PI),r=t=>1.1+b*t,T=2.3*2*Math.PI;let d="";for(let t=0;t<=T;t+=.15){const x=12+r(t)*Math.cos(t),y=12+r(t)*Math.sin(t);d+=(d?"L":"M")+x.toFixed(2)+" "+y.toFixed(2);}
+  let ribs="";for(let t=T-2*Math.PI*1.15;t<T;t+=.42){const a=r(t),i=a-b*2*Math.PI;ribs+=`M${(12+i*Math.cos(t)).toFixed(2)} ${(12+i*Math.sin(t)).toFixed(2)}L${(12+a*Math.cos(t)).toFixed(2)} ${(12+a*Math.sin(t)).toFixed(2)}`;}
+  const e=r(T),ei=e-b*2*Math.PI;
+  return `<circle cx="12" cy="12" r="${(e-0.6).toFixed(2)}" fill="${c?tint(PC[2]):"none"}" stroke="none"/><path d="${d}" fill="none" ${S}/><path d="${ribs}" fill="none" stroke="currentColor" stroke-width="0.9" stroke-linecap="round"/><path d="M${12+ei*Math.cos(T)} ${12+ei*Math.sin(T)}L${12+e*Math.cos(T)} ${12+e*Math.sin(T)}" ${S}/>`}},
+{n:"Légende de carte géologique",d:"Trois bandes aux motifs des cartes géologiques : sable en points, calcaire en briques, argile en hachures. Lisible et propre, mais abstrait.",
+ f:(h,p,c)=>`${c?`<path d="M3 4h18v5.5H3z" fill="${tint(PC[0])}"/><path d="M3 9.5h18V15H3z" fill="${tint(PC[1])}"/><path d="M3 15h18v5H3z" fill="${tint(PC[2])}"/>`:`<path d="M3 4h18v5.5H3z" fill="url(#${p})"/><path d="M3 15h18v5H3z" fill="url(#${h})"/>`}
+ <path d="M3 12.25h18M8 9.5v2.75M14 9.5v2.75M20 9.5v2.75M5 12.25V15M11 12.25V15M17 12.25V15" fill="none" stroke="currentColor" stroke-width="0.9"/>
+ <rect x="3" y="4" width="18" height="16" fill="none" ${S}/><path d="M3 9.5h18M3 15h18" fill="none" ${S}/>`},
+{n:"Carotte de forage",d:"Un cylindre de roche tiré du sol, en bandes. Parle d'« épaisseur de temps », mais la forme verticale répond mal à un bandeau horizontal.",
+ f:(h,p,c)=>`${c?`<path d="M7 5.5v4.5c0 1.2 2.2 2.2 5 2.2s5-1 5-2.2V5.5c0 1.2-2.2 2.2-5 2.2S7 6.7 7 5.5z" fill="${tint(PC[0])}"/><path d="M7 15.2V19c0 1.2 2.2 2.2 5 2.2s5-1 5-2.2v-3.8c0 1.2-2.2 2.2-5 2.2s-5-1-5-2.2z" fill="${tint(PC[2])}"/>`:""}<path d="M7 10c0 1.2 2.2 2.2 5 2.2s5-1 5-2.2v5.2c0 1.2-2.2 2.2-5 2.2s-5-1-5-2.2z" fill="${c?tint(PC[1]):`url(#${h})`}"/>
+ <ellipse cx="12" cy="5.5" rx="5" ry="2.2" fill="none" ${S}/><path d="M7 5.5V19c0 1.2 2.2 2.2 5 2.2s5-1 5-2.2V5.5M7 10c0 1.2 2.2 2.2 5 2.2s5-1 5-2.2M7 15.2c0 1.2 2.2 2.2 5 2.2s5-1 5-2.2" fill="none" ${S}/>`},
+{n:"Calques empilés",d:"L'icône universelle des « couches » (Google Maps, Figma). La plus lisible comme interrupteur, mais elle ne dit rien de la géologie.",
+ f:(h,p,c)=>`<path d="M12 13.5l9 -4.5 -9 -4.5 -9 4.5z" fill="${c?tint(PC[0]):`url(#${h})`}" ${S}/><path d="M4.6 12.2L3 13l9 4.5 9-4.5-1.6-.8" fill="none" ${S}/><path d="M4.6 16.2L3 17l9 4.5 9-4.5-1.6-.8" fill="none" ${S}/>`},
+];
+
+const SUN=Array.from({length:12},(_,i)=>`<line x1="12" y1="${i%2?3.4:1.8}" x2="12" y2="5.2" transform="rotate(${i*30} 12 12)"/>`).join("");
+const sun=()=>{const id="s"+uid++;return `<svg viewBox="0 0 24 24"><defs>${hatch(id)}</defs><circle cx="12" cy="12" r="4.6" fill="url(#${id})" stroke="currentColor" stroke-width="1.3"/><g stroke="currentColor" stroke-width="1.3" stroke-linecap="round">${SUN}</g></svg>`};
+const moon=()=>{const id="m"+uid++;return `<svg viewBox="0 0 24 24"><defs>${hatch(id)}</defs><path d="M15.8 3.6a8.6 8.6 0 1 0 4.6 12.1A7 7 0 0 1 15.8 3.6Z" fill="url(#${id})" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><circle cx="18.6" cy="5.2" r="0.9" fill="currentColor"/><circle cx="21" cy="9" r="0.6" fill="currentColor"/></svg>`};
+const icon=(i,c)=>{const h="h"+uid++,p="p"+uid++;return `<svg viewBox="0 0 24 24" aria-hidden="true"><defs>${hatch(h)}${dots(p)}</defs>${ICONS[i].f(h,p,c)}</svg>`};
+
+const on=ICONS.map(()=>[true,false]);
+const grid=document.getElementById("grid"),colEl=document.getElementById("col");
+const side=(i,k,cls,label)=>{const st=on[i][k],c=colEl.checked&&st;return `<div class="side ${cls}"><div class="row"><button class="btn" data-i="${i}" data-k="${k}" aria-pressed="${st}" aria-label="Strates géologiques">${icon(i,c)}</button><span class="theme"><span class="btn" aria-pressed="${cls==="light"}">${sun()}</span><span class="btn" aria-pressed="${cls==="dark"}">${moon()}</span></span></div><small>${label} · ${st?"affiché":"masqué"}</small></div>`};
+const draw=()=>{grid.innerHTML=ICONS.map((ic,i)=>`<article class="plate"><div class="big">${icon(i,colEl.checked)}</div><div class="body"><h2><span class="num">${i+1}</span>${ic.n}${i===2?" · retenue":""}</h2><p>${ic.d}</p><div class="real">${side(i,0,"light","Jour")}${side(i,1,"dark","Nuit")}</div></div></article>`).join("");};
+grid.addEventListener("click",e=>{const b=e.target.closest("button[data-i]");if(!b)return;const i=+b.dataset.i,k=+b.dataset.k;on[i][k]=!on[i][k];draw();});
+colEl.addEventListener("change",draw);
+draw();
+}
+</script>

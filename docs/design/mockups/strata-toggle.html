@@ -1,0 +1,153 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maquettes bouton Strates</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: design review for the app's maintainer
+   IDEA each proposal is a working miniature of the real app (header + stage), clickable
+   PICTURE four live mini-timelines whose periods band appears/disappears
+   COLOUR the app's own Atlas palette: cream/ink-blue paper, ink, vermilion, real period colours
+   TYPE Fraunces (app title) + Inter (app UI)
+   LAYOUT diagnosis on top, then one band per proposal: miniature left, verdict right; stacked on phone */
+:root{color-scheme:light dark;--bg:light-dark(#f4efe6,#15181f);--surface:light-dark(#ebe4d7,#1b1f27);--raised:light-dark(#fbf8f2,#1e222b);--border:light-dark(#d6ccba,#3c4150);--muted:light-dark(#5c5349,#a8a092);--ink:light-dark(#1f1b16,#ebe4d6);--accent:light-dark(#b4361c,#e8775a);--tick:light-dark(#b9ad9b,#4a5060);--shadow:light-dark(#e4dccd,#0c0e13);--tint:light-dark(45%,50%)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(24px,3.5vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+h1{font:600 clamp(30px,4.4vw,46px)/1.05 Fraunces,Georgia,serif;letter-spacing:-.02em;margin:0 0 14px}
+h2{font:600 24px/1.15 Fraunces,Georgia,serif;letter-spacing:-.01em;margin:0 0 8px}
+p{margin:0 0 10px;max-width:68ch}
+.lead{font-size:17px}
+.issues{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:10px 28px;margin:22px 0 0;padding:0;list-style:none}
+.issues li{border-top:2px solid var(--ink);padding-top:8px;font-size:15px}
+.issues b{display:block}
+.opt{border-top:1px solid var(--border)}
+.opt .wrap{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:start}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 8px;border:1px solid var(--ink);margin-bottom:10px}
+.tag.rec{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.pc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:12px;font-size:15px}
+.pc ul{margin:4px 0 0;padding-left:18px}
+.pc h3{font-size:14px;margin:0;font-weight:600}
+.hint{font-size:13px;color:var(--muted);margin-top:8px}
+/* miniature app */
+.app{border:1px solid var(--ink);background:var(--bg);box-shadow:5px 5px 0 var(--shadow);font-size:13px;user-select:none}
+.hdr{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 12px;height:46px;border-bottom:1px solid var(--ink)}
+.ttl{font:600 16px Fraunces,Georgia,serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ctl{display:flex;align-items:center;gap:12px;flex-shrink:0}
+.loc{border-bottom:1px solid var(--ink);white-space:nowrap}
+.theme{display:inline-flex;border:1px solid var(--border)}
+.theme span{width:26px;height:22px;display:grid;place-items:center;font-size:12px;color:var(--muted)}
+.theme span+span{border-left:1px solid var(--border)}
+.theme .on{color:var(--ink);background:color-mix(in srgb,var(--accent) 16%,transparent);box-shadow:inset 0 -2px 0 var(--accent)}
+.check{display:flex;align-items:center;gap:6px;white-space:nowrap;cursor:pointer;background:none;border:0;color:var(--muted);font:inherit;padding:0}
+.check i{width:13px;height:13px;border:1.5px solid var(--ink);display:grid;place-items:center;font-style:normal;font-size:10px;line-height:1}
+.check[aria-checked=true]{color:var(--ink)}
+.stage{position:relative;height:170px;overflow:hidden;background:var(--bg)}
+.periods{position:absolute;left:0;right:0;top:0;height:34px;display:flex;border-bottom:1px solid var(--ink);transition:height .25s,opacity .25s}
+.periods span{height:100%;border-right:1px solid color-mix(in srgb,var(--ink) 25%,transparent);font-size:11px;padding:3px 5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.off .periods{height:0;opacity:0;border-bottom-width:0}
+.axis{position:absolute;left:0;right:0;bottom:30px;border-top:1px solid var(--ink)}
+.ticks{position:absolute;left:0;right:0;bottom:8px;display:flex;justify-content:space-around;color:var(--muted);font-size:11px}
+.ev{position:absolute;bottom:30px;width:2px;background:var(--ink)}
+.card{position:absolute;background:var(--raised);border:1px solid var(--ink);padding:3px 7px;font-size:11px;white-space:nowrap;box-shadow:0 1px 1px rgb(0 0 0/.2),0 5px 10px -4px rgb(0 0 0/.4)}
+/* B: icon toggle */
+.ico{width:30px;height:24px;display:grid;place-items:center;border:1px solid var(--border);background:none;cursor:pointer;color:var(--muted);padding:0;position:relative}
+.ico:hover{color:var(--ink)}
+.ico[aria-pressed=true]{color:var(--ink);background:color-mix(in srgb,var(--accent) 16%,transparent);box-shadow:inset 0 -2px 0 var(--accent)}
+.ico .tip{position:absolute;top:30px;right:-4px;background:var(--raised);border:1px solid var(--ink);padding:3px 7px;white-space:nowrap;font-size:11px;color:var(--ink);box-shadow:3px 3px 0 var(--shadow);z-index:3;pointer-events:none}
+/* C: layers menu */
+.menu{position:absolute;right:62px;top:40px;z-index:4;background:var(--raised);border:1px solid var(--ink);box-shadow:4px 4px 0 var(--shadow);padding:6px 0;min-width:200px}
+.menu div{display:flex;align-items:center;gap:8px;padding:6px 12px;cursor:pointer}
+.menu div:hover{background:var(--surface)}
+.menu .dim{color:var(--muted)}
+.menu small{display:block;font-size:11px;color:var(--muted)}
+.layers{display:flex;align-items:center;gap:5px;border-bottom:1px solid var(--ink);white-space:nowrap;background:none;border-top:0;border-left:0;border-right:0;color:var(--ink);font:inherit;padding:0 0 1px;cursor:pointer}
+.sw{width:22px;height:10px;display:flex;flex-direction:column;border:1px solid var(--ink)}
+.sw b{flex:1}
+/* D: tab on the band */
+.d .periods{top:0}
+.d.off .periods{height:6px;opacity:1;border-bottom-width:1px}
+.d.off .periods span{font-size:0;padding:0}
+.tab{position:absolute;left:10px;top:34px;z-index:2;background:var(--raised);border:1px solid var(--ink);border-top:0;padding:2px 8px 3px;font-size:11px;cursor:pointer;transition:top .25s;display:flex;gap:5px;align-items:center;color:var(--ink);font-family:inherit}
+.d.off .tab{top:6px}
+.phone{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;margin-top:16px}
+.phone .app{max-width:360px}
+.phone p{font-size:14px;margin-top:8px}
+.rec-box{background:var(--surface)}
+@media(max-width:760px){.opt .wrap{grid-template-columns:minmax(0,1fr)}.pc{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.periods,.tab{transition:none}}
+</style>
+
+<section class="band"><div class="wrap">
+<h1>Le bouton « Strates géologiques » mérite mieux qu'une case à cocher</h1>
+<p class="lead">Aujourd'hui c'est une case et un libellé dans l'en-tête, entre le titre et le sélecteur de thème. Ça marche, mais ça se lit comme un réglage de formulaire, pas comme une couche de la frise.</p>
+<ul class="issues">
+<li><b>Le plus long élément de l'en-tête</b>19 caractères, plus large que le titre sur téléphone, où l'en-tête est déjà plein.</li>
+<li><b>Loin de ce qu'il commande</b>Le bandeau est en haut de la scène ; le bouton est dans une barre sans lien visuel avec lui.</li>
+<li><b>Rien ne dit ce qu'il fait</b>Une case à cocher n'annonce ni les couleurs ni la place du bandeau.</li>
+<li><b>Style à part</b>Le thème est un bouton à icône gravée ; la langue, un mot souligné ; les strates, une case. Trois langages.</li>
+</ul>
+<p class="hint">Chaque maquette ci-dessous est cliquable : le bouton masque ou affiche le bandeau des périodes.</p>
+</div></section>
+
+<div id="opts"></div>
+
+<section class="band rec-box"><div class="wrap">
+<h2>Sur téléphone</h2>
+<p>L'en-tête n'a pas de place pour un libellé. Comparaison à 360 px de large.</p>
+<div class="phone" id="phones"></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>Décision (7 décembre 2026)</h2>
+<p><b>B est retenue, avec l'ammonite</b> : un bouton carré à côté du sélecteur jour/nuit, dans le même style (<code>StrataToggle.svelte</code>). Les trois lignes ondulées de la première version n'étaient pas lisibles ; l'ammonite a été choisie parmi six icônes.</p>
+<p>Recommandation d'origine :</p>
+<p><b>D, la languette sur le bandeau</b>, si vous voulez le geste le plus direct : on agit sur la chose elle-même, et replié le bandeau reste un filet coloré qui rappelle sa présence. Le contrôle quitte l'en-tête, qui respire sur téléphone.</p>
+<p><b>B, le bouton à icône</b>, si vous préférez garder les réglages ensemble dans l'en-tête : c'est le plus petit changement, et il s'aligne sur le sélecteur de thème. C n'a de sens que si d'autres couches (constellations, ères humaines…) sont prévues.</p>
+</div></section>
+
+<script>
+{
+const P=[["Hadéen","#AE027E",12],["Archéen","#F0047F",26],["Protérozoïque","#F73563",30],["Paléozoïque","#9AD9DD",12],["Méso.","#FDB462",8],["Céno.","#FEB342",4],["","#F99BC1",8]];
+const tint=c=>`color-mix(in srgb,${c} var(--tint),var(--bg))`;
+const band=()=>`<div class="periods">${P.map(([n,c,w])=>`<span style="width:${w}%;background:${tint(c)}">${n}</span>`).join("")}</div>`;
+const sw=()=>`<span class="sw">${P.slice(2,6).map(p=>`<b style="background:${tint(p[1])}"></b>`).join("")}</span>`;
+const stage=(extra="")=>`<div class="stage">${band()}${extra}
+<div class="ev" style="left:22%;height:60px"></div><div class="card" style="left:14%;bottom:88px">Formation de la Terre</div>
+<div class="ev" style="left:52%;height:38px"></div><div class="card" style="left:44%;bottom:66px">Premières cellules</div>
+<div class="ev" style="left:86%;height:74px"></div><div class="card" style="right:4%;bottom:102px">Dinosaures</div>
+<div class="axis"></div><div class="ticks"><span>−4,5 Ga</span><span>−3 Ga</span><span>−1,5 Ga</span><span>auj.</span></div></div>`;
+const theme=`<span class="theme"><span class="on">☀</span><span>☾</span></span>`;
+const strataIcon=`<svg width="18" height="16" viewBox="0 0 18 16" aria-hidden="true"><path d="M1 3.5q4-2 8 0t8 0" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M1 8q4-2 8 0t8 0" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M1 12.5q4-2 8 0t8 0" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>`;
+const strataIconColor=on=>`<svg width="18" height="16" viewBox="0 0 18 16" aria-hidden="true">${[["#F0047F",1],["#9AD9DD",5.5],["#FDB462",10]].map(([c,y])=>`<path d="M1 ${y+1.5}q4-2 8 0t8 0v3.2q-4 2-8 0t-8 0z" fill="${on?tint(c):"none"}" stroke="currentColor" stroke-width="1.1"/>`).join("")}</svg>`;
+const ammonite=()=>{const b=8.6/(2.3*2*Math.PI),r=t=>1.1+b*t,T=2.3*2*Math.PI,pt=(R,t)=>`${(12+R*Math.cos(t)).toFixed(2)} ${(12+R*Math.sin(t)).toFixed(2)}`;let d="";for(let t=0;t<=T;t+=.15)d+=(d?"L":"M")+pt(r(t),t);let ribs="";for(let t=T-2*Math.PI*1.15;t<T;t+=.42)ribs+=`M${pt(r(t)-b*2*Math.PI,t)}L${pt(r(t),t)}`;return `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="${d}" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/><path d="${ribs}" stroke="currentColor" stroke-width="0.9" stroke-linecap="round"/><path d="M${pt(r(T)-b*2*Math.PI,T)}L${pt(r(T),T)}" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>`};
+const hdr=(ctl,title="La Chronologie de l'Univers")=>`<div class="hdr"><span class="ttl">${title}</span><span class="ctl">${ctl}</span></div>`;
+
+const V={
+A:{tag:"Actuel",h:"Case à cocher et libellé",p:"L'état de référence.",pros:["Explicite, se lit tout seul","Déjà en place"],cons:["Prend la place de deux boutons","Style de formulaire, différent du thème","Coupé ou débordant sur téléphone"],
+ render:on=>hdr(`<button class="check" data-t role="switch" aria-checked="${on}"><i>${on?"✓":""}</i>Strates géologiques</button>${theme}<span class="loc">Français ▾</span>`)+stage()},
+B:{tag:"Proposition B",h:"Bouton à icône, jumeau du thème",p:"Une ammonite gravée (choisie parmi six icônes, voir la page « Icônes strates »). Même cadre, même soulignement vermillon que le sélecteur jour/nuit ; le libellé passe en infobulle et en aria-label.",pros:["30 px au lieu de 140","Même langage que le thème","L'icône montre ce qu'elle active"],cons:["Moins explicite à la première visite","Infobulle invisible au toucher"],
+ render:on=>hdr(`<button class="ico" data-t aria-pressed="${on}" aria-label="Strates géologiques">${ammonite()}<span class="tip">Strates géologiques</span></button>${theme}<span class="loc">Français ▾</span>`)+stage()},
+C:{tag:"Proposition C",h:"Menu « Calques »",p:"Un mot souligné comme la langue, avec une pastille de strates, qui ouvre une liste de couches. Chaque couche y a sa description et sa case.",pros:["Accueille de futures couches","Libellé court, cohérent avec la langue","Place pour une phrase d'explication"],cons:["Deux clics au lieu d'un","Surdimensionné pour une seule couche"],
+ render:on=>hdr(`<button class="layers" data-menu>${sw()}Calques ▾</button>${theme}<span class="loc">Français ▾</span>`)+`<div style="position:relative">${stage()}<div class="menu"><div data-t role="menuitemcheckbox" aria-checked="${on}"><span class="check" style="color:var(--ink)"><i>${on?"✓":""}</i></span><span>Strates géologiques<small>Éons, ères et périodes en haut</small></span></div><div class="dim"><span class="check"><i></i></span><span>Constellations<small>Exemple de future couche</small></span></div></div></div>`},
+D:{tag:"Proposition D",h:"Languette sur le bandeau",p:"Le contrôle vit sur le bandeau lui-même. Une languette sous son bord gauche le replie ; replié, il reste un filet coloré de 6 px, et la languette pend dessous pour le rouvrir. Cliquer le filet le rouvre aussi.",pros:["On agit sur la chose, pas sur un réglage","Replié, on voit encore qu'il existe","Libère l'en-tête, surtout sur téléphone"],cons:["Change Main/Stage, pas seulement l'en-tête","La languette doit éviter les cartes ouvertes"],
+ render:on=>hdr(`${theme}<span class="loc">Français ▾</span>`)+`<div class="d ${on?"":"off"}">${stage(`<button class="tab" data-t aria-expanded="${on}">${on?"▴ Masquer les strates":"▾ Strates géologiques"}</button>`)}</div>`},
+};
+const st={A:true,B:true,C:true,D:true};
+const opts=document.getElementById("opts");
+const draw=k=>{const v=V[k],el=document.getElementById("m"+k);el.innerHTML=`<div class="app ${st[k]?"":"off"}">${v.render(st[k])}</div>`;};
+opts.innerHTML=Object.entries(V).map(([k,v])=>`<section class="band opt"><div class="wrap"><div id="m${k}"></div><div>
+<span class="tag ${k==="B"?"rec":""}">${v.tag}${k==="B"?" · retenue":""}</span><h2>${v.h}</h2><p>${v.p}</p>
+<div class="pc"><div><h3>Pour</h3><ul>${v.pros.map(x=>`<li>${x}</li>`).join("")}</ul></div><div><h3>Contre</h3><ul>${v.cons.map(x=>`<li>${x}</li>`).join("")}</ul></div></div></div></div></section>`).join("");
+Object.keys(V).forEach(k=>{draw(k);document.getElementById("m"+k).addEventListener("click",e=>{if(e.target.closest("[data-t]")||(k==="D"&&e.target.closest(".periods"))){st[k]=!st[k];draw(k);}});});
+
+const ph=[["A · actuel",hdr(`<button class="check" aria-checked="true" style="color:var(--ink)"><i>✓</i>Strates géologiques</button>${theme}<span class="loc">FR ▾</span>`),"Le titre est tronqué à quelques lettres."],
+["B · icône",hdr(`<button class="ico" aria-pressed="true">${ammonite()}</button>${theme}<span class="loc">FR ▾</span>`),"Le titre garde presque toute sa place."],
+["D · languette",hdr(`${theme}<span class="loc">FR ▾</span>`),"L'en-tête n'a plus que thème et langue."]];
+document.getElementById("phones").innerHTML=ph.map(([t,h,n])=>`<div><h3 style="font-size:14px;margin:0 0 6px">${t}</h3><div class="app" style="box-shadow:none">${h}</div><p>${n}</p></div>`).join("");
+}
+</script>

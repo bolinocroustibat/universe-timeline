@@ -1,0 +1,129 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Period boundaries mockups</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: design options for the maintainer
+   IDEA a geologist's section of the Silurian, drawn as the timeline draws its strata
+   PICTURE one board per boundary style: the strata at the zoom where the uncertainty shows, Silurian unfolded (A + C)
+   COLOUR the app's night/day tokens, band colours tinted into the background as in the app
+   TYPE Fraunces (bands, titles) + Inter (text)
+   LAYOUT intro, then boards two per row (one on phones), each with name and trade-offs */
+:root{color-scheme:light dark;--page:light-dark(#faf7f1,#101217);--ink:light-dark(#1f1b16,#ebe4d6);--muted:light-dark(#5c5349,#a8a092);--rule:light-dark(#d6ccba,#3c4150);--accent:light-dark(#b4361c,#e8775a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--page);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;margin:0;overflow-x:clip}
+.band{padding-block:clamp(22px,3.5vw,44px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));max-width:1280px;margin:0 auto}
+h1{font:600 clamp(30px,4vw,44px)/1.08 Fraunces,Georgia,serif;letter-spacing:-.02em;margin:0 0 10px}
+.lede{color:var(--muted);max-width:74ch;margin:0 0 8px}
+.bar{display:flex;gap:8px;margin-top:14px}
+.bar button{font:500 14px Inter,sans-serif;border:1px solid var(--rule);background:none;color:var(--ink);padding:6px 12px;cursor:pointer}
+.bar button[aria-pressed=true]{border-color:var(--accent);box-shadow:inset 0 -2px 0 var(--accent)}
+.grid{display:grid;gap:26px;grid-template-columns:repeat(auto-fit,minmax(min(100%,30rem),1fr))}
+figure{margin:0}
+figcaption{margin-top:10px}
+figcaption b span{color:var(--accent);margin-right:6px}
+figcaption p{margin:2px 0 0;color:var(--muted);font-size:14px}
+.board{--bg:#15181f;--fg:#ebe4d6;--mu:#a8a092;--ac:#e8775a;--ln:#ebe4d6;--tint:50%;border:1px solid var(--rule);background:var(--bg);display:block}
+.day .board{--bg:#f4efe6;--fg:#1f1b16;--mu:#5c5349;--ac:#b4361c;--ln:#1f1b16;--tint:45%}
+.board svg{display:block;width:100%;height:auto}
+.board text{font-family:Fraunces,Georgia,serif;fill:var(--fg)}
+.foot{color:var(--muted);font-size:14px;border-top:1px solid var(--rule);padding-top:16px}
+</style>
+
+<div class="band">
+  <h1>Period boundaries, raised and unfolded</h1>
+  <p class="lede">Each board combines the two choices (A: the raised band's side in its own shade, C: the band unfolds with its text inside) with one way to draw the uncertainty of the boundaries between periods. The slice runs from 455 to 410 million years ago, at about zoom 9, where these uncertainties start to show (Silurian start 443.8 ± 0.75 Myr, Devonian start 419.6 ± 0.7 Myr, Wenlock 433.4 ± 0.4…). The Silurian is selected: it unfolds downwards at its own width, and its two sides carry the boundary style.</p>
+  <p class="lede">In the data, a boundary's uncertainty is the later period's start uncertainty: each style draws it once, on the shared edge. Below about 3 px it stays a plain line, as today.</p>
+  <div class="bar" role="group" aria-label="Theme of the boards"><button type="button" id="night" aria-pressed="true">Night</button><button type="button" id="day" aria-pressed="false">Day</button></div>
+</div>
+
+<div class="band" id="boards"><div class="grid" id="grid"></div></div>
+
+<div class="band"><p class="foot">Uncertainty widths are drawn at their true scale for this zoom, slightly enlarged (×1.2) so the styles read in a small board. Static sketches, not working code.</p></div>
+
+<script>
+{
+const W = 600, H = 330, Y0 = -455e6, Y1 = -410e6;
+const X = (y) => ((y - Y0) / (Y1 - Y0)) * W;
+const U = (u) => (u / (Y1 - Y0)) * W * 1.2; // uncertainty width in px, slightly enlarged
+const COL = { ord:"#2f8f7a", sil:"#5fae8f", dev:"#b86b2e", pal:"#15803d", uord:"#3e9c84", ll:"#6cb79a", we:"#7cc0a5", lu:"#8cc9b0", pr:"#9dd1bb", ldev:"#c47b3f" };
+// rows: [name, colourKey, start, startUncertainty, end]
+const ROWS = [
+  { y:10, h:40, bands:[["Upper Ordovician","uord",-458.4e6,0.9e6,-443.8e6],["Llandovery","ll",-443.8e6,1.5e6,-433.4e6],["Wenlock","we",-433.4e6,0.8e6,-427.4e6],["Ludlow","lu",-427.4e6,0.5e6,-423e6],["Pridoli","pr",-423e6,1.5e6,-419.62e6],["Lower Devonian","ldev",-419.62e6,1.36e6,-393.47e6]] },
+  { y:50, h:40, bands:[["Ordovician","ord",-485.4e6,1.9e6,-443.8e6],["Silurian","sil",-443.8e6,1.5e6,-419.62e6],["Devonian","dev",-419.62e6,1.36e6,-358.86e6]] },
+  { y:90, h:44, bands:[["Paleozoic","pal",-538.8e6,0.6e6,-251.9e6]] },
+];
+const tint = (k) => `color-mix(in srgb,${COL[k]} var(--tint),var(--bg))`;
+const short = (n, w) => (w > n.length * 6.6 ? n : w > 26 ? n.slice(0, Math.max(1, Math.floor(w / 7.5) - 1)) + "…" : "");
+
+// Boundary drawings: a zone of width u centred on x between colour a (left) and b (right)
+const STYLES = [
+  { key:"1", name:"Soft blend", note:"The two colours fade into each other over the uncertainty: a progressive transition, like a real stratigraphic contact. Quiet, but a fade alone doesn't say \"uncertain\" as clearly as the hills do.",
+    edge:(x,u,y,h,a,b,id)=>`<defs><linearGradient id="${id}"><stop offset="0" stop-color="${tint(a)}"/><stop offset="1" stop-color="${tint(b)}"/></linearGradient></defs><rect x="${x-u/2}" y="${y}" width="${u}" height="${h}" fill="url(#${id})"/>` },
+  { key:"2", name:"Engraved overlap", note:"The uncertain zone is hatched in both colours, crossing at two angles, exactly like overlapping event hills. Ties periods and events into one visual language; busier at low contrast.",
+    edge:(x,u,y,h,a,b,id)=>`<defs><pattern id="${id}a" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="1.3" height="4" fill="${COL[a]}"/></pattern><pattern id="${id}b" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><rect width="1.3" height="4" fill="${COL[b]}"/></pattern></defs><rect x="${x-u/2}" y="${y}" width="${u}" height="${h}" fill="var(--bg)"/><rect x="${x-u/2}" y="${y}" width="${u}" height="${h}" fill="url(#${id}a)"/><rect x="${x-u/2}" y="${y}" width="${u}" height="${h}" fill="url(#${id}b)"/>` },
+  { key:"3", name:"Interlocking contact", note:"The boundary zigzags over the uncertainty, the two layers interlocking like a geological contact on a section. Very evocative of geology; the teeth must stay small or they look decorative.",
+    edge:(x,u,y,h,a,b)=>{ const n = Math.max(2, Math.round(h / 9)); let d = `M${x-u/2} ${y}`; for (let i = 0; i <= n; i++) d += ` L${i % 2 ? x+u/2 : x-u/2} ${y + (h * i) / n}`; d += ` L${x+u/2} ${y+h} L${x+u/2} ${y} Z`; return `<rect x="${x-u/2}" y="${y}" width="${u}" height="${h}" fill="${tint(a)}"/><path d="${d}" fill="${tint(b)}" stroke="var(--ln)" stroke-width=".8" stroke-linejoin="round"/>`; } },
+  { key:"4", name:"Slope like the hills", note:"Each band ends on a slope across the uncertainty instead of a wall, the two slopes overlapping: the same rule as event hills (wall = fixed, slope = uncertain). Most consistent with events; slopes need some height to read.",
+    edge:(x,u,y,h,a,b)=>`<path d="M${x-u/2} ${y+h} L${x+u/2} ${y} L${x+u/2} ${y+h} Z" fill="${tint(b)}" stroke="var(--ln)" stroke-width=".8"/><path d="M${x-u/2} ${y} L${x+u/2} ${y+h}" stroke="var(--ln)" stroke-width=".8" stroke-dasharray="2 2"/>` },
+];
+
+let uid = 0;
+const board = (s) => {
+  let out = `<rect width="${W}" height="${H}" fill="var(--bg)"/>`;
+  for (const row of ROWS) {
+    // bands, clipped to the slice
+    for (const [n, k, start, , end] of row.bands) {
+      const x0 = Math.max(0, X(start)), x1 = Math.min(W, X(end));
+      if (x1 <= x0) continue;
+      out += `<rect x="${x0}" y="${row.y}" width="${x1-x0}" height="${row.h}" fill="${tint(k)}"/>`;
+    }
+    // boundary zones (start of each band that falls inside the slice), then lines and names
+    for (let i = 1; i < row.bands.length; i++) {
+      const [, b, start, unc] = row.bands[i]; const a = row.bands[i-1][1];
+      const x = X(start), u = U(unc);
+      if (x < 0 || x > W) continue;
+      out += u >= 3 ? s.edge(x, u, row.y, row.h, a, b, `g${uid++}`) : `<line x1="${x}" x2="${x}" y1="${row.y}" y2="${row.y+row.h}" stroke="var(--ln)"/>`;
+    }
+    out += `<line x1="0" x2="${W}" y1="${row.y+row.h}" y2="${row.y+row.h}" stroke="var(--ln)" stroke-width=".8"/>`;
+    for (const [n, k, start, , end] of row.bands) {
+      const x0 = Math.max(0, X(start)), x1 = Math.min(W, X(end)), w = x1 - x0, label = short(n, w - 8);
+      if (label) out += `<text x="${x0 + w/2}" y="${row.y + row.h/2 + 4}" text-anchor="middle" font-size="${row.y === 90 ? 14 : 12}" font-style="${row.y === 90 ? 'normal' : 'italic'}" font-weight="${row.y === 90 ? 600 : 400}">${label}</text>`;
+    }
+  }
+  // axis
+  out += `<line x1="0" x2="${W}" y1="${H-24}" y2="${H-24}" stroke="var(--mu)"/>`;
+  for (let y = -455e6; y <= -410e6; y += 5e6) out += `<line x1="${X(y)}" x2="${X(y)}" y1="${H-24}" y2="${H-19}" stroke="var(--mu)"/><text x="${X(y)}" y="${H-6}" text-anchor="middle" font-size="10" style="font-family:Inter;fill:var(--mu)">${-y/1e6}</text>`;
+
+  // Silurian unfolded (C): the band itself grows down, keeping its width, with its side
+  // in its own shade (A); its two edges show the boundary uncertainty
+  const px = X(-443.8e6), sw = X(-419.62e6) - px, py = 50, ph = 230;
+  const side = `color-mix(in srgb,${COL.sil} 62%,#000)`;
+  out += `<path d="M${px+5} ${py+ph} L${px+5} ${py+ph+5} L${px+sw+5} ${py+ph+5} L${px+sw+5} ${py+5} L${px+sw} ${py} L${px+sw} ${py+ph} Z" fill="${side}"/>`;
+  out += `<rect x="${px}" y="${py}" width="${sw}" height="${ph}" fill="${tint('sil')}"/>`;
+  // the neighbours continue down beside it for the width of the boundary zone, so the edge reads
+  const ul = U(1.5e6), ur = U(1.36e6);
+  out += `<rect x="${px-ul/2}" y="${py+40}" width="${ul/2}" height="${ph-40}" fill="${tint('ord')}"/><rect x="${px+sw}" y="${py+40}" width="${ur/2}" height="${ph-40}" fill="${tint('dev')}"/>`;
+  out += s.edge(px, ul, py, ph, 'ord', 'sil', `g${uid++}`) + s.edge(px+sw, ur, py, ph, 'sil', 'dev', `g${uid++}`);
+  out += `<rect x="${px-ul/2}" y="${py}" width="${sw+ul/2+ur/2}" height="${ph}" fill="none" stroke="var(--ac)" stroke-width="2"/>`;
+  const tx = px + ul/2 + 12, tr = px + sw - ur/2 - 12;
+  out += `<text x="${tx}" y="${py+28}" font-size="17" font-weight="600">Silurian</text>`;
+  out += `<text x="${tr}" y="${py+26}" text-anchor="end" font-size="14" style="font-family:Inter;fill:var(--mu)">×</text>`;
+  out += `<text x="${tx}" y="${py+50}" font-size="12" style="font-family:Inter" font-weight="600" fill="var(--fg)">443.8 ± 0.75 – 419.6 ± 0.7 million years ago</text>`;
+  const lines = ["A period when life firmly colonized the land,", "with the first vascular plants and primitive", "arthropods, while reefs spread in warm seas."];
+  lines.forEach((l, i) => out += `<text x="${tx}" y="${py+76+i*19}" font-size="12.5" style="font-family:Inter">${l}</text>`);
+  out += `<text x="${tx}" y="${py+ph-14}" font-size="11" style="font-family:Inter;fill:var(--mu)">Its edges: boundary uncertainty at this zoom</text>`;
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${s.name}">${out}</svg>`;
+};
+
+document.getElementById("grid").innerHTML = STYLES.map(s => `<figure><div class="board">${board(s)}</div><figcaption><b><span>${s.key}</span>${s.name}</b><p>${s.note}</p></figcaption></figure>`).join("");
+
+const boards = document.getElementById("boards"), night = document.getElementById("night"), day = document.getElementById("day");
+const set = (isDay) => { boards.classList.toggle("day", isDay); day.setAttribute("aria-pressed", isDay); night.setAttribute("aria-pressed", !isDay); };
+night.addEventListener("click", () => set(false)); day.addEventListener("click", () => set(true));
+}
+</script>

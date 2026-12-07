@@ -1,0 +1,99 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boundary line mockups</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a small rendering decision for the maintainer
+   IDEA strips of the timeline's strata, cut where two periods meet, one per line style
+   PICTURE each board is a slice of the period rows with real fades; one row at true scale, one magnified
+   COLOUR the app's night/day tokens, band colours tinted into the background as in the app
+   TYPE Fraunces (band names, titles) + Inter (notes)
+   LAYOUT intro, then boards two per row (one on phones) with name and trade-off */
+:root{color-scheme:light dark;--page:light-dark(#faf7f1,#101217);--ink:light-dark(#1f1b16,#ebe4d6);--muted:light-dark(#5c5349,#a8a092);--rule:light-dark(#d6ccba,#3c4150);--accent:light-dark(#b4361c,#e8775a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--page);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;margin:0;overflow-x:clip}
+.band{padding-block:clamp(22px,3.5vw,44px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));max-width:1280px;margin:0 auto}
+h1{font:600 clamp(30px,4vw,44px)/1.08 Fraunces,Georgia,serif;letter-spacing:-.02em;margin:0 0 10px}
+.lede{color:var(--muted);max-width:74ch;margin:0 0 8px}
+.bar{display:flex;gap:8px;margin-top:14px}
+.bar button{font:500 14px Inter,sans-serif;border:1px solid var(--rule);background:none;color:var(--ink);padding:6px 12px;cursor:pointer}
+.bar button[aria-pressed=true]{border-color:var(--accent);box-shadow:inset 0 -2px 0 var(--accent)}
+.grid{display:grid;gap:26px;grid-template-columns:repeat(auto-fit,minmax(min(100%,30rem),1fr))}
+figure{margin:0}
+figcaption{margin-top:10px}
+figcaption b span{color:var(--accent);margin-right:6px}
+figcaption p{margin:2px 0 0;color:var(--muted);font-size:14px}
+.board{--bg:#15181f;--fg:#ebe4d6;--mu:#a8a092;--ln:#ebe4d6;--tint:50%;background:var(--bg);border:1px solid var(--rule);padding:14px 0 10px}
+.day .board{--bg:#f4efe6;--fg:#1f1b16;--mu:#5c5349;--ln:#1f1b16;--tint:45%}
+.lbl{font:11px Inter,sans-serif;color:var(--mu);padding:0 12px 4px}
+.row{position:relative;height:46px;margin-bottom:12px}
+.row.zoom{height:120px}
+.p{position:absolute;top:0;bottom:0;display:grid;place-items:center;font:italic 13px Fraunces,Georgia,serif;color:var(--fg);background:color-mix(in srgb,var(--c) var(--tint),var(--bg));border-top:1px solid var(--ln);border-bottom:1px solid var(--ln)}
+.wall{position:absolute;top:0;bottom:0;width:1px;background:var(--ln)}
+.fade{position:absolute;top:1px;bottom:1px}
+.mark{position:absolute;top:1px;bottom:1px;width:0}
+.foot{color:var(--muted);font-size:14px;border-top:1px solid var(--rule);padding-top:16px}
+</style>
+
+<div class="band">
+  <h1>A line through the fade?</h1>
+  <p class="lede">Where a boundary is uncertain, the earlier period's colour fades into the later one's. Today the fade replaces the 1px line between the two bands. Each board below shows another way to keep a line at the boundary's reference date, on top of the fade.</p>
+  <p class="lede">Each board has two rows: the Ordovician / Silurian / Devonian at about zoom 9 (fades 15 to 20px wide), then the Ordovician–Silurian boundary magnified so the line style reads. The Silurian–Devonian boundary on the right of the first row has no uncertainty at this zoom and stays a plain line for comparison.</p>
+  <div class="bar" role="group" aria-label="Theme of the boards"><button type="button" id="night" aria-pressed="true">Night</button><button type="button" id="day" aria-pressed="false">Day</button></div>
+</div>
+
+<div class="band" id="boards"><div class="grid" id="grid"></div></div>
+
+<div class="band"><p class="foot">In every option the line sits at the reference date (the middle of the fade), and below 3px of uncertainty the boundary is the plain solid line, as today. Static sketches, not working code.</p></div>
+
+<script>
+{
+const ORD = "#2f8f7a", SIL = "#5fae8f", DEV = "#b86b2e";
+const tint = (c) => `color-mix(in srgb,${c} var(--tint),var(--bg))`;
+const OPTIONS = [
+  { key:"Now", name:"Fade only", note:"The line disappears over the fade: the bands lose their outline there, unlike everywhere else on the timeline.", mark:() => "" },
+  { key:"1", name:"Solid line", note:"Strictly consistent: every band keeps the same 1px outline. Only the fade, visible when zoomed in, tells an uncertain boundary from an exact one.", mark:() => "border-left:1px solid var(--ln)" },
+  { key:"2", name:"Dashed line", note:"Solid means exact, dashed means uncertain, the code the timeline already uses for interval sides cut by the screen edge. Reads even where the fade is narrow.", mark:() => "border-left:1px dashed var(--ln)" },
+  { key:"3", name:"Dotted line", note:"Same meaning as dashed, lighter: the fade stays the main signal and the dots only mark the date. Can get lost on a strong fade by day.", mark:() => "border-left:1px dotted var(--ln)" },
+  { key:"4", name:"Ticks at the top and bottom", note:"Short solid ticks where the line meets the rows above and below, open in the middle like a surveyor's mark: the outline stays closed and the fade shows through.", ticks:true },
+  { key:"5", name:"Faint solid line", note:"A solid line at 40% of the ink: the outline stays continuous but recedes behind the fade, so exact boundaries (full ink) still stand out.", mark:() => "border-left:1px solid color-mix(in srgb,var(--ln) 40%,transparent)" },
+];
+
+const boundary = (o, x, w) => {
+  const fade = `<div class="fade" style="left:calc(${x}% - ${w/2}px);width:${w}px;background:linear-gradient(to right,${tint(ORD)},${tint(SIL)})"></div>`;
+  if (o.ticks) {
+    const t = (pos) => `<div class="mark" style="left:${x}%;${pos}:1px;height:7px;top:auto;bottom:auto;border-left:1px solid var(--ln)"></div>`;
+    return fade + `<div class="mark" style="left:${x}%;top:1px;height:7px;bottom:auto;border-left:1px solid var(--ln)"></div><div class="mark" style="left:${x}%;bottom:1px;height:7px;top:auto;border-left:1px solid var(--ln)"></div>`;
+  }
+  return fade + `<div class="mark" style="left:${x}%;${o.mark()}"></div>`;
+};
+
+const board = (o) => {
+  // Row 1: three periods, uncertain left boundary (18px fade), exact right one
+  const r1 = `<div class="row">
+    <div class="p" style="--c:${ORD};left:0;width:30%;border-left:0">Ordovician</div>
+    <div class="p" style="--c:${SIL};left:30%;width:42%">Silurian</div>
+    <div class="p" style="--c:${DEV};left:72%;right:0">Devonian</div>
+    ${boundary(o, 30, 18)}
+    <div class="wall" style="left:72%"></div>
+  </div>`;
+  // Row 2: magnified boundary (90px fade)
+  const r2 = `<div class="row zoom">
+    <div class="p" style="--c:${ORD};left:0;width:50%">Ordovician</div>
+    <div class="p" style="--c:${SIL};left:50%;right:0">Silurian</div>
+    ${boundary(o, 50, 110)}
+  </div>`;
+  return `<div class="board"><div class="lbl">About zoom 9</div>${r1}<div class="lbl">Magnified</div>${r2}</div>`;
+};
+
+document.getElementById("grid").innerHTML = OPTIONS.map(o => `<figure>${board(o)}<figcaption><b><span>${o.key}</span>${o.name}</b><p>${o.note}</p></figcaption></figure>`).join("");
+
+const boards = document.getElementById("boards"), night = document.getElementById("night"), day = document.getElementById("day");
+const set = (isDay) => { boards.classList.toggle("day", isDay); day.setAttribute("aria-pressed", isDay); night.setAttribute("aria-pressed", !isDay); };
+night.addEventListener("click", () => set(false)); day.addEventListener("click", () => set(true));
+}
+</script>

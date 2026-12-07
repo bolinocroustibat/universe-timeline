@@ -1,0 +1,138 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atlas effect mockups</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday/occasion: visual explorations for the maintainer's own project
+   IDEA plates of a printed atlas: the same timeline extract, each plate adding one cartographer's device
+   PICTURE one SVG board per device (paper, neatline, scale bar, legend, lithology, map lettering), then all together
+   COLOUR the app's day theme: paper #f4efe6, ink #1f1b16, ICS colours tinted 45% into the paper, event inks
+   TYPE Fraunces (lettering, titles) + Inter (notes)
+   LAYOUT intro, then plates two per row (one on phones), the combined plate full width at the end */
+:root{color-scheme:light;--page:#faf7f1;--ink:#1f1b16;--muted:#5c5349;--rule:#d6ccba;--accent:#b4361c}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--page);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;margin:0;overflow-x:clip}
+.band{padding-block:clamp(20px,3vw,40px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));max-width:1320px;margin:0 auto}
+h1{font:600 clamp(30px,4vw,46px)/1.08 Fraunces,Georgia,serif;letter-spacing:-.02em;margin:0 0 10px}
+.lede{color:var(--muted);max-width:74ch;margin:0}
+.grid{display:grid;gap:28px;grid-template-columns:repeat(auto-fit,minmax(min(100%,32rem),1fr))}
+.wide{grid-column:1/-1}
+figure{margin:0}
+.plate svg{display:block;width:100%;height:auto;border:1px solid var(--rule);background:#f4efe6}
+figcaption{margin-top:10px}
+figcaption b span{color:var(--accent);margin-right:6px}
+figcaption p{margin:2px 0 0;color:var(--muted);font-size:14px}
+.foot{color:var(--muted);font-size:14px;border-top:1px solid var(--rule);padding-top:16px}
+</style>
+
+<div class="band">
+  <h1>Pushing the atlas look</h1>
+  <p class="lede">Each plate is the same extract of the timeline (the Phanerozoic, day theme, with a few events) with one device borrowed from printed atlases and geological maps. They are independent: any can be adopted alone. The last plate combines them all to judge the whole.</p>
+</div>
+
+<div class="band"><div class="grid" id="grid"></div></div>
+
+<div class="band"><p class="foot">Static sketches drawn in SVG with the app's colours and fonts, not working code. Strata colours are the ICS colours mixed 45% into the paper, as in the app.</p></div>
+
+<script>
+{
+const W = 640, H = 380, PAPER = "#f4efe6", INK = "#1f1b16";
+const tint = (c, p = 0.45) => { const a = parseInt(c.slice(1), 16), b = parseInt(PAPER.slice(1), 16); const m = (s) => Math.round(((a >> s) & 255) * p + ((b >> s) & 255) * (1 - p)); return `rgb(${m(16)},${m(8)},${m(0)})`; };
+// Phanerozoic extract: 540 Ma .. 0, x from 40 to 600
+const X = (ma) => 40 + ((540 - ma) / 540) * 560;
+const PERIODS = [["Cambrian",538.8,486.85,"#7FA056","sand"],["Ordovician",486.85,443.1,"#009270","lime"],["Silurian",443.1,419.6,"#B3E1B6","shale"],["Devonian",419.6,358.9,"#CB8C37","sand"],["Carboniferous",358.9,298.9,"#67A599","coal"],["Permian",298.9,251.9,"#F04028","sand"],["Triassic",251.9,201.4,"#812B92","shale"],["Jurassic",201.4,143.1,"#34B2C9","lime"],["Cretaceous",143.1,66,"#7FC64E","chalk"],["Paleogene",66,23,"#FD9A52","shale"],["Neogene",23,2.6,"#FFE619","sand"]];
+const ERAS = [["Paleozoic",538.8,251.9,"#99C08D"],["Mesozoic",251.9,66,"#67C5CA"],["Cenozoic",66,0,"#F2F91D"]];
+const EVENTS = [["Cambrian explosion",530,"#2e7d6b"],["First land plants",470,"#2e7d6b"],["Great Dying",252,"#b4361c"],["First dinosaurs",230,"#8a5d0c"],["K–Pg extinction",66,"#6b4630"]];
+
+// Lithology patterns for the geological-map plate
+const PATTERNS = `
+  <pattern id="sand" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".7" fill="${INK}" opacity=".45"/><circle cx="6" cy="5" r=".6" fill="${INK}" opacity=".35"/></pattern>
+  <pattern id="lime" width="14" height="8" patternUnits="userSpaceOnUse"><path d="M0 0H14M0 4H14M0 0V4M7 4V8" stroke="${INK}" stroke-width=".5" opacity=".4"/></pattern>
+  <pattern id="shale" width="10" height="5" patternUnits="userSpaceOnUse"><path d="M0 2.5H6" stroke="${INK}" stroke-width=".6" opacity=".4"/></pattern>
+  <pattern id="coal" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="1.6" height="6" fill="${INK}" opacity=".35"/></pattern>
+  <pattern id="chalk" width="12" height="10" patternUnits="userSpaceOnUse"><path d="M2 5h3M8 2v3" stroke="${INK}" stroke-width=".6" opacity=".35"/></pattern>
+  <filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 .12  0 0 0 0 .1  0 0 0 0 .08  0 0 0 .09 0"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+  <radialGradient id="vignette" cx="50%" cy="50%" r="70%"><stop offset="60%" stop-color="#6b4630" stop-opacity="0"/><stop offset="100%" stop-color="#6b4630" stop-opacity=".18"/></radialGradient>
+  <pattern id="hatchEvt" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="1" height="4" fill="currentColor"/></pattern>`;
+
+const scene = (o) => {
+  let s = `<defs>${PATTERNS}</defs><rect width="${W}" height="${H}" fill="${PAPER}"/>`;
+  // Strata: periods row (y 40-80), eras row (80-120)
+  const label = (txt, x, y, w, size, era) => {
+    if (o.mapLettering) {
+      const spaced = txt.toUpperCase(), spacing = era ? 4 : 1.6;
+      return w - 12 > spaced.length * ((size - 2) * 0.64 + spacing) ? `<text x="${x}" y="${y}" text-anchor="middle" font-family="Fraunces" font-size="${size - 2}" letter-spacing="${era ? 4 : 1.6}" fill="${INK}" opacity=".85">${spaced}</text>` : "";
+    }
+    return w > txt.length * size * 0.5 ? `<text x="${x}" y="${y}" text-anchor="middle" font-family="Fraunces" font-style="italic" font-size="${size}" fill="${INK}">${txt}</text>` : "";
+  };
+  for (const [n, a, b, c, lith] of PERIODS) {
+    const x0 = X(a), x1 = X(b);
+    s += `<rect x="${x0}" y="40" width="${x1 - x0}" height="40" fill="${tint(c)}" stroke="${INK}" stroke-width=".8"/>`;
+    if (o.lithology) s += `<rect x="${x0}" y="40" width="${x1 - x0}" height="40" fill="url(#${lith})"/>`;
+    s += label(n, (x0 + x1) / 2, 64, x1 - x0, 11, false);
+  }
+  for (const [n, a, b, c] of ERAS) {
+    const x0 = X(a), x1 = X(b);
+    s += `<rect x="${x0}" y="80" width="${x1 - x0}" height="40" fill="${tint(c)}" stroke="${INK}" stroke-width=".8"/>`;
+    s += label(n, (x0 + x1) / 2, 104, x1 - x0, 13, true);
+  }
+  // Axis
+  const axisY = 290;
+  s += `<line x1="40" x2="600" y1="${axisY}" y2="${axisY}" stroke="${INK}" stroke-width="1"/>`;
+  for (let ma = 500; ma >= 0; ma -= 100) s += `<line x1="${X(ma)}" x2="${X(ma)}" y1="${axisY}" y2="${axisY + 6}" stroke="${INK}"/><text x="${X(ma)}" y="${axisY + 18}" text-anchor="middle" font-family="Fraunces" font-size="10" fill="${INK}">${ma === 0 ? "0" : `-${ma} Ma`}</text>`;
+  // Events: talon + card
+  EVENTS.forEach(([n, ma, ink], i) => {
+    const x = X(ma), lane = i % 2, top = 160 + lane * 46, cw = 110;
+    const cx = Math.min(600 - cw, Math.max(40, x - cw / 2));
+    s += `<line x1="${x}" x2="${x}" y1="${top + 30}" y2="${axisY}" stroke="${ink}" stroke-width="2"/>`;
+    s += `<path d="M${x - 10} ${axisY} Q${x} ${axisY - 26} ${x + 10} ${axisY} Z" fill="url(#hatchEvt)" color="${ink}" stroke="${ink}" stroke-width=".8"/>`;
+    s += `<rect x="${cx}" y="${top}" width="${cw}" height="30" fill="${tint(ink, .16)}" stroke="${ink}"/>`;
+    s += `<text x="${cx + cw / 2}" y="${top + 13}" text-anchor="middle" font-family="Fraunces" font-size="10" fill="${INK}">${n}</text>`;
+    s += `<text x="${cx + cw / 2}" y="${top + 25}" text-anchor="middle" font-family="Fraunces" font-weight="600" font-size="9" fill="${ink}">${ma} million BCE</text>`;
+  });
+  // Neatline: double frame with graduated border, like a map's neatline
+  if (o.neatline) {
+    s += `<rect x="14" y="14" width="${W - 28}" height="${H - 28}" fill="none" stroke="${INK}" stroke-width="1.6"/><rect x="20" y="20" width="${W - 40}" height="${H - 40}" fill="none" stroke="${INK}" stroke-width=".6"/>`;
+    for (let i = 0; i < 28; i++) { const x = 20 + i * ((W - 40) / 28); if (i % 2 === 0) s += `<rect x="${x}" y="14" width="${(W - 40) / 28}" height="6" fill="${INK}"/><rect x="${x}" y="${H - 20}" width="${(W - 40) / 28}" height="6" fill="${INK}"/>`; }
+    for (let i = 0; i < 16; i++) { const y = 20 + i * ((H - 40) / 16); if (i % 2 === 0) s += `<rect x="14" y="${y}" width="6" height="${(H - 40) / 16}" fill="${INK}"/><rect x="${W - 20}" y="${y}" width="6" height="${(H - 40) / 16}" fill="${INK}"/>`; }
+  }
+  // Scale bar: alternating segments, like a map scale
+  if (o.scaleBar) {
+    const y = 336, x0 = 44, seg = 20.7; // 1 segment = 20 Myr at this scale
+    s += `<text x="${x0}" y="${y - 6}" font-family="Fraunces" font-style="italic" font-size="9" fill="${INK}">Scale · 1 cm ≈ 25 million years</text>`;
+    for (let i = 0; i < 5; i++) s += `<rect x="${x0 + i * seg}" y="${y}" width="${seg}" height="5" fill="${i % 2 ? PAPER : INK}" stroke="${INK}" stroke-width=".6"/>`;
+    [0, 50, 100].forEach((v, i) => s += `<text x="${x0 + i * seg * 2.5}" y="${y + 15}" text-anchor="middle" font-family="Fraunces" font-size="8" fill="${INK}">${v}</text>`);
+    s += `<text x="${x0 + seg * 5 + 6}" y="${y + 5}" font-family="Fraunces" font-size="8" fill="${INK}">Myr</text>`;
+  }
+  // Legend cartouche
+  if (o.legend) {
+    const lx = 470, ly = 314, rows = [["#2e7d6b","Life"],["#b4361c","Extinction"],["#8a5d0c","Animals"],["#6b4630","Impacts"]];
+    s += `<rect x="${lx}" y="${ly}" width="128" height="50" fill="${PAPER}" stroke="${INK}" stroke-width=".8"/><rect x="${lx + 3}" y="${ly + 3}" width="122" height="44" fill="none" stroke="${INK}" stroke-width=".4"/>`;
+    s += `<text x="${lx + 64}" y="${ly + 13}" text-anchor="middle" font-family="Fraunces" font-size="8" letter-spacing="2" fill="${INK}">LEGEND</text>`;
+    rows.forEach(([c, t], i) => { const x = lx + 10 + (i % 2) * 60, y = ly + 24 + Math.floor(i / 2) * 13; s += `<rect x="${x}" y="${y - 6}" width="10" height="7" fill="${tint(c, .5)}" stroke="${c}"/><text x="${x + 14}" y="${y}" font-family="Fraunces" font-size="8" fill="${INK}">${t}</text>`; });
+  }
+  // Title cartouche (with the neatline)
+  if (o.cartouche) {
+    s += `<rect x="200" y="128" width="240" height="24" fill="${PAPER}" stroke="${INK}" stroke-width=".8"/><text x="320" y="144" text-anchor="middle" font-family="Fraunces" font-weight="600" font-size="11" letter-spacing="1.5" fill="${INK}">PLATE IV · THE PHANEROZOIC</text>`;
+  }
+  // Paper: grain and a soft vignette, like an old printed sheet
+  if (o.paper) s += `<rect width="${W}" height="${H}" filter="url(#grain)" fill="#000"/><rect width="${W}" height="${H}" fill="url(#vignette)"/>`;
+  return `<svg viewBox="0 0 ${W} ${H}" role="img">${s}</svg>`;
+};
+
+const PLATES = [
+  { key: "Today", name: "Today's timeline", note: "The reference: flat paper, ruled bands, hatched hills, ink cards.", o: {} },
+  { key: "A", name: "Paper grain and vignette", note: "A very fine noise and a warm darkening at the edges, like an old printed sheet. One SVG filter over the background; static, so it costs nothing while panning. By day only, or a darker paper grain at night.", o: { paper: true } },
+  { key: "B", name: "Neatline frame", note: "The double frame with a graduated black-and-white border that surrounds every atlas plate. Around the content area, its graduations could follow the axis ticks, a true map border.", o: { neatline: true } },
+  { key: "C", name: "Map scale bar", note: "The footer's \"1 cm ≈ 25 million years\" drawn as a cartographer's scale bar, alternating black and white segments with round values, updated with the zoom.", o: { scaleBar: true } },
+  { key: "D", name: "Legend cartouche", note: "A small framed key in a corner, explaining the inks (if events get categories) and the hills (wall = exact, slope = uncertain). Collapsible.", o: { legend: true } },
+  { key: "E", name: "Lithology patterns", note: "Each period overprinted with the pattern of a rock typical of it, as on a geological map: dots for sandstone, bricks for limestone, dashes for shale, hatching for coal, ticks for chalk. Subtle, so the colours lead.", o: { lithology: true } },
+  { key: "F", name: "Map lettering", note: "Era and period names in spaced capitals, like region names on a map, instead of italics; eons in larger capitals. Calmer and more \"printed\", but longer names fit less often.", o: { mapLettering: true } },
+  { key: "All", name: "Everything together", note: "Paper, neatline with a plate title cartouche, scale bar, legend, lithology and map lettering. Too much at once for daily use, but it shows how far the look can go; a subset (A + B + C + F) would already change the feel a lot.", o: { paper: true, neatline: true, scaleBar: true, legend: true, lithology: true, mapLettering: true, cartouche: true }, wide: true },
+];
+document.getElementById("grid").innerHTML = PLATES.map((p) => `<figure class="${p.wide ? "wide" : ""}"><div class="plate">${scene(p.o)}</div><figcaption><b><span>${p.key}</span>${p.name}</b><p>${p.note}</p></figcaption></figure>`).join("");
+}
+</script>

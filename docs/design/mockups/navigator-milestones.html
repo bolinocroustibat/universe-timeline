@@ -1,0 +1,129 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Navigator milestones</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: icon proposals for the maintainer
+   IDEA an engraver's plate of small vignettes, the kind printed in an atlas margin
+   PICTURE the icon sheet drawn large, then the real navigator strip with the icons in place, desktop and phone
+   COLOUR the app's tokens, day and night; icons in one ink, hatched, with the vermilion accent kept for the thumb
+   TYPE Fraunces (labels, years) + Inter (notes)
+   LAYOUT intro and recommendation, icon sheet as a grid, then the navigator boards full width */
+:root{color-scheme:light;--page:#faf7f1;--ink:#1f1b16;--muted:#5c5349;--rule:#d6ccba;--accent:#b4361c}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--page);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;margin:0;overflow-x:clip}
+.band{padding-block:clamp(20px,3vw,40px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));max-width:1320px;margin:0 auto}
+h1{font:600 clamp(30px,4vw,46px)/1.08 Fraunces,Georgia,serif;letter-spacing:-.02em;margin:0 0 10px}
+h2{font:600 22px/1.2 Fraunces,Georgia,serif;margin:0 0 6px}
+.lede,.note{color:var(--muted);max-width:78ch;margin:0}
+.note{font-size:14px;margin-bottom:12px}
+.bar{display:flex;gap:8px;margin-top:14px}
+.bar button{font:500 14px Inter,sans-serif;border:1px solid var(--rule);background:none;color:var(--ink);padding:6px 12px;cursor:pointer}
+.bar button[aria-pressed=true]{border-color:var(--accent);box-shadow:inset 0 -2px 0 var(--accent)}
+/* themed boards */
+.th{--bg:#f4efe6;--surface:#ebe4d7;--fg:#1f1b16;--mu:#5c5349;--ac:#b4361c}
+.night .th{--bg:#15181f;--surface:#1b1f27;--fg:#ebe4d6;--mu:#a8a092;--ac:#e8775a}
+.sheet{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:14px}
+.tile{background:var(--surface);border:1px solid var(--fg);color:var(--fg);padding:14px 10px 10px;text-align:center}
+.tile svg{width:64px;height:64px;display:block;margin:0 auto 8px}
+.tile b{display:block;font:600 14px Fraunces,Georgia,serif}
+.tile span{display:block;font:italic 12px Fraunces,Georgia,serif;color:var(--mu)}
+.tile i{display:inline-block;margin-top:4px;font:600 10px Inter;letter-spacing:.08em;text-transform:uppercase;color:var(--ac);font-style:normal}
+.tile.new{outline:2px dashed var(--ac);outline-offset:-5px}
+.navwrap{overflow-x:auto;margin-top:10px}
+.nav{position:relative;overflow:hidden;background:var(--surface);border:1px solid var(--fg);color:var(--fg);height:84px;font-family:Fraunces,Georgia,serif}
+.nav .ruler{position:absolute;left:0;right:0;top:56px;height:1px;background:var(--fg)}
+.nav .mi{position:absolute;top:28px;transform:translate(-50%,-50%);width:30px;height:30px}
+.nav .mi svg{width:100%;height:100%}
+.nav .lab{position:absolute;top:64px;transform:translateX(-50%);font-size:10px;color:var(--mu);white-space:nowrap}
+.nav .tick{position:absolute;top:56px;width:1px;height:5px;background:var(--fg)}
+.nav .thumb{position:absolute;top:0;height:56px;border:2px solid var(--ac);background:color-mix(in srgb,var(--ac) 8%,transparent)}
+.nav .hidden{opacity:.18}
+.rec{border-left:3px solid var(--accent);padding:10px 14px;background:#fff8f0;max-width:80ch;margin-top:14px}
+.rec p{margin:0;font-size:15px}
+.legend{font-size:13px;color:var(--muted);margin-top:6px}
+</style>
+
+<div class="band">
+  <h1>Navigator milestones, engraved</h1>
+  <p class="lede">The navigator's milestones are photographic PNG icons (a coloured explosion, a galaxy photo, a glowing sun, a DNA render) that clash with the timeline's ink-on-paper look. Below, the same milestones redrawn as small engravings in one ink with hatched shading, and four new ones, then the navigator strip with them in place, on a desktop and on a phone.</p>
+  <div class="rec"><p><b>Recommendation:</b> the 4 redrawn icons plus 3 new ones (Great Oxidation, complex cells, Cambrian animals) on desktop. On the navigator's linear scale the whole Phanerozoic fits in the last 4% of the track, so a <i>Humans</i> milestone would sit on top of the trilobite: I would rather keep the present day as the track's right end. On a phone, milestones that would overlap give way by priority (shown faded below).</p></div>
+  <div class="bar" role="group" aria-label="Theme of the boards"><button type="button" id="day" aria-pressed="true">Day</button><button type="button" id="night" aria-pressed="false">Night</button></div>
+</div>
+
+<div class="band" id="boards"></div>
+
+<script>
+{
+// Engraved icons: 32×32, one ink (currentColor), hatching for shade
+const H = (id, angle = 45, gap = 2.2) => `<pattern id="${id}" width="${gap}" height="${gap}" patternUnits="userSpaceOnUse" patternTransform="rotate(${angle})"><rect width=".7" height="${gap}" fill="currentColor"/></pattern>`;
+let n = 0;
+const ICONS = {
+  bigbang: () => {
+    const id = `h${n++}`;
+    // A jagged burst: uneven spikes, like an explosion rather than a sun
+    const lengths = [14, 8, 12.5, 6.5, 15, 9, 11, 7, 13.5, 8.5, 12, 6];
+    const burst = lengths.map((r, i) => { const a = (i / lengths.length) * Math.PI * 2 + 0.2; const a2 = a + Math.PI / lengths.length; return `${16 + r * Math.cos(a)} ${16 + r * Math.sin(a)} L${16 + 4.2 * Math.cos(a2)} ${16 + 4.2 * Math.sin(a2)}`; }).join(" L");
+    // Flying debris and a broken shock ring
+    const debris = [[2.5, 9, 1], [29, 22, 0.9], [27, 5, 0.7], [5, 27, 0.8], [30.5, 13, 0.5], [1.5, 19, 0.6], [17, 0.8, 0.6], [12, 31, 0.6]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="currentColor"/>`).join("");
+    return `<defs>${H(id, 20, 1.8)}</defs><path d="M${burst} Z" fill="url(#${id})" stroke="currentColor" stroke-width="1.1" stroke-linejoin="miter"/><circle cx="16" cy="16" r="2.4" fill="currentColor"/><g fill="none" stroke="currentColor" stroke-width=".7" stroke-dasharray="2.5 3"><circle cx="16" cy="16" r="15.2"/></g>${debris}`;
+  },
+  galaxy: () => { const id = `h${n++}`; return `<defs>${H(id, -30)}</defs><g fill="none" stroke="currentColor" stroke-linecap="round"><path d="M16 16 C 20 12, 27 14, 26 20 C 25 26, 15 28, 9 24" stroke-width="1.3"/><path d="M16 16 C 12 20, 5 18, 6 12 C 7 6, 17 4, 23 8" stroke-width="1.3"/><path d="M16 16 C 19 14, 23 16, 22 19" stroke-width=".8"/><path d="M16 16 C 13 18, 9 16, 10 13" stroke-width=".8"/></g><ellipse cx="16" cy="16" rx="3.2" ry="2.4" fill="url(#${id})" stroke="currentColor" stroke-width="1"/><circle cx="27" cy="27" r=".6" fill="currentColor"/><circle cx="5" cy="27" r=".5" fill="currentColor"/>`; },
+  sun: () => { const id = `h${n++}`; const rays = Array.from({ length: 12 }, (_, i) => { const a = (i * Math.PI) / 6; return `<path d="M${16 + 9 * Math.cos(a - 0.12)} ${16 + 9 * Math.sin(a - 0.12)} L${16 + 14 * Math.cos(a)} ${16 + 14 * Math.sin(a)} L${16 + 9 * Math.cos(a + 0.12)} ${16 + 9 * Math.sin(a + 0.12)}"/>`; }).join(""); return `<defs>${H(id, 45)}</defs><g fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round">${rays}</g><circle cx="16" cy="16" r="7.5" fill="url(#${id})" stroke="currentColor" stroke-width="1.3"/><circle cx="27.5" cy="16" r="1.4" fill="none" stroke="currentColor" stroke-width=".8"/>`; },
+  life: () => { const id = `h${n++}`; return `<defs>${H(id, 0, 2.4)}</defs><path d="M4 26 Q4 12 16 12 Q28 12 28 26 Z" fill="url(#${id})" stroke="currentColor" stroke-width="1.2"/><path d="M8 26 Q8 16 16 16 Q24 16 24 26 M12 26 Q12 20 16 20 Q20 20 20 26" fill="none" stroke="currentColor" stroke-width=".8"/><path d="M2 26 H30" stroke="currentColor" stroke-width="1.2"/><path d="M3 29 H29" stroke="currentColor" stroke-width=".6" stroke-dasharray="2 2"/><path d="M14 8 q1 -2 2 0 q1 2 2 0" fill="none" stroke="currentColor" stroke-width=".7"/>`; },
+  oxygen: () => `<g fill="none" stroke="currentColor"><circle cx="12" cy="20" r="6" stroke-width="1.2"/><circle cx="21" cy="11" r="4.2" stroke-width="1.1"/><circle cx="23" cy="23" r="2.6" stroke-width="1"/><circle cx="9" cy="8" r="1.8" stroke-width=".8"/><path d="M8.5 17.5 a4 4 0 0 1 3 -2" stroke-width=".7"/><path d="M19 9.5 a2.6 2.6 0 0 1 2 -1.2" stroke-width=".6"/></g><text x="12" y="22.6" text-anchor="middle" font-family="Fraunces" font-size="6.5" font-weight="600" fill="currentColor">O₂</text>`,
+  cell: () => { const id = `h${n++}`; return `<defs>${H(id, 45, 2)}</defs><path d="M6 15 C6 6, 18 4, 24 8 C30 12, 28 24, 20 27 C11 30, 6 23, 6 15 Z" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="17" cy="16" r="5" fill="url(#${id})" stroke="currentColor" stroke-width="1.1"/><circle cx="18" cy="15" r="1.4" fill="currentColor"/><path d="M9 20 q2 1 3 -1 M23 10 q1 2 3 1 M10 10 q2 -1 3 1" fill="none" stroke="currentColor" stroke-width=".8" stroke-linecap="round"/>`; },
+  trilobite: () => { const id = `h${n++}`; const segs = Array.from({ length: 7 }, (_, i) => { const y = 13 + i * 2.2, half = 10 - i * 1.1; return `<path d="M${16 - half} ${y} Q16 ${y + 0.8} ${16 + half} ${y}" fill="none" stroke="currentColor" stroke-width=".7"/>`; }).join(""); return `<defs>${H(id, 0, 1.6)}</defs><path d="M4.5 12 Q5 3.5 16 3 Q27 3.5 27.5 12 Z" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/><path d="M4.5 12 L3 19 M27.5 12 L29 19" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><path d="M6 12 C6.5 21 10.5 27.5 16 29.5 C21.5 27.5 25.5 21 26 12" fill="none" stroke="currentColor" stroke-width="1.2"/>${segs}<path d="M13.6 5 Q16 3.6 18.4 5 L18 27.5 Q16 28.6 14 27.5 Z" fill="url(#${id})" stroke="currentColor" stroke-width=".9"/><path d="M8.5 9 q1.6 -1.6 3.2 0 M20.3 9 q1.6 -1.6 3.2 0" fill="none" stroke="currentColor" stroke-width="1"/>`; },
+  fish: () => { const id = `h${n++}`; return `<defs>${H(id, 60, 2)}</defs><path d="M3 16 C8 8, 19 8, 24 16 C19 24, 8 24, 3 16 Z" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M24 16 L30 10 L28.5 16 L30 22 Z" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/><path d="M8 16 C11 12, 17 12, 21 16 C17 20, 11 20, 8 16 Z" fill="url(#${id})" opacity=".7"/><circle cx="7" cy="14.5" r="1.1" fill="currentColor"/><path d="M10.5 11.5 Q9 16 10.5 20.5" fill="none" stroke="currentColor" stroke-width=".9"/><path d="M13 10 L15 7.5 L18 10" fill="none" stroke="currentColor" stroke-width=".9"/>`; },
+  dna: () => { const pts = Array.from({ length: 25 }, (_, i) => i * 1.25); const a = pts.map((y) => `${16 + 7 * Math.sin((y / 30) * Math.PI * 2.2)} ${1 + y}`).join(" L"); const b = pts.map((y) => `${16 - 7 * Math.sin((y / 30) * Math.PI * 2.2)} ${1 + y}`).join(" L"); const rungs = Array.from({ length: 9 }, (_, i) => { const y = 3 + i * 3.2; const dx = 7 * Math.sin((y - 1) / 30 * Math.PI * 2.2); return Math.abs(dx) > 1.5 ? `<line x1="${16 + dx}" y1="${y}" x2="${16 - dx}" y2="${y}" stroke-width=".8"/>` : ""; }).join(""); return `<g fill="none" stroke="currentColor" stroke-linecap="round"><path d="M${a}" stroke-width="1.4"/><path d="M${b}" stroke-width="1.4"/>${rungs}</g>`; },
+  bacterium: () => { const id = `h${n++}`; return `<defs>${H(id, 45, 2.2)}</defs><rect x="5" y="10" width="17" height="11" rx="5.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M9 15.5 q2.5 -3 5 0 q2.5 3 5 0" fill="none" stroke="currentColor" stroke-width=".9"/><rect x="7.5" y="12.5" width="12" height="6" rx="3" fill="url(#${id})" opacity=".6"/><path d="M22 15.5 C25 12, 27 19, 30 15" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round"/>`; },
+  hand: () => { const id = `h${n++}`; return `<defs>${H(id, 45, 2.2)}</defs><path d="M11 29 L9 18 L6 13 C5 11 7 10 8 11.5 L11 15 L11 6 C11 4 13.5 4 13.5 6 L14 13 L14.5 4.5 C14.5 2.5 17 2.5 17 4.5 L17 13 L18 6 C18 4 20.5 4.2 20.4 6.2 L20 14 L21.5 9 C22 7 24.5 7.6 24 9.6 L22 20 C21 25 20 27 19 29 Z" fill="url(#${id})" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/>`; },
+};
+const svg = (k) => `<svg viewBox="0 0 32 32" aria-hidden="true">${ICONS[k]()}</svg>`;
+
+// [key, name, sub, age in years ago, status, priority (1 = always shown)]
+const M = [
+  ["bigbang", "Big Bang", "13.8 billion years", 13.8e9, "redrawn", 1],
+  ["galaxy", "Milky Way", "12.6 billion years", 12.6e9, "redrawn", 2],
+  ["sun", "Solar system", "4.57 billion years", 4.57e9, "redrawn", 1],
+  ["dna", "First life", "3.8 billion years · option 1: DNA", 3.8e9, "redrawn", 2],
+  ["bacterium", "First life", "3.8 billion years · option 2: first cell", 3.8e9, "option", 5],
+  ["oxygen", "Great Oxidation", "2.4 billion years", 2.4e9, "new", 3],
+  ["cell", "Complex cells", "1.7 billion years (eukaryotes)", 1.7e9, "new", 3],
+  ["trilobite", "Animals", "539 million years · option 1: trilobite, redrawn", 539e6, "new", 2],
+  ["fish", "Animals", "539 million years · option 2: first fish (518 Ma)", 539e6, "option", 5],
+  ["hand", "Humans", "300,000 years", 3e5, "new, not kept", 4],
+];
+const T0 = 13.8e9;
+
+const navStrip = (W, label, mobile) => {
+  const x = (age) => ((T0 - age) / T0) * W;
+  // Hide by priority when two icons would overlap (closer than 30px)
+  const shown = []; const sorted = [...M].sort((a, b) => a[5] - b[5]);
+  for (const m of sorted) { if (m[4] === "new, not kept" || m[4] === "option") continue; if (shown.every((s) => Math.abs(x(s[3]) - x(m[3])) >= (mobile ? 30 : 26))) shown.push(m); }
+  const ticks = Array.from({ length: 14 }, (_, i) => `<div class="tick" style="left:${(i / 13.8) * W}px"></div>${i % 2 === 1 ? `<div class="lab" style="left:${(i / 13.8) * W}px">-${14 - i - 0.2 > 0 ? (13.8 - i).toFixed(0) : 0} billion</div>` : ""}`).join("");
+  const icons = M.filter((m) => m[4] !== "new, not kept" && m[4] !== "option").map((m) => `<div class="mi ${shown.includes(m) ? "" : "hidden"}" style="left:${m[0] === "bigbang" ? 0 : Math.min(W - 15, Math.max(15, x(m[3])))}px" title="${m[1]}">${svg(m[0])}</div>`).join("");
+  return `<div class="navwrap"><div class="nav th" style="width:${W}px"><div class="thumb" style="left:${W * 0.64}px;width:${mobile ? 24 : 34}px"></div>${icons}<div class="ruler"></div>${ticks}</div></div><p class="legend">${label}</p>`;
+};
+
+const boards = document.getElementById("boards");
+boards.innerHTML = `
+  <h2>The icon sheet</h2>
+  <p class="note">The Big Bang sits on the navigator's left edge, cut in half: the origin of the track. One ink, fine lines and hatched shading, like the event hills and the engraved sun and moon of the day/night switch. They take the theme's ink, so they work by day and night. Dashed: new milestones.</p>
+  <div class="sheet">${M.map(([k, name, sub, , status]) => `<div class="tile th ${status.startsWith("new") ? "new" : ""}">${svg(k)}<b>${name}</b><span>${sub}</span><i>${status}</i></div>`).join("")}</div>
+  <h2 style="margin-top:36px">Desktop navigator (about 1000px)</h2>
+  <p class="note">The 7 kept milestones at their true positions. The three recent ones (oxidation, complex cells, animals) spread over the last third; the trilobite sits 39px from the present-day end.</p>
+  ${navStrip(1000, "All seven fit without overlapping.")}
+  <h2 style="margin-top:36px">Phone navigator (about 520px, in forced landscape)</h2>
+  <p class="note">At this width, milestones closer than 30px give way by priority: Big Bang and solar system always, then the Milky Way, life and animals, then oxidation and complex cells. Faded icons are the ones that would be hidden.</p>
+  ${navStrip(520, "Hidden on a phone: those faded (they would overlap a higher-priority neighbour).", true)}
+`;
+
+const day = document.getElementById("day"), night = document.getElementById("night");
+const set = (isNight) => { boards.classList.toggle("night", isNight); night.setAttribute("aria-pressed", isNight); day.setAttribute("aria-pressed", !isNight); };
+day.addEventListener("click", () => set(false)); night.addEventListener("click", () => set(true));
+}
+</script>

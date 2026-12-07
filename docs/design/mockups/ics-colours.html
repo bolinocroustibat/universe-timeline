@@ -1,0 +1,116 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stratigraphic colours comparison</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/chroma-js/2.4.2/chroma.min.js"></script>
+<style>
+/* VOICE work: a palette decision for the maintainer
+   IDEA the timeline's strata printed twice, side by side: today's hue families and the ICS chart colours
+   PICTURE stacked eon / era / period rows at true time scale, whole history and the Phanerozoic, tinted as in the app
+   COLOUR the app's night/day tokens; band colours mixed into the background exactly as the app does
+   TYPE Fraunces (band names, titles) + Inter (notes)
+   LAYOUT intro and verdict, then for each slice two boards (current / ICS) one above the other */
+:root{color-scheme:light dark;--page:light-dark(#faf7f1,#101217);--ink:light-dark(#1f1b16,#ebe4d6);--muted:light-dark(#5c5349,#a8a092);--rule:light-dark(#d6ccba,#3c4150);--accent:light-dark(#b4361c,#e8775a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--page);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;margin:0;overflow-x:clip}
+.band{padding-block:clamp(20px,3vw,40px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));max-width:1320px;margin:0 auto}
+h1{font:600 clamp(30px,4vw,44px)/1.08 Fraunces,Georgia,serif;letter-spacing:-.02em;margin:0 0 10px}
+h2{font:600 22px/1.2 Fraunces,Georgia,serif;margin:28px 0 10px}
+.lede{color:var(--muted);max-width:76ch;margin:0 0 8px}
+.bar{display:flex;gap:8px;margin-top:14px}
+.bar button{font:500 14px Inter,sans-serif;border:1px solid var(--rule);background:none;color:var(--ink);padding:6px 12px;cursor:pointer}
+.bar button[aria-pressed=true]{border-color:var(--accent);box-shadow:inset 0 -2px 0 var(--accent)}
+.cap{font:600 14px Inter,sans-serif;margin:14px 0 6px}
+.cap span{font-weight:400;color:var(--muted)}
+.board{--bg:#15181f;--fg:#ebe4d6;--ln:#ebe4d6;--tint:50%;background:var(--bg);border:1px solid var(--rule);padding:10px 0}
+.day .board{--bg:#f4efe6;--fg:#1f1b16;--ln:#1f1b16;--tint:45%}
+.row{position:relative;height:42px}
+.row.r0{height:64px}
+.p{position:absolute;top:0;bottom:0;display:grid;place-items:center;overflow:hidden;white-space:nowrap;font:italic 12px Fraunces,Georgia,serif;color:var(--fg);background:color-mix(in srgb,var(--c) var(--tint),var(--bg));outline:1px solid var(--ln);outline-offset:-.5px}
+.r0 .p{font:600 14px Fraunces,Georgia,serif}
+.verdict{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));margin-top:16px}
+.verdict div{border-top:2px solid var(--rule);padding-top:8px}
+.verdict b{display:block;margin-bottom:2px}
+.verdict p{margin:0;color:var(--muted);font-size:14px}
+.foot{color:var(--muted);font-size:14px;border-top:1px solid var(--rule);padding-top:16px}
+</style>
+
+<div class="band">
+  <h1>Official stratigraphic colours?</h1>
+  <p class="lede">The same strata drawn with today's palette (one hue per eon, its eras and periods derived as lighter and darker variants) and with the colours of the ICS International Chronostratigraphic Chart (CGMW). Both are mixed into the background exactly as the app does (50% at night, 45% by day), so this is what the timeline would look like.</p>
+  <div class="bar" role="group" aria-label="Theme of the boards"><button type="button" id="night" aria-pressed="true">Night</button><button type="button" id="day" aria-pressed="false">Day</button></div>
+  <div class="verdict">
+    <div><b>Same eon, close colours?</b><p>The opposite of today. The three Precambrian eons are all pinks and magentas, so at zoom 1 almost the whole timeline is one pink mass and the eons barely separate. Inside the Phanerozoic, the periods run through every hue: olive Cambrian, teal Ordovician, pale green Silurian, brown Devonian, red Permian, purple Triassic, cyan Jurassic, green Cretaceous, orange and yellow Cenozoic.</p></div>
+    <div><b>Fits the art direction?</b><p>Partly. Tinted into the background, the chart's bright colours lose their pastel glare and read as inks; by day they get close to a printed geological map, which suits the Atlas look. At night the yellows (Neogene, Quaternary, Cenozoic) and the Proterozoic oranges become muddy olive and brown, and the rainbow competes with the event inks below.</p></div>
+    <div><b>What it brings</b><p>Colours any geologist recognises, and a period keeps the same colour as on every chart and map. What it costs: the strata stop reading as one family per eon, and neighbouring periods with similar colours (Silurian / Ordovician) are less distinct than today.</p></div>
+  </div>
+</div>
+
+<div class="band" id="boards"></div>
+
+<div class="band"><p class="foot">ICS colours: CGMW / ICS chart RGB values. Current colours: the four eon colours of geologicalPeriods.jsonc, with eras and periods derived by the app's deriveSiblingColors (LCH lightness steps). Only three rows are drawn, eons, eras and periods, at true time scale.</p></div>
+
+<script>
+{
+// [name, start Ma, end Ma, ICS colour, children]
+const T = [
+  ["Hadean", 4567, 4031, "#AE027E", []],
+  ["Archean", 4031, 2500, "#F0047F", [["Eoarchean",4031,3600,"#DA037F"],["Paleoarchean",3600,3200,"#F444A9"],["Mesoarchean",3200,2800,"#F768A9"],["Neoarchean",2800,2500,"#F99BC1"]]],
+  ["Proterozoic", 2500, 538.8, "#F73563", [
+    ["Paleoproterozoic",2500,1600,"#F74370",[["Siderian",2500,2300,"#F74F7C"],["Rhyacian",2300,2050,"#F75B89"],["Orosirian",2050,1800,"#F76898"],["Statherian",1800,1600,"#F875A7"]]],
+    ["Mesoproterozoic",1600,1000,"#FDB462",[["Calymmian",1600,1400,"#FDC07A"],["Ectasian",1400,1200,"#F3CC8A"],["Stenian",1200,1000,"#FED99A"]]],
+    ["Neoproterozoic",1000,538.8,"#FEB342",[["Tonian",1000,720,"#FEBF4E"],["Cryogenian",720,635,"#FECC5C"],["Ediacaran",635,538.8,"#FED96A"]]]]],
+  ["Phanerozoic", 538.8, 0, "#9AD9DD", [
+    ["Paleozoic",538.8,251.9,"#99C08D",[["Cambrian",538.8,486.85,"#7FA056"],["Ordovician",486.85,443.1,"#009270"],["Silurian",443.1,419.62,"#B3E1B6"],["Devonian",419.62,358.86,"#CB8C37"],["Carboniferous",358.86,298.9,"#67A599"],["Permian",298.9,251.9,"#F04028"]]],
+    ["Mesozoic",251.9,66,"#67C5CA",[["Triassic",251.9,201.4,"#812B92"],["Jurassic",201.4,143.1,"#34B2C9"],["Cretaceous",143.1,66,"#7FC64E"]]],
+    ["Cenozoic",66,0,"#F2F91D",[["Paleogene",66,23.04,"#FD9A52"],["Neogene",23.04,2.58,"#FFE619"],["Quaternary",2.58,0,"#F9F97F"]]]]],
+];
+const CURRENT_EON = { Hadean:"#991B1B", Archean:"#C2410C", Proterozoic:"#1D4ED8", Phanerozoic:"#16A34A" };
+
+// The app's deriveSiblingColors (geologicalPeriodColors.ts)
+const derive = (parent, count) => {
+  if (count <= 1) return count ? [parent] : [];
+  const b = chroma(parent), spread = Math.min(count / 2, 2), l = b.get("lch.l"), c = b.get("lch.c"), h = b.get("lch.h"), r = spread / (spread + 3);
+  return chroma.scale([chroma.lch(l * (1 - r), c, h), b, chroma.lch(l + (100 - l) * r, c, h)]).mode("lch").colors(count);
+};
+
+// Flatten into rows with both palettes
+const rows = [[], [], []];
+for (const [n, s, e, ics, eras] of T) {
+  const cur = CURRENT_EON[n];
+  rows[0].push({ n, s, e, ics, cur });
+  const eraCur = derive(cur, eras.length);
+  eras.forEach(([en, es, ee, eics, periods = []], i) => {
+    rows[1].push({ n: en, s: es, e: ee, ics: eics, cur: eraCur[i] });
+    const pc = derive(eraCur[i], periods.length);
+    periods.forEach(([pn, ps, pe, pics], j) => rows[2].push({ n: pn, s: ps, e: pe, ics: pics, cur: pc[j] }));
+  });
+}
+
+const board = (from, to, key) => {
+  const X = (ma) => ((from - ma) / (from - to)) * 100;
+  const order = [2, 1, 0]; // periods on top, eons at the bottom, as in the app
+  return `<div class="board">${order.map((r) => `<div class="row r${r}">${rows[r].filter((p) => p.e < from && p.s > to).map((p) => {
+    const x0 = Math.max(0, X(p.s)), x1 = Math.min(100, X(p.e)), w = x1 - x0;
+    const showName = w * 12 > p.n.length * 6.5;
+    return `<div class="p" style="--c:${p[key]};left:${x0}%;width:${w}%" title="${p.n}">${showName ? p.n : ""}</div>`;
+  }).join("")}</div>`).join("")}</div>`;
+};
+
+const slices = [
+  { title: "The whole history (zoom 1)", from: 4567, to: 0 },
+  { title: "The Phanerozoic (about zoom 4)", from: 538.8, to: 0 },
+];
+document.getElementById("boards").innerHTML = slices.map((sl) => `<h2>${sl.title}</h2>
+  <div class="cap">Today <span>one hue family per eon</span></div>${board(sl.from, sl.to, "cur")}
+  <div class="cap">ICS chart colours <span>CGMW</span></div>${board(sl.from, sl.to, "ics")}`).join("");
+
+const boards = document.getElementById("boards"), night = document.getElementById("night"), day = document.getElementById("day");
+const set = (isDay) => { boards.classList.toggle("day", isDay); day.setAttribute("aria-pressed", isDay); night.setAttribute("aria-pressed", !isDay); };
+night.addEventListener("click", () => set(false)); day.addEventListener("click", () => set(true));
+}
+</script>

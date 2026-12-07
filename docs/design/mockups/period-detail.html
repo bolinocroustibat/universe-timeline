@@ -1,0 +1,110 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Geological period detail mockups</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: design options for the maintainer
+   IDEA cut-outs of the timeline's geological strata, each showing one way to open a period
+   PICTURE a stack of eon / era / period bands drawn in the app's colours, one board per option
+   COLOUR the app's night and day tokens; band colours tinted into the background as in the app
+   TYPE Fraunces (band names, titles) + Inter (descriptions, notes), as in the app
+   LAYOUT two sections: the raised look (3 boards in a row), then the detail (4 boards, 2 per row) */
+:root{color-scheme:light dark;--page:light-dark(#faf7f1,#101217);--ink:light-dark(#1f1b16,#ebe4d6);--muted:light-dark(#5c5349,#a8a092);--rule:light-dark(#d6ccba,#3c4150);--accent:light-dark(#b4361c,#e8775a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--page);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;margin:0;overflow-x:clip}
+.band{padding-block:clamp(22px,3.5vw,44px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));max-width:1280px;margin:0 auto}
+h1{font:600 clamp(30px,4vw,44px)/1.08 Fraunces,Georgia,serif;letter-spacing:-.02em;margin:0 0 10px}
+h2{font:600 24px/1.2 Fraunces,Georgia,serif;margin:0 0 6px}
+.lede,.sub{color:var(--muted);max-width:72ch;margin:0}
+.bar{display:flex;gap:8px;margin-top:16px}
+.bar button{font:500 14px Inter,sans-serif;border:1px solid var(--rule);background:none;color:var(--ink);padding:6px 12px;cursor:pointer}
+.bar button[aria-pressed=true]{border-color:var(--accent);box-shadow:inset 0 -2px 0 var(--accent)}
+.grid{display:grid;gap:22px;margin-top:20px}
+.g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr))}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,28rem),1fr))}
+figure{margin:0}
+figcaption{margin-top:10px}
+figcaption b{font-weight:600}
+figcaption b span{color:var(--accent);margin-right:6px}
+figcaption p{margin:2px 0 0;color:var(--muted);font-size:14px}
+/* The timeline slice, in the app's night or day tokens */
+.tl{--bg:#15181f;--fg:#ebe4d6;--mu:#a8a092;--ac:#e8775a;--ln:#ebe4d6;--tint:50%;--shadow:#0c0e13;position:relative;background:var(--bg);color:var(--fg);border:1px solid var(--rule);overflow:hidden;height:300px}
+.day .tl{--bg:#f4efe6;--fg:#1f1b16;--mu:#5c5349;--ac:#b4361c;--ln:#1f1b16;--tint:45%;--shadow:#e4dccd}
+.g3 .tl{height:220px}
+.p{position:absolute;display:flex;align-items:center;justify-content:center;font:italic 400 13px Fraunces,Georgia,serif;color:var(--fg);background:color-mix(in srgb,var(--c) var(--tint),var(--bg));outline:1px solid var(--ln);outline-offset:-.5px;white-space:nowrap;overflow:hidden}
+.p.eon{font:600 15px Fraunces,Georgia,serif;font-style:normal}
+.ev{position:absolute;height:30px;width:120px;border:1px solid var(--ec);background:color-mix(in srgb,var(--ec) 16%,var(--bg));font:13px Fraunces,Georgia,serif;display:grid;place-items:center;color:var(--fg)}
+.desc{font:12.5px/1.5 Inter,sans-serif;color:var(--fg)}
+.ttl{font:600 16px Fraunces,Georgia,serif;margin-bottom:4px;font-style:normal}
+.x{position:absolute;top:6px;right:8px;font:14px Inter;color:var(--mu)}
+.sel{outline:2px solid var(--ac)!important;outline-offset:-1px!important;z-index:5}
+.foot{color:var(--muted);font-size:14px;border-top:1px solid var(--rule);padding-top:16px}
+</style>
+
+<div class="band">
+  <h1>Geological period detail</h1>
+  <p class="lede">Two questions: how the raised period should look, so its offset no longer reads as an unfinished gap, and how its details could open without a separate popover. Each board is a slice of the timeline, drawn in the app's colours. Example: the Cryogenian, a narrow period, selected.</p>
+  <div class="bar" role="group" aria-label="Theme of the boards"><button type="button" id="night" aria-pressed="true">Night</button><button type="button" id="day" aria-pressed="false">Day</button></div>
+</div>
+
+<div class="band" id="boards">
+  <h2>1. The raised look</h2>
+  <p class="sub">Today the offset is a flat block of a fixed dark colour (#0c0e13 at night, #e4dccd by day), unrelated to the band or to the background, so it looks like a hole rather than a thickness.</p>
+  <div class="grid g3" id="raise"></div>
+
+  <h2 style="margin-top:44px">2. Opening the details</h2>
+  <p class="sub">Today a narrow period opens a separate popover with an arrow; a wide one shows its text inside itself. The options below make the details belong to the band.</p>
+  <div class="grid g2" id="detail"></div>
+</div>
+
+<div class="band"><p class="foot">Colours: band colours from geologicalPeriods.jsonc, tinted into the background as in the app (50% at night, 45% by day). Boards are static sketches, not working code.</p></div>
+
+<script>
+{
+const C = { pro:"#1D4ED8", meso:"#3146b8", neo:"#4b4fc2", ton:"#2f43a8", cry:"#5a62d6", edi:"#6e6fc9", pha:"#16A34A", pal:"#15803d", cam:"#3f8f55", ord:"#2c7a49" };
+const DESC = "Two worldwide glaciations, the Sturtian and the Marinoan, may have covered Earth almost entirely in ice.";
+// A slice: three rows of bands (period / era / eon), x and w in % of the board width
+const rows = (selStyle = "", extra = "", h = [0, 34, 68, 120]) => {
+  const r = (y, hh, items) => items.map(([n, c, x, w, cls = ""]) => `<div class="p ${cls}" style="--c:${C[c]};left:${x}%;width:${w}%;top:${y}px;height:${hh}px;${n === "Cryogenian" ? selStyle : ""}" ${n === "Cryogenian" ? 'data-sel' : ''}>${n}</div>`).join("");
+  return r(h[0], h[1], [["Tonian","ton",0,38],["Cryogenian","cry",38,16],["Ediacaran","edi",54,16],["Cambrian","cam",70,15],["Ordovician","ord",85,15]])
+    + r(h[1], h[2] - h[1], [["Neoproterozoic","neo",0,70],["Paleozoic","pal",70,30]])
+    + r(h[2], h[3] - h[2], [["Proterozoic","pro",0,70,"eon"],["Phanerozoic","pha",70,30,"eon"]]) + extra;
+};
+const events = `<div class="ev" style="--ec:#6cc4ad;left:6%;top:190px">Snowball Earth</div><div class="ev" style="--ec:#d9a441;left:58%;top:230px">Ediacaran biota</div>`;
+
+// 1. Raised look: the selected band lifted by 5px, with three kinds of thickness
+const lift = "transform:translate(-4px,-4px);z-index:5;outline:2px solid var(--ac);outline-offset:-1px;";
+const raise = [
+  { key:"Now", name:"Flat dark offset", note:"A fixed colour, darker than the background at night and greyer by day: reads as a gap.", style: lift + "box-shadow:5px 5px 0 var(--shadow);" },
+  { key:"A", name:"Side in the band's own shade", note:"The offset is the band's colour, darkened: it reads as the thickness of the same slab. Simplest fix, one line of CSS.", style: lift + "box-shadow:1px 1px 0 color-mix(in srgb,var(--c) 70%,#000),2px 2px 0 color-mix(in srgb,var(--c) 70%,#000),3px 3px 0 color-mix(in srgb,var(--c) 70%,#000),4px 4px 0 color-mix(in srgb,var(--c) 70%,#000),5px 5px 0 color-mix(in srgb,var(--c) 70%,#000);" },
+  { key:"B", name:"Engraved shadow", note:"The offset is hatched in the band's colour, like the event hills: an engraver's shadow rather than a solid block.", style: lift, hatch:true },
+];
+document.getElementById("raise").innerHTML = raise.map(o => {
+  const hatch = o.hatch ? `<div style="position:absolute;left:calc(38% + 1px);width:16%;top:1px;height:34px;background:repeating-linear-gradient(45deg,color-mix(in srgb,${C.cry} 85%,var(--fg)) 0 1.2px,transparent 1.2px 4px);z-index:4;transform:translate(1px,1px)"></div>` : "";
+  return `<figure><div class="tl">${rows(o.style, hatch, [10, 46, 82, 140])}</div><figcaption><b><span>${o.key}</span>${o.name}</b><p>${o.note}</p></figcaption></figure>`;
+}).join("");
+
+// 2. Detail options
+const sel = "outline:2px solid var(--ac);outline-offset:-1px;z-index:5;";
+const detail = [
+  { key:"Now", name:"Separate popover", note:"A floating window with an arrow, in the surface colour: it hides the events and looks unrelated to the band.",
+    extra: `<div style="position:absolute;left:24%;top:46px;width:44%;background:var(--bg);border:1px solid var(--fg);box-shadow:6px 6px 0 var(--shadow);padding:12px 14px;z-index:6"><div class="ttl">Cryogenian</div><div class="desc">${DESC}</div><span class="x">×</span></div><div style="position:absolute;left:46%;top:38px;width:0;height:0;border:8px solid transparent;border-bottom-color:var(--fg);z-index:7"></div>`, style: sel },
+  { key:"C", name:"The band unfolds", note:"The band itself widens and grows down over the rows below, keeping its colour, with the text inside, as event cards unfold. The details are the band.",
+    extra: `<div style="position:absolute;left:28%;top:0;width:36%;height:178px;background:color-mix(in srgb,${C.cry} var(--tint),var(--bg));outline:2px solid var(--ac);outline-offset:-1px;z-index:6;padding:10px 14px;box-shadow:5px 5px 0 color-mix(in srgb,${C.cry} 55%,#000)"><div class="ttl" style="font-style:italic;text-align:center">Cryogenian</div><div class="desc">${DESC}</div><span class="x">×</span></div>`, style: sel },
+  { key:"D", name:"Pull-out tab", note:"The band stays in place; below it, a panel in the same colour pulls out through a neck as wide as the band, like a drawer. Clear link, little hidden above.",
+    extra: `<svg style="position:absolute;inset:0;width:100%;height:100%;z-index:6;overflow:visible" viewBox="0 0 100 300" preserveAspectRatio="none"><path d="M38 34 L54 34 L66 120 L26 120 Z" fill="color-mix(in srgb,${C.cry} var(--tint),var(--bg))" stroke="var(--ac)" stroke-width="2" vector-effect="non-scaling-stroke"/></svg><div style="position:absolute;left:26%;top:120px;width:40%;background:color-mix(in srgb,${C.cry} var(--tint),var(--bg));border:2px solid var(--ac);border-top:0;z-index:6;padding:8px 14px 12px"><div class="ttl" style="font-style:italic">Cryogenian</div><div class="desc">${DESC}</div><span class="x" style="top:4px">×</span></div>`, style: "outline:2px solid var(--ac);outline-offset:-1px;z-index:7;border-bottom:0;" },
+  { key:"E", name:"Caption strip", note:"A strip under the strata, in the band's colour, with brackets from the band's edges down to it, like a map caption. Nothing covers the strata; it does push or cover the top of the events.",
+    extra: `<div style="position:absolute;left:0;right:0;top:128px;height:58px;background:color-mix(in srgb,${C.cry} var(--tint),var(--bg));border-top:2px solid var(--ac);z-index:6;padding:8px 16px;display:flex;gap:14px;align-items:baseline"><div class="ttl" style="font-style:italic;white-space:nowrap">Cryogenian</div><div class="desc">${DESC}</div><span class="x">×</span></div><svg style="position:absolute;inset:0;width:100%;height:100%;z-index:6" viewBox="0 0 100 300" preserveAspectRatio="none"><path d="M38 34 L38 128 M54 34 L54 128" stroke="var(--ac)" stroke-width="2" stroke-dasharray="3 3" vector-effect="non-scaling-stroke"/></svg>`, style: sel },
+];
+document.getElementById("detail").innerHTML = detail.map(o => `<figure><div class="tl">${rows(o.style, events + o.extra)}</div><figcaption><b><span>${o.key}</span>${o.name}</b><p>${o.note}</p></figcaption></figure>`).join("");
+
+const boards = document.getElementById("boards");
+const night = document.getElementById("night"), day = document.getElementById("day");
+const set = (isDay) => { boards.classList.toggle("day", isDay); day.setAttribute("aria-pressed", isDay); night.setAttribute("aria-pressed", !isDay); };
+night.addEventListener("click", () => set(false)); day.addEventListener("click", () => set(true));
+}
+</script>
