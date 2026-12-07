@@ -5,12 +5,10 @@ import { getEventBounds, getEventDateRange } from "#lib/utils/eventSpan.js"
 function event(overrides: Partial<PointEvent>): PointEvent {
 	return {
 		id: 1,
-		parentPeriodId: null,
 		date: 1000,
 		dateUncertainty: null,
 		name: { en: "", fr: "" },
 		description: { en: "", fr: "" },
-		image: "",
 		...overrides,
 	}
 }
@@ -23,14 +21,12 @@ function lasting(
 ): LastingEvent {
 	return {
 		id: 1,
-		parentPeriodId: null,
 		startDate,
 		startUncertainty,
 		endDate,
 		endUncertainty,
 		name: { en: "", fr: "" },
 		description: { en: "", fr: "" },
-		image: "",
 	}
 }
 

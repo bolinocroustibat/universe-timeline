@@ -14,7 +14,6 @@ const basePeriod = {
 	duration: 100,
 	name: { en: "Test", fr: "Test" },
 	description: { en: "Test", fr: "Test" },
-	image: null,
 } satisfies Omit<
 	GeologicalPeriodSource,
 	"id" | "parentPeriodId" | "start" | "end"

@@ -9,12 +9,10 @@ import { buildEventLayouts } from "#lib/utils/eventLayout.js"
 
 const event = (id: number, date: number): PointEvent => ({
 	id,
-	parentPeriodId: null,
 	date,
 	dateUncertainty: 0,
 	name: { en: `Event ${id}`, fr: `Événement ${id}` },
 	description: { en: "", fr: "" },
-	image: "",
 })
 
 const layoutsOf = (events: PointEvent[], openCeiling: number) =>

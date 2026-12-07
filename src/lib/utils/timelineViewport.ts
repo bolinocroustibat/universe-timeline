@@ -70,18 +70,6 @@ export function canPanLater(
 	)
 }
 
-export function computeCenteredLeftEdgeOffset(
-	centerYear: number,
-	viewportWidth: number,
-	yearsPerPixel: number,
-	viewportYearSpan: number,
-): number {
-	const offset =
-		centerYear - TIME_CONSTANTS.START_YEAR - (viewportWidth * yearsPerPixel) / 2
-
-	return clampLeftEdgeOffset(offset, viewportYearSpan)
-}
-
 /**
  * Left-edge offset that puts `centerYear` at the centre of the screen, clamped to the
  * timeline. Independent of the screen width: a zoom level spans a fixed number of years.

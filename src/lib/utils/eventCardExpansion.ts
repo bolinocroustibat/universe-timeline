@@ -241,7 +241,6 @@ export function unfoldEventCard(
 
 	const bottoms = makeRoomForUnfoldedCard(
 		layouts.map((other) => ({
-			shape: other.shape,
 			collisionLeft: other.collisionLeft,
 			collisionRight: other.collisionRight,
 			cardLeft: other.card.x,

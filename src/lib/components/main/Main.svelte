@@ -36,7 +36,6 @@ import {
 	canPanEarlier as canPanEarlierInViewport,
 	canPanLater as canPanLaterInViewport,
 	clampLeftEdgeOffset,
-	computeCenteredLeftEdgeOffset,
 	getCenteredLeftEdgeOffset,
 	getMinLeftEdgeOffset,
 } from "#lib/utils/timelineViewport.js"
@@ -54,11 +53,12 @@ let containerElement: HTMLDivElement | undefined = $state()
 let contentInstance: { deselectCards: () => void } | undefined = $state()
 let viewportWidth = $state(0)
 let navigatorTrackWidth = $state(0)
-let isDragging = $state(false)
-let startClientX = $state(0)
-let startClientY = $state(0)
+// Gesture bookkeeping, read only by the handlers: plain variables, not state
+let isDragging = false
+let startClientX = 0
+let startClientY = 0
 let pointerDownTarget: Element | null = null
-let panStartLeftEdgeYearOffset = $state(0)
+let panStartLeftEdgeYearOffset = 0
 
 // A shared link (?at=…&zoom=…&event=…) opens on its view. Read in the browser only: the
 // zoom store is a module singleton, and setting it while rendering on the server would
@@ -185,14 +185,6 @@ onMount(() => {
 	window.addEventListener("orientationchange", handleOrientationChange)
 	window.visualViewport?.addEventListener("resize", handleOrientationChange)
 
-	// Listen for zoom requests from Zoom component
-	const handleZoomRequest = (event: CustomEvent) => {
-		const newZoomLevel = event.detail.zoomLevel
-		performCenteredZoom(newZoomLevel)
-	}
-
-	window.addEventListener("zoom-request", handleZoomRequest as EventListener)
-
 	// Escape closes the unfolded event (or selected period). Left/right arrows pan
 	// like the on-screen arrows held down: from keydown until the key is released.
 	const handleKeydown = (event: KeyboardEvent) => {
@@ -235,10 +227,6 @@ onMount(() => {
 		window.visualViewport?.removeEventListener(
 			"resize",
 			handleOrientationChange,
-		)
-		window.removeEventListener(
-			"zoom-request",
-			handleZoomRequest as EventListener,
 		)
 		window.removeEventListener("keydown", handleKeydown)
 		window.removeEventListener("keyup", handleKeyup)
@@ -436,10 +424,8 @@ function applyWheelZoom(
 }
 
 function navigateToCenterYear(targetCenterYear: number) {
-	leftEdgeYearOffset = computeCenteredLeftEdgeOffset(
+	leftEdgeYearOffset = getCenteredLeftEdgeOffset(
 		targetCenterYear,
-		viewportWidth,
-		yearsPerPixel,
 		viewportYearSpan,
 	)
 }
@@ -469,18 +455,14 @@ function performCenteredZoom(newZoomLevel: number, targetCenterYear?: number) {
 		return
 	}
 
-	const newYearsPerPixel = newViewportYearSpan / viewportWidth
-
-	leftEdgeYearOffset = computeCenteredLeftEdgeOffset(
+	leftEdgeYearOffset = getCenteredLeftEdgeOffset(
 		oldCenterYear,
-		viewportWidth,
-		newYearsPerPixel,
 		newViewportYearSpan,
 	)
 }
 
 // Arrow panning functions
-let panInterval: ReturnType<typeof setInterval> | undefined = $state()
+let panInterval: ReturnType<typeof setInterval> | undefined
 
 function panEarlier() {
 	const panDistance = viewportWidth * 0.01 // Pan 1% of viewport width per step
@@ -634,7 +616,7 @@ function handleNavigatorTrackWidthChange(width: number) {
 		<div
 			class="flex items-center justify-center border border-foreground bg-surface px-4 py-2"
 		>
-			<Zoom />
+			<Zoom onZoomRequest={(level) => performCenteredZoom(level)} />
 		</div>
 	</div>
 </main>

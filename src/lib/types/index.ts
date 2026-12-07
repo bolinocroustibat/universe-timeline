@@ -30,7 +30,6 @@ export interface GeologicalPeriod {
 	name: LocalizedText
 	description: LocalizedText
 	color: string
-	image: string | null
 }
 /** Names of the eight event inks of the Atlas palette (`--ink-0` … `--ink-7` in app.css, in this order). */
 export type EventInk =
@@ -45,7 +44,6 @@ export type EventInk =
 
 interface EventBase {
 	id: number
-	parentPeriodId: number | null
 	/**
 	 * Optional ink of the event's card and talon, one of the Atlas palette.
 	 * Absent: an ink is picked automatically, cycling in chronological order.
@@ -53,7 +51,6 @@ interface EventBase {
 	ink?: EventInk
 	name: LocalizedText
 	description: LocalizedText
-	image: string
 }
 
 /**

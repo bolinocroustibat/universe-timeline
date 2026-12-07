@@ -136,7 +136,6 @@ describe("buildVisibleGeologicalPeriodLayouts", () => {
 		name: { en: `P${id}`, fr: `P${id}` },
 		description: { en: "", fr: "" },
 		color: "#888888",
-		image: null,
 	})
 	// Data order on purpose not sorted: the index sorts each band once
 	const index = buildGeologicalPeriodIndex([

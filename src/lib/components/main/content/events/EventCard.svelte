@@ -2,7 +2,6 @@
 import {
 	EVENT_CARD_HEIGHT,
 	EVENT_CARD_HOVER_LIFT_PX,
-	EVENT_CARD_WIDTH,
 	EVENT_HATCH_ANGLES_DEG,
 	EVENT_HILL_HEIGHT_PX,
 	EVENT_TALON_HIT_WIDTH_PX,
@@ -61,7 +60,7 @@ interface Props {
 	/** The card unfolded in place (selected, with a description); null when folded */
 	expandedGeometry: ExpandedEventCardGeometry | null
 	viewportWidth: number
-	isTopCard: boolean
+	isSelected: boolean
 	isHovered: boolean
 	/** Another event is selected: fade this one back */
 	isDimmed: boolean
@@ -75,16 +74,13 @@ let {
 	hatch,
 	expandedGeometry,
 	viewportWidth,
-	isTopCard,
+	isSelected,
 	isHovered,
 	isDimmed,
 	onCardClick,
 	onCardHover,
 }: Props = $props()
 
-/** Hatch angle per pattern index, so two overlapping margins never hatch the same way. */
-
-const isSelected = $derived(isTopCard)
 const label = $derived(layout.event.name[$currentLocale])
 const description = $derived(layout.event.description[$currentLocale])
 // While another event is open, this one fades back: its ink is mixed with the paper,

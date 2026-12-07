@@ -13,6 +13,8 @@ import {
 	getTimelineScaleBar,
 } from "#lib/utils/formatters.js"
 
+let { onZoomRequest }: { onZoomRequest: (zoomLevel: number) => void } = $props()
+
 // Engraved wedge: thin at "Universe", thick at "Centuries" (more detail to the right)
 const WEDGE_WIDTH_PX = 260
 const WEDGE_HEIGHT_PX = 20
@@ -64,25 +66,17 @@ const scaleLabel = $derived(formatTimelineScale($yearsPerPixel, $currentLocale))
 const scaleBar = $derived(getTimelineScaleBar($yearsPerPixel, $currentLocale))
 const SCALE_BAR_SEGMENTS = 4
 
-function dispatchZoomRequest(newZoomLevel: number) {
-	window.dispatchEvent(
-		new CustomEvent("zoom-request", {
-			detail: { zoomLevel: newZoomLevel },
-		}),
-	)
-}
-
 function decreaseZoom() {
-	dispatchZoomRequest(Math.max(1, $zoomLevel - 1))
+	onZoomRequest(Math.max(1, $zoomLevel - 1))
 }
 
 function increaseZoom() {
-	dispatchZoomRequest(Math.min(MAX_ZOOM_LEVEL, $zoomLevel + 1))
+	onZoomRequest(Math.min(MAX_ZOOM_LEVEL, $zoomLevel + 1))
 }
 
 function handleSliderInput(e: Event) {
 	const value = Number((e.currentTarget as HTMLInputElement).value)
-	dispatchZoomRequest(value)
+	onZoomRequest(value)
 }
 </script>
 

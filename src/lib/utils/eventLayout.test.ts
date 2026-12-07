@@ -104,12 +104,10 @@ describe("clampCardToViewport", () => {
 function createEvent(overrides: Partial<PointEvent> = {}): PointEvent {
 	return {
 		id: 1,
-		parentPeriodId: null,
 		date: 1000,
 		dateUncertainty: null,
 		name: { en: "Event", fr: "Événement" },
 		description: { en: "Description", fr: "Description" },
-		image: "",
 		...overrides,
 	}
 }
@@ -122,14 +120,12 @@ function lasting(
 ): LastingEvent {
 	return {
 		id: 1,
-		parentPeriodId: null,
 		startDate,
 		startUncertainty,
 		endDate,
 		endUncertainty,
 		name: { en: "", fr: "" },
 		description: { en: "", fr: "" },
-		image: "",
 	}
 }
 

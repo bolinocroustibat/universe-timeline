@@ -8,7 +8,6 @@ import {
 	canPanEarlier,
 	canPanLater,
 	clampLeftEdgeOffset,
-	computeCenteredLeftEdgeOffset,
 	getCenteredLeftEdgeOffset,
 	getEdgePaddingYears,
 } from "#lib/utils/timelineViewport.js"
@@ -53,19 +52,6 @@ describe("canPanEarlier / canPanLater", () => {
 		const offset = clampLeftEdgeOffset(0, span)
 		expect(canPanEarlier(offset, span)).toBe(false)
 		expect(canPanLater(offset, span)).toBe(false)
-	})
-})
-
-describe("computeCenteredLeftEdgeOffset", () => {
-	test("stays finite with a zero-width viewport", () => {
-		const offset = computeCenteredLeftEdgeOffset(
-			0,
-			0,
-			Number.POSITIVE_INFINITY,
-			1_000,
-		)
-
-		expect(Number.isFinite(offset)).toBe(true)
 	})
 })
 

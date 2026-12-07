@@ -1,7 +1,6 @@
 [
 	{
 		"id": 1,
-		"parentPeriodId": null,
 		"ink": "violet",
 		"date": -13787000000,
 		"dateUncertainty": 0,
@@ -13,12 +12,10 @@
 		"description": {
 			"en": "The universe begins expanding from an extremely hot and dense state. This moment marks the birth of space, time, and all matter in the cosmos. The first instants are too short to show on the timeline: the Planck epoch (before 10⁻⁴³ s), cosmic inflation (around 10⁻³⁶ to 10⁻³² s), the quark epoch (up to 10⁻⁵ s), when quarks then bind into protons and neutrons, the lepton epoch (1 to 10 s), and primordial nucleosynthesis, which forms the first hydrogen, helium and lithium nuclei between about 3 and 20 minutes. The age of the universe, 13.787 billion years, is known to ± 20 million years: the Big Bang is the origin of the timeline, and the events of the early universe are dated from it.",
 			"fr": "L'univers commence à s'étendre à partir d'un état extrêmement chaud et dense. Ce moment marque la naissance de l'espace, du temps et de toute la matière dans le cosmos. Les premiers instants sont trop brefs pour apparaître sur la frise : l'ère de Planck (avant 10⁻⁴³ s), l'inflation cosmique (vers 10⁻³⁶ à 10⁻³² s), l'ère des quarks (jusqu'à 10⁻⁵ s), après laquelle les quarks s'assemblent en protons et neutrons, l'ère des leptons (de 1 à 10 s), puis la nucléosynthèse primordiale, qui forme les premiers noyaux d'hydrogène, d'hélium et de lithium entre 3 et 20 minutes environ. L'âge de l'univers, 13,787 milliards d'années, est connu à ± 20 millions d'années près : le big-bang est l'origine de la frise, et les événements de l'univers primordial sont datés à partir de lui."
-		},
-		"image": "bigbang.png"
+		}
 	},
 	{
 		"id": 2,
-		"parentPeriodId": null,
 		"ink": "ochre",
 		"date": -13537000000,
 		"dateUncertainty": 300000000,
@@ -29,12 +26,10 @@
 		"description": {
 			"en": "The first stars begin forming from primordial hydrogen and helium gas. These Population III stars are massive, short-lived, and contain no heavy elements. Their intense ultraviolet radiation begins reionizing the universe.",
 			"fr": "Les premières étoiles commencent à se former à partir de gaz primordial d'hydrogène et d'hélium. Ces étoiles de Population III sont massives, de courte durée de vie et ne contiennent aucun élément lourd. Leur rayonnement ultraviolet intense commence à réioniser l'univers."
-		},
-		"image": ""
+		}
 	},
 	{
 		"id": 76,
-		"parentPeriodId": null,
 		"ink": "vermilion",
 		"date": -13534000000,
 		"dateUncertainty": 300000000,
@@ -45,12 +40,10 @@
 		"description": {
 			"en": "The first massive stars explode as supernovae, creating the first heavy elements like carbon, oxygen, and iron. These elements are scattered into space, enriching the interstellar medium for future generations of stars. These stars live only 2 to 5 million years: the first supernovae follow the first stars by a few million years, and their date is as uncertain as theirs.",
 			"fr": "Les premières étoiles massives explosent en supernovae, créant les premiers éléments lourds comme le carbone, l'oxygène et le fer. Ces éléments sont dispersés dans l'espace, enrichissant le milieu interstellaire pour les générations futures d'étoiles. Ces étoiles ne vivent que 2 à 5 millions d'années : les premières supernovae suivent l'allumage des premières étoiles de quelques millions d'années, et leur date est aussi incertaine que la leur."
-		},
-		"image": ""
+		}
 	},
 	{
 		"id": 77,
-		"parentPeriodId": null,
 		"ink": "indigo",
 		"date": -13350000000,
 		"dateUncertainty": 500000000,
@@ -61,12 +54,10 @@
 		"description": {
 			"en": "Gravity begins pulling together groups of stars to form the first galaxies. These early galaxies are smaller and more irregular than modern ones, but they mark the beginning of large-scale cosmic structure.",
 			"fr": "La gravité commence à rassembler des groupes d'étoiles pour former les premières galaxies. Ces galaxies primitives sont plus petites et plus irrégulières que les modernes, mais elles marquent le début de la structure cosmique à grande échelle."
-		},
-		"image": ""
+		}
 	},
 	{
 		"id": 78,
-		"parentPeriodId": null,
 		"ink": "verdigris",
 		"startDate": -13537000000,
 		"startUncertainty": 300000000,
@@ -79,12 +70,10 @@
 		"description": {
 			"en": "The intense radiation from the first stars and galaxies ionizes the neutral hydrogen gas that fills the universe. This process transforms the universe from opaque to transparent, allowing light to travel freely through space. It begins with the first stars, between 150 and 330 million years after the Big Bang depending on the estimate, and ends around 1 billion years.",
 			"fr": "Le rayonnement intense des premières étoiles et galaxies ionise le gaz d'hydrogène neutre qui remplit l'univers. Ce processus transforme l'univers d'opaque à transparent, permettant à la lumière de voyager librement dans l'espace. Elle commence avec les premières étoiles, entre 150 et 330 millions d'années après le Big Bang selon les estimations, et s'achève vers 1 milliard d'années."
-		},
-		"image": ""
+		}
 	},
 	{
 		"id": 79,
-		"parentPeriodId": null,
 		"ink": "graphite",
 		"date": -12700000000,
 		"dateUncertainty": 1000000000,
@@ -95,12 +84,10 @@
 		"description": {
 			"en": "The second generation of stars begins forming from gas enriched with heavy elements from the first supernovae. These stars have longer lifespans and are more similar to the stars we see today in our galaxy.",
 			"fr": "La deuxième génération d'étoiles commence à se former à partir de gaz enrichi en éléments lourds des premières supernovae. Ces étoiles ont une durée de vie plus longue et sont plus similaires aux étoiles que nous voyons aujourd'hui dans notre galaxie."
-		},
-		"image": ""
+		}
 	},
 	{
 		"id": 80,
-		"parentPeriodId": null,
 		"ink": "ochre",
 		"date": -8800000000,
 		"dateUncertainty": 3400000000,
@@ -111,12 +98,10 @@
 		"description": {
 			"en": "The third generation of stars begins forming, including our Sun. These stars contain the highest abundance of heavy elements and are the most common type of star in the modern universe.",
 			"fr": "La troisième génération d'étoiles commence à se former, incluant notre Soleil. Ces étoiles contiennent la plus forte abondance d'éléments lourds et sont le type d'étoile le plus commun dans l'univers moderne."
-		},
-		"image": ""
+		}
 	},
 	{
 		"id": 81,
-		"parentPeriodId": null,
 		"ink": "vermilion",
 		"date": -4568000000,
 		"dateUncertainty": 2000000,
@@ -127,12 +112,10 @@
 		"description": {
 			"en": "A giant molecular cloud of gas and dust begins collapsing under gravity. The Sun forms at the center while planets, moons, asteroids, and comets emerge from the swirling protoplanetary disk.",
 			"fr": "Un nuage moléculaire géant de gaz et de poussière commence à s'effondrer sous l'effet de la gravité. Le Soleil se forme au centre tandis que les planètes, lunes, astéroïdes et comètes émergent du disque protoplanétaire tourbillonnant."
-		},
-		"image": "formation-systeme-solaire.png"
+		}
 	},
 	{
 		"id": 3,
-		"parentPeriodId": null,
 		"ink": "verdigris",
 		"date": -4540000000,
 		"dateUncertainty": 90000000,
@@ -143,12 +126,10 @@
 		"description": {
 			"en": "Small particles collide and stick together, gradually building Earth through accretion. The planet's core, mantle, and crust develop as heavier elements sink toward the center.",
 			"fr": "De petites particules entrent en collision et s'agglomèrent, construisant progressivement la Terre par accrétion. Le noyau, le manteau et la croûte terrestres se développent alors que les éléments plus lourds s'enfoncent vers le centre."
-		},
-		"image": ""
+		}
 	},
 	{
 		"id": 4,
-		"parentPeriodId": null,
 		"ink": "bistre",
 		"date": -4475000000,
 		"dateUncertainty": 150000000,
@@ -159,12 +140,10 @@
 		"description": {
 			"en": "A Mars-sized body called Theia crashes into early Earth, ejecting massive amounts of material into orbit. This debris gradually coalesces to form the Moon, while the impact tilts Earth's axis and contributes to its magnetic field.",
 			"fr": "Un corps de la taille de Mars appelé Théia s'écrase sur la Terre primitive, éjectant d'énormes quantités de matériel en orbite. Ces débris s'agglomèrent progressivement pour former la Lune, tandis que l'impact incline l'axe de la Terre et contribue à son champ magnétique."
-		},
-		"image": ""
+		}
 	},
 	{
 		"id": 5,
-		"parentPeriodId": null,
 		"ink": "verdigris",
 		"date": -3800000000,
 		"dateUncertainty": 100000000,
@@ -175,12 +154,10 @@
 		"description": {
 			"en": "The oldest proposed traces of life on Earth, in the rocks of Isua, in Greenland: graphite whose carbon may come from living cells, and mounds that may be stromatolites. They are debated; the first traces most scientists accept are younger, about 3.48 billion years old. Life itself most likely emerged earlier, between about 4.3 and 3.5 billion years ago, from chemical processes in the early oceans.",
 			"fr": "Les plus anciennes traces de vie proposées sur Terre, dans les roches d'Isua, au Groenland : du graphite dont le carbone pourrait venir de cellules vivantes, et des dômes qui pourraient être des stromatolithes. Elles sont discutées ; les premières traces admises par la plupart des scientifiques sont plus récentes, vieilles d'environ 3,48 milliards d'années. La vie elle-même est sans doute apparue plus tôt, entre environ 4,3 et 3,5 milliards d'années, par des processus chimiques dans les océans primitifs."
-		},
-		"image": ""
+		}
 	},
 	{
 		"id": 6,
-		"parentPeriodId": null,
 		"ink": "verdigris",
 		"startDate": -539000000,
 		"startUncertainty": 1000000,
@@ -193,12 +170,10 @@
 		"description": {
 			"en": "Sudden appearance of most modern animal phyla, over 13 to 25 million years.",
 			"fr": "Apparition soudaine de la plupart des phylums animaux modernes, en 13 à 25 millions d'années."
-		},
-		"image": ""
+		}
 	},
 	{
 		"id": 7,
-		"parentPeriodId": null,
 		"ink": "vermilion",
 		"date": -251900000,
 		"dateUncertainty": 100000,
@@ -209,12 +184,10 @@
 		"description": {
 			"en": "The largest mass extinction in Earth's history unfolds, known as the 'Great Dying.' Massive volcanic eruptions in Siberia trigger catastrophic climate change, wiping out 90% of marine species and 70% of terrestrial vertebrates.",
 			"fr": "La plus grande extinction de masse de l'histoire de la Terre se déroule, connue sous le nom de 'Grande Mort.' D'énormes éruptions volcaniques en Sibérie déclenchent un changement climatique catastrophique, éliminant 90% des espèces marines et 70% des vertébrés terrestres."
-		},
-		"image": ""
+		}
 	},
 	{
 		"id": 8,
-		"parentPeriodId": null,
 		"ink": "verdigris",
 		"date": -230000000,
 		"dateUncertainty": 10000000,
@@ -225,12 +198,10 @@
 		"description": {
 			"en": "Dinosaurs evolve from archosaur reptiles in the aftermath of the Permian-Triassic extinction. These small, bipedal predators begin their rise to dominance, eventually becoming the ruling terrestrial vertebrates for over 160 million years.",
 			"fr": "Les dinosaures évoluent à partir de reptiles archosaures dans le sillage de l'extinction du Permien-Trias. Ces petits prédateurs bipèdes commencent leur ascension vers la domination, devenant finalement les vertébrés terrestres dominants pendant plus de 160 millions d'années."
-		},
-		"image": ""
+		}
 	},
 	{
 		"id": 9,
-		"parentPeriodId": null,
 		"ink": "verdigris",
 		"startDate": -10000,
 		"startUncertainty": 500,
@@ -243,12 +214,10 @@
 		"description": {
 			"en": "The Neolithic Revolution begins in the Fertile Crescent as humans start domesticating plants and animals. This transition from hunting and gathering to farming enables the development of permanent settlements and complex societies.",
 			"fr": "La Révolution néolithique commence dans le Croissant fertile alors que les humains commencent à domestiquer les plantes et les animaux. Cette transition de la chasse et de la cueillette vers l'agriculture permet le développement d'établissements permanents et de sociétés complexes."
-		},
-		"image": ""
+		}
 	},
 	{
 		"id": 11,
-		"parentPeriodId": null,
 		"ink": "bistre",
 		"date": -3300,
 		"dateUncertainty": 200,
@@ -259,12 +228,10 @@
 		"description": {
 			"en": "Cuneiform writing emerges in Sumer (modern Iraq) as a system of record-keeping for trade and administration. This marks the transition from prehistory to history and enables the preservation of knowledge across generations.",
 			"fr": "L'écriture cunéiforme émerge en Sumer (Irak moderne) comme système de tenue de registres pour le commerce et l'administration. Cela marque la transition de la préhistoire à l'histoire et permet la préservation des connaissances à travers les générations."
-		},
-		"image": ""
+		}
 	},
 	{
 		"id": 12,
-		"parentPeriodId": null,
 		"ink": "vermilion",
 		"startDate": -520,
 		"startUncertainty": 120,
@@ -277,12 +244,10 @@
 		"description": {
 			"en": "Born in Lumbini, in today's Nepal, Siddhartha Gautama leaves a princely life to seek an end to suffering. After his awakening, he teaches across northern India until his death at Kushinagar, at about 80. His teachings, the Four Noble Truths and the Eightfold Path, found Buddhism. His dates are uncertain: around 563 to 483 BCE, or, as most historians now think, around 480 to 400 BCE.",
 			"fr": "Né à Lumbini, dans l'actuel Népal, Siddhārtha Gautama quitte une vie princière pour chercher la fin de la souffrance. Après son éveil, il enseigne dans le nord de l'Inde jusqu'à sa mort à Kushinagar, vers 80 ans. Ses enseignements, les Quatre Nobles Vérités et le Noble Chemin octuple, fondent le bouddhisme. Ses dates sont incertaines : vers 563 à 483 av. J.-C., ou, comme le pensent aujourd'hui la plupart des historiens, vers 480 à 400 av. J.-C."
-		},
-		"image": ""
+		}
 	},
 	{
 		"id": 13,
-		"parentPeriodId": null,
 		"ink": "ochre",
 		"startDate": -5,
 		"startUncertainty": 2,
@@ -295,12 +260,10 @@
 		"description": {
 			"en": "Jesus of Nazareth, a Jewish preacher from Galilee, is born around 6 to 4 BCE and crucified in Jerusalem around 30 to 33 CE, under the Roman governor Pontius Pilate. His followers' belief in his resurrection gives rise to Christianity, today the world's largest religion.",
 			"fr": "Jésus de Nazareth, prédicateur juif de Galilée, naît vers 6 à 4 av. J.-C. et meurt crucifié à Jérusalem vers 30 à 33 apr. J.-C., sous le gouverneur romain Ponce Pilate. La croyance de ses disciples en sa résurrection donne naissance au christianisme, aujourd'hui la première religion du monde."
-		},
-		"image": ""
+		}
 	},
 	{
 		"id": 126,
-		"parentPeriodId": null,
 		"ink": "ochre",
 		"startDate": -336,
 		"startUncertainty": 0,
@@ -313,12 +276,10 @@
 		"description": {
 			"en": "Alexander the Great, king of Macedon from 336 BCE, conquers the Persian Empire and reaches the Indus. At his death in Babylon, in 323 BCE, his generals share out his empire into kingdoms (Ptolemaic Egypt, the Seleucid Empire, Macedonia) where Greek culture spreads. Alexandria, the city he founded, becomes the centre of science of the ancient world. The era ends with the death of Cleopatra and the Roman conquest of Egypt, in 30 BCE.",
 			"fr": "Alexandre le Grand, roi de Macédoine à partir de 336 av. J.-C., conquiert l'Empire perse et atteint l'Indus. À sa mort à Babylone, en 323 av. J.-C., ses généraux se partagent son empire en royaumes (l'Égypte des Ptolémées, l'Empire séleucide, la Macédoine) où se diffuse la culture grecque. Alexandrie, la ville qu'il a fondée, devient le centre scientifique du monde antique. L'époque s'achève avec la mort de Cléopâtre et la conquête de l'Égypte par Rome, en 30 av. J.-C."
-		},
-		"image": ""
+		}
 	},
 	{
 		"id": 14,
-		"parentPeriodId": null,
 		"ink": "violet",
 		"startDate": -27,
 		"startUncertainty": 0,
@@ -331,12 +292,10 @@
 		"description": {
 			"en": "From Augustus, the first emperor, to the deposition of Romulus Augustulus by Odoacer, which ends the Western Roman Empire and marks the beginning of the Middle Ages in Europe.",
 			"fr": "D'Auguste, premier empereur, à la déposition de Romulus Augustule par Odoacre, qui met fin à l'Empire romain d'Occident et marque le début du Moyen Âge en Europe."
-		},
-		"image": ""
+		}
 	},
 	{
 		"id": 15,
-		"parentPeriodId": null,
 		"ink": "ochre",
 		"startDate": 570,
 		"startUncertainty": 10,
@@ -349,12 +308,10 @@
 		"description": {
 			"en": "Muhammad is born in Mecca around 570. His revelations, gathered in the Quran, found Islam, which becomes one of the world's major religions. He dies in Medina in 632, after uniting Arabia under Islam, and his successors, the caliphs, spread the new civilisation across the Middle East, North Africa and beyond.",
 			"fr": "Mahomet naît à La Mecque vers 570. Ses révélations, rassemblées dans le Coran, fondent l'islam, qui devient l'une des grandes religions du monde. Il meurt à Médine en 632, après avoir uni l'Arabie sous l'islam, et ses successeurs, les califes, étendent la nouvelle civilisation au Moyen-Orient, à l'Afrique du Nord et au-delà."
-		},
-		"image": ""
+		}
 	},
 	{
 		"id": 17,
-		"parentPeriodId": null,
 		"ink": "indigo",
 		"date": 1492,
 		"dateUncertainty": null,
@@ -365,12 +322,10 @@
 		"description": {
 			"en": "Christopher Columbus lands in the Bahamas, on an island its Taíno inhabitants call Guanahani, believing he has found a route to Asia. The Americas had been inhabited for at least 15,000 years, and Norse sailors had already reached Newfoundland around the year 1000. The voyage begins the lasting contact between the two hemispheres: European colonisation, epidemics that devastate Indigenous peoples, and the Columbian exchange of plants, animals and diseases that transforms societies worldwide.",
 			"fr": "Christophe Colomb accoste aux Bahamas, sur une île que ses habitants taïnos nomment Guanahani, croyant avoir trouvé une route vers l'Asie. Les Amériques étaient peuplées depuis au moins 15 000 ans, et des navigateurs scandinaves avaient déjà atteint Terre-Neuve vers l'an mille. Ce voyage ouvre le contact durable entre les deux hémisphères : colonisation européenne, épidémies qui déciment les peuples autochtones, et échange colombien de plantes, d'animaux et de maladies qui transforme les sociétés du monde entier."
-		},
-		"image": ""
+		}
 	},
 	{
 		"id": 21,
-		"parentPeriodId": null,
 		"ink": "violet",
 		"date": -12600000000,
 		"dateUncertainty": 1000000000,
@@ -381,12 +336,10 @@
 		"description": {
 			"en": "The Milky Way galaxy begins forming through the gravitational collapse of a giant molecular cloud. Over billions of years, it grows through mergers with smaller galaxies and the accretion of gas, eventually forming the spiral galaxy we see today.",
 			"fr": "La galaxie de la Voie Lactée commence à se former par l'effondrement gravitationnel d'un nuage moléculaire géant. Sur des milliards d'années, elle grandit par des fusions avec des galaxies plus petites et l'accrétion de gaz, formant finalement la galaxie spirale que nous voyons aujourd'hui."
-		},
-		"image": ""
+		}
 	},
 	{
 		"id": 22,
-		"parentPeriodId": null,
 		"ink": "violet",
 		"date": -2500000000,
 		"dateUncertainty": 1000000000,
@@ -397,12 +350,10 @@
 		"description": {
 			"en": "Andromeda, our closest large galactic neighbour, absorbs another galaxy, which forms much of its halo and disc. Andromeda is now on a collision course with the Milky Way, expected to merge in about 4 billion years.",
 			"fr": "Andromède, notre plus proche grande voisine, absorbe une autre galaxie, qui forme une grande partie de son halo et de son disque. Andromède est aujourd'hui sur une trajectoire de collision avec la Voie lactée, prévue pour fusionner dans environ 4 milliards d'années."
-		},
-		"image": ""
+		}
 	},
 	{
 		"id": 23,
-		"parentPeriodId": null,
 		"ink": "bistre",
 		"date": -66000000,
 		"dateUncertainty": 1000000,
@@ -413,12 +364,10 @@
 		"description": {
 			"en": "About 66 million years ago, an asteroid roughly 10 km wide strikes Chicxulub, in the Yucatán, while the Deccan Traps erupt in India. About three quarters of species disappear, including all non-avian dinosaurs. Birds, the descendants of dinosaurs, survive, and mammals diversify in the space left free.",
 			"fr": "Il y a environ 66 millions d'années, un astéroïde d'une dizaine de kilomètres percute Chicxulub, dans le Yucatán, tandis que les trapps du Deccan entrent en éruption en Inde. Environ trois quarts des espèces disparaissent, dont tous les dinosaures non aviens. Les oiseaux, descendants des dinosaures, survivent, et les mammifères se diversifient dans l'espace laissé libre."
-		},
-		"image": ""
+		}
 	},
 	{
 		"id": 24,
-		"parentPeriodId": null,
 		"ink": "vermilion",
 		"startDate": -565000000,
 		"startUncertainty": 70000000,
@@ -431,12 +380,10 @@
 		"description": {
 			"en": "Gondwana was a supercontinent formed at the very end of the Neoproterozoic. We distinguish between Paleozoic Gondwana and Mesozoic Gondwana. Between the two, Gondwana was part of the supercontinent Pangaea. It starts to break up in the Early Jurassic.",
 			"fr": "Le Gondwana est un supercontinent formé tout à la fin du Néoprotérozoïque. On distingue le Gondwana du Paléozoïque et celui du Mésozoïque. Entre les deux, le Gondwana a fait partie du supercontinent Pangée. Il commence à se fracturer au Jurassique inférieur."
-		},
-		"image": ""
+		}
 	},
 	{
 		"id": 26,
-		"parentPeriodId": null,
 		"ink": "ochre",
 		"date": -380000000,
 		"dateUncertainty": 20000000,
@@ -447,12 +394,10 @@
 		"description": {
 			"en": "Lobe-finned fish evolve into tetrapods, four-limbed vertebrates. Tiktaalik, about 375 million years old, is halfway between fish and tetrapod, and early tetrapods such as Acanthostega and Ichthyostega still live mostly in water. Their descendants, amphibians, reptiles and mammals, colonise dry land.",
 			"fr": "Des poissons à nageoires charnues évoluent en tétrapodes, des vertébrés à quatre membres. Tiktaalik, vieux d'environ 375 millions d'années, est à mi-chemin entre poisson et tétrapode, et les premiers tétrapodes comme Acanthostega et Ichthyostega vivent encore surtout dans l'eau. Leurs descendants, amphibiens, reptiles et mammifères, colonisent la terre ferme."
-		},
-		"image": ""
+		}
 	},
 	{
 		"id": 27,
-		"parentPeriodId": null,
 		"ink": "vermilion",
 		"startDate": -335000000,
 		"startUncertainty": 30000000,
@@ -465,12 +410,10 @@
 		"description": {
 			"en": "The supercontinent Pangaea brings together almost all landmasses, from its assembly in the Carboniferous until it starts to break up at the beginning of the Jurassic, separating Laurasia and Gondwana.",
 			"fr": "Le supercontinent Pangée rassemble presque toutes les terres émergées, de son assemblage au Carbonifère jusqu'au début de sa fragmentation au début du Jurassique, qui sépare la Laurasie et le Gondwana."
-		},
-		"image": ""
+		}
 	},
 	{
 		"id": 28,
-		"parentPeriodId": null,
 		"ink": "ochre",
 		"date": -225000000,
 		"dateUncertainty": 10000000,
@@ -481,12 +424,10 @@
 		"description": {
 			"en": "The first mammals, or their closest relatives, appear in the Late Triassic, descended from cynodonts, mammal-like reptiles. Small, furry and probably nocturnal, they live in the shadow of dinosaurs for more than 150 million years.",
 			"fr": "Les premiers mammifères, ou leurs plus proches parents, apparaissent à la fin du Trias, descendants des cynodontes, des reptiles mammaliens. Petits, couverts de poils et probablement nocturnes, ils vivent dans l'ombre des dinosaures pendant plus de 150 millions d'années."
-		},
-		"image": ""
+		}
 	},
 	{
 		"id": 29,
-		"parentPeriodId": null,
 		"ink": "indigo",
 		"date": -150000000,
 		"dateUncertainty": 3000000,
@@ -497,12 +438,10 @@
 		"description": {
 			"en": "Archaeopteryx, long considered the first bird, lives in the Late Jurassic. Older bird-like dinosaurs have since been found.",
 			"fr": "Archaeopteryx, longtemps considéré comme le premier oiseau, vit à la fin du Jurassique. Des dinosaures plus anciens proches des oiseaux ont depuis été découverts."
-		},
-		"image": ""
+		}
 	},
 	{
 		"id": 30,
-		"parentPeriodId": null,
 		"ink": "ochre",
 		"date": -69000000,
 		"dateUncertainty": 12000000,
@@ -513,12 +452,10 @@
 		"description": {
 			"en": "Primates, the group that will include humans, arise from small mammals. Their oldest known fossils are about 57 million years old.",
 			"fr": "Les primates, le groupe auquel appartiendront les humains, apparaissent à partir de petits mammifères. Leurs plus anciens fossiles connus ont environ 57 millions d'années."
-		},
-		"image": ""
+		}
 	},
 	{
 		"id": 31,
-		"parentPeriodId": null,
 		"ink": "ochre",
 		"date": -7000000,
 		"dateUncertainty": 4000000,
@@ -529,12 +466,10 @@
 		"description": {
 			"en": "The lineages leading to humans and to chimpanzees split from a common ancestor. Genetics places the split between about 9 and 5 million years ago. Sahelanthropus tchadensis (Toumaï), found in Chad and about 7 million years old, may be one of the first representatives of the human lineage.",
 			"fr": "Les lignées menant aux humains et aux chimpanzés se séparent d'un ancêtre commun. La génétique situe cette séparation entre 9 et 5 millions d'années environ. Sahelanthropus tchadensis (Toumaï), découvert au Tchad et âgé d'environ 7 millions d'années, pourrait être l'un des premiers représentants de la lignée humaine."
-		},
-		"image": ""
+		}
 	},
 	{
 		"id": 32,
-		"parentPeriodId": null,
 		"ink": "ochre",
 		"date": -4000000,
 		"dateUncertainty": 500000,
@@ -545,12 +480,10 @@
 		"description": {
 			"en": "Australopithecines, which appear about 4.2 million years ago in East Africa, walk upright on a regular basis while still climbing trees. Lucy, an Australopithecus afarensis found in Ethiopia, lived about 3.2 million years ago. Earlier hominins such as Ardipithecus may already have walked on two legs at times.",
 			"fr": "Les australopithèques, apparus il y a environ 4,2 millions d'années en Afrique de l'Est, marchent debout de façon régulière tout en grimpant encore aux arbres. Lucy, une Australopithecus afarensis découverte en Éthiopie, a vécu il y a environ 3,2 millions d'années. Des hominines plus anciens comme Ardipithecus marchaient peut-être déjà parfois sur deux jambes."
-		},
-		"image": ""
+		}
 	},
 	{
 		"id": 33,
-		"parentPeriodId": null,
 		"ink": "bistre",
 		"date": -2900000,
 		"dateUncertainty": 200000,
@@ -561,12 +494,10 @@
 		"description": {
 			"en": "The oldest known Oldowan stone tools, found at Nyayanga in Kenya.",
 			"fr": "Les plus anciens outils en pierre oldowayens connus, découverts à Nyayanga au Kenya."
-		},
-		"image": ""
+		}
 	},
 	{
 		"id": 34,
-		"parentPeriodId": null,
 		"ink": "vermilion",
 		"date": -2000000,
 		"dateUncertainty": 200000,
@@ -577,12 +508,10 @@
 		"description": {
 			"en": "Homo erectus, with a body close to ours, appears in Africa about 2 million years ago. It is the first hominin known outside Africa, at Dmanisi in Georgia 1.8 million years ago, then as far as China and Java. It makes Acheulean hand axes, and some of its sites show the earliest likely use of fire, about a million years ago.",
 			"fr": "Homo erectus, au corps proche du nôtre, apparaît en Afrique il y a environ 2 millions d'années. C'est le premier hominine connu hors d'Afrique, à Dmanissi en Géorgie il y a 1,8 million d'années, puis jusqu'en Chine et à Java. Il taille des bifaces acheuléens, et certains de ses sites montrent le plus ancien usage probable du feu, il y a environ un million d'années."
-		},
-		"image": ""
+		}
 	},
 	{
 		"id": 35,
-		"parentPeriodId": null,
 		"ink": "ochre",
 		"date": -300000,
 		"dateUncertainty": 50000,
@@ -593,12 +522,10 @@
 		"description": {
 			"en": "Our species emerges in Africa. The oldest known fossils attributed to Homo sapiens, at Jebel Irhoud in Morocco, are about 300,000 years old. It probably evolved across the whole continent, among populations that exchanged genes, before spreading to the rest of the world.",
 			"fr": "Notre espèce émerge en Afrique. Les plus anciens fossiles connus attribués à Homo sapiens, à Djebel Irhoud au Maroc, ont environ 300 000 ans. Elle s'est probablement formée à l'échelle du continent, parmi des populations qui échangeaient leurs gènes, avant de se répandre dans le reste du monde."
-		},
-		"image": ""
+		}
 	},
 	{
 		"id": 36,
-		"parentPeriodId": null,
 		"ink": "vermilion",
 		"date": -30500,
 		"dateUncertainty": 5000,
@@ -609,12 +536,10 @@
 		"description": {
 			"en": "Some of the oldest and best-preserved figurative cave paintings in Europe, made in two periods. Older cave art has since been found in Indonesia.",
 			"fr": "Parmi les plus anciennes et les mieux conservées des peintures rupestres figuratives d'Europe, réalisées en deux périodes. Un art pariétal plus ancien a depuis été découvert en Indonésie."
-		},
-		"image": ""
+		}
 	},
 	{
 		"id": 37,
-		"parentPeriodId": null,
 		"ink": "indigo",
 		"startDate": -113000,
 		"startUncertainty": 10000,
@@ -627,12 +552,10 @@
 		"description": {
 			"en": "Ice sheets cover much of the northern hemisphere. It ends with the retreat of glaciers and climate warming at the close of the Younger Dryas.",
 			"fr": "Des calottes glaciaires couvrent une grande partie de l'hémisphère nord. Elle s'achève avec le retrait des glaciers et le réchauffement, à la fin du Dryas récent."
-		},
-		"image": ""
+		}
 	},
 	{
 		"id": 39,
-		"parentPeriodId": null,
 		"ink": "ochre",
 		"startDate": -2600,
 		"startUncertainty": 60,
@@ -645,12 +568,10 @@
 		"description": {
 			"en": "The three great pyramids of Giza are built during the Fourth Dynasty, for the pharaohs Khufu, Khafre and Menkaure.",
 			"fr": "Les trois grandes pyramides de Gizeh sont édifiées sous la IVe dynastie, pour les pharaons Khéops, Khéphren et Mykérinos."
-		},
-		"image": ""
+		}
 	},
 	{
 		"id": 40,
-		"parentPeriodId": null,
 		"ink": "indigo",
 		"date": -776,
 		"dateUncertainty": null,
@@ -661,12 +582,10 @@
 		"description": {
 			"en": "According to tradition, the first Olympic Games are held in 776 BCE at Olympia, in honour of Zeus, with a single footrace, the stadion. Every four years, Greek cities declare a truce to take part. The ancient Games last more than a thousand years, until the end of the 4th century CE.",
 			"fr": "Selon la tradition, les premiers Jeux olympiques se tiennent en 776 av. J.-C. à Olympie, en l'honneur de Zeus, avec une seule épreuve de course, le stade. Tous les quatre ans, les cités grecques observent une trêve pour y participer. Les Jeux antiques durent plus de mille ans, jusqu'à la fin du IVe siècle apr. J.-C."
-		},
-		"image": ""
+		}
 	},
 	{
 		"id": 42,
-		"parentPeriodId": null,
 		"ink": "vermilion",
 		"date": -221,
 		"dateUncertainty": null,
@@ -677,12 +596,10 @@
 		"description": {
 			"en": "The king of Qin conquers the last rival Warring States and takes the title of Qin Shi Huang, First Emperor. He standardises writing, coins, weights and measures, and links up border walls, forerunners of the Great Wall. His tomb is guarded by the Terracotta Army.",
 			"fr": "Le roi de Qin conquiert les derniers Royaumes combattants rivaux et prend le titre de Qin Shi Huang, Premier Empereur. Il unifie l'écriture, la monnaie, les poids et mesures, et relie des murailles frontalières, ancêtres de la Grande Muraille. Son tombeau est gardé par l'armée de terre cuite."
-		},
-		"image": ""
+		}
 	},
 	{
 		"id": 43,
-		"parentPeriodId": null,
 		"ink": "bistre",
 		"date": 105,
 		"dateUncertainty": 10,
@@ -693,12 +610,10 @@
 		"description": {
 			"en": "Cai Lun, an official of the Han court, presents the emperor with paper made from bark, hemp, rags and fishing nets. Cruder paper existed in China at least two centuries earlier, but his process makes it cheap and widespread. Paper reaches the Islamic world in the 8th century, then Europe.",
 			"fr": "Cai Lun, fonctionnaire de la cour des Han, présente à l'empereur un papier fait d'écorce, de chanvre, de chiffons et de filets de pêche. Un papier plus grossier existait en Chine au moins deux siècles plus tôt, mais son procédé le rend bon marché et répandu. Le papier gagne le monde islamique au VIIIe siècle, puis l'Europe."
-		},
-		"image": ""
+		}
 	},
 	{
 		"id": 44,
-		"parentPeriodId": null,
 		"ink": "indigo",
 		"startDate": 1440,
 		"startUncertainty": 10,
@@ -711,12 +626,10 @@
 		"description": {
 			"en": "Gutenberg develops printing with movable metal type, which leads to the first printed Bible.",
 			"fr": "Gutenberg met au point l'imprimerie à caractères mobiles en métal, qui aboutit à la première Bible imprimée."
-		},
-		"image": ""
+		}
 	},
 	{
 		"id": 47,
-		"parentPeriodId": null,
 		"ink": "indigo",
 		"date": 1969,
 		"dateUncertainty": null,
@@ -727,12 +640,10 @@
 		"description": {
 			"en": "On 20 July 1969, the Apollo 11 lunar module lands in the Sea of Tranquillity. Neil Armstrong, then Buzz Aldrin, walk on the Moon while Michael Collins stays in orbit. About 600 million people watch the first steps live on television.",
 			"fr": "Le 20 juillet 1969, le module lunaire d'Apollo 11 se pose sur la mer de la Tranquillité. Neil Armstrong, puis Buzz Aldrin, marchent sur la Lune, tandis que Michael Collins reste en orbite. Environ 600 millions de personnes suivent les premiers pas en direct à la télévision."
-		},
-		"image": ""
+		}
 	},
 	{
 		"id": 48,
-		"parentPeriodId": null,
 		"ink": "vermilion",
 		"startDate": -252900000,
 		"startUncertainty": 1000000,
@@ -745,12 +656,10 @@
 		"description": {
 			"en": "About two million years of massive volcanic eruptions, spanning the Permian–Triassic boundary, which cause the Permian–Triassic extinction.",
 			"fr": "Environ deux millions d'années d'éruptions volcaniques massives, de part et d'autre de la limite Permien-Trias, qui causent l'extinction du Permien-Trias."
-		},
-		"image": ""
+		}
 	},
 	{
 		"id": 49,
-		"parentPeriodId": null,
 		"ink": "vermilion",
 		"startDate": -201570000,
 		"startUncertainty": 60000,
@@ -763,12 +672,10 @@
 		"description": {
 			"en": "Massive volcanic eruptions, in pulses over about 200,000 years, which cause the Triassic–Jurassic extinction.",
 			"fr": "Éruptions volcaniques massives, par impulsions sur environ 200 000 ans, qui causent l'extinction du Trias-Jurassique."
-		},
-		"image": ""
+		}
 	},
 	{
 		"id": 51,
-		"parentPeriodId": null,
 		"ink": "indigo",
 		"date": -185000000,
 		"dateUncertainty": 30000000,
@@ -779,12 +686,10 @@
 		"description": {
 			"en": "The Atlantic Ocean begins to open between North America and Africa. The exact timing is debated.",
 			"fr": "L'océan Atlantique commence à s'ouvrir entre l'Amérique du Nord et l'Afrique. La date exacte est débattue."
-		},
-		"image": ""
+		}
 	},
 	{
 		"id": 52,
-		"parentPeriodId": null,
 		"ink": "indigo",
 		"date": -130000000,
 		"dateUncertainty": 10000000,
@@ -795,12 +700,10 @@
 		"description": {
 			"en": "As Gondwana breaks up, India, still joined to Madagascar, separates from Antarctica and Australia. The ocean opening between them becomes the Indian Ocean. India then drifts north, at times by more than 15 cm a year, one of the fastest plate movements known.",
 			"fr": "Lors de la dislocation du Gondwana, l'Inde, encore soudée à Madagascar, se sépare de l'Antarctique et de l'Australie. L'océan qui s'ouvre entre elles devient l'océan Indien. L'Inde dérive ensuite vers le nord, parfois à plus de 15 cm par an, l'un des mouvements de plaque les plus rapides connus."
-		},
-		"image": ""
+		}
 	},
 	{
 		"id": 53,
-		"parentPeriodId": null,
 		"ink": "graphite",
 		"date": -55000000,
 		"dateUncertainty": 10000000,
@@ -811,12 +714,10 @@
 		"description": {
 			"en": "After crossing the ocean, the Indian plate meets Asia around 55 to 50 million years ago. The collision, still going on at about 4 to 5 cm a year, raises the Himalayas and the Tibetan Plateau. It also changes atmospheric circulation and creates the Asian monsoon.",
 			"fr": "Après avoir traversé l'océan, la plaque indienne rencontre l'Asie il y a environ 55 à 50 millions d'années. La collision, qui se poursuit encore à 4 ou 5 cm par an, soulève l'Himalaya et le plateau tibétain. Elle modifie aussi la circulation atmosphérique et donne naissance à la mousson asiatique."
-		},
-		"image": ""
+		}
 	},
 	{
 		"id": 54,
-		"parentPeriodId": null,
 		"ink": "indigo",
 		"startDate": -53000000,
 		"startUncertainty": 2000000,
@@ -829,12 +730,10 @@
 		"description": {
 			"en": "Antarctica separates from Australia, then from South America with the opening of the Drake Passage, and becomes an isolated continent surrounded by a circumpolar current.",
 			"fr": "L'Antarctique se sépare de l'Australie, puis de l'Amérique du Sud avec l'ouverture du passage de Drake, et devient un continent isolé entouré d'un courant circumpolaire."
-		},
-		"image": ""
+		}
 	},
 	{
 		"id": 55,
-		"parentPeriodId": null,
 		"ink": "verdigris",
 		"startDate": -15000000,
 		"startUncertainty": 4000000,
@@ -847,12 +746,10 @@
 		"description": {
 			"en": "Volcanic islands and plate movements slowly close the seaway between the Pacific and the Atlantic, until North and South America join, modifying ocean currents.",
 			"fr": "Des îles volcaniques et le mouvement des plaques ferment lentement le passage entre le Pacifique et l'Atlantique, jusqu'à ce que l'Amérique du Nord et du Sud se rejoignent, modifiant les courants océaniques."
-		},
-		"image": ""
+		}
 	},
 	{
 		"id": 56,
-		"parentPeriodId": null,
 		"ink": "vermilion",
 		"startDate": -5500000,
 		"startUncertainty": 1000000,
@@ -865,12 +762,10 @@
 		"description": {
 			"en": "The Colorado River settles into its course and cuts nearly all of the Grand Canyon's current depth.",
 			"fr": "Le Colorado s'installe dans son lit et creuse presque toute la profondeur actuelle du Grand Canyon."
-		},
-		"image": ""
+		}
 	},
 	{
 		"id": 57,
-		"parentPeriodId": null,
 		"ink": "bistre",
 		"date": -71900,
 		"dateUncertainty": 600,
@@ -881,12 +776,10 @@
 		"description": {
 			"en": "In Sumatra, the Toba supervolcano ejects about 2,800 km³ of material, the largest known eruption of the last two million years, leaving a caldera now filled by Lake Toba. It may have caused a volcanic winter, but the idea that it nearly wiped out humanity is now disputed: sites in India and South Africa show human groups living through it.",
 			"fr": "À Sumatra, le supervolcan Toba projette environ 2 800 km³ de matériaux, la plus grande éruption connue des deux derniers millions d'années, et laisse une caldeira aujourd'hui occupée par le lac Toba. Elle a peut-être provoqué un hiver volcanique, mais l'idée qu'elle aurait failli anéantir l'humanité est aujourd'hui contestée : des sites en Inde et en Afrique du Sud montrent des groupes humains qui l'ont traversée."
-		},
-		"image": ""
+		}
 	},
 	{
 		"id": 58,
-		"parentPeriodId": null,
 		"ink": "vermilion",
 		"date": -37900,
 		"dateUncertainty": 300,
@@ -897,12 +790,10 @@
 		"description": {
 			"en": "Near Naples, the Campi Flegrei caldera produces the Campanian Ignimbrite eruption, the largest in Europe in the last 200,000 years. Its ash falls as far as Russia. The cooling that followed coincides with the time when Neanderthals were disappearing from Europe.",
 			"fr": "Près de Naples, la caldeira des champs Phlégréens produit l'éruption de l'ignimbrite campanienne, la plus importante d'Europe depuis 200 000 ans. Ses cendres retombent jusqu'en Russie. Le refroidissement qui suit coïncide avec l'époque où les Néandertaliens disparaissent d'Europe."
-		},
-		"image": ""
+		}
 	},
 	{
 		"id": 59,
-		"parentPeriodId": null,
 		"ink": "indigo",
 		"startDate": -10920,
 		"startUncertainty": 60,
@@ -915,12 +806,10 @@
 		"description": {
 			"en": "Temporary return to glacial conditions after warming. Its rapid end marks the beginning of the Holocene.",
 			"fr": "Retour temporaire à des conditions glaciaires après le réchauffement. Sa fin rapide marque le début de l'Holocène."
-		},
-		"image": ""
+		}
 	},
 	{
 		"id": 62,
-		"parentPeriodId": null,
 		"ink": "indigo",
 		"date": -1600,
 		"dateUncertainty": 160,
@@ -931,12 +820,10 @@
 		"description": {
 			"en": "The Minoan eruption of Thera (Santorini), one of the largest of the last 10,000 years, empties the volcano and leaves the island's caldera. It buries the Bronze Age town of Akrotiri under ash, but its inhabitants seem to have fled in time. Its tsunamis strike Crete, yet Minoan civilisation survives for several more generations.",
 			"fr": "L'éruption minoenne de Théra (Santorin), l'une des plus importantes des 10 000 dernières années, vide le volcan et laisse la caldeira de l'île. Elle ensevelit sous les cendres la ville d'Akrotiri, de l'âge du bronze, dont les habitants semblent avoir fui à temps. Ses tsunamis frappent la Crète, mais la civilisation minoenne survit encore plusieurs générations."
-		},
-		"image": ""
+		}
 	},
 	{
 		"id": 63,
-		"parentPeriodId": null,
 		"ink": "vermilion",
 		"date": 79,
 		"dateUncertainty": null,
@@ -947,12 +834,10 @@
 		"description": {
 			"en": "In 79 CE, Vesuvius buries the Roman towns of Pompeii and Herculaneum under ash and pyroclastic flows. Pliny the Younger describes the eruption, in which his uncle Pliny the Elder dies. Preserved under the ash, the towns give an exceptional picture of daily life in the Roman Empire.",
 			"fr": "En 79 apr. J.-C., le Vésuve ensevelit les villes romaines de Pompéi et d'Herculanum sous les cendres et les nuées ardentes. Pline le Jeune décrit l'éruption, au cours de laquelle meurt son oncle Pline l'Ancien. Préservées sous les cendres, ces villes offrent une image exceptionnelle de la vie quotidienne dans l'Empire romain."
-		},
-		"image": ""
+		}
 	},
 	{
 		"id": 125,
-		"parentPeriodId": null,
 		"ink": "bistre",
 		"date": 1815,
 		"dateUncertainty": null,
@@ -963,12 +848,10 @@
 		"description": {
 			"en": "In April 1815, Mount Tambora, on the island of Sumbawa in Indonesia, explodes: the most powerful eruption in recorded history, ten times larger than Krakatoa in 1883. It kills tens of thousands of people, directly and through the famine that follows. Its ash and sulphur veil the planet: 1816 becomes the \"year without a summer\", with snow in June, lost harvests and famines in Europe and North America.",
 			"fr": "En avril 1815, le volcan Tambora, sur l'île de Sumbawa en Indonésie, explose : c'est l'éruption la plus puissante de l'histoire connue, dix fois plus importante que celle du Krakatoa en 1883. Elle tue des dizaines de milliers de personnes, directement puis par la famine qui suit. Ses cendres et son soufre voilent la planète : 1816 devient « l'année sans été », avec de la neige en juin, des récoltes perdues et des famines en Europe et en Amérique du Nord."
-		},
-		"image": ""
+		}
 	},
 	{
 		"id": 68,
-		"parentPeriodId": null,
 		"ink": "vermilion",
 		"date": -9700,
 		"dateUncertainty": 1300,
@@ -979,12 +862,10 @@
 		"description": {
 			"en": "A massive star explodes in the constellation Vela, about 800 light-years away. The explosion leaves the Vela pulsar, a neutron star spinning about 11 times a second, inside a vast expanding cloud of gas, the Vela supernova remnant.",
 			"fr": "Une étoile massive explose dans la constellation des Voiles, à environ 800 années-lumière. L'explosion laisse le pulsar de Vela, une étoile à neutrons qui tourne environ 11 fois par seconde, au cœur d'un vaste nuage de gaz en expansion, le rémanent de la supernova de Vela."
-		},
-		"image": ""
+		}
 	},
 	{
 		"id": 70,
-		"parentPeriodId": null,
 		"ink": "ochre",
 		"date": 1006,
 		"dateUncertainty": null,
@@ -995,12 +876,10 @@
 		"description": {
 			"en": "In the constellation Lupus, a new star appears, probably the brightest stellar event in recorded history, giving about a quarter of the Moon's light. It is described in China, Japan, Europe, and in Egypt by the astronomer Ali ibn Ridwan.",
 			"fr": "Dans la constellation du Loup apparaît une nouvelle étoile, probablement l'événement stellaire le plus brillant de l'histoire connue, donnant environ un quart de la lumière de la Lune. Elle est décrite en Chine, au Japon, en Europe, et en Égypte par l'astronome Ali ibn Ridwan."
-		},
-		"image": ""
+		}
 	},
 	{
 		"id": 71,
-		"parentPeriodId": null,
 		"ink": "verdigris",
 		"date": 1054,
 		"dateUncertainty": null,
@@ -1011,12 +890,10 @@
 		"description": {
 			"en": "Chinese astronomers record a guest star in Taurus, visible in daylight for 23 days and at night for almost two years. The physician Ibn Butlan also describes it. Its remnant is the Crab Nebula, with at its centre a pulsar spinning 30 times a second.",
 			"fr": "Les astronomes chinois notent une étoile invitée dans le Taureau, visible en plein jour pendant 23 jours et la nuit pendant près de deux ans. Le médecin Ibn Butlan la décrit aussi. Son rémanent est la nébuleuse du Crabe, avec en son centre un pulsar qui tourne 30 fois par seconde."
-		},
-		"image": ""
+		}
 	},
 	{
 		"id": 73,
-		"parentPeriodId": null,
 		"ink": "violet",
 		"date": 1572,
 		"dateUncertainty": null,
@@ -1027,12 +904,10 @@
 		"description": {
 			"en": "Tycho Brahe observes a new star in Cassiopeia and shows that it does not move against the other stars, so it lies far beyond the Moon. This contradicts the ancient idea, inherited from Aristotle, that the heavens never change. His book De nova stella gives the word nova to astronomy.",
 			"fr": "Tycho Brahe observe une nouvelle étoile dans Cassiopée et montre qu'elle ne se déplace pas par rapport aux autres étoiles : elle se trouve donc bien au-delà de la Lune. Cela contredit l'idée antique, héritée d'Aristote, d'un ciel immuable. Son livre De nova stella donne le mot nova à l'astronomie."
-		},
-		"image": ""
+		}
 	},
 	{
 		"id": 75,
-		"parentPeriodId": null,
 		"ink": "madder",
 		"date": 1987,
 		"dateUncertainty": null,
@@ -1043,12 +918,10 @@
 		"description": {
 			"en": "On 23 February 1987, a star explodes in the Large Magellanic Cloud, about 168,000 light-years away, the closest supernova seen since Kepler's. A few hours before its light, detectors in Japan and the United States catch a burst of neutrinos, the first ever detected from outside the solar system.",
 			"fr": "Le 23 février 1987, une étoile explose dans le Grand Nuage de Magellan, à environ 168 000 années-lumière, la supernova la plus proche observée depuis celle de Kepler. Quelques heures avant sa lumière, des détecteurs au Japon et aux États-Unis captent une bouffée de neutrinos, les premiers jamais détectés en dehors du système solaire."
-		},
-		"image": ""
+		}
 	},
 	{
 		"id": 82,
-		"parentPeriodId": null,
 		"ink": "bistre",
 		"startDate": -4100000000,
 		"startUncertainty": 100000000,
@@ -1061,12 +934,10 @@
 		"description": {
 			"en": "A rain of asteroids and comets strikes the Moon and the young Earth. Its existence and duration are now debated.",
 			"fr": "Une pluie d'astéroïdes et de comètes frappe la Lune et la jeune Terre. Son existence et sa durée sont aujourd'hui débattues."
-		},
-		"image": ""
+		}
 	},
 	{
 		"id": 83,
-		"parentPeriodId": null,
 		"ink": "verdigris",
 		"startDate": -2443000000,
 		"startUncertainty": 40000000,
@@ -1079,12 +950,10 @@
 		"description": {
 			"en": "Oxygen produced by cyanobacteria builds up in the atmosphere for the first time, changing the chemistry of the planet.",
 			"fr": "L'oxygène produit par les cyanobactéries s'accumule pour la première fois dans l'atmosphère et change la chimie de la planète."
-		},
-		"image": ""
+		}
 	},
 	{
 		"id": 84,
-		"parentPeriodId": null,
 		"ink": "ochre",
 		"startDate": -3300,
 		"startUncertainty": 200,
@@ -1097,12 +966,10 @@
 		"description": {
 			"en": "Bronze tools and weapons spread, alongside the first cities, states and writing. It ends with the collapse of the Late Bronze Age.",
 			"fr": "Les outils et les armes en bronze se diffusent, avec les premières villes, les premiers États et l'écriture. Il s'achève avec l'effondrement de l'âge du bronze récent."
-		},
-		"image": ""
+		}
 	},
 	{
 		"id": 85,
-		"parentPeriodId": null,
 		"ink": "graphite",
 		"startDate": -1200,
 		"startUncertainty": 100,
@@ -1115,12 +982,10 @@
 		"description": {
 			"en": "Iron replaces bronze for tools and weapons after the Late Bronze Age collapse. It traditionally ends with the founding of the Achaemenid Empire.",
 			"fr": "Le fer remplace le bronze pour les outils et les armes après l'effondrement de l'âge du bronze. Il s'achève traditionnellement avec la fondation de l'Empire achéménide."
-		},
-		"image": ""
+		}
 	},
 	{
 		"id": 86,
-		"parentPeriodId": null,
 		"ink": "verdigris",
 		"startDate": 1206,
 		"startUncertainty": 0,
@@ -1133,12 +998,10 @@
 		"description": {
 			"en": "Genghis Khan unites the Mongol tribes and founds the largest contiguous land empire in history, which splits into khanates before the fall of the Yuan dynasty.",
 			"fr": "Gengis Khan unit les tribus mongoles et fonde le plus grand empire continu de l'histoire, qui se divise en khanats avant la chute de la dynastie Yuan."
-		},
-		"image": ""
+		}
 	},
 	{
 		"id": 89,
-		"parentPeriodId": null,
 		"ink": "ochre",
 		"startDate": -13787000000,
 		"startUncertainty": 0,
@@ -1151,12 +1014,10 @@
 		"description": {
 			"en": "After the lepton epoch, the energy of the universe is dominated by light. Matter is an opaque plasma of nuclei and electrons that constantly scatter photons. Its date is given relative to the Big Bang, whose own date is known to ± 20 million years.",
 			"fr": "Après l'ère des leptons, l'énergie de l'univers est dominée par la lumière. La matière est un plasma opaque de noyaux et d'électrons qui diffusent sans cesse les photons. Sa date est donnée par rapport au Big Bang, lui-même daté à ± 20 millions d'années près."
-		},
-		"image": ""
+		}
 	},
 	{
 		"id": 90,
-		"parentPeriodId": null,
 		"ink": "vermilion",
 		"date": -13786620000,
 		"dateUncertainty": 20000,
@@ -1167,12 +1028,10 @@
 		"description": {
 			"en": "Electrons and nuclei combine into neutral atoms (recombination) and light travels freely for the first time. This light, emitted about 380,000 years after the Big Bang, is still seen today as the cosmic microwave background. Its date is given relative to the Big Bang, whose own date is known to ± 20 million years.",
 			"fr": "Électrons et noyaux s'assemblent en atomes neutres (recombinaison) et la lumière circule librement pour la première fois. Cette lumière, émise environ 380 000 ans après le Big Bang, s'observe encore aujourd'hui : c'est le fond diffus cosmologique. Sa date est donnée par rapport au Big Bang, lui-même daté à ± 20 millions d'années près."
-		},
-		"image": ""
+		}
 	},
 	{
 		"id": 91,
-		"parentPeriodId": null,
 		"ink": "graphite",
 		"startDate": -13786620000,
 		"startUncertainty": 20000,
@@ -1185,12 +1044,10 @@
 		"description": {
 			"en": "The universe is transparent but there is no star yet: only the fading glow of the cosmic microwave background. They end as the first stars light up, a few hundred million years after the Big Bang. Its date is given relative to the Big Bang, whose own date is known to ± 20 million years.",
 			"fr": "L'univers est transparent mais aucune étoile ne brille encore : seule la lueur déclinante du fond diffus cosmologique. Ils s'achèvent quand s'allument les premières étoiles, quelques centaines de millions d'années après le Big Bang. Sa date est donnée par rapport au Big Bang, lui-même daté à ± 20 millions d'années près."
-		},
-		"image": ""
+		}
 	},
 	{
 		"id": 92,
-		"parentPeriodId": null,
 		"ink": "indigo",
 		"date": -9500000000,
 		"dateUncertainty": 3000000000,
@@ -1201,12 +1058,10 @@
 		"description": {
 			"en": "A dwarf galaxy, Gaia-Enceladus (or Gaia Sausage), collides with the young Milky Way between 8 and 11 billion years ago. Its stars, still moving on very elongated orbits, make up much of our galaxy's inner halo. The merger was identified in 2018 from the Gaia space telescope's data.",
 			"fr": "Une galaxie naine, Gaia-Enceladus (ou « saucisse de Gaia »), entre en collision avec la jeune Voie lactée il y a 8 à 11 milliards d'années. Ses étoiles, qui suivent encore des orbites très allongées, forment une grande partie du halo interne de notre galaxie. Cette fusion a été mise en évidence en 2018 grâce aux données du télescope spatial Gaia."
-		},
-		"image": ""
+		}
 	},
 	{
 		"id": 93,
-		"parentPeriodId": null,
 		"ink": "madder",
 		"date": -4404000000,
 		"dateUncertainty": 16000000,
@@ -1217,12 +1072,10 @@
 		"description": {
 			"en": "A zircon crystal found in the Jack Hills of Western Australia is dated 4.404 billion years, ± 8 million years. Its chemistry suggests that a solid crust, and perhaps liquid water, already existed only 150 million years after Earth formed.",
 			"fr": "Un cristal de zircon découvert dans les Jack Hills, en Australie-Occidentale, est daté de 4,404 milliards d'années, à ± 8 millions d'années près. Sa composition suggère qu'une croûte solide, et peut-être de l'eau liquide, existaient déjà 150 millions d'années seulement après la formation de la Terre."
-		},
-		"image": ""
+		}
 	},
 	{
 		"id": 94,
-		"parentPeriodId": null,
 		"ink": "ochre",
 		"date": -3480000000,
 		"dateUncertainty": 10000000,
@@ -1233,12 +1086,10 @@
 		"description": {
 			"en": "In the Dresser Formation of the Pilbara, in Western Australia, layered mounds built by microbial mats are about 3.48 billion years old. Most scientists accept them as the oldest well-established traces of life.",
 			"fr": "Dans la formation de Dresser, dans le Pilbara en Australie-Occidentale, des dômes stratifiés construits par des tapis microbiens ont environ 3,48 milliards d'années. La plupart des scientifiques y voient les plus anciennes traces de vie bien établies."
-		},
-		"image": ""
+		}
 	},
 	{
 		"id": 95,
-		"parentPeriodId": null,
 		"ink": "vermilion",
 		"date": -1700000000,
 		"dateUncertainty": 200000000,
@@ -1249,12 +1100,10 @@
 		"description": {
 			"en": "Cells with a nucleus, the ancestors of all animals, plants and fungi, appear in the fossil record between 1.8 and 1.6 billion years ago, as in the Ruyang Group of China. Older claims, up to 2.1 billion years, are disputed.",
 			"fr": "Les cellules à noyau, ancêtres de tous les animaux, plantes et champignons, apparaissent dans les archives fossiles il y a 1,8 à 1,6 milliard d'années, par exemple dans le groupe de Ruyang en Chine. Des traces plus anciennes, jusqu'à 2,1 milliards d'années, restent débattues."
-		},
-		"image": ""
+		}
 	},
 	{
 		"id": 96,
-		"parentPeriodId": null,
 		"ink": "verdigris",
 		"date": -1047000000,
 		"dateUncertainty": 30000000,
@@ -1265,12 +1114,10 @@
 		"description": {
 			"en": "Bangiomorpha pubescens, a red alga found in Arctic Canada, is the oldest known organism to reproduce sexually and the oldest known multicellular organism with specialised cells. It is dated about 1.05 billion years.",
 			"fr": "Bangiomorpha pubescens, une algue rouge découverte dans l'Arctique canadien, est le plus ancien organisme connu à se reproduire de façon sexuée, et le plus ancien organisme multicellulaire connu aux cellules spécialisées. Elle est datée d'environ 1,05 milliard d'années."
-		},
-		"image": ""
+		}
 	},
 	{
 		"id": 97,
-		"parentPeriodId": null,
 		"ink": "indigo",
 		"startDate": -717000000,
 		"startUncertainty": 4000000,
@@ -1283,12 +1130,10 @@
 		"description": {
 			"en": "During the Cryogenian, ice reaches the tropics in two great glaciations, the Sturtian (about 717 to 660 million years ago) and the Marinoan, or Varanger (ending about 635 million years ago). Earth may then have been almost entirely covered in ice.",
 			"fr": "Au Cryogénien, la glace atteint les tropiques lors de deux grandes glaciations, le Sturtien (il y a environ 717 à 660 millions d'années) et le Marinoen, ou Varanger (qui s'achève il y a environ 635 millions d'années). La Terre a peut-être alors été presque entièrement couverte de glace."
-		},
-		"image": ""
+		}
 	},
 	{
 		"id": 98,
-		"parentPeriodId": null,
 		"ink": "ochre",
 		"startDate": -575000000,
 		"startUncertainty": 30000000,
@@ -1301,12 +1146,10 @@
 		"description": {
 			"en": "The first large, complex multicellular organisms: soft, often frond- or disc-shaped creatures, without shells or skeletons. The oldest well-dated assemblages, in Newfoundland, are about 575 million years old. They vanish at the start of the Cambrian.",
 			"fr": "Les premiers grands organismes multicellulaires complexes : des créatures molles, souvent en forme de fronde ou de disque, sans coquille ni squelette. Les plus anciens assemblages bien datés, à Terre-Neuve, ont environ 575 millions d'années. Ils disparaissent au début du Cambrien."
-		},
-		"image": ""
+		}
 	},
 	{
 		"id": 99,
-		"parentPeriodId": null,
 		"ink": "graphite",
 		"date": -518000000,
 		"dateUncertainty": 4000000,
@@ -1317,12 +1160,10 @@
 		"description": {
 			"en": "Haikouichthys and Myllokunmingia, small jawless fish a few centimetres long found in the Chengjiang beds of China, are about 518 million years old. They are among the oldest known animals with a skull and a backbone-like structure.",
 			"fr": "Haikouichthys et Myllokunmingia, de petits poissons sans mâchoires de quelques centimètres découverts dans les schistes de Chengjiang en Chine, ont environ 518 millions d'années. Ils comptent parmi les plus anciens animaux connus dotés d'un crâne et d'une ébauche de colonne vertébrale."
-		},
-		"image": ""
+		}
 	},
 	{
 		"id": 100,
-		"parentPeriodId": null,
 		"ink": "verdigris",
 		"date": -470000000,
 		"dateUncertainty": 10000000,
@@ -1333,12 +1174,10 @@
 		"description": {
 			"en": "Spores of the first land plants, close to today's liverworts and mosses, appear in rocks about 470 million years old. Plants then begin to turn bare continents green and to build soils.",
 			"fr": "Les spores des premières plantes terrestres, proches des hépatiques et des mousses actuelles, apparaissent dans des roches d'environ 470 millions d'années. Les plantes commencent alors à verdir les continents nus et à former des sols."
-		},
-		"image": ""
+		}
 	},
 	{
 		"id": 101,
-		"parentPeriodId": null,
 		"ink": "bistre",
 		"date": -444000000,
 		"dateUncertainty": 4000000,
@@ -1349,12 +1188,10 @@
 		"description": {
 			"en": "The first of the five great mass extinctions strikes in two pulses, about 445 to 443 million years ago, as a glaciation cools the climate and lowers the sea. About 85% of marine species disappear.",
 			"fr": "La première des cinq grandes extinctions de masse frappe en deux vagues, il y a environ 445 à 443 millions d'années, quand une glaciation refroidit le climat et fait baisser le niveau des mers. Environ 85 % des espèces marines disparaissent."
-		},
-		"image": ""
+		}
 	},
 	{
 		"id": 102,
-		"parentPeriodId": null,
 		"ink": "madder",
 		"date": -400000000,
 		"dateUncertainty": 10000000,
@@ -1365,12 +1202,10 @@
 		"description": {
 			"en": "Rhyniognatha, found in the Rhynie chert of Scotland and about 400 million years old, has long been regarded as the oldest known insect, although a 2017 study suggests it may be a centipede. Molecular clocks place the origin of insects even earlier.",
 			"fr": "Rhyniognatha, découvert dans le chert de Rhynie en Écosse et âgé d'environ 400 millions d'années, est longtemps considéré comme le plus ancien insecte connu, même si une étude de 2017 suggère qu'il pourrait s'agir d'un mille-pattes. Les horloges moléculaires placent l'origine des insectes encore plus tôt."
-		},
-		"image": ""
+		}
 	},
 	{
 		"id": 103,
-		"parentPeriodId": null,
 		"ink": "vermilion",
 		"date": -372200000,
 		"dateUncertainty": 3200000,
@@ -1381,12 +1216,10 @@
 		"description": {
 			"en": "The second great mass extinction, centred on the Kellwasser event about 372 million years ago, devastates reef-building organisms and marine life. It is part of a longer series of crises that ends with the Hangenberg event, 359 million years ago.",
 			"fr": "La deuxième grande extinction de masse, centrée sur l'événement de Kellwasser il y a environ 372 millions d'années, dévaste les organismes bâtisseurs de récifs et la vie marine. Elle s'inscrit dans une série de crises plus longue qui s'achève avec l'événement de Hangenberg, il y a 359 millions d'années."
-		},
-		"image": ""
+		}
 	},
 	{
 		"id": 104,
-		"parentPeriodId": null,
 		"ink": "graphite",
 		"date": -201400000,
 		"dateUncertainty": 860000,
@@ -1397,12 +1230,10 @@
 		"description": {
 			"en": "The fourth great mass extinction, 201.4 million years ago, is linked to the eruptions of the Central Atlantic Magmatic Province. It wipes out many marine species and large land reptiles, leaving dinosaurs to dominate the Jurassic.",
 			"fr": "La quatrième grande extinction de masse, il y a 201,4 millions d'années, est liée aux éruptions de la province magmatique centre-atlantique. Elle anéantit de nombreuses espèces marines et de grands reptiles terrestres, laissant les dinosaures dominer le Jurassique."
-		},
-		"image": ""
+		}
 	},
 	{
 		"id": 105,
-		"parentPeriodId": null,
 		"ink": "violet",
 		"date": -136500000,
 		"dateUncertainty": 7000000,
@@ -1413,12 +1244,10 @@
 		"description": {
 			"en": "The oldest accepted traces of flowering plants (angiosperms) are pollen grains from Italy and Israel, about 140 to 133 million years old. Flowering plants then spread quickly and today make up most of the plant species on Earth.",
 			"fr": "Les plus anciennes traces reconnues de plantes à fleurs (angiospermes) sont des grains de pollen découverts en Italie et en Israël, âgés d'environ 140 à 133 millions d'années. Les plantes à fleurs se répandent ensuite rapidement et forment aujourd'hui la majorité des espèces végétales sur Terre."
-		},
-		"image": ""
+		}
 	},
 	{
 		"id": 106,
-		"parentPeriodId": null,
 		"ink": "vermilion",
 		"startDate": -56000000,
 		"startUncertainty": 200000,
@@ -1431,12 +1260,10 @@
 		"description": {
 			"en": "A massive release of carbon warms the planet by 5 to 8 °C in a few thousand years, about 56 million years ago. The warm period lasts about 200,000 years and is often studied as a natural counterpart of today's global warming.",
 			"fr": "Un rejet massif de carbone réchauffe la planète de 5 à 8 °C en quelques milliers d'années, il y a environ 56 millions d'années. Cette période chaude dure environ 200 000 ans et sert souvent de point de comparaison naturel au réchauffement climatique actuel."
-		},
-		"image": ""
+		}
 	},
 	{
 		"id": 107,
-		"parentPeriodId": null,
 		"ink": "indigo",
 		"startDate": -428000,
 		"startUncertainty": 50000,
@@ -1449,12 +1276,10 @@
 		"description": {
 			"en": "Neanderthals live in Europe and western Asia. The first fossils of their lineage, at Sima de los Huesos in Spain, are about 430,000 years old. They disappear about 40,000 years ago, after interbreeding with Homo sapiens, whose genomes still carry some Neanderthal DNA outside Africa.",
 			"fr": "Les Néandertaliens peuplent l'Europe et l'Asie occidentale. Les premiers fossiles de leur lignée, à la Sima de los Huesos en Espagne, ont environ 430 000 ans. Ils disparaissent il y a environ 40 000 ans, après s'être croisés avec Homo sapiens, dont le génome conserve encore un peu d'ADN néandertalien hors d'Afrique."
-		},
-		"image": ""
+		}
 	},
 	{
 		"id": 108,
-		"parentPeriodId": null,
 		"ink": "bistre",
 		"date": -58000,
 		"dateUncertainty": 20000,
@@ -1465,12 +1290,10 @@
 		"description": {
 			"en": "Between 70,000 and 50,000 years ago, a group of Homo sapiens leaves Africa and spreads across Asia, then Australia and Europe. All non-African populations today descend from this dispersal.",
 			"fr": "Il y a 70 000 à 50 000 ans, un groupe d'Homo sapiens quitte l'Afrique et se répand en Asie, puis en Australie et en Europe. Toutes les populations non africaines actuelles descendent de cette dispersion."
-		},
-		"image": ""
+		}
 	},
 	{
 		"id": 109,
-		"parentPeriodId": null,
 		"ink": "ochre",
 		"date": -20550,
 		"dateUncertainty": 15000,
@@ -1481,12 +1304,10 @@
 		"description": {
 			"en": "Dogs, descended from wolves, are the first animals domesticated by humans, between about 30,000 and 15,000 years ago, well before agriculture. Where and when exactly remains debated.",
 			"fr": "Le chien, descendant du loup, est le premier animal domestiqué par l'humain, il y a environ 30 000 à 15 000 ans, bien avant l'agriculture. Le lieu et la date exacts restent débattus."
-		},
-		"image": ""
+		}
 	},
 	{
 		"id": 110,
-		"parentPeriodId": null,
 		"ink": "verdigris",
 		"date": -17550,
 		"dateUncertainty": 5000,
@@ -1497,12 +1318,10 @@
 		"description": {
 			"en": "In the Dordogne, in France, hundreds of paintings and engravings of horses, aurochs and deer cover the walls of the Lascaux cave. They are usually dated 17,000 to 22,000 years ago; a 2019 study places them about 21,000 years ago.",
 			"fr": "En Dordogne, des centaines de peintures et de gravures de chevaux, d'aurochs et de cerfs couvrent les parois de la grotte de Lascaux. Elles sont généralement datées de 17 000 à 22 000 ans ; une étude de 2019 les situe vers 21 000 ans."
-		},
-		"image": ""
+		}
 	},
 	{
 		"id": 111,
-		"parentPeriodId": null,
 		"ink": "madder",
 		"date": -13000,
 		"dateUncertainty": 2000,
@@ -1513,12 +1332,10 @@
 		"description": {
 			"en": "Humans coming from Siberia reach the Americas. The oldest widely accepted sites, such as Monte Verde in Chile, are about 15,000 years old. Older traces, such as the footprints of White Sands in New Mexico (about 23,000 to 21,000 years), are still debated.",
 			"fr": "Des humains venus de Sibérie atteignent les Amériques. Les plus anciens sites largement reconnus, comme Monte Verde au Chili, ont environ 15 000 ans. Des traces plus anciennes, comme les empreintes de pas de White Sands au Nouveau-Mexique (environ 23 000 à 21 000 ans), restent débattues."
-		},
-		"image": ""
+		}
 	},
 	{
 		"id": 112,
-		"parentPeriodId": null,
 		"ink": "violet",
 		"startDate": -9500,
 		"startUncertainty": 500,
@@ -1531,12 +1348,10 @@
 		"description": {
 			"en": "In south-eastern Turkey, hunter-gatherers raise circles of carved stone pillars, up to 5.5 metres high, decorated with animals. Built from about 9500 BCE, the site is among the oldest known monumental constructions, older than farming in the region.",
 			"fr": "Dans le sud-est de la Turquie, des chasseurs-cueilleurs dressent des cercles de piliers de pierre sculptés, hauts jusqu'à 5,5 mètres et ornés d'animaux. Bâti à partir de 9500 av. J.-C. environ, le site compte parmi les plus anciennes constructions monumentales connues, antérieures à l'agriculture dans la région."
-		},
-		"image": ""
+		}
 	},
 	{
 		"id": 113,
-		"parentPeriodId": null,
 		"ink": "graphite",
 		"date": -3500,
 		"dateUncertainty": 300,
@@ -1547,12 +1362,10 @@
 		"description": {
 			"en": "The first wheeled vehicles appear around 3500 BCE, almost at the same time in Mesopotamia, the Caucasus and central Europe. The Bronocice pot, in Poland, bears one of the oldest known images of a wagon.",
 			"fr": "Les premiers véhicules à roues apparaissent vers 3500 av. J.-C., presque en même temps en Mésopotamie, dans le Caucase et en Europe centrale. Le vase de Bronocice, en Pologne, porte l'une des plus anciennes représentations connues d'un chariot."
-		},
-		"image": ""
+		}
 	},
 	{
 		"id": 114,
-		"parentPeriodId": null,
 		"ink": "bistre",
 		"date": -1754,
 		"dateUncertainty": 120,
@@ -1563,12 +1376,10 @@
 		"description": {
 			"en": "Hammurabi, king of Babylon, has 282 laws engraved on a basalt stele, around 1754 BCE. It is one of the oldest and most complete legal codes known. The stele is now in the Louvre. Its date depends on which Mesopotamian chronology is used.",
 			"fr": "Hammurabi, roi de Babylone, fait graver 282 lois sur une stèle de basalte, vers 1754 av. J.-C. C'est l'un des codes de lois les plus anciens et les plus complets connus. La stèle est aujourd'hui au Louvre. Sa date dépend de la chronologie mésopotamienne retenue."
-		},
-		"image": ""
+		}
 	},
 	{
 		"id": 115,
-		"parentPeriodId": null,
 		"ink": "graphite",
 		"startDate": 1346,
 		"startUncertainty": 0,
@@ -1581,12 +1392,10 @@
 		"description": {
 			"en": "The plague, carried from Central Asia, sweeps across Europe, the Middle East and North Africa. It kills between a third and a half of Europe's population, the deadliest pandemic in recorded history.",
 			"fr": "La peste, venue d'Asie centrale, ravage l'Europe, le Moyen-Orient et l'Afrique du Nord. Elle tue entre un tiers et la moitié de la population européenne : c'est la pandémie la plus meurtrière de l'histoire connue."
-		},
-		"image": ""
+		}
 	},
 	{
 		"id": 116,
-		"parentPeriodId": null,
 		"ink": "ochre",
 		"date": 1543,
 		"dateUncertainty": null,
@@ -1597,12 +1406,10 @@
 		"description": {
 			"en": "Nicolaus Copernicus publishes De revolutionibus orbium coelestium in Nuremberg, the year of his death. By placing the Sun, rather than Earth, at the centre of the planets' orbits, it launches the Scientific Revolution.",
 			"fr": "Nicolas Copernic publie De revolutionibus orbium coelestium à Nuremberg, l'année de sa mort. En plaçant le Soleil, et non la Terre, au centre des orbites des planètes, il lance la révolution scientifique."
-		},
-		"image": ""
+		}
 	},
 	{
 		"id": 117,
-		"parentPeriodId": null,
 		"ink": "verdigris",
 		"startDate": 1760,
 		"startUncertainty": 20,
@@ -1615,12 +1422,10 @@
 		"description": {
 			"en": "Starting in Great Britain, machines driven by water and then steam, factories and coal transform production, then spread to Europe and North America. Its start and end dates are debated.",
 			"fr": "Partie de Grande-Bretagne, la mécanisation, mue par l'eau puis par la vapeur, les usines et le charbon transforment la production, puis gagnent l'Europe et l'Amérique du Nord. Ses dates de début et de fin sont débattues."
-		},
-		"image": ""
+		}
 	},
 	{
 		"id": 118,
-		"parentPeriodId": null,
 		"ink": "madder",
 		"date": 1859,
 		"dateUncertainty": null,
@@ -1631,12 +1436,10 @@
 		"description": {
 			"en": "On 24 November 1859, Charles Darwin publishes On the Origin of Species, which explains the diversity of life by evolution through natural selection.",
 			"fr": "Le 24 novembre 1859, Charles Darwin publie L'Origine des espèces, qui explique la diversité du vivant par l'évolution au moyen de la sélection naturelle."
-		},
-		"image": ""
+		}
 	},
 	{
 		"id": 119,
-		"parentPeriodId": null,
 		"ink": "violet",
 		"date": 1929,
 		"dateUncertainty": null,
@@ -1647,12 +1450,10 @@
 		"description": {
 			"en": "Edwin Hubble shows that galaxies move away from us at a speed proportional to their distance. He measures those distances with Cepheids, pulsating stars whose period gives their true brightness, a law discovered in 1912 by Henrietta Swan Leavitt. The speeds come largely from Vesto Slipher's measurements, and Georges Lemaître had derived the law two years earlier, in 1927. The expansion of the universe leads to the Big Bang theory.",
 			"fr": "Edwin Hubble montre que les galaxies s'éloignent de nous à une vitesse proportionnelle à leur distance. Il mesure ces distances grâce aux céphéides, des étoiles pulsantes dont la période donne la luminosité réelle, une loi découverte en 1912 par Henrietta Swan Leavitt. Les vitesses viennent en grande partie des mesures de Vesto Slipher, et Georges Lemaître avait établi cette loi deux ans plus tôt, en 1927. L'expansion de l'univers conduit à la théorie du Big-bang."
-		},
-		"image": ""
+		}
 	},
 	{
 		"id": 120,
-		"parentPeriodId": null,
 		"ink": "ochre",
 		"date": -12700000000,
 		"dateUncertainty": 1000000000,
@@ -1663,12 +1464,10 @@
 		"description": {
 			"en": "Nicknamed Methuselah, this gas giant of about 2.5 Jupiter masses is some 12.7 billion years old, about three times the age of Earth. It orbits a pulsar and a white dwarf in the globular cluster M4, about 12,400 light-years away, showing that planets formed even when the universe held very few heavy elements.",
 			"fr": "Surnommée Mathusalem, cette géante gazeuse d'environ 2,5 fois la masse de Jupiter a quelque 12,7 milliards d'années, environ trois fois l'âge de la Terre. Elle tourne autour d'un pulsar et d'une naine blanche dans l'amas globulaire M4, à environ 12 400 années-lumière, preuve que des planètes se formaient déjà quand l'univers contenait très peu d'éléments lourds."
-		},
-		"image": ""
+		}
 	},
 	{
 		"id": 121,
-		"parentPeriodId": null,
 		"ink": "vermilion",
 		"date": -11200000000,
 		"dateUncertainty": 2000000000,
@@ -1679,12 +1478,10 @@
 		"description": {
 			"en": "Around the star Kepler-444, 119 light-years away, five rocky planets smaller than Venus formed about 11.2 billion years ago. When it was discovered in 2015, it was the oldest known planetary system: worlds of Earth's size already existed 6.5 billion years before Earth.",
 			"fr": "Autour de l'étoile Kepler-444, à 119 années-lumière, cinq planètes rocheuses plus petites que Vénus se sont formées il y a environ 11,2 milliards d'années. À sa découverte en 2015, c'était le plus ancien système planétaire connu : des mondes de la taille de la Terre existaient déjà 6,5 milliards d'années avant elle."
-		},
-		"image": ""
+		}
 	},
 	{
 		"id": 122,
-		"parentPeriodId": null,
 		"ink": "bistre",
 		"date": -10300000000,
 		"dateUncertainty": 2000000000,
@@ -1695,12 +1492,10 @@
 		"description": {
 			"en": "About 3.5 billion years after the Big Bang, the universe forms stars faster than at any other time, and quasars, fed by supermassive black holes, are at their most active. More than half of the stars that exist today formed in this era; star formation has been slowing down ever since.",
 			"fr": "Environ 3,5 milliards d'années après le Big-bang, l'univers forme des étoiles plus vite qu'à aucune autre époque, et les quasars, alimentés par des trous noirs supermassifs, sont au sommet de leur activité. Plus de la moitié des étoiles qui existent aujourd'hui se sont formées à cette époque ; depuis, la formation d'étoiles ralentit."
-		},
-		"image": ""
+		}
 	},
 	{
 		"id": 123,
-		"parentPeriodId": null,
 		"ink": "verdigris",
 		"date": -5700000000,
 		"dateUncertainty": 1000000000,
@@ -1711,12 +1506,10 @@
 		"description": {
 			"en": "The Sagittarius dwarf galaxy, a satellite of the Milky Way, plunges through our galaxy's disc for the first known time. Data from the Gaia telescope show bursts of star formation near the Sun at each of its passages, about 5.7, 1.9 and 1 billion years ago. Whether it helped trigger the birth of the Sun remains a hypothesis.",
 			"fr": "La galaxie naine du Sagittaire, satellite de la Voie lactée, traverse le disque de notre galaxie pour la première fois connue. Les données du télescope Gaia montrent des flambées de formation d'étoiles près du Soleil à chacun de ses passages, il y a environ 5,7, 1,9 et 1 milliard d'années. Qu'elle ait contribué à la naissance du Soleil reste une hypothèse."
-		},
-		"image": ""
+		}
 	},
 	{
 		"id": 124,
-		"parentPeriodId": null,
 		"ink": "madder",
 		"date": -5500000000,
 		"dateUncertainty": 2000000000,
@@ -1727,7 +1520,6 @@
 		"description": {
 			"en": "Until then, the gravity of matter slowed the expansion of the universe. About 5 to 6 billion years ago, as matter thins out, dark energy takes over and the expansion speeds up. This acceleration was discovered in 1998 by observing distant supernovae, and earned the 2011 Nobel Prize in Physics.",
 			"fr": "Jusque-là, la gravité de la matière freinait l'expansion de l'univers. Il y a environ 5 à 6 milliards d'années, à mesure que la matière se dilue, l'énergie sombre prend le dessus et l'expansion s'accélère. Cette accélération a été découverte en 1998 grâce à l'observation de supernovae lointaines, et récompensée par le prix Nobel de physique 2011."
-		},
-		"image": ""
+		}
 	}
 ]

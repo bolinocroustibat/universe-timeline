@@ -5,13 +5,11 @@ import { assignEventInks } from "#lib/utils/eventInks.js"
 
 const event = (id: number, date: number, ink?: EventInk): Event => ({
 	id,
-	parentPeriodId: null,
 	date,
 	dateUncertainty: null,
 	ink,
 	name: { en: "", fr: "" },
 	description: { en: "", fr: "" },
-	image: "",
 })
 
 describe("assignEventInks", () => {

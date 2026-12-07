@@ -55,10 +55,11 @@ const handleStemPx =
 let trackElement: HTMLDivElement | undefined = $state()
 let trackWidth = $state(0)
 let isDraggingThumb = $state(false)
-let grabOffsetX = $state(0)
-let trackPointerStartX = $state(0)
-let trackPointerStartY = $state(0)
-let trackPointerMoved = $state(false)
+// Gesture bookkeeping, read only by the handlers: plain variables, not state
+let grabOffsetX = 0
+let trackPointerStartX = 0
+let trackPointerStartY = 0
+let trackPointerMoved = false
 
 let thumbGeometry = $derived(
 	computeNavigatorThumb(leftEdgeYear, rightEdgeYear, trackWidth),

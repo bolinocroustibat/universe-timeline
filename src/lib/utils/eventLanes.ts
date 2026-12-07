@@ -4,7 +4,6 @@ import {
 	EVENT_LANE_MAX_STRETCH,
 	STAGE_AXIS_PX,
 } from "#lib/constants/index.js"
-import type { EventShape } from "#lib/utils/eventLayout.js"
 
 /**
  * Vertical placement of event cards: overlapping cards are stacked in lanes, and each
@@ -13,7 +12,6 @@ import type { EventShape } from "#lib/utils/eventLayout.js"
 
 /** What lane placement needs from an event's horizontal layout. */
 type LaneDraft = {
-	shape: EventShape
 	collisionLeft: number
 	collisionRight: number
 }

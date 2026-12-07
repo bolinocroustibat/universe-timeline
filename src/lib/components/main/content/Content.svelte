@@ -388,7 +388,7 @@ const messages = {
 						? unfolded.expanded
 						: null}
 					{viewportWidth}
-					isTopCard={selectedEventId === layout.event.id}
+					isSelected={selectedEventId === layout.event.id}
 					isDimmed={selectedEventId !== null &&
 						selectedEventId !== layout.event.id}
 					isHovered={hoveredCardEventId === layout.event.id}
