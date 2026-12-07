@@ -36,6 +36,7 @@ import {
 	canPanEarlier as canPanEarlierInViewport,
 	canPanLater as canPanLaterInViewport,
 	clampLeftEdgeOffset,
+	getAnchoredLeftEdgeOffset,
 	getCenteredLeftEdgeOffset,
 	getMinLeftEdgeOffset,
 } from "#lib/utils/timelineViewport.js"
@@ -388,6 +389,7 @@ function handleWheel(e: WheelEvent) {
 			e.timeStamp,
 			PINCH_ZOOM_STEP_PX,
 			mouseCursorYear,
+			pointerLocalX,
 		)
 		return
 	}
@@ -416,6 +418,7 @@ function handleWheel(e: WheelEvent) {
 			e.timeStamp,
 			e.ctrlKey ? PINCH_ZOOM_STEP_PX : WHEEL_ZOOM_STEP_PX,
 			mouseCursorYear,
+			pointerLocalX,
 		)
 	}
 }
@@ -426,6 +429,7 @@ function applyWheelZoom(
 	time: number,
 	stepPx: number,
 	anchorYear: number,
+	anchorX: number,
 ): void {
 	const result = stepWheelZoom(wheelZoomState, deltaPx, time, stepPx)
 	wheelZoomState = result.state
@@ -436,7 +440,8 @@ function applyWheelZoom(
 		Math.min(MAX_ZOOM_LEVEL, $zoomLevel + result.levelChange),
 	)
 	if (newZoomLevel !== $zoomLevel) {
-		performCenteredZoom(newZoomLevel, anchorYear)
+		// The year under the pointer stays under it
+		performZoom(newZoomLevel, anchorYear, anchorX / viewportWidth)
 	}
 }
 
@@ -452,10 +457,15 @@ function navigateToLeftEdgeYear(targetLeftEdgeYear: number) {
 	leftEdgeYearOffset = clampLeftEdgeOffset(offset, viewportYearSpan)
 }
 
-// Function to perform centered zooming
-function performCenteredZoom(newZoomLevel: number, targetCenterYear?: number) {
-	const oldCenterYear = targetCenterYear ?? centerYear
-
+/**
+ * Zooms keeping `anchorYear` (by default the centre's) at `screenFraction` of the
+ * screen's width (by default its centre).
+ */
+function performZoom(
+	newZoomLevel: number,
+	anchorYear: number = centerYear,
+	screenFraction: number = 0.5,
+) {
 	// Update zoom level
 	$zoomLevel = newZoomLevel
 
@@ -472,8 +482,9 @@ function performCenteredZoom(newZoomLevel: number, targetCenterYear?: number) {
 		return
 	}
 
-	leftEdgeYearOffset = getCenteredLeftEdgeOffset(
-		oldCenterYear,
+	leftEdgeYearOffset = getAnchoredLeftEdgeOffset(
+		anchorYear,
+		screenFraction,
 		newViewportYearSpan,
 	)
 }
@@ -633,7 +644,7 @@ function handleNavigatorTrackWidthChange(width: number) {
 		<div
 			class="flex items-center justify-center border border-foreground bg-surface px-4 py-2"
 		>
-			<Zoom onZoomRequest={(level) => performCenteredZoom(level)} />
+			<Zoom onZoomRequest={(level) => performZoom(level)} />
 		</div>
 	</div>
 </main>

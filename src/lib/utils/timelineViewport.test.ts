@@ -8,6 +8,7 @@ import {
 	canPanEarlier,
 	canPanLater,
 	clampLeftEdgeOffset,
+	getAnchoredLeftEdgeOffset,
 	getCenteredLeftEdgeOffset,
 	getEdgePaddingYears,
 } from "#lib/utils/timelineViewport.js"
@@ -52,6 +53,22 @@ describe("canPanEarlier / canPanLater", () => {
 		const offset = clampLeftEdgeOffset(0, span)
 		expect(canPanEarlier(offset, span)).toBe(false)
 		expect(canPanLater(offset, span)).toBe(false)
+	})
+})
+
+describe("getAnchoredLeftEdgeOffset", () => {
+	test("keeps the year at its place on the screen", () => {
+		const span = 1_000_000
+		const year = -100_000_000
+		const offset = getAnchoredLeftEdgeOffset(year, 0.8, span)
+		expect(TIME_CONSTANTS.START_YEAR + offset + span * 0.8).toBe(year)
+	})
+
+	test("is clamped to the start of the timeline", () => {
+		const span = 1_000_000
+		expect(
+			getAnchoredLeftEdgeOffset(TIME_CONSTANTS.START_YEAR, 0.9, span),
+		).toBeCloseTo(-getEdgePaddingYears(span))
 	})
 })
 

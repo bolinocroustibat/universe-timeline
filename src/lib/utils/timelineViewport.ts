@@ -71,15 +71,26 @@ export function canPanLater(
 }
 
 /**
- * Left-edge offset that puts `centerYear` at the centre of the screen, clamped to the
- * timeline. Independent of the screen width: a zoom level spans a fixed number of years.
+ * Left-edge offset that puts `year` at `screenFraction` of the screen's width (0 the
+ * left edge, 0.5 the centre), clamped to the timeline. Zooming around the pointer keeps
+ * its year under it this way. Independent of the screen width: a zoom level spans a
+ * fixed number of years.
  */
+export function getAnchoredLeftEdgeOffset(
+	year: number,
+	screenFraction: number,
+	viewportYearSpan: number,
+): number {
+	return clampLeftEdgeOffset(
+		year - TIME_CONSTANTS.START_YEAR - viewportYearSpan * screenFraction,
+		viewportYearSpan,
+	)
+}
+
+/** Left-edge offset that puts `centerYear` at the centre of the screen, clamped. */
 export function getCenteredLeftEdgeOffset(
 	centerYear: number,
 	viewportYearSpan: number,
 ): number {
-	return clampLeftEdgeOffset(
-		centerYear - TIME_CONSTANTS.START_YEAR - viewportYearSpan / 2,
-		viewportYearSpan,
-	)
+	return getAnchoredLeftEdgeOffset(centerYear, 0.5, viewportYearSpan)
 }
