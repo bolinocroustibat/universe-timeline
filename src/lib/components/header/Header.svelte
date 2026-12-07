@@ -1,6 +1,8 @@
 <script lang="ts">
 import DisplayToggles from "#lib/components/header/DisplayToggles.svelte"
+import InstallButton from "#lib/components/header/InstallButton.svelte"
 import LocaleSelector from "#lib/components/header/LocaleSelector.svelte"
+import ShareButton from "#lib/components/header/ShareButton.svelte"
 import { SITE_TITLE } from "#lib/constants/site.js"
 import { currentLocale } from "#lib/stores/localeStore.js"
 </script>
@@ -13,6 +15,10 @@ import { currentLocale } from "#lib/stores/localeStore.js"
 			{SITE_TITLE[$currentLocale]}
 		</h1>
 		<div class="flex items-center gap-5 large:gap-6">
+			<div class="flex items-center gap-2">
+				<InstallButton />
+				<ShareButton />
+			</div>
 			<DisplayToggles />
 			<LocaleSelector />
 		</div>
