@@ -275,6 +275,17 @@ function openInitialSelection(): void {
 	}
 }
 
+// Hiding the geological periods closes the open one, rather than leaving it to reappear
+// when they are shown again
+$effect(() => {
+	if (
+		!$displaySettings.showGeologicalPeriods &&
+		topCardType === "geologicalPeriod"
+	) {
+		deselectCards()
+	}
+})
+
 // Report the open card to Main (for the URL), once the data has loaded
 $effect(() => {
 	if (isLoading) return
