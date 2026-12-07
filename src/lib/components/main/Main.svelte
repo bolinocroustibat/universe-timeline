@@ -392,12 +392,15 @@ function handleWheel(e: WheelEvent) {
 		return
 	}
 
+	// In pixels: Firefox reports a mouse wheel in lines (deltaMode 1)
+	const deltaX = normalizeWheelDelta(e.deltaX, e.deltaMode)
+	const deltaY = normalizeWheelDelta(e.deltaY, e.deltaMode)
 	const panLayoutDelta = wheelDeltaToTimelinePanDelta(
 		containerElement,
-		e.deltaX,
-		e.deltaY,
+		deltaX,
+		deltaY,
 	)
-	const zoomScreenDelta = wheelDeltaToZoomDelta(e.deltaX, e.deltaY)
+	const zoomScreenDelta = wheelDeltaToZoomDelta(deltaX, deltaY)
 
 	if (Math.abs(panLayoutDelta) > Math.abs(zoomScreenDelta)) {
 		const newLeftEdgeYearOffset =
@@ -409,7 +412,7 @@ function handleWheel(e: WheelEvent) {
 	} else if (zoomScreenDelta !== 0) {
 		// Browsers report a trackpad pinch as a wheel event with ctrlKey set
 		applyWheelZoom(
-			normalizeWheelDelta(zoomScreenDelta, e.deltaMode),
+			zoomScreenDelta,
 			e.timeStamp,
 			e.ctrlKey ? PINCH_ZOOM_STEP_PX : WHEEL_ZOOM_STEP_PX,
 			mouseCursorYear,
