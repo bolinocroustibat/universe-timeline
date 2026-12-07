@@ -3,6 +3,7 @@ import {
 	type LaneParams,
 	makeRoomForUnfoldedCard,
 	type PushableCard,
+	placeEventsInLanes,
 } from "#lib/utils/eventLanes.js"
 
 const params: LaneParams = {
@@ -103,5 +104,30 @@ describe("makeRoomForUnfoldedCard", () => {
 		const cards = [card(100, 40), card(120, 400)]
 		const bottoms = makeRoomForUnfoldedCard(cards, 0, unfolded, gap8, params)
 		expect(bottoms[1]).toBe(400)
+	})
+})
+
+describe("placeEventsInLanes", () => {
+	test("spreads a column lifted by a fanned-out pile under its ceiling, no two cards at one height", () => {
+		// The pile at the right edge at zoom 4 around -1.1 Ga: 55 cards in a column on
+		// top of cards fanned out to the left, all under the periods band
+		const columnLefts = Array(55).fill(1191)
+		const fannedLefts = [
+			1161, 1147, 1130, 1130, 1055, 1051, 1038, 1011, 995, 965, 958, 941, 1171,
+			1161, 1144, 1128, 867,
+		]
+		const drafts = [...columnLefts, ...fannedLefts].map((left) => ({
+			collisionLeft: left,
+			collisionRight: left + 200,
+		}))
+		const { markerHeightByIndex } = placeEventsInLanes(drafts, {
+			...params,
+			ceilingUnderPeriods: 330,
+			periodsStartX: 0,
+		})
+		const columnHeights = columnLefts.map(
+			(_, index) => markerHeightByIndex.get(index) ?? 0,
+		)
+		expect(new Set(columnHeights).size).toBe(columnLefts.length)
 	})
 })

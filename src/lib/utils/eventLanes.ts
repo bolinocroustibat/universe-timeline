@@ -281,7 +281,9 @@ function computeGroupMarkerHeights(
 
 		let height = EVENT_HILL_HEIGHT_PX + firstGap + cardLane * step
 		// Never below a lower-lane card it overlaps (where a spaced-out cluster meets a
-		// compressed pile)
+		// compressed pile). Lifted that way, the step shrinks to share the room left under
+		// the ceiling among the lanes still above
+		const localTop = localCeiling - STAGE_AXIS_PX - cardHeight
 		for (const [other, otherHeight] of heights) {
 			const otherDraft = drafts[other]
 			if (
@@ -289,7 +291,11 @@ function computeGroupMarkerHeights(
 				lane(other) < cardLane &&
 				draftsOverlap(draft, otherDraft)
 			) {
-				height = Math.max(height, otherHeight + step)
+				const fitStep = (localTop - otherHeight) / (localMaxLane - lane(other))
+				height = Math.max(
+					height,
+					otherHeight + Math.max(0, Math.min(step, fitStep)),
+				)
 			}
 		}
 
