@@ -161,7 +161,12 @@ function stopDragging(e: PointerEvent) {
 	}
 	containerElement.style.cursor = "grab"
 
-	if (moved <= POINTER_DRAG_THRESHOLD_PX && !isCardTarget(tapTarget)) {
+	// A tap, not a gesture cancelled by the browser or the system
+	if (
+		e.type === "pointerup" &&
+		moved <= POINTER_DRAG_THRESHOLD_PX &&
+		!isCardTarget(tapTarget)
+	) {
 		contentInstance?.deselectCards()
 	}
 }
