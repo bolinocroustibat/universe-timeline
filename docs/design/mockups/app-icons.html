@@ -1,0 +1,170 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Icônes de l'app</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: icon review for the app's maintainer
+   IDEA old atlas plates of time: copper engraving on beige paper, hand-coloured washes, no frame
+   PICTURE each icon large on an iOS tile, round for Android, on a home screen and at 16 px in a browser tab
+   COLOUR beige paper, sepia-black ink, vermilion, ochre and slate washes
+   TYPE Fraunces + Inter, as in the app
+   LAYOUT grid of plates, 3 columns on laptop, 2 at 720px, 1 on phone */
+:root{color-scheme:light dark;--bg:light-dark(#f4efe6,#15181f);--surface:light-dark(#ebe4d7,#1b1f27);--border:light-dark(#d6ccba,#3c4150);--muted:light-dark(#5c5349,#a8a092);--ink:light-dark(#1f1b16,#ebe4d6);--accent:light-dark(#b4361c,#e8775a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(24px,3.5vw,44px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+h1{font:600 clamp(28px,4vw,42px)/1.05 Fraunces,Georgia,serif;letter-spacing:-.02em;margin:0 0 12px}
+h2{font:600 20px/1.15 Fraunces,Georgia,serif;margin:0}
+p{margin:0 0 10px;max-width:70ch}
+.bar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-top:14px;font-size:15px}
+.seg{display:inline-flex;border:1px solid var(--border)}
+.seg button{font:500 14px Inter,sans-serif;color:var(--muted);background:none;border:0;padding:8px 14px;cursor:pointer;min-height:40px}
+.seg button+button{border-left:1px solid var(--border)}
+.seg button[aria-pressed=true]{color:var(--ink);background:color-mix(in srgb,var(--accent) 16%,transparent);box-shadow:inset 0 -2px 0 var(--accent)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.plate{border:1px solid var(--ink);background:var(--surface);display:flex;flex-direction:column}
+.stage{display:flex;align-items:center;justify-content:center;gap:22px;padding:22px 12px;border-bottom:1px solid var(--border);background:var(--bg)}
+.ios{width:136px;height:136px;border-radius:22.5%;box-shadow:0 1px 2px rgb(0 0 0/.25),0 8px 18px -6px rgb(0 0 0/.45);display:block}
+.droid{width:80px;height:80px;border-radius:50%;display:block;box-shadow:0 1px 2px rgb(0 0 0/.25)}
+.cap{font-size:12px;color:var(--muted);text-align:center;margin-top:6px}
+.body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:10px;flex:1}
+.body p{font-size:14px;margin:0;color:var(--muted)}
+.num{font-weight:600;color:var(--accent);margin-right:6px}
+.home{display:flex;gap:14px;justify-content:center;padding:14px 8px 10px;background:linear-gradient(160deg,#2a3550,#523a52 60%,#7a4a3c);border-radius:4px;margin-top:auto}
+.app{display:flex;flex-direction:column;align-items:center;gap:4px;width:60px}
+.app svg,.app i{width:52px;height:52px;border-radius:22.5%;display:block}
+.app i{background:rgb(255 255 255/.22)}
+.app span{font-size:11px;color:#fff;text-shadow:0 1px 2px rgb(0 0 0/.5);white-space:nowrap}
+.tabs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border:1px solid var(--border)}
+.tab{display:flex;align-items:center;gap:7px;padding:8px 10px;font:12px/1.2 -apple-system,"Segoe UI",sans-serif;white-space:nowrap;overflow:hidden}
+.tab svg{flex:none;width:16px;height:16px}
+.tab.l{background:#dfe1e5;color:#202124}
+.tab.d{background:#35363a;color:#e8eaed}
+.chosen{outline:3px solid var(--accent);outline-offset:3px}
+.tab span{overflow:hidden;text-overflow:ellipsis}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.grid{grid-template-columns:minmax(0,1fr)}}
+</style>
+
+<section class="band"><div class="wrap">
+<h1>Six planches pour l'échelle des temps</h1>
+<p>Troisième série : toujours la gravure d'atlas sur papier beige, sans cadre, mais chaque icône figure le temps et non l'espace. On y retrouve les codes de la frise : du Big Bang à aujourd'hui, des durées qui se resserrent, et le vermillon pour le présent.</p>
+<p>L'icône remplacera aussi le favicon. Sur Android elle est découpée en rond ; à 16 px, l'onglet la montre avec un simple filet.</p>
+<p><b>Décision (7 décembre 2026) : l'horloge cosmique (4).</b> Le favicon en est une version simplifiée, dessinée pour rester lisible à 16 px : <svg width="32" height="32" style="vertical-align:middle" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#eee2c6"/><path d="M16 16L16 4A12 12 0 1 1 4.72 20.1Z" fill="#2f5d7c" fill-opacity="0.45"/><path d="M16 16L4.72 20.1A12 12 0 0 1 9.12 6.17Z" fill="#b8862a" fill-opacity="0.65"/><path d="M16 16L9.12 6.17A12 12 0 0 1 12.89 4.41Z" fill="#5e7d4a" fill-opacity="0.7"/><path d="M16 16L12.89 4.41A12 12 0 0 1 16 4Z" fill="#b4361c" fill-opacity="1"/><circle cx="16" cy="16" r="13" fill="none" stroke="#2a2118" stroke-width="2.4"/><line x1="25" y1="16" x2="28" y2="16" stroke="#2a2118" stroke-width="1.6"/><line x1="16" y1="25" x2="16" y2="28" stroke="#2a2118" stroke-width="1.6"/><line x1="7" y1="16" x2="4" y2="16" stroke="#2a2118" stroke-width="1.6"/><path d="M16.28 17.98L14.42 16.22L14.89 8.08L17.58 15.78Z" fill="#2a2118"/><path d="M16.14 18L14.8 16.08L15.2 4.53L17.2 15.92Z" fill="#2a2118"/><circle cx="16" cy="16" r="1.6" fill="#2a2118"/></svg>. Fichiers dans <code>static/favicon.svg</code> et <code>static/icons/</code>.</p>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap grid" id="grid"></div></section>
+
+<script>
+{
+const p={paper:'#eee2c6',stain:'#9a6a2a',ink:'#2a2118',acc:'#b4361c',ochre:'#b8862a',slate:'#2f5d7c',green:'#5e7d4a',madder:'#9c3d62'};
+let uid=0;
+const f=n=>Math.round(n*100)/100;
+const star=(cx,cy,R,fill,stroke)=>`<path d="M${cx},${cy-R}Q${cx},${cy} ${cx+R},${cy}Q${cx},${cy} ${cx},${cy+R}Q${cx},${cy} ${cx-R},${cy}Q${cx},${cy} ${cx},${cy-R}Z" fill="${fill}"${stroke?` stroke="${stroke}" stroke-width=".8"`:''}/>`;
+const hatch=(id,c,gap,w,ang)=>`<pattern id="${id}" width="${gap}" height="${gap}" patternUnits="userSpaceOnUse" patternTransform="rotate(${ang})"><line x1="0" y1="0" x2="0" y2="${gap}" stroke="${c}" stroke-width="${w}"/></pattern>`;
+const rand=seed=>{let s=seed;return()=>(s=s*16807%2147483647)/2147483647};
+const pol=(r,deg)=>{const a=deg*Math.PI/180;return [f(50+r*Math.sin(a)),f(50-r*Math.cos(a))];};
+const sector=(r,a0,a1,fill,op)=>{const [x0,y0]=pol(r,a0),[x1,y1]=pol(r,a1);return `<path d="M50,50L${x0},${y0}A${r},${r} 0 ${a1-a0>180?1:0} 1 ${x1},${y1}Z" fill="${fill}" fill-opacity="${op}"/>`;};
+
+const ICONS=[
+{name:'Échelle graduée',text:'L\'échelle des cartes détournée pour le temps : des segments noirs et blancs qui se resserrent comme les durées de la frise, du Big Bang (étoile) à la Terre, puis au présent en vermillon.',
+draw:u=>{
+  const xs=[];for(let i=0;i<=9;i++)xs.push(f(12+76*(1-Math.pow(.66,i))/(1-Math.pow(.66,9))));
+  let s=`<defs>${hatch('h'+u,p.ink,2,.7,45)}</defs>`;
+  for(let i=0;i<9;i++)s+=`<rect x="${xs[i]}" y="54" width="${f(xs[i+1]-xs[i])}" height="10" fill="${i%2?p.paper:p.ink}"/>`;
+  s+=`<rect x="12" y="54" width="76" height="10" fill="none" stroke="${p.ink}" stroke-width="1.6"/>`;
+  s+=`<line x1="12" y1="68" x2="88" y2="68" stroke="${p.ink}" stroke-width="1"/>`;
+  xs.forEach((x,i)=>s+=`<line x1="${x}" y1="64" x2="${x}" y2="${i%3===0?75:71}" stroke="${p.ink}" stroke-width="${i%3===0?1.4:.9}"/>`);
+  s+=`<line x1="12" y1="54" x2="12" y2="42" stroke="${p.ink}" stroke-width=".8" stroke-dasharray="1.5 1.5"/>`+star(12,32,11,p.ochre,p.ink);
+  s+=`<circle cx="52" cy="40" r="7" fill="${p.slate}" fill-opacity=".35"/><circle cx="52" cy="40" r="7" fill="url(#h${u})" stroke="${p.ink}" stroke-width="1.3"/><line x1="52" y1="47" x2="52" y2="54" stroke="${p.ink}" stroke-width=".8" stroke-dasharray="1.5 1.5"/>`;
+  s+=`<path d="M88,52L83,42L93,42Z" fill="${p.acc}" stroke="${p.ink}" stroke-width=".8" stroke-linejoin="round"/><line x1="88" y1="52" x2="88" y2="78" stroke="${p.acc}" stroke-width="2"/>`;
+  return s;
+}},
+{name:'Spirale des temps',text:'La spirale des planches de géologie : un ruban gradué qui se déroule depuis le Big Bang, lavé d\'une couleur par grande ère, et qui finit en vermillon.',
+draw:u=>{
+  const T=2.6*2*Math.PI,N=160,pts=[];
+  for(let i=0;i<=N;i++){const t=i/N*T,r=7+27*(t/T),a=t-Math.PI/2;pts.push([f(50+r*Math.cos(a)),f(50+r*Math.sin(a))]);}
+  const path=(a,b)=>'M'+pts.slice(a,b+1).map(q=>q.join(',')).join('L');
+  let s=`<path d="${path(0,N)}" fill="none" stroke="${p.ink}" stroke-width="9" stroke-linecap="butt" stroke-linejoin="round"/><path d="${path(0,N)}" fill="none" stroke="${p.paper}" stroke-width="6.4" stroke-linejoin="round"/>`;
+  const eras=[[0,70,p.slate,.45],[70,118,p.ochre,.6],[118,140,p.green,.6],[140,154,p.madder,.55],[154,160,p.acc,1]];
+  for(const [a,b,c,o] of eras)s+=`<path d="${path(a,b)}" fill="none" stroke="${c}" stroke-opacity="${o}" stroke-width="6.4" stroke-linejoin="round"/>`;
+  for(let i=8;i<N;i+=8){const [x0,y0]=pts[i-1],[x1,y1]=pts[i+1],dx=x1-x0,dy=y1-y0,l=Math.hypot(dx,dy),nx=-dy/l*3.2,ny=dx/l*3.2,[x,y]=pts[i];s+=`<line x1="${f(x-nx)}" y1="${f(y-ny)}" x2="${f(x+nx)}" y2="${f(y+ny)}" stroke="${p.ink}" stroke-width=".7"/>`;}
+  return s+star(50,50,6,p.ochre,p.ink);
+}},
+{name:'Colonne stratigraphique',text:'La colonne des traités de géologie, chaque couche avec sa trame gravée : le ciel étoilé tout en bas pour les origines, le présent en vermillon au sommet, une règle graduée à côté.',
+draw:u=>{
+  let s=`<defs>${hatch('h'+u,p.ink,2.2,.7,45)}
+<pattern id="d${u}" width="3" height="3" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r=".55" fill="${p.ink}"/></pattern>
+<pattern id="b${u}" width="8" height="5" patternUnits="userSpaceOnUse"><path d="M0,0H8M0,2.5H8M4,0V2.5M0,2.5V5M8,2.5V5" stroke="${p.ink}" stroke-width=".6" fill="none"/></pattern>
+<pattern id="l${u}" width="6" height="3" patternUnits="userSpaceOnUse"><line x1="1" y1="1.5" x2="4" y2="1.5" stroke="${p.ink}" stroke-width=".7"/></pattern>
+<pattern id="w${u}" width="6" height="3.4" patternUnits="userSpaceOnUse"><path d="M0,2Q1.5,.6 3,2T6,2" stroke="${p.ink}" stroke-width=".6" fill="none"/></pattern></defs>`;
+  const L=34,R=70,layers=[[16,20,p.acc,1,''],[20,28,p.madder,.45,'w'],[28,37,p.green,.45,'h'],[37,46,p.slate,.35,'l'],[46,56,p.ochre,.4,'b'],[56,66,p.ochre,.6,'d'],[66,88,p.slate,.75,'']];
+  for(const [y0,y1,c,o,pat] of layers){s+=`<rect x="${L}" y="${y0}" width="${R-L}" height="${y1-y0}" fill="${p.paper}"/><rect x="${L}" y="${y0}" width="${R-L}" height="${y1-y0}" fill="${c}" fill-opacity="${o}"/>`;if(pat)s+=`<rect x="${L}" y="${y0}" width="${R-L}" height="${y1-y0}" fill="url(#${pat}${u})"/>`;s+=`<line x1="${L}" y1="${y1}" x2="${R}" y2="${y1}" stroke="${p.ink}" stroke-width=".9"/>`;}
+  const Rn=rand(3);for(let i=0;i<9;i++)s+=star(f(L+4+Rn()*(R-L-8)),f(70+Rn()*15),f(.9+Rn()*1.4),p.paper);
+  s+=`<rect x="${L}" y="16" width="${R-L}" height="72" fill="none" stroke="${p.ink}" stroke-width="1.8"/>`;
+  s+=`<line x1="27" y1="16" x2="27" y2="88" stroke="${p.ink}" stroke-width="1.2"/>`;
+  for(let y=16;y<=88;y+=4)s+=`<line x1="${(y-16)%12===0?22:24}" y1="${y}" x2="27" y2="${y}" stroke="${p.ink}" stroke-width="${(y-16)%12===0?1.2:.7}"/>`;
+  s+=`<path d="M73,18L80,14.5L80,21.5Z" fill="${p.acc}" stroke="${p.ink}" stroke-width=".7" stroke-linejoin="round"/>`;
+  return s;
+}},
+{name:'Horloge cosmique',text:'Le calendrier cosmique gravé : toute l\'histoire de l\'Univers ramenée à un tour de cadran, les ères en lavis, et le présent, un mince quartier vermillon juste avant midi.',
+draw:u=>{
+  let s=sector(30,0,250,p.slate,.3)+sector(30,250,328,p.ochre,.45)+sector(30,328,352,p.green,.5)+sector(30,352,360,p.acc,.9);
+  s+=`<circle cx="50" cy="50" r="38" fill="none" stroke="${p.ink}" stroke-width="1.2"/><circle cx="50" cy="50" r="35" fill="none" stroke="${p.ink}" stroke-width="2.4"/><circle cx="50" cy="50" r="30" fill="none" stroke="${p.ink}" stroke-width=".8"/>`;
+  for(let i=0;i<60;i++){if(i%5===0)continue;const [x0,y0]=pol(32.5,i*6),[x1,y1]=pol(35,i*6);s+=`<line x1="${x0}" y1="${y0}" x2="${x1}" y2="${y1}" stroke="${p.ink}" stroke-width=".6"/>`;}
+  for(let h=0;h<12;h++){for(const d of h%3===0?[-1.6,1.6]:[0]){const [x0,y0]=pol(30.5,h*30+d),[x1,y1]=pol(35,h*30+d);s+=`<line x1="${x0}" y1="${y0}" x2="${x1}" y2="${y1}" stroke="${p.ink}" stroke-width="1.5"/>`;}}
+  const hand=(deg,L,w)=>{const [tx,ty]=pol(L,deg),[lx,ly]=pol(w,deg-90),[rx,ry]=pol(w,deg+90),[bx,by]=pol(5,deg+180);return `<path d="M${bx},${by}L${lx},${ly}L${tx},${ty}L${rx},${ry}Z" fill="${p.ink}"/>`;};
+  s+=hand(355,20,2.4)+hand(357,28,1.6);
+  return s+`<circle cx="50" cy="50" r="3" fill="${p.paper}" stroke="${p.ink}" stroke-width="1.4"/>`;
+}},
+{name:'Sablier gravé',text:'Le temps qui s\'écoule, à l\'ancienne : des étoiles dans le bulbe du haut, et en bas le sable déposé en strates colorées. De l\'Univers à la Terre dans un seul objet.',
+draw:u=>{
+  const g='M33,20C33,38 47,44 47,50C47,56 33,62 33,80L67,80C67,62 53,56 53,50C53,44 67,38 67,20Z';
+  let s=`<defs>${hatch('h'+u,p.ink,2,.6,-40)}<clipPath id="c${u}"><path d="${g}"/></clipPath></defs>`;
+  s+=`<g clip-path="url(#c${u})"><rect x="0" y="20" width="100" height="22" fill="${p.slate}" fill-opacity=".35"/>`;
+  [[66,p.ochre,.55],[70,p.green,.5],[73.5,p.madder,.45],[77,p.ochre,.7]].forEach(([y,c,o])=>s+=`<rect x="0" y="${y}" width="100" height="20" fill="${p.paper}"/><rect x="0" y="${y}" width="100" height="20" fill="${c}" fill-opacity="${o}"/><line x1="0" y1="${y}" x2="100" y2="${y}" stroke="${p.ink}" stroke-width=".6"/>`);
+  s+=`<rect x="58" y="18" width="20" height="64" fill="url(#h${u})"/></g>`;
+  for(const [x,y,r] of [[40,24,1.6],[60,25,2],[45,32,1.3],[56,35,1.2]])s+=star(x,y,r,p.paper);
+  s+=star(49,28,4.5,p.ochre,p.ink);
+  for(const y of [52,56,60,63])s+=`<circle cx="50" cy="${y}" r=".8" fill="${p.ink}"/>`;
+  s+=`<path d="${g}" fill="none" stroke="${p.ink}" stroke-width="2" stroke-linejoin="round"/>`;
+  s+=`<rect x="24" y="13" width="52" height="7" rx="1" fill="${p.ink}"/><rect x="24" y="80" width="52" height="7" rx="1" fill="${p.ink}"/><line x1="24" y1="16.5" x2="76" y2="16.5" stroke="${p.acc}" stroke-width="1.2"/><line x1="24" y1="83.5" x2="76" y2="83.5" stroke="${p.acc}" stroke-width="1.2"/>`;
+  for(const x of [28,72])s+=`<path d="M${x},20C${x-2},30 ${x+2},40 ${x},50C${x-2},60 ${x+2},70 ${x},80" fill="none" stroke="${p.ink}" stroke-width="2.2"/>`;
+  return s;
+}},
+{name:'Fleuve du temps',text:'D\'après les « fleuves du temps » des chronologies du XVIIIᵉ siècle : des courants nés d\'une même source s\'élargissent au fil d\'un axe gradué, jusqu\'au présent.',
+draw:u=>{
+  let s='';
+  for(const x of [30,46,62,78])s+=`<line x1="${x}" y1="14" x2="${x}" y2="80" stroke="${p.ink}" stroke-width=".6" stroke-dasharray="1.2 2"/>`;
+  const streams=[[-22,p.slate,.45,0],[-7,p.ochre,.55,1.4],[8,p.green,.5,2.8],[22,p.madder,.45,4.2]];
+  for(const [off,c,o,ph] of streams){const top=[],bot=[];
+    for(let x=14;x<=88;x+=2){const t=(x-14)/74,cy=50+off*Math.pow(t,.8)+2.2*Math.sin(t*7+ph)*t,w=.4+6.5*t;top.push(`${x},${f(cy-w)}`);bot.unshift(`${x},${f(cy+w)}`);}
+    s+=`<polygon points="${top.join(' ')} ${bot.join(' ')}" fill="${p.paper}"/><polygon points="${top.join(' ')} ${bot.join(' ')}" fill="${c}" fill-opacity="${o}" stroke="${p.ink}" stroke-width="1.1" stroke-linejoin="round"/>`;}
+  s+=`<line x1="12" y1="84" x2="90" y2="84" stroke="${p.ink}" stroke-width="1.6"/>`;
+  for(let x=14;x<=86;x+=4)s+=`<line x1="${x}" y1="84" x2="${x}" y2="${(x-14)%16===0?90:87}" stroke="${p.ink}" stroke-width="${(x-14)%16===0?1.2:.7}"/>`;
+  s+=`<line x1="88" y1="12" x2="88" y2="88" stroke="${p.acc}" stroke-width="2"/>`;
+  return s+star(14,50,6,p.ochre,p.ink);
+}}
+];
+
+const paper=u=>`<defs><radialGradient id="s${u}" cx=".5" cy=".45" r=".75"><stop offset=".55" stop-color="${p.stain}" stop-opacity="0"/><stop offset="1" stop-color="${p.stain}" stop-opacity=".28"/></radialGradient></defs><rect width="100" height="100" fill="${p.paper}"/><rect width="100" height="100" fill="url(#s${u})"/>`;
+const svg=(ic,kind,cls)=>{const u=++uid;
+  let k=.92,deco='',round=0;
+  if(kind==='round')k=.8;
+  if(kind==='tab'){k=1.02;round=14;deco=`<rect x="2" y="2" width="96" height="96" rx="13" fill="none" stroke="${p.ink}" stroke-width="5"/>`;}
+  const bg=round?`<clipPath id="r${u}"><rect width="100" height="100" rx="${round}"/></clipPath>`:'';
+  return `<svg class="${cls}" viewBox="0 0 100 100" aria-hidden="true">${bg}<g${round?` clip-path="url(#r${u})"`:''}>${paper(u)}<g transform="translate(50 50) scale(${k}) translate(-50 -50)">${ic.draw(u)}</g>${deco}</g></svg>`;};
+
+document.getElementById('grid').innerHTML=ICONS.map((ic,i)=>`<article class="plate${i===3?' chosen':''}">
+<div class="stage"><div>${svg(ic,'plain','ios')}<div class="cap">iOS</div></div><div>${svg(ic,'round','droid')}<div class="cap">Android</div></div></div>
+<div class="body"><h2><span class="num">${i+1}</span>${ic.name}</h2><p>${ic.text}</p>
+<div class="home"><div class="app"><i></i><span>Météo</span></div><div class="app">${svg(ic,'plain','')}<span>Univers</span></div><div class="app"><i></i><span>Notes</span></div></div>
+<div class="tabs"><div class="tab l">${svg(ic,'tab','')}<span>Timeline de l'Univers</span></div><div class="tab d">${svg(ic,'tab','')}<span>Timeline de l'Univers</span></div></div>
+</div></article>`).join('');
+}
+</script>
