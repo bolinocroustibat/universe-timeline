@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Retrait — voile de calque</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 1440px; height: 640px; position: relative; overflow: hidden; background: #f4efe6; font-family: Inter, system-ui, sans-serif; color: #1f1b16">
+
+  <div style="position: absolute; top: 18px; left: 40px; right: 40px">
+    <h1 style="margin: 0; font-family: Fraunces, Georgia, serif; font-size: 26px; font-weight: 600">{{title}}</h1>
+    <div style="margin-top: 4px; max-width: 1100px; font-family: Fraunces, Georgia, serif; font-style: italic; font-size: 15px; line-height: 1.4; color: #5c5349">{{subtitle}}</div>
+  </div>
+
+  <sc-for list="{{majors}}" as="t" hint-placeholder-count="7">
+    <div style="position: absolute; top: 130px; left: {{t.x}}px; width: 0; height: 430px; border-left: 1px dotted #b9ad9b"></div>
+  </sc-for>
+
+  <!-- Events in the background -->
+  <svg width="1440" height="640" viewBox="0 0 1440 640" style="position: absolute; top: 0; left: 0; pointer-events: none" aria-hidden="true">
+    <defs>
+      <pattern id="pe0" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate({{e0.angle}})"><rect width="1.3" height="5" fill="{{e0.hatch}}"></rect></pattern>
+      <pattern id="pe1" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate({{e1.angle}})"><rect width="1.3" height="5" fill="{{e1.hatch}}"></rect></pattern>
+      <pattern id="pe2" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate({{e2.angle}})"><rect width="1.3" height="5" fill="{{e2.hatch}}"></rect></pattern>
+      <pattern id="pe3" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate({{e3.angle}})"><rect width="1.3" height="5" fill="{{e3.hatch}}"></rect></pattern>
+      <pattern id="pe4" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate({{e4.angle}})"><rect width="1.3" height="5" fill="{{e4.hatch}}"></rect></pattern>
+      <pattern id="pe5" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate({{e5.angle}})"><rect width="1.3" height="5" fill="{{e5.hatch}}"></rect></pattern>
+    </defs>
+    <g opacity="{{e0.op}}">
+      <path d="{{e0.hill}}" fill="{{e0.wash}}" fill-opacity="{{e0.washOp}}"></path>
+      <path d="{{e0.hill}}" fill="url(#pe0)" opacity="{{e0.hatchOp}}"></path>
+      <path d="{{e0.hill}}" fill="none" stroke="{{e0.ink}}" stroke-width="{{e0.strokeW}}" stroke-linejoin="round"></path>
+      <path d="{{e0.line}}" fill="none" stroke="{{e0.ink}}" stroke-width="{{e0.lineW}}"></path>
+    </g>
+    <g opacity="{{e1.op}}">
+      <path d="{{e1.hill}}" fill="{{e1.wash}}" fill-opacity="{{e1.washOp}}"></path>
+      <path d="{{e1.hill}}" fill="url(#pe1)" opacity="{{e1.hatchOp}}"></path>
+      <path d="{{e1.hill}}" fill="none" stroke="{{e1.ink}}" stroke-width="{{e1.strokeW}}" stroke-linejoin="round"></path>
+      <path d="{{e1.line}}" fill="none" stroke="{{e1.ink}}" stroke-width="{{e1.lineW}}"></path>
+    </g>
+    <g opacity="{{e2.op}}">
+      <path d="{{e2.hill}}" fill="{{e2.wash}}" fill-opacity="{{e2.washOp}}"></path>
+      <path d="{{e2.hill}}" fill="url(#pe2)" opacity="{{e2.hatchOp}}"></path>
+      <path d="{{e2.hill}}" fill="none" stroke="{{e2.ink}}" stroke-width="{{e2.strokeW}}" stroke-linejoin="round"></path>
+      <path d="{{e2.line}}" fill="none" stroke="{{e2.ink}}" stroke-width="{{e2.lineW}}"></path>
+    </g>
+    <g opacity="{{e3.op}}">
+      <path d="{{e3.hill}}" fill="{{e3.wash}}" fill-opacity="{{e3.washOp}}"></path>
+      <path d="{{e3.hill}}" fill="url(#pe3)" opacity="{{e3.hatchOp}}"></path>
+      <path d="{{e3.hill}}" fill="none" stroke="{{e3.ink}}" stroke-width="{{e3.strokeW}}" stroke-linejoin="round"></path>
+      <path d="{{e3.line}}" fill="none" stroke="{{e3.ink}}" stroke-width="{{e3.lineW}}"></path>
+    </g>
+    <g opacity="{{e4.op}}">
+      <path d="{{e4.hill}}" fill="{{e4.wash}}" fill-opacity="{{e4.washOp}}"></path>
+      <path d="{{e4.hill}}" fill="url(#pe4)" opacity="{{e4.hatchOp}}"></path>
+      <path d="{{e4.hill}}" fill="none" stroke="{{e4.ink}}" stroke-width="{{e4.strokeW}}" stroke-linejoin="round"></path>
+      <path d="{{e4.line}}" fill="none" stroke="{{e4.ink}}" stroke-width="{{e4.lineW}}"></path>
+    </g>
+    <g opacity="{{e5.op}}">
+      <path d="{{e5.hill}}" fill="{{e5.wash}}" fill-opacity="{{e5.washOp}}"></path>
+      <path d="{{e5.hill}}" fill="url(#pe5)" opacity="{{e5.hatchOp}}"></path>
+      <path d="{{e5.hill}}" fill="none" stroke="{{e5.ink}}" stroke-width="{{e5.strokeW}}" stroke-linejoin="round"></path>
+      <path d="{{e5.line}}" fill="none" stroke="{{e5.ink}}" stroke-width="{{e5.lineW}}"></path>
+    </g>
+  </svg>
+  <sc-for list="{{backCards}}" as="e" hint-placeholder-count="5">
+    <div style="position: absolute; top: {{e.top}}px; left: {{e.x}}px; width: {{e.w}}px; height: {{e.h}}px; box-sizing: border-box; padding: 6px 10px 6px 12px; background: {{e.bg}}; border: {{e.borderW}}px solid {{e.border}}; box-shadow: {{e.shadow}}; filter: {{e.filter}}; overflow: hidden">
+      <div style="font-family: Fraunces, Georgia, serif; font-size: 14px; line-height: 1.25; color: {{e.nameColor}}; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{e.name}}</div>
+      <div style="margin-top: 2px; font-family: Fraunces, Georgia, serif; font-size: 13px; font-weight: 600; color: {{e.dateColor}}; white-space: nowrap">{{e.date}}</div>
+      <div style="display: {{e.descDisplay}}; margin-top: 10px; padding-top: 8px; border-top: 1px solid {{e.border}}; font-size: 12.5px; line-height: 1.5; color: #3d362e">{{e.desc}}</div>
+    </div>
+  </sc-for>
+
+  <!-- Tracing-paper veil (option C only): over everything but the open event and the axis -->
+  <div style="display: {{veilDisplay}}; position: absolute; top: 110px; left: 0; right: 0; bottom: 0; background: rgb(244 239 230 / 0.7)"></div>
+  <svg width="1440" height="640" style="display: {{veilDisplay}}; position: absolute; top: 0; left: 0; pointer-events: none; opacity: 0.22; mix-blend-mode: multiply" aria-hidden="true">
+    <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"></feTurbulence><feColorMatrix type="saturate" values="0"></feColorMatrix></filter>
+    <rect width="1440" height="530" filter="url(#grain)"></rect>
+  </svg>
+
+  <div style="position: absolute; top: 560px; left: 0; width: 1440px; height: 1px; background: #1f1b16"></div>
+  <sc-for list="{{minors}}" as="t" hint-placeholder-count="30">
+    <div style="position: absolute; top: 560px; left: {{t.x}}px; width: 1px; height: 4px; background: #1f1b16"></div>
+  </sc-for>
+  <sc-for list="{{majors}}" as="t" hint-placeholder-count="8">
+    <div style="position: absolute; top: 560px; left: {{t.x}}px; width: 1px; height: 8px; background: #1f1b16"></div>
+    <div style="position: absolute; top: 572px; left: {{t.x}}px; transform: translateX(-50%); font-family: Fraunces, Georgia, serif; font-size: 13px; white-space: nowrap">{{t.label}}</div>
+  </sc-for>
+
+  <!-- The open event, in front -->
+  <svg width="1440" height="640" viewBox="0 0 1440 640" style="position: absolute; top: 0; left: 0; pointer-events: none" aria-hidden="true">
+    <defs>
+      <pattern id="qs" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate({{s.angle}})"><rect width="1.3" height="5" fill="{{s.hatch}}"></rect></pattern>
+    </defs>
+    <g opacity="{{s.op}}">
+      <path d="{{s.hill}}" fill="{{s.wash}}" fill-opacity="{{s.washOp}}"></path>
+      <path d="{{s.hill}}" fill="url(#qs)" opacity="{{s.hatchOp}}"></path>
+      <path d="{{s.hill}}" fill="none" stroke="{{s.ink}}" stroke-width="{{s.strokeW}}" stroke-linejoin="round"></path>
+      <path d="{{s.line}}" fill="none" stroke="{{s.ink}}" stroke-width="{{s.lineW}}"></path>
+    </g>
+  </svg>
+  <sc-for list="{{frontCards}}" as="e" hint-placeholder-count="1">
+    <div style="position: absolute; top: {{e.top}}px; left: {{e.x}}px; width: {{e.w}}px; height: {{e.h}}px; box-sizing: border-box; padding: 6px 10px 6px 12px; background: {{e.bg}}; border: {{e.borderW}}px solid {{e.border}}; box-shadow: {{e.shadow}}; filter: {{e.filter}}; overflow: hidden">
+      <div style="font-family: Fraunces, Georgia, serif; font-size: 14px; line-height: 1.25; color: {{e.nameColor}}; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{e.name}}</div>
+      <div style="margin-top: 2px; font-family: Fraunces, Georgia, serif; font-size: 13px; font-weight: 600; color: {{e.dateColor}}; white-space: nowrap">{{e.date}}</div>
+      <div style="display: {{e.descDisplay}}; margin-top: 10px; padding-top: 8px; border-top: 1px solid {{e.border}}; font-size: 12.5px; line-height: 1.5; color: #3d362e">{{e.desc}}</div>
+    </div>
+  </sc-for>
+
+  <div style="position: absolute; top: 604px; left: 40px; right: 40px; font-family: Fraunces, Georgia, serif; font-style: italic; font-size: 13px; color: #5c5349">Le Code d’Hammurabi est déplié ; tous les autres événements passent en retrait. Scène : une fourchette (écriture), quatre points, un intervalle posé sur sa colline (âge du fer) et une fiche empilée au-dessus (Rome).</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":640}}'>
+
+class Component extends DCLogic {
+  renderVals() {
+    var OPTION = 'calque';
+    var W = 1440, AX = 560, CARD_W = 200, CARD_H = 50, HILL_H = 36, HANG = 40, MIN_TALON = 44, LANE = 58, LIFT = 6;
+    var Y0 = -3500, Y1 = 500, PX = W / (Y1 - Y0);
+    var PAPER = '#f4efe6', CARD_PAPER = '#fbf8f2';
+    var r = function (v) { return Math.round(v * 10) / 10; };
+    var X = function (y) { return r((y - Y0) * PX); };
+    var mix = function (c, p, base) { return 'color-mix(in srgb, ' + c + ' ' + p + '%, ' + (base || CARD_PAPER) + ')'; };
+    var label = function (y) { return y < 0 ? (-y) + ' av. J.-C.' : y === 0 ? 'an 1' : 'an ' + y; };
+    var majors = [], minors = [];
+    for (var y = -3000; y <= 0; y += 500) majors.push({ x: X(y), label: label(y) });
+    for (var m = -3400; m < Y1; m += 100) if (m % 500 !== 0) minors.push({ x: X(m) });
+
+    var INKS = ['#b4361c', '#2f4f8a', '#8a5d0c', '#2e7d6b', '#6b3f86', '#9c3d62'];
+    var ANGLES = [45, -45, 15, 90, -15, 0];
+    var TOP = AX - HILL_H;
+    var bell = function (x0, c0, c1, x1) {
+      var s = c0 - x0, s2 = x1 - c1;
+      return 'M' + r(x0) + ' ' + AX + ' C' + r(x0 + s * 0.64) + ' ' + AX + ' ' + r(c0 - s * 0.4) + ' ' + TOP + ' ' + r(c0) + ' ' + TOP +
+        ' L' + r(c1) + ' ' + TOP + ' C' + r(c1 + s2 * 0.4) + ' ' + TOP + ' ' + r(x1 - s2 * 0.64) + ' ' + AX + ' ' + r(x1) + ' ' + AX + ' Z';
+    };
+    var vline = function (x, a, b) { return 'M' + r(x) + ' ' + r(a) + ' L' + r(x) + ' ' + r(b); };
+
+    // id, ink, kind, years, lane, card x offset
+    var events = [
+      { name: 'Écriture cunéiforme', date: '≈ 3300 av. J.-C. (± 100 ans)', ink: 0, kind: 'range', y0: -3400, c: -3300, y1: -3200 },
+      { name: 'Grande pyramide de Khéops', date: '2560 av. J.-C.', ink: 1, kind: 'point', y: -2560, lane: 0 },
+      { name: 'Code d’Hammurabi', date: '1754 av. J.-C.', ink: 2, kind: 'point', y: -1754, lane: 0, selected: true,
+        desc: 'Recueil de 282 lois gravé sur une stèle de basalte sous le règne d’Hammurabi, roi de Babylone. Il fixe des peines proportionnées aux fautes et reste l’un des plus anciens textes juridiques connus.' },
+      { name: 'Âge du fer en Méditerranée', date: '≈ 1200 – ≈ 500 av. J.-C.', ink: 3, kind: 'interval', y0: -1300, c0: -1100, c1: -600, y1: -400 },
+      { name: 'Fondation de Rome', date: '753 av. J.-C.', ink: 4, kind: 'point', y: -753, lane: 1 },
+      { name: 'Éruption du Vésuve', date: '79', ink: 5, kind: 'point', y: 79, lane: 0 }
+    ];
+
+    var SHADOW = '0 1px 1px rgb(31 27 22 / 0.1), 0 6px 14px -4px rgb(31 27 22 / 0.3)';
+    var SHADOW_RAISED = '0 2px 2px rgb(31 27 22 / 0.1), 0 16px 26px -8px rgb(31 27 22 / 0.4)';
+
+    var slots = {}, backCards = [], frontCards = [], front = null;
+    events.forEach(function (e, i) {
+      var ink = INKS[e.ink];
+      var hill = '', line = '', cardX, cardW = CARD_W, bottom;
+      if (e.kind === 'point') {
+        var x = X(e.y);
+        bottom = AX - MIN_TALON - e.lane * LANE;
+        cardX = Math.min(x - 16, W - CARD_W - 12);
+        line = vline(x, AX, bottom);
+      } else if (e.kind === 'range') {
+        var x0 = X(e.y0), x1 = X(e.y1), cx = X(e.c);
+        hill = bell(x0, cx, cx, x1);
+        bottom = TOP - HANG;
+        cardX = Math.max(12, cx - 16);
+        line = vline(cx, TOP, bottom);
+      } else {
+        var a = X(e.y0), b = X(e.y1);
+        hill = bell(a, X(e.c0), X(e.c1), b);
+        bottom = TOP;
+        cardX = a; cardW = b - a;
+      }
+      var h = CARD_H, sel = !!e.selected;
+      if (sel) { cardW = 300; h = 178; bottom -= LIFT; line = line.replace(/L(\S+) (\S+)$/, 'L$1 ' + bottom); }
+
+      // Receded look, per option
+      var look;
+      if (sel) {
+        look = { ink: ink, hatch: ink, wash: ink, washOp: 0.22, hatchOp: 1, strokeW: 2, lineW: 2, op: 1,
+          bg: mix(ink, 16), border: ink, borderW: 1, shadow: SHADOW_RAISED, filter: 'none', nameColor: '#1f1b16', dateColor: ink };
+      } else if (OPTION === 'actuel') {
+        look = { ink: ink, hatch: ink, wash: ink, washOp: 0.22, hatchOp: 1, strokeW: 1.3, lineW: 2, op: 0.3,
+          bg: mix(ink, 16), border: ink, borderW: 1, shadow: SHADOW, filter: 'grayscale(0.85) contrast(0.7) brightness(1.06)', nameColor: '#1f1b16', dateColor: ink };
+      } else if (OPTION === 'passee') {
+        var faded = 'color-mix(in oklab, ' + ink + ' 42%, ' + PAPER + ')';
+        look = { ink: faded, hatch: faded, wash: faded, washOp: 0.3, hatchOp: 1, strokeW: 1.3, lineW: 2, op: 1,
+          bg: mix(ink, 7), border: faded, borderW: 1, shadow: '0 1px 1px rgb(31 27 22 / 0.06), 0 4px 10px -4px rgb(31 27 22 / 0.14)', filter: 'none', nameColor: '#9a9084', dateColor: faded };
+      } else if (OPTION === 'trait') {
+        var hair = 'color-mix(in oklab, ' + ink + ' 75%, ' + PAPER + ')';
+        look = { ink: hair, hatch: hair, wash: hair, washOp: 0, hatchOp: 0, strokeW: 1, lineW: 1, op: 1,
+          bg: CARD_PAPER, border: hair, borderW: 1, shadow: 'none', filter: 'none', nameColor: '#7d7368', dateColor: hair };
+      } else {
+        look = { ink: ink, hatch: ink, wash: ink, washOp: 0.22, hatchOp: 1, strokeW: 1.3, lineW: 2, op: 1,
+          bg: mix(ink, 16), border: ink, borderW: 1, shadow: SHADOW, filter: 'none', nameColor: '#1f1b16', dateColor: ink };
+      }
+      var slot = { angle: ANGLES[e.ink], hill: hill || 'M0 0', line: line || 'M0 0' };
+      for (var k in look) slot[k] = look[k];
+      var card = { name: e.name, date: e.date, desc: e.desc || '', descDisplay: sel ? 'block' : 'none',
+        x: r(cardX), w: r(cardW), h: h, top: r(bottom - h) };
+      for (var k2 in look) card[k2] = look[k2];
+      if (sel) { front = slot; frontCards.push(card); slots['e' + i] = Object.assign({}, slot, { op: 0 }); }
+      else { slots['e' + i] = slot; backCards.push(card); }
+    });
+
+    var titles = {
+      actuel: ['0 · Aujourd’hui', 'Les fiches en retrait passent au gris, mais leurs talons et collines gardent leur encre, à 30 % d’opacité : on ne relie plus un talon à sa fiche.'],
+      passee: ['A · Encre passée', 'Chaque événement en retrait garde sa teinte, mêlée au papier (≈ 40 % d’encre) : la même encre pâlie sur la fiche, la date, le talon et la colline. Fiches opaques, ombre allégée.'],
+      trait: ['B · Épreuve au trait', 'Les événements en retrait perdent leurs aplats : fiche en papier nu cerclée d’un filet d’encre, talon d’un pixel, colline réduite à son contour. Comme une épreuve avant la couleur.'],
+      calque: ['C · Voile de calque', 'Une feuille de calque grainée recouvre toute la frise ; seul l’événement déplié et l’échelle passent au-dessus. Les encres restent intactes, mais voilées.']
+    };
+    var out = {
+      title: titles[OPTION][0], subtitle: titles[OPTION][1],
+      majors: majors, minors: minors, backCards: backCards, frontCards: frontCards, s: front,
+      veilDisplay: OPTION === 'calque' ? 'block' : 'none'
+    };
+    for (var key in slots) out[key] = slots[key];
+    return out;
+  }
+}
+
+</script>
+</body>
+</html>

@@ -177,6 +177,76 @@
       "w": 1440,
       "h": 760,
       "title": "Cloche · B — Tente triangulaire"
+    },
+    "BornesPlateau.dc.html": {
+      "x": 0,
+      "y": 10980,
+      "w": 1440,
+      "h": 560,
+      "title": "Bornes fixes · 1 — Plateau et pentes"
+    },
+    "BornesJalons.dc.html": {
+      "x": 1520,
+      "y": 10980,
+      "w": 1440,
+      "h": 560,
+      "title": "Bornes fixes · 2 — Jalons d'encre"
+    },
+    "BornesDensite.dc.html": {
+      "x": 3040,
+      "y": 10980,
+      "w": 1440,
+      "h": 560,
+      "title": "Bornes fixes · 3 — Cœur dense, pentes claires"
+    },
+    "RetraitActuel.dc.html": {
+      "x": 0,
+      "y": 12100,
+      "w": 1440,
+      "h": 640,
+      "title": "Retrait · 0 — Aujourd'hui"
+    },
+    "RetraitEncre.dc.html": {
+      "x": 1520,
+      "y": 12100,
+      "w": 1440,
+      "h": 640,
+      "title": "Retrait · A — Encre passée"
+    },
+    "RetraitTrait.dc.html": {
+      "x": 3040,
+      "y": 12100,
+      "w": 1440,
+      "h": 640,
+      "title": "Retrait · B — Épreuve au trait"
+    },
+    "RetraitCalque.dc.html": {
+      "x": 4560,
+      "y": 12100,
+      "w": 1440,
+      "h": 640,
+      "title": "Retrait · C — Voile de calque"
+    },
+    "ZoomEchelle.dc.html": {
+      "x": 0,
+      "y": 13300,
+      "w": 1440,
+      "h": 640,
+      "title": "Zoom · A — Échelle de carte"
+    },
+    "ZoomBiseau.dc.html": {
+      "x": 1520,
+      "y": 13300,
+      "w": 1440,
+      "h": 640,
+      "title": "Zoom · B — Biseau gravé et lentille"
+    },
+    "ZoomOnglets.dc.html": {
+      "x": 3040,
+      "y": 13300,
+      "w": 1440,
+      "h": 640,
+      "title": "Zoom · C — Onglets d'atlas"
     }
   },
   "order": [
@@ -202,7 +272,17 @@
     "IncertPointille.dc.html",
     "IncertCloche.dc.html",
     "ClocheArrondie.dc.html",
-    "ClocheTente.dc.html"
+    "ClocheTente.dc.html",
+    "BornesPlateau.dc.html",
+    "BornesJalons.dc.html",
+    "BornesDensite.dc.html",
+    "RetraitActuel.dc.html",
+    "RetraitEncre.dc.html",
+    "RetraitTrait.dc.html",
+    "RetraitCalque.dc.html",
+    "ZoomEchelle.dc.html",
+    "ZoomBiseau.dc.html",
+    "ZoomOnglets.dc.html"
   ],
   "notes": {
     "title": {
@@ -268,6 +348,27 @@
       "text": "Courbe en cloche — forme (hauteur fixe, intervalle posé, seuil 8 px)",
       "kind": "title1",
       "maxW": 2960
+    },
+    "bornes": {
+      "x": 0,
+      "y": 10700,
+      "text": "Début et/ou fin fixes — 3 options (cloche arrondie)",
+      "kind": "title1",
+      "maxW": 4480
+    },
+    "retrait": {
+      "x": 0,
+      "y": 11820,
+      "text": "Événements en retrait quand un autre est déplié — 3 options (fiche et talon toujours de la même encre)",
+      "kind": "title1",
+      "maxW": 6000
+    },
+    "zoom": {
+      "x": 0,
+      "y": 13020,
+      "text": "Réglette de zoom plus incitative — 3 options (paliers nommés)",
+      "kind": "title1",
+      "maxW": 4480
     }
   },
   "designSystems": []
