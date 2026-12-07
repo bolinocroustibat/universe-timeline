@@ -54,7 +54,9 @@ let contentInstance: { deselectCards: () => void } | undefined = $state()
 let viewportWidth = $state(0)
 let navigatorTrackWidth = $state(0)
 // Gesture bookkeeping, read only by the handlers: plain variables, not state
-let isDragging = false
+// The pointer panning the timeline; other fingers are ignored until it is lifted, so a
+// second one doesn't restart the drag from its own position
+let dragPointerId: number | null = null
 let startClientX = 0
 let startClientY = 0
 let pointerDownTarget: Element | null = null
@@ -120,7 +122,7 @@ function applyPanFromScreenDelta(deltaX: number) {
 }
 
 function handleDragMove(e: PointerEvent) {
-	if (!isDragging || !containerElement) return
+	if (e.pointerId !== dragPointerId || !containerElement) return
 	e.preventDefault()
 
 	const deltaX = screenToTimelinePanDelta(
@@ -143,13 +145,13 @@ function isCardTarget(target: Element | null): boolean {
 }
 
 function stopDragging(e: PointerEvent) {
-	if (!isDragging || !containerElement) return
+	if (e.pointerId !== dragPointerId || !containerElement) return
 
 	const moved = Math.hypot(e.clientX - startClientX, e.clientY - startClientY)
 	const tapTarget = pointerDownTarget
 	pointerDownTarget = null
 
-	isDragging = false
+	dragPointerId = null
 	window.removeEventListener("pointermove", handleDragMove)
 	window.removeEventListener("pointerup", stopDragging)
 	window.removeEventListener("pointercancel", stopDragging)
@@ -310,10 +312,17 @@ let canPanLater = $derived(
 
 function handlePointerDown(e: PointerEvent) {
 	if (!containerElement || e.button !== 0) return
+	// A drag is under way: ignore this finger (unless the drag's pointer was lost)
+	if (
+		dragPointerId !== null &&
+		containerElement.hasPointerCapture(dragPointerId)
+	) {
+		return
+	}
 	if ((e.target as Element).closest("[data-pan-arrow]")) return
 
 	pointerDownTarget = e.target as Element
-	isDragging = true
+	dragPointerId = e.pointerId
 	startClientX = e.clientX
 	startClientY = e.clientY
 	panStartLeftEdgeYearOffset = leftEdgeYearOffset
