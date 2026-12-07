@@ -1,0 +1,17 @@
+{
+	"id": "/en",
+	"name": "The Timeline of the Universe",
+	"short_name": "Universe",
+	"description": "A zoomable timeline of the history of the universe, from the Big Bang to the present day.",
+	"lang": "en",
+	"start_url": "/en",
+	"scope": "/",
+	"display": "standalone",
+	"background_color": "#eee2c6",
+	"theme_color": "#15181f",
+	"icons": [
+		{ "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+		{ "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+		{ "src": "/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+	]
+}

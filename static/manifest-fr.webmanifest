@@ -1,0 +1,17 @@
+{
+	"id": "/fr",
+	"name": "La Chronologie de l'Univers",
+	"short_name": "Univers",
+	"description": "Une frise chronologique zoomable de l'histoire de l'Univers, du Big Bang à nos jours.",
+	"lang": "fr",
+	"start_url": "/fr",
+	"scope": "/",
+	"display": "standalone",
+	"background_color": "#eee2c6",
+	"theme_color": "#15181f",
+	"icons": [
+		{ "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+		{ "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+		{ "src": "/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+	]
+}

@@ -35,6 +35,7 @@ $effect.pre(() => {
 <svelte:head>
 	<title>{SITE_TITLE[$currentLocale]}</title>
 	<meta name="description" content={SITE_DESCRIPTION[$currentLocale]} />
+	<link rel="manifest" href="/manifest-{$currentLocale}.webmanifest" />
 	{#each SUPPORTED_LOCALES as locale}
 		<link rel="alternate" hreflang={locale} href="{page.url.origin}{localePath(locale)}" />
 	{/each}
