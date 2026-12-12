@@ -18,6 +18,7 @@ import {
 	summarizeEventLayouts,
 } from "#lib/utils/debugSnapshot.js"
 import { unfoldEventCard } from "#lib/utils/eventCardExpansion.js"
+import { isEventShownAtViewSpan } from "#lib/utils/eventImportance.js"
 import { assignEventInks } from "#lib/utils/eventInks.js"
 import {
 	buildEventLayouts,
@@ -134,9 +135,17 @@ const selectedEventId = $derived(
 	topCardType === "event" ? topCardEventId : null,
 )
 
+// On screen, and of a tier drawn at this zoom; the open event stays, whatever the zoom
 const visibleEvents = $derived(
-	events.filter((event) =>
-		isEventRangeVisible(getEventDateRange(event), leftEdgeYear, rightEdgeYear),
+	events.filter(
+		(event) =>
+			isEventRangeVisible(
+				getEventDateRange(event),
+				leftEdgeYear,
+				rightEdgeYear,
+			) &&
+			(event.id === selectedEventId ||
+				isEventShownAtViewSpan(event, viewportYearSpan)),
 	),
 )
 

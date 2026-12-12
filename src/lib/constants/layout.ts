@@ -1,4 +1,4 @@
-import type { EventInk } from "#lib/types/index.js"
+import type { EventImportance, EventInk } from "#lib/types/index.js"
 
 /** Each child geological period occupies this fraction of its parent's height (0–1). */
 export const GEOLOGICAL_PERIOD_CHILD_HEIGHT_RATIO = 0.5
@@ -82,6 +82,22 @@ export const EVENT_INKS: readonly EventInk[] = [
 ]
 
 export const EVENT_INK_COUNT = EVENT_INKS.length
+
+/** The editorial tiers an event can name in events.jsonc (`importance`). */
+export const EVENT_IMPORTANCES: readonly EventImportance[] = [1, 2, 3]
+
+/**
+ * Widest view, in years across the screen, at which an event of each tier is drawn
+ * (Infinity: at every zoom). In years rather than zoom levels, so the thresholds hold
+ * if the zoom scale changes.
+ */
+export const EVENT_IMPORTANCE_MAX_VIEW_SPAN_YEARS: Readonly<
+	Record<EventImportance, number>
+> = {
+	1: Number.POSITIVE_INFINITY,
+	2: Number.POSITIVE_INFINITY,
+	3: Number.POSITIVE_INFINITY,
+}
 
 /** How far a hovered (or selected) event card lifts; its talon stretches by the same amount. */
 export const EVENT_CARD_HOVER_LIFT_PX = 6

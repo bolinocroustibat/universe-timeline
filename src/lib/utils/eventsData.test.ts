@@ -1,11 +1,11 @@
 import { describe, expect, test } from "bun:test"
 import { readFileSync } from "node:fs"
-import { EVENT_INKS } from "#lib/constants/index.js"
-import type { EventInk } from "#lib/types/index.js"
+import { EVENT_IMPORTANCES, EVENT_INKS } from "#lib/constants/index.js"
+import type { EventImportance, EventInk } from "#lib/types/index.js"
 import { parseJsonc } from "#lib/utils/jsonc.js"
 
 // Checks static/events.jsonc as edited by hand: each event has exactly one of the two
-// shapes, a known ink, non-negative uncertainties and an end after its start.
+// shapes, a known ink and importance, non-negative uncertainties and an end after its start.
 type RawEvent = Record<string, unknown> & { id: number }
 
 const events = parseJsonc<RawEvent[]>(
@@ -76,6 +76,12 @@ describe("static/events.jsonc", () => {
 		test(`${label} has a known ink, if any`, () => {
 			if ("ink" in event) {
 				expect(EVENT_INKS).toContain(event.ink as EventInk)
+			}
+		})
+
+		test(`${label} has a known importance, if any`, () => {
+			if ("importance" in event) {
+				expect(EVENT_IMPORTANCES).toContain(event.importance as EventImportance)
 			}
 		})
 	}

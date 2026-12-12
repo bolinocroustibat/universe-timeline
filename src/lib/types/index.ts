@@ -42,8 +42,16 @@ export type EventInk =
 	| "bistre"
 	| "graphite"
 
+/**
+ * Editorial tier of an event: 1, the landmarks, is drawn at every zoom; 2 and 3 only
+ * once the view is narrow enough (`EVENT_IMPORTANCE_MAX_VIEW_SPAN_YEARS`).
+ */
+export type EventImportance = 1 | 2 | 3
+
 interface EventBase {
 	id: number
+	/** Optional editorial tier. Absent: the event is drawn at every zoom, like tier 1. */
+	importance?: EventImportance
 	/**
 	 * Optional ink of the event's card and talon, one of the Atlas palette.
 	 * Absent: an ink is picked automatically, cycling in chronological order.
