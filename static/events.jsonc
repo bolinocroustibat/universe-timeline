@@ -191,8 +191,8 @@
 		"ink": "verdigris",
 		"startDate": -238000000,
 		"startUncertainty": 10000000,
-		"endDate": -66000000,
-		"endUncertainty": 1000000,
+		"endDate": -66040000,
+		"endUncertainty": 100000,
 		"name": {
 			"en": "Age of Dinosaurs",
 			"fr": "Âge des dinosaures"
@@ -357,8 +357,8 @@
 	{
 		"id": 23,
 		"ink": "bistre",
-		"date": -66000000,
-		"dateUncertainty": 1000000,
+		"date": -66040000,
+		"dateUncertainty": 100000,
 		"name": {
 			"en": "Cretaceous–Paleogene Extinction",
 			"fr": "Extinction Crétacé-Paléogène"
