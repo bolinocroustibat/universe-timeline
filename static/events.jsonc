@@ -189,15 +189,17 @@
 	{
 		"id": 8,
 		"ink": "verdigris",
-		"date": -230000000,
-		"dateUncertainty": 10000000,
+		"startDate": -238000000,
+		"startUncertainty": 10000000,
+		"endDate": -66000000,
+		"endUncertainty": 1000000,
 		"name": {
-			"en": "First Dinosaurs",
-			"fr": "Premiers dinosaures"
+			"en": "Age of Dinosaurs",
+			"fr": "Âge des dinosaures"
 		},
 		"description": {
-			"en": "Dinosaurs evolve from archosaur reptiles in the aftermath of the Permian-Triassic extinction. These small, bipedal predators begin their rise to dominance, eventually becoming the ruling terrestrial vertebrates for over 160 million years.",
-			"fr": "Les dinosaures évoluent à partir de reptiles archosaures dans le sillage de l'extinction du Permien-Trias. Ces petits prédateurs bipèdes commencent leur ascension vers la domination, devenant finalement les vertébrés terrestres dominants pendant plus de 160 millions d'années."
+			"en": "Dinosaurs evolve from archosaur reptiles in the Middle or early Late Triassic, as small bipedal predators. After the Triassic–Jurassic extinction they become the ruling land vertebrates, from the giant sauropods of the Jurassic to Tyrannosaurus and Triceratops at the end of the Cretaceous. Their reign of about 170 million years ends with the Cretaceous–Paleogene extinction; only birds, their descendants, survive.",
+			"fr": "Les dinosaures évoluent à partir de reptiles archosaures au Trias moyen ou au début du Trias supérieur, sous la forme de petits prédateurs bipèdes. Après l'extinction du Trias-Jurassique, ils deviennent les vertébrés terrestres dominants, des sauropodes géants du Jurassique jusqu'au Tyrannosaurus et au Triceratops de la fin du Crétacé. Leur règne d'environ 170 millions d'années s'achève avec l'extinction Crétacé-Paléogène ; seuls les oiseaux, leurs descendants, survivent."
 		}
 	},
 	{
