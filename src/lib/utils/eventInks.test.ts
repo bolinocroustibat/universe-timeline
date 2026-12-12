@@ -8,6 +8,7 @@ const event = (id: number, date: number, ink?: EventInk): Event => ({
 	date,
 	dateUncertainty: null,
 	ink,
+	importance: 1,
 	name: { en: "", fr: "" },
 	description: { en: "", fr: "" },
 })

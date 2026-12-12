@@ -5,7 +5,7 @@ import type { EventImportance, EventInk } from "#lib/types/index.js"
 import { parseJsonc } from "#lib/utils/jsonc.js"
 
 // Checks static/events.jsonc as edited by hand: each event has exactly one of the two
-// shapes, a known ink and importance, non-negative uncertainties and an end after its start.
+// shapes, an importance, a known ink, non-negative uncertainties and an end after its start.
 type RawEvent = Record<string, unknown> & { id: number }
 
 const events = parseJsonc<RawEvent[]>(
@@ -79,10 +79,8 @@ describe("static/events.jsonc", () => {
 			}
 		})
 
-		test(`${label} has a known importance, if any`, () => {
-			if ("importance" in event) {
-				expect(EVENT_IMPORTANCES).toContain(event.importance as EventImportance)
-			}
+		test(`${label} has a known importance`, () => {
+			expect(EVENT_IMPORTANCES).toContain(event.importance as EventImportance)
 		})
 	}
 })

@@ -50,8 +50,7 @@ export type EventImportance = 1 | 2 | 3
 
 interface EventBase {
 	id: number
-	/** Optional editorial tier. Absent: the event is drawn at every zoom, like tier 1. */
-	importance?: EventImportance
+	importance: EventImportance
 	/**
 	 * Optional ink of the event's card and talon, one of the Atlas palette.
 	 * Absent: an ink is picked automatically, cycling in chronological order.

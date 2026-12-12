@@ -7,6 +7,7 @@ function event(overrides: Partial<PointEvent>): PointEvent {
 		id: 1,
 		date: 1000,
 		dateUncertainty: null,
+		importance: 1,
 		name: { en: "", fr: "" },
 		description: { en: "", fr: "" },
 		...overrides,
@@ -25,6 +26,7 @@ function lasting(
 		startUncertainty,
 		endDate,
 		endUncertainty,
+		importance: 1,
 		name: { en: "", fr: "" },
 		description: { en: "", fr: "" },
 	}

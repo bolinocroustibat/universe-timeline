@@ -11,6 +11,7 @@ const event = (id: number, date: number): PointEvent => ({
 	id,
 	date,
 	dateUncertainty: 0,
+	importance: 1,
 	name: { en: `Event ${id}`, fr: `Événement ${id}` },
 	description: { en: "", fr: "" },
 })

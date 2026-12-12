@@ -95,8 +95,8 @@ export const EVENT_IMPORTANCE_MAX_VIEW_SPAN_YEARS: Readonly<
 	Record<EventImportance, number>
 > = {
 	1: Number.POSITIVE_INFINITY,
-	2: Number.POSITIVE_INFINITY,
-	3: Number.POSITIVE_INFINITY,
+	2: 1_000_000_000,
+	3: 100_000_000,
 }
 
 /** How far a hovered (or selected) event card lifts; its talon stretches by the same amount. */
