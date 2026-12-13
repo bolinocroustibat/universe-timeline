@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="fr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Menu d'aide de la frise</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE options de design pour le mainteneur
+   IDEA le menu d'aide ouvert, dessiné par-dessus une tranche de la frise, une planche par option
+   PICTURE la barre d'en-tête avec un bouton « ? » actif, la frise atténuée, le panneau d'aide
+   COLOUR les jetons nuit et jour de l'app (Atlas), encres des événements --ink-0…7
+   TYPE Fraunces (titres, cartes) + Inter (texte), comme dans l'app
+   LAYOUT intro + plan du contenu, puis 3 options (A cartouche, B anatomie, C notice à onglets), puis notes */
+:root{--page:#faf7f1;--ink:#1f1b16;--muted:#5c5349;--rule:#d6ccba;--accent:#b4361c}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--page:#101217;--ink:#ebe4d6;--muted:#a8a092;--rule:#3c4150;--accent:#e8775a;color-scheme:dark}}
+:root[data-theme=dark]{--page:#101217;--ink:#ebe4d6;--muted:#a8a092;--rule:#3c4150;--accent:#e8775a;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--page);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;margin:0;overflow-x:clip}
+.band{padding-block:clamp(22px,3.5vw,40px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));max-width:1320px;margin:0 auto}
+h1{font:600 clamp(30px,4vw,44px)/1.08 Fraunces,Georgia,serif;letter-spacing:-.02em;margin:0 0 10px;text-wrap:balance}
+h2{font:600 24px/1.2 Fraunces,Georgia,serif;margin:0 0 6px;text-wrap:balance}
+.lede,.sub{color:var(--muted);max-width:74ch;margin:0}
+.bar{display:flex;gap:8px;margin-top:16px}
+.bar button{font:500 14px Inter,sans-serif;border:1px solid var(--rule);background:none;color:var(--ink);padding:6px 12px;cursor:pointer}
+.bar button[aria-pressed=true]{border-color:var(--accent);box-shadow:inset 0 -2px 0 var(--accent)}
+.outline{display:grid;gap:12px 28px;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));margin-top:18px;padding:0;list-style:none}
+.outline li{border-top:1px solid var(--rule);padding-top:10px;font-size:14px;color:var(--muted)}
+.outline b{display:block;color:var(--ink);font:600 16px Fraunces,Georgia,serif;margin-bottom:2px}
+.opt{margin-top:46px}
+.opt h2 span{color:var(--accent);margin-right:8px}
+.pros{display:flex;flex-wrap:wrap;gap:6px 22px;margin:10px 0 0;padding:0;list-style:none;font-size:14px;color:var(--muted)}
+.pros li::before{content:"+ ";color:var(--accent)}
+.pros li.con::before{content:"− "}
+.boards{display:grid;gap:22px;margin-top:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,34rem),1fr))}
+.foot{color:var(--muted);font-size:14px;border-top:1px solid var(--rule);padding-top:16px;max-width:80ch}
+.foot p{margin:0 0 8px}
+.reco{border-left:3px solid var(--accent);padding:4px 0 4px 14px;margin-top:22px;max-width:74ch}
+
+/* ---- The app, in its night or day tokens ---- */
+.app{--bg:#15181f;--sf:#1b1f27;--sr:#1e222b;--bd:#3c4150;--fg:#ebe4d6;--mu:#a8a092;--ac:#e8775a;--tick:#4a5060;--tint:50%;--shadow:#0c0e13;
+  --i0:#e8775a;--i1:#8fb0e8;--i2:#d9a441;--i3:#6cc4ad;--i4:#b893d6;--i5:#e08aae;--i6:#c79d7c;--i7:#a4b2c2;
+  position:relative;background:var(--bg);color:var(--fg);border:1px solid var(--rule);overflow:hidden;height:640px;font:13px/1.5 Inter,sans-serif}
+.day .app{--bg:#f4efe6;--sf:#ebe4d7;--sr:#fbf8f2;--bd:#d6ccba;--fg:#1f1b16;--mu:#5c5349;--ac:#b4361c;--tick:#b9ad9b;--tint:45%;--shadow:#e4dccd;
+  --i0:#b4361c;--i1:#2f4f8a;--i2:#8a5d0c;--i3:#2e7d6b;--i4:#6b3f86;--i5:#9c3d62;--i6:#6b4630;--i7:#4a5663}
+.hdr{height:44px;border-bottom:1px solid var(--fg);display:flex;align-items:center;justify-content:space-between;padding:0 14px;gap:10px;position:relative;z-index:3;background:var(--bg)}
+.hdr h3{margin:0;font:600 17px Fraunces,Georgia,serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hdr .tools{display:flex;gap:12px;align-items:center;color:var(--mu);font-size:12px;flex-shrink:0}
+.qbtn{width:24px;height:24px;border:1px solid var(--fg);display:grid;place-items:center;font:600 13px Fraunces,serif;color:var(--fg);border-radius:50%}
+.qbtn.on{background:var(--fg);color:var(--bg)}
+.stage{position:absolute;inset:44px 0 0 0}
+.stage svg{display:block;width:100%;height:100%}
+.dim{position:absolute;inset:44px 0 0 0;background:color-mix(in srgb,var(--bg) 55%,transparent);z-index:1}
+.panel{position:absolute;z-index:4;background:var(--sr);color:var(--fg);border:1px solid var(--fg);box-shadow:5px 5px 0 var(--shadow);overflow:auto;scrollbar-width:thin}
+.panel h4{font:600 19px/1.2 Fraunces,Georgia,serif;margin:0}
+.panel h5{font:600 12px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mu);margin:0 0 8px}
+.panel p{margin:0}
+.panel .x{position:absolute;top:10px;right:12px;color:var(--mu);font-size:16px}
+.panel a{color:var(--ac)}
+.lg{display:grid;grid-template-columns:96px 1fr;gap:4px 12px;align-items:center}
+.lg svg{width:96px;height:52px;display:block}
+.lg dt{margin:0}.lg dd{margin:0;font-size:12.5px;line-height:1.45}
+.lg dd b{font-weight:600;display:block;font-size:13px}
+.lg .row{display:contents}
+.rule{border:0;border-top:1px dotted var(--mu);margin:14px 0}
+.note{font-size:12px;color:var(--mu)}
+.callout{display:inline-grid;place-items:center;width:17px;height:17px;border-radius:50%;background:var(--fg);color:var(--bg);font:600 10.5px Inter;margin-right:6px;flex-shrink:0;vertical-align:1px}
+.anat{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px;font-size:12.5px}
+.anat li{display:flex;gap:2px;align-items:flex-start}
+details{border-top:1px solid var(--bd);padding:10px 0}
+details:last-of-type{border-bottom:1px solid var(--bd)}
+summary{font:600 15px Fraunces,Georgia,serif;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:8px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:400 16px Inter;color:var(--mu)}
+details[open] summary::after{content:"−"}
+details>div{padding-top:8px;font-size:12.5px;display:grid;gap:8px}
+.tabs{display:flex;gap:18px;border-bottom:1px solid var(--bd);margin-top:10px}
+.tabs span{padding:6px 0;font-weight:500;color:var(--mu);font-size:13px}
+.tabs span.on{color:var(--fg);box-shadow:inset 0 -2px 0 var(--ac)}
+.lg2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:12px 18px}
+.lg2 figure{margin:0;display:grid;grid-template-columns:96px 1fr;gap:10px;align-items:center}
+.lg2 svg{width:96px;height:52px}
+.lg2 figcaption{font-size:12px;line-height:1.45}
+.lg2 figcaption b{display:block;font-size:13px}
+.meth{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:14px 22px}
+.meth section{font-size:12.5px;display:grid;gap:4px;align-content:start}
+.meth h6{font:600 14.5px Fraunces,Georgia,serif;margin:0}
+.src{display:flex;flex-wrap:wrap;gap:6px}
+.src span{border:1px solid var(--bd);padding:1px 7px;font-size:11.5px;color:var(--mu)}
+.cap{margin-top:10px}
+.cap b{font-weight:600}
+.cap p{margin:2px 0 0;color:var(--muted);font-size:14px}
+@media (max-width:620px){.app{height:600px}}
+</style>
+
+<div class="band">
+  <h1>Menu d'aide</h1>
+  <p class="lede">Trois façons de présenter, une fois ouvert, l'aide de la frise : sa légende (surtout les talons et ce qu'ils disent de l'incertitude) et sa méthode scientifique. Le contenu est le même partout ; ce qui change, c'est sa forme et la place laissée à chaque partie. Chaque planche montre l'app avec le panneau ouvert depuis un bouton « ? » dans l'en-tête. Les panneaux défilent.</p>
+  <div class="bar" role="group" aria-label="Thème des planches"><button type="button" id="night" aria-pressed="true">Nuit</button><button type="button" id="day" aria-pressed="false">Jour</button></div>
+</div>
+
+<div class="band" style="padding-block-start:0">
+  <h2>Le contenu proposé</h2>
+  <p class="sub">Tiré du code et des données : 121 événements, collines de 36 px, marges dessinées à partir de 8 px, paliers d'importance à 1 milliard et 100 millions d'années de largeur de vue.</p>
+  <ul class="outline">
+    <li><b>Lire les talons</b>Trait, cloche, plateau, mur, carte qui enjambe sa marge, bord pointillé, hachures croisées, « ± » sans colline.</li>
+    <li><b>Ce que mesure la marge</b>La fourchette publiée, centrée sur la date retenue. Une cloche signale une borne floue ; ce n'est pas une courbe de probabilité.</li>
+    <li><b>D'où viennent les dates</b>Une source vérifiée par événement, souvent Wikipédia (en) et l'article (DOI) dont dépend la date. Périodes : charte de l'ICS.</li>
+    <li><b>Ce que la frise montre ou non</b>Échelle linéaire, événements choisis, repères visibles à tout zoom, couleurs sans signification, et où signaler une erreur.</li>
+  </ul>
+</div>
+
+<div class="band" id="boards" style="padding-block-start:0">
+
+  <section class="opt">
+    <h2><span>A</span>Le cartouche</h2>
+    <p class="sub">Comme la légende d'une carte : un encart compact qui tombe du bouton « ? ». La légende d'abord, puis une liste « Naviguer », puis la méthode en quelques phrases. Mise à jour avec les remarques avant le choix de B.</p>
+    <ul class="pros"><li>se lit d'un coup d'œil, la frise reste visible</li><li>tient sur un téléphone</li><li class="con">la méthode est renvoyée ailleurs</li></ul>
+    <div class="boards"><figure style="margin:0"><div class="app" id="appA"></div>
+      <figcaption class="cap"><b>Ouvert</b><p>Encart de 360 px sous le bouton ; la frise n'est pas atténuée, on peut comparer la légende aux talons réels.</p></figcaption></figure></div>
+  </section>
+
+  <section class="opt">
+    <h2><span>B</span>L'anatomie d'un événement <small style="font:600 12px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);border:1px solid var(--accent);padding:2px 7px;vertical-align:4px;margin-left:6px">Retenu</small></h2>
+    <p class="sub">Un tiroir à droite. En tête, un vrai événement disséqué, l'explosion cambrienne, dont les deux bornes n'ont pas la même incertitude (± 0,5 Ma au début, ± 6 Ma à la fin). Puis les autres formes, un schéma du navigateur et du zoom, et la méthode en sections dépliables. Révisé : sans le bord pointillé ni les hachures croisées (des effets d'interface, pas des informations scientifiques) ; le « ± » de l'âge du Big Bang est déjà expliqué sur sa carte. Sections « L'âge de l'univers » et « Un choix d'événements » retirées : l'échelle linéaire passe dans « Comment naviguer » ; « Ce que mesure une marge » retirée, redite de l'anatomie, le lien GitHub dans « Sources ».</p>
+    <ul class="pros"><li>apprend à lire un talon sur un cas réel</li><li>la méthode est complète sans quitter la frise</li><li class="con">les autres formes (cloche, pointillé, croisées) sont plus loin</li></ul>
+    <div class="boards"><figure style="margin:0"><div class="app" id="appB"></div>
+      <figcaption class="cap"><b>Ouvert</b><p>Tiroir de 420 px, qui défile ; « Les autres formes », « Comment naviguer » et « L’histoire de la Terre » sont dépliés. Sur téléphone, il devient une feuille qui monte du bas.</p></figcaption></figure></div>
+  </section>
+
+  <section class="opt">
+    <h2><span>C</span>La notice à onglets</h2>
+    <p class="sub">Une notice centrée, avec trois onglets : Légende, Méthode, Navigation. Chaque onglet tient sur un écran, sans dépliage.</p>
+    <ul class="pros"><li>toute la légende et toute la méthode, chacune à part</li><li>place pour la navigation (glisser, zoomer, partager)</li><li class="con">masque la frise pendant la lecture</li></ul>
+    <div class="boards">
+      <figure style="margin:0"><div class="app" id="appC1"></div><figcaption class="cap"><b>Onglet Légende</b><p>Les huit formes en grille, plus les périodes géologiques.</p></figcaption></figure>
+      <figure style="margin:0"><div class="app" id="appC2"></div><figcaption class="cap"><b>Onglet Méthode</b><p>Six courts paragraphes, avec les sources types.</p></figcaption></figure>
+    </div>
+  </section>
+
+  <div class="reco"><b>Choix : B</b>, l'anatomie d'un événement. La légende ne garde que les formes qui portent une information scientifique (trait, cloche, plateau, mur, carte étalée, fondu entre périodes). La navigation est expliquée par un schéma du navigateur, de sa fenêtre et du zoom, pas par une liste de gestes. Les sections Méthode sont dépliables sur la planche. A et C restent ici pour mémoire.</div>
+</div>
+
+<div class="band"><div class="foot">
+  <p>Les sources ne sont pas encore affichées sur les cartes (champ <code>sources</code> validé, pas montré) : le texte « Les sources sont listées sur chaque carte dépliée » suppose qu'elles le soient.</p>
+  <p>Formes et dimensions reprises de <code>eventHill.ts</code> (pentes en Bézier, murs pour les bornes fixes), <code>EVENT_HATCH_ANGLES_DEG</code> pour les hachures, couleurs des périodes de la charte ICS telles que dans <code>geologicalPeriods.jsonc</code>. Planches statiques, pas du code de l'app.</p>
+</div></div>
+
+<script>
+{
+let uid = 0;
+const AXIS = 46, HH = 16;
+// Same shape as buildEventHillPath (eventHill.ts)
+function hill(x0, x1, c0, c1, sf = false, ef = false, h = HH, axis = AXIS) {
+  const w = x1 - x0, cl = c0 - x0, cr = c1 - x0, top = axis - h, r = v => Math.round(v * 100) / 100;
+  let d = `M${r(x0)} ${axis}`;
+  if (sf || cl <= 0) d += ` L${r(x0)} ${top}`;
+  else d += ` C${r(x0 + cl * .64)} ${axis} ${r(x0 + cl - cl * .4)} ${top} ${r(x0 + cl)} ${top}`;
+  d += ` L${r(x0 + cr)} ${top}`;
+  const rs = w - cr;
+  if (ef || rs <= 0) d += ` L${r(x1)} ${axis}`;
+  else d += ` C${r(x0 + cr + rs * .4)} ${top} ${r(x1 - rs * .64)} ${axis} ${r(x1)} ${axis}`;
+  return d + " Z";
+}
+const pat = (ink, angle) => { const id = "h" + (++uid); return [id, `<pattern id="${id}" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(${angle})"><line x1="0" y1="0" x2="0" y2="4" style="stroke:var(${ink});stroke-width:1.1"/></pattern>`]; };
+const hillEl = (d, ink, angle = 45) => { const [id, p] = pat(ink, angle); return `${p}<path d="${d}" fill="url(#${id})" style="stroke:var(${ink});stroke-width:1.3;stroke-linejoin:round"/>`; };
+const card = (x, y, w, h, ink, txt = "", dash = "") => `<rect x="${x}" y="${y}" width="${w}" height="${h}" style="fill:color-mix(in srgb,var(${ink}) 18%,var(--sr));stroke:var(${ink});stroke-width:1" ${dash}/>` + (txt ? `<text x="${x + w / 2}" y="${y + h / 2 + 3}" text-anchor="middle" style="fill:var(--fg);font:9px Fraunces,serif">${txt}</text>` : "");
+const line = (x, y1, y2, ink) => `<line x1="${x}" y1="${y1}" x2="${x}" y2="${y2}" style="stroke:var(${ink});stroke-width:2"/>`;
+const axis = () => `<line x1="0" y1="${AXIS}" x2="96" y2="${AXIS}" style="stroke:var(--fg);stroke-width:1"/>`;
+const svg = inner => `<svg viewBox="0 0 96 52" aria-hidden="true">${inner}</svg>`;
+const G = {
+  point: () => svg(axis() + card(22, 4, 52, 13, "--i0") + line(48, 17, AXIS, "--i0")),
+  bell: () => svg(axis() + hillEl(hill(26, 70, 48, 48), "--i1") + card(22, 4, 52, 13, "--i1") + line(48, 17, AXIS - HH, "--i1")),
+  plateau: () => svg(axis() + hillEl(hill(8, 88, 24, 72), "--i3", -45) + card(22, 4, 52, 13, "--i3") + line(48, 17, AXIS - HH, "--i3")),
+  wall: () => svg(axis() + hillEl(hill(14, 90, 14, 70, true), "--i2", 15) + card(22, 4, 52, 13, "--i2") + line(44, 17, AXIS - HH, "--i2")),
+  interval: () => svg(axis() + hillEl(hill(4, 92, 40, 56), "--i4", 90) + card(4, 8, 88, 13, "--i4") + line(48, 21, AXIS - HH, "--i4")),
+  clipped: () => svg(axis() + hillEl(hill(-30, 80, 10, 40), "--i5", -15) + `<rect x="0.5" y="8" width="70" height="13" style="fill:color-mix(in srgb,var(--i5) 18%,var(--sr));stroke:none"/><path d="M0.5 8 H70.5 V21 H0.5" style="fill:none;stroke:var(--i5);stroke-width:1"/><line x1="0.5" y1="8" x2="0.5" y2="21" style="stroke:var(--i5);stroke-width:1;stroke-dasharray:2 2"/>` + line(25, 21, AXIS - HH, "--i5")),
+  cross: () => svg(axis() + hillEl(hill(6, 62, 34, 34), "--i0", 45) + hillEl(hill(34, 92, 63, 63), "--i1", -45) + card(2, 2, 44, 11, "--i0") + card(50, 14, 44, 11, "--i1") + line(34, 13, AXIS - HH, "--i0") + line(63, 25, AXIS - HH, "--i1")),
+  age: () => svg(axis() + card(14, 4, 68, 15, "--i4", "13,787 Ga ± 20 Ma") + line(48, 19, AXIS, "--i4")),
+  period: () => { const id = "g" + (++uid); return `<svg viewBox="0 0 96 52" aria-hidden="true"><defs><linearGradient id="${id}"><stop offset="0" stop-color="color-mix(in srgb,#FECC5C var(--tint),var(--bg))"/><stop offset="1" stop-color="color-mix(in srgb,#FED96A var(--tint),var(--bg))"/></linearGradient></defs><rect x="0" y="10" width="38" height="26" style="fill:color-mix(in srgb,#FECC5C var(--tint),var(--bg))"/><rect x="38" y="10" width="20" height="26" fill="url(#${id})"/><rect x="58" y="10" width="38" height="26" style="fill:color-mix(in srgb,#FED96A var(--tint),var(--bg))"/><rect x="0.5" y="10.5" width="95" height="25" style="fill:none;stroke:var(--fg);stroke-width:1"/></svg>`; },
+};
+const L = [
+  ["point", "Trait seul", "Date précise, ou marge trop étroite pour ce zoom : zoomez et la colline apparaît."],
+  ["bell", "Cloche", "Date incertaine. La largeur couvre la fourchette, centrée sur la date retenue (le « ± » de la carte)."],
+  ["plateau", "Plateau", "Événement qui dure. Le plateau est la période sûrement couverte, chaque pente une limite floue."],
+  ["wall", "Mur", "Limite connue avec précision : un bord droit remplace la pente."],
+  ["interval", "Carte étalée", "Marge plus large que la carte : la carte s'étend au-dessus d'elle."],
+  ["clipped", "Bord pointillé", "La marge continue hors de l'écran."],
+  ["cross", "Hachures croisées", "Deux marges qui se chevauchent : chaque encre a son angle de hachure."],
+  ["age", "« ± » sans colline", "Incertitude sur l'âge, pas sur l'ordre. L'univers primordial est daté depuis le Big Bang : tout glisserait ensemble."],
+  ["period", "Fondu entre périodes", "Limite entre deux périodes géologiques, connue à la largeur du fondu près."],
+];
+const legendDl = keys => `<dl class="lg">${L.filter(l => keys.includes(l[0])).map(([k, t, d]) => `<div class="row"><dt>${G[k]()}</dt><dd><b>${t}</b>${d}</dd></div>`).join("")}</dl>`;
+const legendGrid = () => `<div class="lg2">${L.map(([k, t, d]) => `<figure>${G[k]()}<figcaption><b>${t}</b>${d}</figcaption></figure>`).join("")}</div>`;
+
+// Background timeline slice: periods band on top, a few events on the axis
+function stage() {
+  const W = 1000, H = 596, ax = 560;
+  const per = [["Cryogénien", "#FECC5C", 0, 220], ["Édiacarien", "#FED96A", 220, 470], ["Cambrien", "#7FA056", 470, 1000]];
+  let s = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMax slice">`;
+  s += per.map(([n, c, a, b]) => `<rect x="${a}" y="0" width="${b - a}" height="40" style="fill:color-mix(in srgb,${c} var(--tint),var(--bg));stroke:var(--fg);stroke-width:1"/><text x="${(a + b) / 2}" y="25" text-anchor="middle" style="fill:var(--fg);font:italic 14px Fraunces,serif">${n}</text>`).join("");
+  for (let x = 50; x < W; x += 100) s += `<line x1="${x}" y1="40" x2="${x}" y2="${ax}" style="stroke:var(--tick);stroke-width:1"/><text x="${x + 4}" y="${ax + 18}" style="fill:var(--mu);font:11px Inter">${650 - (x - 50) / 10 * 1.4 | 0} Ma</text>`;
+  s += `<line x1="0" y1="${ax}" x2="${W}" y2="${ax}" style="stroke:var(--fg);stroke-width:1.5"/>`;
+  const ev = (x0, x1, c0, c1, ink, ang, cx, cy, cw, name) => hillEl(hill(x0, x1, c0, c1, false, false, 36, ax), ink, ang) + `<line x1="${(c0 + c1) / 2}" y1="${cy + 34}" x2="${(c0 + c1) / 2}" y2="${ax - 36}" style="stroke:var(${ink});stroke-width:2"/>` + `<rect x="${cx}" y="${cy}" width="${cw}" height="34" style="fill:color-mix(in srgb,var(${ink}) 18%,var(--sr));stroke:var(${ink})"/><text x="${cx + cw / 2}" y="${cy + 21}" text-anchor="middle" style="fill:var(--fg);font:14px Fraunces,serif">${name}</text>`;
+  s += ev(40, 330, 120, 250, "--i3", -45, 90, 330, 190, "Terre boule de neige");
+  s += ev(380, 520, 450, 450, "--i2", 15, 360, 420, 180, "Biote de l'Édiacarien");
+  s += ev(690, 900, 705, 820, "--i0", 45, 680, 380, 220, "Explosion cambrienne");
+  s += `<line x1="600" y1="470" x2="600" y2="${ax}" style="stroke:var(--i1);stroke-width:2"/><rect x="520" y="436" width="160" height="34" style="fill:color-mix(in srgb,var(--i1) 18%,var(--sr));stroke:var(--i1)"/><text x="600" y="457" text-anchor="middle" style="fill:var(--fg);font:14px Fraunces,serif">Premiers terriers</text>`;
+  return s + "</svg>";
+}
+const header = () => `<div class="hdr"><h3>La Chronologie de l'Univers</h3><div class="tools">${strataBtn()}<span>☾</span><span>FR</span><span class="qbtn on">?</span></div></div>`;
+const frame = (panel, dim = true) => header() + `<div class="stage">${stage()}</div>` + (dim ? `<div class="dim"></div>` : "") + panel;
+
+const navShort = `<h5>Naviguer</h5>
+<ul class="anat" style="margin:0">
+<li><span><b>Glisser</b>, ou les flèches ← → : remonter ou descendre le temps.</span></li>
+<li><span><b>Molette, pincement</b> ou boutons − + : zoomer autour du pointeur.</span></li>
+<li><span><b>Le navigateur</b>, en bas : toute l'histoire de l'univers. Faites glisser sa fenêtre, ou touchez un repère pour y aller.</span></li>
+<li><span><b>Strates géologiques</b>, en haut : affiche ou masque les éons, ères et périodes.</span></li>
+<li><span><b>L'adresse</b> garde la vue et la carte ouverte : copiez-la pour partager.</span></li>
+</ul>`;
+
+const methodShort = `<h5>Méthode</h5>
+<p style="font-size:12.5px">L'échelle est linéaire : un pixel vaut le même nombre d'années partout. Chaque date vient d'une source vérifiée, souvent Wikipédia et l'article scientifique dont elle dépend. Les périodes géologiques suivent la charte internationale (ICS).</p>
+<p style="font-size:12.5px;margin-top:6px">L'âge de l'univers, 13,787 milliards d'années, est connu à ± 20 millions d'années. Les événements de l'univers primordial sont datés depuis le Big Bang : ils glisseraient avec lui, sans changer d'ordre.</p>
+<p style="margin-top:8px;font-size:12.5px"><a href="#">Lire la méthode complète →</a></p>`;
+
+// A — cartouche
+const A = `<div class="panel" style="top:52px;right:8px;width:min(360px,calc(100% - 16px));max-height:calc(100% - 60px);padding:16px 16px 14px">
+<span class="x">×</span><h4>Légende</h4><p class="note" style="margin:2px 0 12px">Le lien entre une carte et l'axe du temps dit à quel point sa date est sûre.</p>
+${legendDl(["point", "bell", "plateau", "wall", "interval", "period"])}
+<p class="note" style="margin-top:10px">Les couleurs des cartes ne codent rien : elles distinguent les voisins.</p>
+<hr class="rule">${navShort}
+<hr class="rule">${methodShort}</div>`;
+
+// B — anatomy drawer
+const co = (n, x, y, lx, ly) => `<line x1="${x}" y1="${y}" x2="${lx}" y2="${ly}" style="stroke:var(--mu);stroke-width:.8;stroke-dasharray:2 2"/><circle cx="${lx}" cy="${ly}" r="8" style="fill:var(--fg)"/><text x="${lx}" y="${ly + 3.5}" text-anchor="middle" style="fill:var(--bg);font:600 10px Inter">${n}</text>`;
+function specimen() {
+  // -560 → -500 Ma over 0 → 360 px (6 px per Ma); axis at 132
+  const X = ma => (ma + 560) * 6, ax = 132, top = 96;
+  const x0 = X(-539.5), c0 = X(-538.5), c1 = X(-526), x1 = X(-514), tx = (c0 + c1) / 2;
+  let s = `<svg viewBox="-6 0 372 160" style="width:100%;height:auto;display:block" role="img" aria-label="Explosion cambrienne : carte, talon et colline annotés">`;
+  s += hillEl(hill(x0, x1, c0, c1, false, false, ax - top, ax), "--i0", 45);
+  s += `<line x1="${tx}" y1="64" x2="${tx}" y2="${top}" style="stroke:var(--i0);stroke-width:2"/>`;
+  s += `<rect x="${tx - 82}" y="30" width="164" height="34" style="fill:color-mix(in srgb,var(--i0) 18%,var(--sr));stroke:var(--i0)"/><text x="${tx}" y="45" text-anchor="middle" style="fill:var(--fg);font:600 12px Fraunces,serif">Explosion cambrienne</text><text x="${tx}" y="58" text-anchor="middle" style="fill:var(--mu);font:9.5px Inter">539 – 520 Ma</text>`;
+  s += `<line x1="0" y1="${ax}" x2="360" y2="${ax}" style="stroke:var(--fg)"/>`;
+  [-550, -540, -530, -520, -510].forEach(m => s += `<line x1="${X(m)}" y1="${ax}" x2="${X(m)}" y2="${ax + 4}" style="stroke:var(--fg)"/><text x="${X(m)}" y="${ax + 16}" text-anchor="middle" style="fill:var(--mu);font:9.5px Inter">${-m} Ma</text>`);
+  s += co(1, tx - 82, 40, 40, 20) + co(2, tx, 80, tx - 40, 84) + co(3, x0 + 3, 110, 92, 70) + co(4, (c0 + c1) / 2 + 20, top, 230, 82) + co(5, x1 - 14, 124, 320, 92);
+  return s + "</svg>";
+}
+// The navigator and its window, magnified into the view below
+function navFig() {
+  const T0 = 22, T1 = 44, th0 = 236, th1 = 262, V0 = 74, V1 = 170, vax = 152;
+  let s = `<svg viewBox="-6 0 384 178" style="width:100%;height:auto;display:block" role="img" aria-label="Le navigateur, sa fenêtre et le zoom, agrandis dans la vue">`;
+  s += `<rect x="0" y="${T0}" width="300" height="${T1 - T0}" style="fill:var(--sf);stroke:var(--fg)"/>`;
+  for (let x = 30; x < 300; x += 30) s += `<line x1="${x}" y1="${T1 - 5}" x2="${x}" y2="${T1}" style="stroke:var(--mu)"/>`;
+  [6, 70, 140, 214, 292].forEach(x => s += `<circle cx="${x}" cy="${(T0 + T1) / 2}" r="3" style="fill:var(--mu)"/>`);
+  s += `<rect x="${th0}" y="${T0 - 4}" width="${th1 - th0}" height="${T1 - T0 + 8}" style="fill:color-mix(in srgb,var(--ac) 22%,transparent);stroke:var(--ac);stroke-width:2"/>`;
+  s += `<text x="2" y="${T1 + 13}" style="fill:var(--mu);font:9px Inter">Big Bang</text><text x="232" y="${T1 + 13}" text-anchor="end" style="fill:var(--mu);font:9px Inter">aujourd'hui</text>`;
+  s += `<rect x="310" y="${T0}" width="62" height="${T1 - T0}" style="fill:var(--sf);stroke:var(--fg)"/><line x1="330" y1="${T0}" x2="330" y2="${T1}" style="stroke:var(--fg)"/><line x1="352" y1="${T0}" x2="352" y2="${T1}" style="stroke:var(--fg)"/><text x="320" y="${T1 - 6}" text-anchor="middle" style="fill:var(--fg);font:14px Inter">−</text><text x="341" y="${T1 - 7}" text-anchor="middle" style="fill:var(--mu);font:10px Inter">12</text><text x="362" y="${T1 - 6}" text-anchor="middle" style="fill:var(--fg);font:14px Inter">+</text>`;
+  s += `<path d="M${th0} ${T1 + 4} L0 ${V0} M${th1} ${T1 + 4} L372 ${V0}" style="fill:none;stroke:var(--ac);stroke-width:1;stroke-dasharray:3 3"/>`;
+  s += `<rect x="0" y="${V0}" width="372" height="${V1 - V0}" style="fill:var(--bg);stroke:var(--fg)"/>`;
+  s += `<line x1="0" y1="${vax}" x2="372" y2="${vax}" style="stroke:var(--fg)"/>`;
+  s += hillEl(hill(40, 150, 70, 112, false, false, 14, vax), "--i3", -45) + `<line x1="91" y1="${vax - 14}" x2="91" y2="118" style="stroke:var(--i3);stroke-width:2"/>` + card(50, 104, 82, 14, "--i3");
+  s += hillEl(hill(196, 244, 220, 220, false, false, 14, vax), "--i1", 15) + `<line x1="220" y1="${vax - 14}" x2="220" y2="104" style="stroke:var(--i1);stroke-width:2"/>` + card(180, 90, 80, 14, "--i1");
+  s += `<line x1="320" y1="${vax}" x2="320" y2="124" style="stroke:var(--i2);stroke-width:2"/>` + card(282, 110, 76, 14, "--i2");
+  s += co("A", 60, T0, 60, 8) + co("B", 249, T0 - 4, 268, 6) + co("C", 341, T0, 341, 8) + co("D", 16, V0 + 2, 16, V0 + 14);
+  return s + "</svg>";
+}
+// A period boundary magnified: Cambrian–Ordovician, 486.85 Ma ± 1.5 Ma (startUncertainty 3 Ma)
+function strataFig() {
+  const X = ma => (492 - ma) * 36, b = X(486.85), f0 = X(488.35), f1 = X(485.35);
+  const tint = c => `color-mix(in srgb,${c} var(--tint),var(--bg))`;
+  const id = "sg" + (++uid);
+  let s = `<svg viewBox="-6 0 384 150" style="width:100%;height:auto;display:block" role="img" aria-label="Limite entre Cambrien et Ordovicien, fondue sur ± 1,5 million d'années">`;
+  s += `<defs><linearGradient id="${id}" x1="${f0}" x2="${f1}" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="${tint("#7FA056")}"/><stop offset="1" stop-color="${tint("#009270")}"/></linearGradient></defs>`;
+  s += `<rect x="0" y="6" width="${f0}" height="34" style="fill:${tint("#7FA056")}"/><rect x="${f0}" y="6" width="${f1 - f0}" height="34" fill="url(#${id})"/><rect x="${f1}" y="6" width="${360 - f1}" height="34" style="fill:${tint("#009270")}"/>`;
+  s += `<rect x="0" y="6" width="360" height="34" style="fill:none;stroke:var(--fg)"/>`;
+  s += `<text x="${f0 / 2}" y="28" text-anchor="middle" style="fill:var(--fg);font:italic 13px Fraunces,serif">Cambrien</text><text x="${(f1 + 360) / 2}" y="28" text-anchor="middle" style="fill:var(--fg);font:italic 13px Fraunces,serif">Ordovicien</text>`;
+  s += `<rect x="0" y="40" width="360" height="26" style="fill:${tint("#99C08D")};stroke:var(--fg)"/><text x="180" y="57" text-anchor="middle" style="fill:var(--fg);font:italic 12px Fraunces,serif">Paléozoïque</text>`;
+  s += `<rect x="0" y="66" width="360" height="26" style="fill:${tint("#9AD9DD")};stroke:var(--fg)"/><text x="180" y="83" text-anchor="middle" style="fill:var(--fg);font:600 12px Fraunces,serif">Phanérozoïque</text>`;
+  s += `<line x1="${b}" y1="6" x2="${b}" y2="40" style="stroke:var(--fg);stroke-width:.8;stroke-dasharray:2 3"/>`;
+  s += `<path d="M${f0} 100 V106 H${f1} V100" style="fill:none;stroke:var(--ac);stroke-width:1.2"/><text x="${b}" y="120" text-anchor="middle" style="fill:var(--ac);font:600 10.5px Inter">486,85 Ma ± 1,5 Ma</text>`;
+  s += `<line x1="0" y1="134" x2="360" y2="134" style="stroke:var(--fg)"/>`;
+  [491, 489, 487, 485, 483].forEach(m => s += `<line x1="${X(m)}" y1="134" x2="${X(m)}" y2="138" style="stroke:var(--fg)"/><text x="${X(m)}" y="149" text-anchor="middle" style="fill:var(--mu);font:9.5px Inter">${m} Ma</text>`);
+  return s + "</svg>";
+}
+// The strata button's ammonite, as in StrataToggle.svelte
+function ammonite() {
+  const C = 12, R0 = 1.1, SPAN = 2.3 * 2 * Math.PI, G = 8.6 / SPAN, GAP = G * 2 * Math.PI;
+  const r = a => R0 + G * a, pt = (rad, a) => `${(C + rad * Math.cos(a)).toFixed(2)} ${(C + rad * Math.sin(a)).toFixed(2)}`;
+  const sp = []; for (let a = 0; a <= SPAN; a += .15) sp.push(pt(r(a), a));
+  let ribs = ""; for (let a = SPAN - 2 * Math.PI * 1.15; a < SPAN; a += .42) ribs += `M${pt(r(a) - GAP, a)}L${pt(r(a), a)}`;
+  return `<svg viewBox="0 0 24 24" fill="none" style="width:18px;height:18px;overflow:visible" aria-hidden="true"><path d="M${sp.join("L")}" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/><path d="${ribs}" stroke="currentColor" stroke-width=".9" stroke-linecap="round"/><path d="M${pt(r(SPAN) - GAP, SPAN)}L${pt(r(SPAN), SPAN)}" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>`;
+}
+const strataBtn = () => `<span style="display:inline-grid;place-items:center;width:32px;height:26px;border:1px solid var(--bd);color:var(--fg);background:color-mix(in srgb,var(--ac) 16%,transparent);box-shadow:inset 0 -2px 0 var(--ac);vertical-align:middle;flex-shrink:0">${ammonite()}</span>`;
+const sec = (t, body, open = false) => `<details${open ? " open" : ""}><summary>${t}</summary><div>${body}</div></details>`;
+const B = `<div class="panel" style="top:44px;right:0;bottom:0;width:min(420px,100%);border-width:0 0 0 1px;box-shadow:-5px 0 0 var(--shadow);padding:18px 18px 22px">
+<span class="x">×</span><h4>Comment lire la frise</h4>
+<p class="note" style="margin:2px 0 12px">Exemple : l'explosion cambrienne, dont le début est bien mieux daté que la fin.</p>
+${specimen()}
+<ol class="anat">
+<li><span class="callout">1</span><span><b>La carte</b>, titre et dates. Cliquez-la pour lire sa description et ses sources.</span></li>
+<li><span class="callout">2</span><span><b>Le talon</b> relie la carte à sa marge sur l'axe du temps.</span></li>
+<li><span class="callout">3</span><span><b>Pente étroite</b> : le début est daté à ± 0,5 million d'années.</span></li>
+<li><span class="callout">4</span><span><b>Plateau</b> : la période que l'événement couvre à coup sûr.</span></li>
+<li><span class="callout">5</span><span><b>Pente large</b> : la fin est datée à ± 6 millions d'années.</span></li>
+</ol>
+<div style="margin-top:16px">
+${sec("Les autres formes", legendDl(["point", "bell", "wall", "interval"]) + `<p class="note">Les couleurs des cartes ne codent rien : elles distinguent les voisins.</p>`, true)}
+${sec("Comment naviguer", navFig() + `<ol class="anat">
+<li><span><b>L'échelle est linéaire</b> : un pixel vaut le même nombre d'années partout, si bien que l'histoire humaine n'apparaît qu'en zoomant fortement.</span></li>
+<li><span class="callout">A</span><span><b>Le navigateur</b> montre toute l'histoire, du Big Bang à aujourd'hui. Touchez un repère pour y aller.</span></li>
+<li><span class="callout">B</span><span><b>Sa fenêtre</b> est la part de l'histoire affichée. Faites-la glisser pour voyager.</span></li>
+<li><span class="callout">C</span><span><b>Zoomer</b> rétrécit la fenêtre, comme la molette ou le pincement, autour du pointeur.</span></li>
+<li><span class="callout">D</span><span><b>La vue</b> s'enrichit en zoomant : les événements secondaires apparaissent, et les marges trop fines pour être dessinées deviennent des collines.</span></li>
+</ol>`, true)}
+${sec("L'histoire de la Terre", `<p style="display:flex;gap:10px;align-items:center">${strataBtn()}<span>Ce bouton affiche ou masque l'histoire de la Terre, en haut de la frise, de sa formation il y a 4,57 milliards d'années à aujourd'hui.</span></p><p>Ses grandes divisions, leurs dates et leurs couleurs suivent la charte internationale des géologues (Commission internationale de stratigraphie).</p>` + strataFig() + `<p>Le fondu entre deux périodes représente l'incertitude sur la date de leur limite : plus il est large, moins on la connaît précisément. Il s'étend sur ± 1,5 million d'années entre le Cambrien et l'Ordovicien, mais ± 24 000 ans seulement entre le Permien et le Trias, si fin qu'il n'apparaît qu'en zoomant fortement.</p>`, true)}
+${sec("Sources", `<p>Chaque événement s'appuie sur la source la plus complète et fiable, souvent l'article Wikipédia en anglais et l'article scientifique dont dépend la date. Une erreur ? <a href="#">Signalez-la sur GitHub</a>.</p><div class="src"><span>Wikipedia: Big Bang</span><span>Planck 2020 · doi</span></div>`)}
+</div></div>`;
+
+// C — tabbed notice
+const sheet = (tab, body) => `<div class="panel" style="top:64px;left:50%;transform:translateX(-50%);width:min(760px,calc(100% - 24px));bottom:20px;padding:18px 22px 22px">
+<span class="x">×</span><h4>Notice</h4>
+<div class="tabs"><span class="${tab === 0 ? "on" : ""}">Légende</span><span class="${tab === 1 ? "on" : ""}">Méthode</span><span>Navigation</span></div>
+<div style="margin-top:16px">${body}</div></div>`;
+const C1 = sheet(0, `<p class="note" style="margin-bottom:14px">Sous chaque carte, le talon et sa colline hachurée montrent à quel point la date est sûre. Les couleurs ne codent rien : elles distinguent les voisins.</p>${legendGrid()}`);
+const C2 = sheet(1, `<div class="meth">
+<section><h6>Une échelle linéaire</h6><p>Un pixel vaut le même nombre d'années partout. Les quelques millénaires de l'histoire humaine n'apparaissent qu'en zoomant fortement.</p></section>
+<section><h6>Des dates sourcées</h6><p>Chaque événement s'appuie sur la source la plus complète et fiable, souvent l'article Wikipédia en anglais et l'article scientifique dont dépend la date. Chaque source a été lue ; aucune ne contredit sa carte.</p><div class="src"><span>Wikipedia: Big Bang</span><span>Planck 2020 · doi</span></div></section>
+<section><h6>Ce que mesure une marge</h6><p>La largeur d'une colline est la fourchette publiée, centrée sur la date retenue : selon les cas, une barre d'erreur de mesure ou l'écart entre plusieurs estimations. Sa forme arrondie signale une borne floue ; ce n'est pas une courbe de probabilité.</p></section>
+<section><h6>Âge et ordre</h6><p>L'âge de l'univers, 13,787 milliards d'années, est connu à ± 20 millions d'années. Les événements de l'univers primordial sont datés depuis le Big Bang : ils glisseraient avec lui sans changer d'ordre.</p></section>
+<section><h6>Les périodes géologiques</h6><p>Découpage, dates et couleurs de la charte chronostratigraphique internationale (ICS). Un fondu entre deux périodes montre l'incertitude sur leur limite.</p></section>
+<section><h6>Un choix d'événements</h6><p>121 événements, choisis et résumés. Les grands repères restent visibles à toute échelle ; les autres apparaissent quand la vue couvre moins d'un milliard, puis de cent millions d'années. Une erreur ? <a href="#">Signalez-la sur GitHub</a>.</p></section>
+</div>`);
+
+document.getElementById("appA").innerHTML = frame(A, false);
+document.getElementById("appB").innerHTML = frame(B);
+document.getElementById("appC1").innerHTML = frame(C1);
+document.getElementById("appC2").innerHTML = frame(C2);
+
+const boards = document.getElementById("boards"), n = document.getElementById("night"), d = document.getElementById("day");
+const set = day => { boards.classList.toggle("day", day); n.setAttribute("aria-pressed", !day); d.setAttribute("aria-pressed", day); };
+n.onclick = () => set(false); d.onclick = () => set(true);
+}
+</script>
