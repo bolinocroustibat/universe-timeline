@@ -47,8 +47,8 @@ const text = {
 		fr: "Affichez l'histoire de la Terre.",
 	},
 	strata: {
-		en: "This button, at the top of the screen, shows its geological ages at the top of the timeline, from its formation 4.57 billion years ago to today.",
-		fr: "Ce bouton, en haut de l'écran, montre ses âges géologiques en haut de la frise, de sa formation il y a 4,57 milliards d'années à aujourd'hui.",
+		en: "This button shows its geological ages at the top of the timeline, from its formation 4.57 billion years ago to today.",
+		fr: "Ce bouton montre ses âges géologiques en haut de la frise, de sa formation il y a 4,57 milliards d'années à aujourd'hui.",
 	},
 	chart: {
 		en: "Its divisions, their dates and colours follow geologists' international chart (International Commission on Stratigraphy).",
