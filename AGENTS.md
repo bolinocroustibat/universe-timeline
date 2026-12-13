@@ -50,6 +50,7 @@ This is a single self-contained **SvelteKit 5 + Bun** static-data web app ("The 
 - Localize user-facing text with `$currentLocale`. The locale is the path: `/fr` or `/en` (`src/routes/[lang=locale]`, matcher in `src/params.ts`); `+layout.svelte` sets `currentLocale` from it, including during SSR. `/` redirects (307) to the locale in the `locale` cookie, set by the selector, else the `Accept-Language` one. Helpers live in `src/lib/utils/locale.ts`.
 - Plans for larger features live in `docs/plans/`; do not implement them unless asked.
 
-### Event sources
-- `sources` in `events.jsonc` record where the scientific information comes from: pick the most complete and reliable source, whatever its language. That is often the English Wikipedia article, plus the paper (a `https://doi.org/...` URL) when a date rests on one. A source does not need to match the card's language, so English sources serve the French texts too: do not add French articles for that or flag it in reviews.
-- Add a source only after opening it and checking it backs the event's date and the claims of its description. When it disagrees, fix the event or leave it unsourced; never cite a page that contradicts the card.
+### Sources of events and geological periods
+- `sources` in `events.jsonc` (and in `geologicalPeriods.jsonc`) record where the scientific information comes from: pick the most complete and reliable source, whatever its language. That is often the English Wikipedia article, plus the paper (a `https://doi.org/...` URL) when a date rests on one. A source does not need to match the card's language, so English sources serve the French texts too: do not add French articles for that or flag it in reviews.
+- Every event or geological period you add must come with its sources. When you change the dates, uncertainties or text of one, check again that its sources back the new version, and update them if not.
+- Add a source only after opening it and checking it backs the dates and the claims of the description. When it disagrees, fix the card or leave it unsourced; never cite a page that contradicts the card.
