@@ -4639,5 +4639,65 @@
 				"url": "https://en.wikipedia.org/wiki/Tunguska_event"
 			}
 		]
+	},
+	{
+		"id": 213,
+		"importance": 2,
+		"ink": "graphite",
+		"startDate": -12500000000,
+		"startUncertainty": null,
+		"endDate": -11000000000,
+		"endUncertainty": null,
+		"name": {
+			"en": "Formation of the Milky Way's globular clusters",
+			"fr": "Formation des amas globulaires de la Voie lactée"
+		},
+		"description": {
+			"en": "Over 150 globular clusters, dense balls of hundreds of thousands of old stars poor in heavy elements, orbit the Milky Way, mostly in its halo. Those poorest in heavy elements formed about 12.5 billion years ago on average, the richest about 11 billion years ago. Among the oldest objects in the galaxy, they set a lower limit on the age of the universe.",
+			"fr": "Plus de 150 amas globulaires, des boules denses de centaines de milliers de vieilles étoiles pauvres en éléments lourds, gravitent autour de la Voie lactée, surtout dans son halo. Les plus pauvres en éléments lourds se sont formés il y a environ 12,5 milliards d'années en moyenne, les plus riches il y a environ 11 milliards d'années. Parmi les plus vieux objets de la galaxie, ils fixent une limite inférieure à l'âge de l'univers."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: Globular cluster",
+				"url": "https://en.wikipedia.org/wiki/Globular_cluster"
+			},
+			{
+				"label": "VandenBerg et al. 2013, ApJ",
+				"url": "https://doi.org/10.1088/0004-637X/775/2/134"
+			}
+		]
+	},
+	{
+		"id": 214,
+		"importance": 2,
+		"ink": "bistre",
+		"date": -4568200000,
+		"dateUncertainty": null,
+		"name": {
+			"en": "Radioactive isotopes seed the Sun's birth cloud",
+			"fr": "Des isotopes radioactifs ensemencent le nuage natal du Soleil"
+		},
+		"description": {
+			"en": "Meteorites show that the young Solar System held short-lived radioactive isotopes, such as aluminium-26 and iron-60, made by massive stars and supernovae. A nearby supernova may have brought them and triggered the collapse of the Sun's birth cloud; another idea is that the Sun formed at the edge of a bubble blown by the winds of a Wolf-Rayet star, which brings aluminium-26 but little iron-60. The heat from the decay of aluminium-26 melted early planetesimals, such as the asteroid Vesta.",
+			"fr": "Les météorites montrent que le jeune système solaire contenait des isotopes radioactifs de courte durée de vie, comme l'aluminium 26 et le fer 60, produits par les étoiles massives et les supernovae. Une supernova proche a pu les apporter et déclencher l'effondrement du nuage où est né le Soleil ; selon une autre hypothèse, le Soleil s'est formé au bord d'une bulle soufflée par les vents d'une étoile Wolf-Rayet, qui apporte de l'aluminium 26 mais peu de fer 60. La chaleur de la désintégration de l'aluminium 26 a fait fondre les premiers planétésimaux, comme l'astéroïde Vesta."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: Formation and evolution of the Solar System",
+				"url": "https://en.wikipedia.org/wiki/Formation_and_evolution_of_the_Solar_System"
+			},
+			{
+				"label": "Wikipedia: Aluminium-26",
+				"url": "https://en.wikipedia.org/wiki/Aluminium-26"
+			},
+			{
+				"label": "Wikipedia: Isotopes of iron",
+				"url": "https://en.wikipedia.org/wiki/Isotopes_of_iron#Iron-60"
+			},
+			{
+				"label": "Dwarkadas et al. 2017, ApJ",
+				"url": "https://doi.org/10.3847/1538-4357/aa992e"
+			}
+		]
 	}
 ]
