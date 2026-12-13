@@ -99,8 +99,9 @@
 	   it (kept equal), and its side margins */
 	--dock-gap: 16px;
 	--dock-inline: 12px;
-	/* The header's height; its side margins are the dock's */
-	--header-height: 40px;
+	/* The header's height; its side margins are the dock's. None on small screens,
+	   where its buttons are in the navigation dock */
+	--header-height: 0px;
 
 	@variant large {
 		--neatline-band: 6px;

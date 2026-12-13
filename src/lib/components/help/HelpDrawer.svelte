@@ -1,5 +1,7 @@
 <script lang="ts">
 import { fade, fly } from "svelte/transition"
+import Credits from "#lib/components/footer/Credits.svelte"
+import InstallButton from "#lib/components/header/InstallButton.svelte"
 import StrataToggle from "#lib/components/header/StrataToggle.svelte"
 import EventAnatomyFigure from "#lib/components/help/EventAnatomyFigure.svelte"
 import LegendGlyph, {
@@ -241,6 +243,12 @@ function handleKeydown(event: KeyboardEvent): void {
 				</p>
 			</div>
 		</section>
+	</div>
+
+	<!-- Small screens: what the header and the credits line hold there, as they are hidden -->
+	<div class="mt-4 flex items-center justify-between gap-3 large:hidden">
+		<Credits />
+		<InstallButton />
 	</div>
 </div>
 

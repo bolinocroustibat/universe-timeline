@@ -8,6 +8,12 @@ import type { SupportedLocales } from "#lib/types/index.js"
 import { localePath, SUPPORTED_LOCALES } from "#lib/utils/locale.js"
 import { goto } from "$app/navigation"
 
+/**
+ * `compact`: the language's code ("FR") in a square button, its menu opening upwards,
+ * for the navigation dock on small screens (DockTools).
+ */
+let { compact = false }: { compact?: boolean } = $props()
+
 let isOpen = $state(false)
 let dropdownRef: HTMLDivElement | undefined
 let buttonRef: HTMLButtonElement | undefined
@@ -59,26 +65,32 @@ function handleKeydown(event: KeyboardEvent) {
 		onclick={toggleDropdown}
 		aria-expanded={isOpen}
 		aria-controls="locale-menu"
-		class="flex items-center gap-1 py-0.5 text-sm cursor-pointer text-foreground border-b border-foreground transition-colors duration-200 hover:text-accent hover:border-accent"
+		class={compact
+			? "grid h-[26px] w-8 place-items-center border border-border text-[11px] font-semibold cursor-pointer text-muted transition-colors duration-200 hover:text-foreground"
+			: "flex items-center gap-1 py-0.5 text-sm cursor-pointer text-foreground border-b border-foreground transition-colors duration-200 hover:text-accent hover:border-accent"}
 		aria-label="{label[$currentLocale]}{getLocaleName($currentLocale)}"
 	>
-		<span>{getLocaleName($currentLocale)}</span>
-		<svg
-			class="w-3.5 h-3.5 transition-transform duration-200 {isOpen ? 'rotate-180' : ''}"
-			aria-hidden="true"
-			fill="none"
-			stroke="currentColor"
-			viewBox="0 0 24 24"
-		>
-			<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
-		</svg>
+		{#if compact}
+			{$currentLocale.toUpperCase()}
+		{:else}
+			<span>{getLocaleName($currentLocale)}</span>
+			<svg
+				class="w-3.5 h-3.5 transition-transform duration-200 {isOpen ? 'rotate-180' : ''}"
+				aria-hidden="true"
+				fill="none"
+				stroke="currentColor"
+				viewBox="0 0 24 24"
+			>
+				<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+			</svg>
+		{/if}
 	</button>
 
 	<!-- Dropdown Menu -->
 	{#if isOpen}
 		<div
 			id="locale-menu"
-			class="absolute right-0 mt-2 min-w-36 bg-surface-raised border border-foreground shadow-[4px_4px_0_var(--theme-offset-shadow)] z-[9999]"
+			class="absolute right-0 {compact ? 'bottom-full mb-2' : 'mt-2'} min-w-36 bg-surface-raised border border-foreground shadow-[4px_4px_0_var(--theme-offset-shadow)] z-[9999]"
 		>
 			<div class="py-1">
 				{#each locales as locale}

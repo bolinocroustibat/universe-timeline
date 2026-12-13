@@ -3,6 +3,7 @@ import type { Snippet } from "svelte"
 import Footer from "#lib/components/footer/Footer.svelte"
 import Header from "#lib/components/header/Header.svelte"
 import RotateHint from "#lib/components/RotateHint.svelte"
+import TitleFlash from "#lib/components/TitleFlash.svelte"
 import { SITE_DESCRIPTION, SITE_TITLE } from "#lib/constants/site.js"
 import { currentLocale } from "#lib/stores/localeStore.js"
 import type { SupportedLocales } from "#lib/types/index.js"
@@ -44,8 +45,9 @@ $effect.pre(() => {
 
 <!-- As high as the visible viewport (h-dvh), so the browser's toolbars on a phone hide
      nothing of the page -->
-<div class="landscape-required main-container h-dvh bg-background flex flex-col">
+<div class="landscape-required main-container relative h-dvh bg-background flex flex-col">
 	<Header />
+	<TitleFlash />
 	{@render children()}
 	<Footer />
 </div>

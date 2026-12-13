@@ -5,6 +5,7 @@ import LeftArrow from "#lib/components/main/ArrowLeft.svelte"
 import RightArrow from "#lib/components/main/ArrowRight.svelte"
 import Content from "#lib/components/main/content/Content.svelte"
 import DebugInfo from "#lib/components/main/DebugInfo.svelte"
+import DockTools from "#lib/components/main/DockTools.svelte"
 import TimelineNavigator from "#lib/components/main/TimelineNavigator.svelte"
 import {
 	getZoomScale,
@@ -647,6 +648,10 @@ function handleNavigatorTrackWidthChange(width: number) {
 			class="flex items-center justify-center border border-foreground bg-surface px-4 py-2"
 		>
 			<Zoom onZoomRequest={(level) => performZoom(level)} />
+		</div>
+		<!-- Small screens: the header's buttons, as there is no header -->
+		<div class="flex items-center border border-foreground bg-surface px-2 large:hidden">
+			<DockTools />
 		</div>
 	</div>
 </main>
