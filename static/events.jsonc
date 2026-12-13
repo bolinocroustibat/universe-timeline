@@ -777,17 +777,13 @@
 			"fr": "Premiers hominidés bipèdes"
 		},
 		"description": {
-			"en": "Australopithecines, which appear about 4.2 million years ago in East Africa, walk upright on a regular basis while still climbing trees. Lucy, an Australopithecus afarensis found in Ethiopia, lived about 3.2 million years ago. Earlier hominins such as Ardipithecus may already have walked on two legs at times.",
-			"fr": "Les australopithèques, apparus il y a environ 4,2 millions d'années en Afrique de l'Est, marchent debout de façon régulière tout en grimpant encore aux arbres. Lucy, une Australopithecus afarensis découverte en Éthiopie, a vécu il y a environ 3,2 millions d'années. Des hominines plus anciens comme Ardipithecus marchaient peut-être déjà parfois sur deux jambes."
+			"en": "Australopithecines, which appear about 4.2 million years ago in East Africa, walk upright on a regular basis while still climbing trees. Earlier hominins such as Ardipithecus may already have walked on two legs at times.",
+			"fr": "Les australopithèques, apparus il y a environ 4,2 millions d'années en Afrique de l'Est, marchent debout de façon régulière tout en grimpant encore aux arbres. Des hominines plus anciens comme Ardipithecus marchaient peut-être déjà parfois sur deux jambes."
 		},
 		"sources": [
 			{
 				"label": "Wikipedia: Australopithecus",
 				"url": "https://en.wikipedia.org/wiki/Australopithecus"
-			},
-			{
-				"label": "Wikipedia: Lucy (Australopithecus)",
-				"url": "https://en.wikipedia.org/wiki/Lucy_(Australopithecus)"
 			}
 		]
 	},
