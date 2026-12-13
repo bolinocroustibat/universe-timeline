@@ -3285,59 +3285,5 @@
 				"url": "https://en.wikipedia.org/wiki/Maya_civilization"
 			}
 		]
-	},
-	{
-		"id": 159,
-		"importance": 3,
-		"ink": "verdigris",
-		"date": 1928,
-		"dateUncertainty": null,
-		"name": {
-			"en": "Fleming discovers penicillin",
-			"fr": "Fleming découvre la pénicilline"
-		},
-		"description": {
-			"en": "At St Mary's Hospital in London, Alexander Fleming finds a culture plate contaminated by a mould, around which bacteria do not grow. The mould secretes a substance he names penicillin, the first antibiotic discovered. Purified at Oxford by Howard Florey and Ernst Chain in 1940, it is produced in such quantities that by D-Day, in 1944, it can treat all the wounded Allied troops.",
-			"fr": "À l'hôpital St Mary de Londres, Alexander Fleming trouve une boîte de culture contaminée par une moisissure, autour de laquelle les bactéries ne poussent pas. La moisissure sécrète une substance qu'il nomme pénicilline, le premier antibiotique découvert. Purifiée à Oxford par Howard Florey et Ernst Chain en 1940, elle est produite en telles quantités qu'au débarquement de 1944, elle peut soigner tous les blessés alliés."
-		},
-		"sources": [
-			{
-				"label": "Wikipedia: History of penicillin",
-				"url": "https://en.wikipedia.org/wiki/History_of_penicillin"
-			},
-			{
-				"label": "Wikipedia: Alexander Fleming",
-				"url": "https://en.wikipedia.org/wiki/Alexander_Fleming"
-			}
-		]
-	},
-	{
-		"id": 160,
-		"importance": 3,
-		"ink": "indigo",
-		"date": 1953,
-		"dateUncertainty": null,
-		"name": {
-			"en": "The double helix of DNA",
-			"fr": "La double hélice de l'ADN"
-		},
-		"description": {
-			"en": "On 25 April 1953, Francis Crick and James Watson describe the double helix structure of DNA in Nature. Their model relies on Rosalind Franklin's unpublished X-ray work, which Watson saw without her permission; her data and Maurice Wilkins' appear in the same issue. The pairing of the bases suggests how genetic material copies itself.",
-			"fr": "Le 25 avril 1953, Francis Crick et James Watson décrivent dans Nature la structure en double hélice de l'ADN. Leur modèle s'appuie sur les travaux de diffraction X inédits de Rosalind Franklin, que Watson a vus sans son autorisation ; ses données et celles de Maurice Wilkins paraissent dans le même numéro. L'appariement des bases suggère comment le matériel génétique se copie."
-		},
-		"sources": [
-			{
-				"label": "Wikipedia: Molecular Structure of Nucleic Acids: A Structure for Deoxyribose Nucleic Acid",
-				"url": "https://en.wikipedia.org/wiki/Molecular_Structure_of_Nucleic_Acids:_A_Structure_for_Deoxyribose_Nucleic_Acid"
-			},
-			{
-				"label": "Watson & Crick 1953, Nature",
-				"url": "https://doi.org/10.1038/171737a0"
-			},
-			{
-				"label": "Franklin & Gosling 1953, Nature",
-				"url": "https://doi.org/10.1038/171740a0"
-			}
-		]
 	}
 ]
