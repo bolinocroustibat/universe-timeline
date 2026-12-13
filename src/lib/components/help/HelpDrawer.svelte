@@ -14,7 +14,7 @@ import type { LocalizedText } from "#lib/types/index.js"
 
 /**
  * The help drawer, under the header on the right: how to read the timeline (an event
- * dissected, the other shapes, zooming), Earth's history and the sources.
+ * dissected, the legend, zooming), Earth's history and the sources.
  */
 
 interface Props {
@@ -77,8 +77,8 @@ const anatomy: { label: string; term: LocalizedText; text: LocalizedText }[] = [
 		label: "1",
 		term: { en: "The event", fr: "L'événement" },
 		text: {
-			en: ": its name and dates. Click it to read its description.",
-			fr: " : son nom et ses dates. Cliquez dessus pour lire sa description.",
+			en: ": its name and dates. Click or tap it to read its description.",
+			fr: " : son nom et ses dates. Cliquez ou touchez-le pour lire sa description.",
 		},
 	},
 	{
