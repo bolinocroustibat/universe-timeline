@@ -147,14 +147,6 @@ const shapes: {
 			fr: "Marge plus large que la carte : la carte s'étend au-dessus d'elle.",
 		},
 	},
-	{
-		kind: "period",
-		term: { en: "Fade between periods", fr: "Fondu entre périodes" },
-		text: {
-			en: "The boundary between two geological periods, known to within the fade's width.",
-			fr: "Limite entre deux périodes géologiques, connue à la largeur du fondu près.",
-		},
-	},
 ]
 
 const navigation: {
