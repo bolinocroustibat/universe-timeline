@@ -3,7 +3,6 @@ import { currentLocale } from "#lib/stores/localeStore.js"
 
 const labels = {
 	source: { en: "source code", fr: "code source" },
-	issue: { en: "report an issue", fr: "signaler un problème" },
 }
 </script>
 
@@ -21,9 +20,6 @@ const labels = {
 			</a>
 			<a href="https://github.com/bolinocroustibat/universe-timeline" target="_blank" rel="noopener noreferrer" class="underline-offset-2 hover:underline hover:text-accent transition-colors">
 				{labels.source[$currentLocale]}
-			</a>
-			<a href="https://github.com/bolinocroustibat/universe-timeline/issues" target="_blank" rel="noopener noreferrer" class="hidden large:inline underline-offset-2 hover:underline hover:text-accent transition-colors">
-				{labels.issue[$currentLocale]}
 			</a>
 		</div>
 	</div>
