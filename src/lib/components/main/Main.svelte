@@ -12,6 +12,7 @@ import {
 	MAX_ZOOM_LEVEL,
 	PINCH_ZOOM_STEP_PX,
 	TIME_CONSTANTS,
+	TOUCH_PINCH_STEP_RATIO,
 	WHEEL_ZOOM_STEP_PX,
 } from "#lib/constants/index.js"
 import { debugEnabled } from "#lib/stores/debugStore.js"
@@ -41,6 +42,7 @@ import {
 	getCenteredLeftEdgeOffset,
 	getMinLeftEdgeOffset,
 } from "#lib/utils/timelineViewport.js"
+import { pinchLevelChange } from "#lib/utils/touchPinch.js"
 import {
 	createWheelZoomState,
 	normalizeWheelDelta,
@@ -63,6 +65,15 @@ let startClientX = 0
 let startClientY = 0
 let pointerDownTarget: Element | null = null
 let panStartLeftEdgeYearOffset = 0
+// Fingers on the timeline (touch only), by pointer id: two of them make a pinch
+const touchPoints = new Map<number, { x: number; y: number }>()
+// The pinch under way: the fingers' spread and the zoom level when it began, and the
+// year between the fingers, which stays between them as they zoom and move
+let pinch: {
+	startDistance: number
+	startLevel: number
+	anchorYear: number
+} | null = null
 
 // A shared link (?at=…&zoom=…&event=…) opens on its view. Read in the browser only: the
 // zoom store is a module singleton, and setting it while rendering on the server would
@@ -232,6 +243,9 @@ onMount(() => {
 		window.removeEventListener("pointermove", handleDragMove)
 		window.removeEventListener("pointerup", stopDragging)
 		window.removeEventListener("pointercancel", stopDragging)
+		window.removeEventListener("pointermove", handleTouchMove)
+		window.removeEventListener("pointerup", handleTouchEnd)
+		window.removeEventListener("pointercancel", handleTouchEnd)
 		window.removeEventListener("orientationchange", handleOrientationChange)
 		window.visualViewport?.removeEventListener(
 			"resize",
@@ -319,6 +333,15 @@ let canPanLater = $derived(
 
 function handlePointerDown(e: PointerEvent) {
 	if (!containerElement || e.button !== 0) return
+	if (e.pointerType === "touch") {
+		trackTouch(e)
+		// A second finger: the drag of the first becomes a pinch
+		if (touchPoints.size === 2) {
+			startPinch()
+			return
+		}
+		if (pinch) return
+	}
 	// A drag is under way: ignore this finger (unless the drag's pointer was lost)
 	if (
 		dragPointerId !== null &&
@@ -341,6 +364,94 @@ function handlePointerDown(e: PointerEvent) {
 	window.addEventListener("pointermove", handleDragMove, { passive: false })
 	window.addEventListener("pointerup", stopDragging)
 	window.addEventListener("pointercancel", stopDragging)
+}
+
+/** Starts following a finger on the timeline, for a possible pinch */
+function trackTouch(e: PointerEvent): void {
+	if (touchPoints.size === 0) {
+		window.addEventListener("pointermove", handleTouchMove, { passive: false })
+		window.addEventListener("pointerup", handleTouchEnd)
+		window.addEventListener("pointercancel", handleTouchEnd)
+	}
+	touchPoints.set(e.pointerId, { x: e.clientX, y: e.clientY })
+}
+
+/** The two fingers' spread (screen px) and the timeline X midway between them */
+function getPinchGeometry(): { distance: number; midX: number } | null {
+	if (!containerElement || touchPoints.size !== 2) return null
+	const [a, b] = [...touchPoints.values()]
+	return {
+		distance: Math.hypot(b.x - a.x, b.y - a.y),
+		midX: screenToTimelineX(containerElement, (a.x + b.x) / 2, (a.y + b.y) / 2),
+	}
+}
+
+function startPinch(): void {
+	const geometry = getPinchGeometry()
+	if (!geometry || !containerElement) return
+	// End the first finger's drag, without the tap it would read on release
+	if (dragPointerId !== null) {
+		if (containerElement.hasPointerCapture(dragPointerId)) {
+			containerElement.releasePointerCapture(dragPointerId)
+		}
+		dragPointerId = null
+		pointerDownTarget = null
+		window.removeEventListener("pointermove", handleDragMove)
+		window.removeEventListener("pointerup", stopDragging)
+		window.removeEventListener("pointercancel", stopDragging)
+		containerElement.style.cursor = "grab"
+	}
+	pinch = {
+		startDistance: geometry.distance,
+		startLevel: $zoomLevel,
+		anchorYear:
+			TIME_CONSTANTS.START_YEAR +
+			leftEdgeYearOffset +
+			geometry.midX * yearsPerPixel,
+	}
+}
+
+function handleTouchMove(e: PointerEvent): void {
+	if (!touchPoints.has(e.pointerId)) return
+	touchPoints.set(e.pointerId, { x: e.clientX, y: e.clientY })
+	if (!pinch || viewportWidth <= 0) return
+	e.preventDefault()
+	const geometry = getPinchGeometry()
+	if (!geometry) return
+	const level = Math.max(
+		1,
+		Math.min(
+			MAX_ZOOM_LEVEL,
+			pinch.startLevel +
+				pinchLevelChange(
+					pinch.startDistance,
+					geometry.distance,
+					TOUCH_PINCH_STEP_RATIO,
+				),
+		),
+	)
+	const screenFraction = geometry.midX / viewportWidth
+	if (level !== $zoomLevel) {
+		performZoom(level, pinch.anchorYear, screenFraction)
+	} else {
+		// Same level: the fingers moving together pan the timeline
+		leftEdgeYearOffset = getAnchoredLeftEdgeOffset(
+			pinch.anchorYear,
+			screenFraction,
+			viewportYearSpan,
+		)
+	}
+}
+
+function handleTouchEnd(e: PointerEvent): void {
+	if (!touchPoints.delete(e.pointerId)) return
+	// One finger lifted ends the pinch; the other doesn't pan until put down again
+	if (touchPoints.size < 2) pinch = null
+	if (touchPoints.size === 0) {
+		window.removeEventListener("pointermove", handleTouchMove)
+		window.removeEventListener("pointerup", handleTouchEnd)
+		window.removeEventListener("pointercancel", handleTouchEnd)
+	}
 }
 
 function handlePointerUp(e: PointerEvent) {

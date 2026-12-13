@@ -127,6 +127,14 @@ export const WHEEL_ZOOM_STEP_PX = 90
 /** Same as `WHEEL_ZOOM_STEP_PX` for a trackpad pinch, whose deltas are much smaller. */
 export const PINCH_ZOOM_STEP_PX = 25
 
+/**
+ * Two-finger pinch on a touch screen (see `src/lib/utils/touchPinch.ts`): the spread
+ * between the fingers grows or shrinks by this factor per zoom level. A level spans
+ * about 1.8 times the next one, so the timeline follows the fingers a little faster
+ * than they move, which reads as more responsive.
+ */
+export const TOUCH_PINCH_STEP_RATIO = 1.4
+
 /** Minimum time between two zoom levels within one gesture (ms). */
 export const WHEEL_ZOOM_COOLDOWN_MS = 100
 
