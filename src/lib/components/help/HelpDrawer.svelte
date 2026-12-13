@@ -27,7 +27,7 @@ const text = {
 	title: { en: "How to read the timeline", fr: "Comment lire la frise" },
 	close: { en: "Close help", fr: "Fermer l'aide" },
 	example: {
-		en: "Each event stands above the time axis, and the shape drawn beneath it shows how sure its dates are. Take the Cambrian explosion, whose start is dated far more precisely than its end:",
+		en: "Each event stands above the time axis, and the shape drawn beneath it shows how certain its dates are. Take the Cambrian explosion, whose start is dated far more precisely than its end:",
 		fr: "Chaque événement se tient au-dessus de l'axe du temps, et la forme dessinée sous lui montre à quel point ses dates sont sûres. Prenons l'explosion cambrienne, dont le début est bien mieux daté que la fin :",
 	},
 	shapes: {
@@ -90,7 +90,7 @@ const anatomy: { label: string; term: LocalizedText; text: LocalizedText }[] = [
 		label: "3",
 		term: { en: "Its certain span", fr: "Sa période certaine" },
 		text: {
-			en: ": it surely took place over the whole flat top.",
+			en: ": we are sure it took place over the whole flat top.",
 			fr: " : il a eu lieu à coup sûr sur tout le haut plat.",
 		},
 	},
