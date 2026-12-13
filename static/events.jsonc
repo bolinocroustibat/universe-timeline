@@ -198,20 +198,34 @@
 		"id": 3,
 		"importance": 1,
 		"ink": "verdigris",
-		"date": -4540000000,
-		"dateUncertainty": 90000000,
+		"startDate": -4568000000,
+		"startUncertainty": 0,
+		"endDate": -4548000000,
+		"endUncertainty": 20000000,
 		"name": {
 			"en": "Formation of Earth",
 			"fr": "Formation de la Terre"
 		},
 		"description": {
-			"en": "Small particles collide and stick together, gradually building Earth through accretion. The planet's core, mantle, and crust develop as heavier elements sink toward the center.",
-			"fr": "De petites particules entrent en collision et s'agglomèrent, construisant progressivement la Terre par accrétion. Le noyau, le manteau et la croûte terrestres se développent alors que les éléments plus lourds s'enfoncent vers le centre."
+			"en": "The Earth grows by accretion: dust and debris in the disc around the young Sun clump into ever larger bodies, which collide and merge. As it heats up, its iron sinks to the centre and forms the core beneath a rocky mantle; the decay of hafnium into tungsten shows that most of this was done within about 30 million years. The classic age of the Earth, 4.54 billion years ± 50 million years, comes from dating meteorites and corresponds to the final stages of this accretion.",
+			"fr": "La Terre grandit par accrétion : les poussières et les débris du disque qui entoure le jeune Soleil s'agglomèrent en corps de plus en plus gros, qui entrent en collision et fusionnent. En s'échauffant, son fer plonge vers le centre et forme le noyau sous un manteau rocheux ; la désintégration du hafnium en tungstène montre que l'essentiel est achevé en 30 millions d'années environ. L'âge classique de la Terre, 4,54 milliards d'années à ± 50 millions d'années près, tiré de la datation des météorites, correspond aux dernières étapes de cette accrétion."
 		},
 		"sources": [
 			{
 				"label": "Wikipedia: Age of Earth",
 				"url": "https://en.wikipedia.org/wiki/Age_of_Earth"
+			},
+			{
+				"label": "Wikipedia: History of Earth",
+				"url": "https://en.wikipedia.org/wiki/History_of_Earth"
+			},
+			{
+				"label": "Kleine et al. 2002, Nature",
+				"url": "https://doi.org/10.1038/nature00982"
+			},
+			{
+				"label": "Yin et al. 2002, Nature",
+				"url": "https://doi.org/10.1038/nature00995"
 			}
 		]
 	},
