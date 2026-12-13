@@ -25,6 +25,7 @@ import {
 	sortLayoutsForPainting,
 } from "#lib/utils/eventLayout.js"
 import { getEventDateRange, isEventRangeVisible } from "#lib/utils/eventSpan.js"
+import { formatSourcesLine } from "#lib/utils/formatters.js"
 import {
 	buildGeologicalPeriodIndex,
 	buildVisibleGeologicalPeriodLayouts,
@@ -260,6 +261,7 @@ const selectedGeologicalPeriodUnfolded = $derived.by(() => {
 		roomBottom: contentHeight - stage.bottom,
 		title: layout.name[$currentLocale],
 		description: layout.description[$currentLocale],
+		sources: formatSourcesLine(layout.sources ?? [], $currentLocale),
 	})
 })
 

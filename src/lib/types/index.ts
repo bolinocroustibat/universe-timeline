@@ -30,6 +30,8 @@ export interface GeologicalPeriod {
 	name: LocalizedText
 	description: LocalizedText
 	color: string
+	/** Optional references for its dates and colour, shown as a footnote when unfolded */
+	sources?: Source[]
 }
 /** Names of the eight event inks of the Atlas palette (`--ink-0` … `--ink-7` in app.css, in this order). */
 export type EventInk =
@@ -48,8 +50,11 @@ export type EventInk =
  */
 export type EventImportance = 1 | 2 | 3
 
-/** A reference backing an event's dates and text: a Wikipedia article, a paper (via doi.org). */
-export interface EventSource {
+/**
+ * A reference backing an event's or a period's dates and text: a Wikipedia article, a
+ * paper (via doi.org), a chart.
+ */
+export interface Source {
 	label: string
 	url: string
 }
@@ -65,7 +70,7 @@ interface EventBase {
 	name: LocalizedText
 	description: LocalizedText
 	/** Optional references, shown as a footnote under the unfolded card's description. */
-	sources?: EventSource[]
+	sources?: Source[]
 }
 
 /**

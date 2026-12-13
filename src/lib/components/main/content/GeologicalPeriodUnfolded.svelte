@@ -1,4 +1,5 @@
 <script lang="ts">
+import SourcesNote from "#lib/components/main/content/SourcesNote.svelte"
 import { TIME_CONSTANTS } from "#lib/constants/index.js"
 import { currentLocale } from "#lib/stores/localeStore.js"
 import { DETAIL_POPOVER_Z_INDEX } from "#lib/utils/detailPopoverLayout.js"
@@ -12,7 +13,7 @@ import { bindDismissClick } from "#lib/utils/pointerClickOrDrag.js"
 /**
  * A selected geological period, unfolded in place: the band itself, in its own tint, at
  * its own place, grown down to show its name, its dates with their margins and its
- * description. Its side is drawn in a darker shade of its colour, like the thickness of
+ * description and sources. Its side is drawn in a darker shade of its colour, like the thickness of
  * a raised slab. Rendered at the content level, so it can reach over the events below.
  */
 
@@ -30,6 +31,21 @@ const tint = $derived(
 )
 const label = $derived(layout.name[$currentLocale])
 const description = $derived(layout.description[$currentLocale])
+const sources = $derived(layout.sources ?? [])
+
+// The height is estimated from the text's length; once rendered, the band shrinks to
+// what its text really takes (plus its 2px borders), never shorter than the band itself
+const BORDERS_Y = 2 * 2
+let contentRect: DOMRectReadOnly | undefined = $state()
+const contentHeight = $derived(Math.ceil(contentRect?.height ?? 0))
+const height = $derived(
+	contentHeight === 0
+		? geometry.height
+		: Math.min(
+				geometry.height,
+				Math.max(geometry.minHeight, contentHeight + BORDERS_Y),
+			),
+)
 const span = $derived(
 	formatGeologicalPeriodSpan({
 		start: layout.start,
@@ -48,22 +64,25 @@ const span = $derived(
 	aria-label={label}
 	class="period-unfolded absolute flex flex-col border-2 border-accent pointer-events-auto"
 	use:bindDismissClick={onClose}
-	style="--tint: {tint}; left: {geometry.x}px; top: {geometry.top}px; width: {geometry.width}px; height: {geometry.height}px; z-index: {DETAIL_POPOVER_Z_INDEX};"
+	style="--tint: {tint}; left: {geometry.x}px; top: {geometry.top}px; width: {geometry.width}px; height: {height}px; z-index: {DETAIL_POPOVER_Z_INDEX};"
 >
-	<div class="shrink-0 px-4 pt-4">
-		<div class="font-serif font-semibold text-[17px] leading-[1.4] line-clamp-2 text-foreground">
-			{label}
+	<div class="flex min-h-0 flex-col" bind:contentRect>
+		<div class="shrink-0 px-4 pt-4">
+			<div class="font-serif font-semibold text-[17px] leading-[1.4] line-clamp-2 text-foreground">
+				{label}
+			</div>
+			<div class="font-serif text-[13px] leading-[1.7] font-semibold text-foreground/80">{span}</div>
 		</div>
-		<div class="font-serif text-[13px] leading-[1.7] font-semibold text-foreground/80">{span}</div>
+		{#if description}
+			<div
+				data-scrollable
+				class="min-h-0 flex-1 overflow-y-auto px-4 pt-2 pb-4 text-[12.5px] leading-relaxed text-foreground/90"
+			>
+				{description}
+				<SourcesNote {sources} />
+			</div>
+		{/if}
 	</div>
-	{#if description}
-		<div
-			data-scrollable
-			class="min-h-0 flex-1 overflow-y-auto px-4 pt-2 pb-4 text-[12.5px] leading-relaxed text-foreground/90"
-		>
-			{description}
-		</div>
-	{/if}
 </div>
 
 <style>

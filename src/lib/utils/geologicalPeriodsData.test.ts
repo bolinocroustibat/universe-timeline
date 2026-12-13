@@ -63,5 +63,15 @@ describe("static/geologicalPeriods.jsonc", () => {
 			}
 			expect(period.color ?? "").toMatch(/^#[0-9A-Fa-f]{6}$/)
 		})
+
+		test(`${label} has well-formed sources, if any`, () => {
+			if (period.sources === undefined) return
+			expect(period.sources.length).toBeGreaterThan(0)
+			for (const source of period.sources) {
+				expect(Object.keys(source).sort()).toEqual(["label", "url"])
+				expect(source.label.trim()).not.toBe("")
+				expect(new URL(source.url).protocol).toBe("https:")
+			}
+		})
 	}
 })

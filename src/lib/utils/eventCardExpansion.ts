@@ -13,7 +13,7 @@ import {
 	clampCardToViewport,
 	type EventLayout,
 } from "#lib/utils/eventLayout.js"
-import { formatEventSourceLabel } from "#lib/utils/formatters.js"
+import { formatSourcesLine } from "#lib/utils/formatters.js"
 
 /**
  * Gap kept between an unfolded card and the viewport sides / zone top (px). On the
@@ -226,18 +226,6 @@ type UnfoldEventCardParams = {
 	periodsStartX: number
 }
 
-/** The sources footnote of an unfolded card, as EventCard writes it, to measure it */
-export function formatEventSourcesLine(
-	sources: { label: string }[],
-	locale: SupportedLocales,
-): string {
-	if (sources.length === 0) return ""
-	const labels = sources.map((source) =>
-		formatEventSourceLabel(source.label, locale),
-	)
-	return `Sources${locale === "fr" ? " :" : ":"} ${labels.join(" · ")}`
-}
-
 /**
  * Unfolds the selected event's card (when it has a description) and makes room for it:
  * when it opens upwards without filling the stage, the cards it would cover rise above
@@ -267,7 +255,7 @@ export function unfoldEventCard(
 		viewportWidth,
 		title: layout.event.name[locale],
 		description,
-		sources: formatEventSourcesLine(layout.event.sources ?? [], locale),
+		sources: formatSourcesLine(layout.event.sources ?? [], locale),
 	})
 	// Opening downwards or scrolling, the card already has all the room there is
 	if (expanded.direction === "down" || expanded.scrolls) {

@@ -5,6 +5,7 @@ import {
 	formatDateRange,
 	formatEventSourceLabel,
 	formatGeologicalPeriodSpan,
+	formatSourcesLine,
 	formatTimelineScale,
 	formatUncertaintyMargin,
 	getTimelineScaleBar,
@@ -287,5 +288,21 @@ describe("formatEventSourceLabel", () => {
 		expect(formatEventSourceLabel("Wallner et al. 2016, Nature", "fr")).toBe(
 			"Wallner et al. 2016, Nature",
 		)
+	})
+})
+
+describe("formatSourcesLine", () => {
+	test("reads as the card's footnote, in its language", () => {
+		const sources = [
+			{ label: "Wikipedia: Local Bubble" },
+			{ label: "Wallner et al. 2016, Nature" },
+		]
+		expect(formatSourcesLine(sources, "fr")).toBe(
+			"Sources : Wikipédia (Local Bubble) · Wallner et al. 2016, Nature",
+		)
+		expect(formatSourcesLine(sources, "en")).toBe(
+			"Sources: Wikipedia (Local Bubble) · Wallner et al. 2016, Nature",
+		)
+		expect(formatSourcesLine([], "en")).toBe("")
 	})
 })

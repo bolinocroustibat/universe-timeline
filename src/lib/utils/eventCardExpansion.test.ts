@@ -9,9 +9,9 @@ import {
 } from "#lib/constants/index.js"
 import {
 	EXPANDED_CARD_MARGIN_PX,
-	formatEventSourcesLine,
 	getExpandedEventCardGeometry,
 } from "#lib/utils/eventCardExpansion.js"
+import { formatSourcesLine } from "#lib/utils/formatters.js"
 
 const SHORT = "Sudden appearance of most modern animal phyla."
 const LONG = Array.from(
@@ -116,7 +116,7 @@ describe("getExpandedEventCardGeometry", () => {
 		const without = getExpandedEventCardGeometry(base)
 		const withSources = getExpandedEventCardGeometry({
 			...base,
-			sources: formatEventSourcesLine(
+			sources: formatSourcesLine(
 				[
 					{ label: "Wikipedia: Local Bubble" },
 					{ label: "Wallner et al. 2016, Nature" },
@@ -184,21 +184,5 @@ describe("getExpandedEventCardGeometry", () => {
 			const g = getExpandedEventCardGeometry({ ...base, bottom: 300 })
 			expect(g.direction).toBe("up")
 		})
-	})
-})
-
-describe("formatEventSourcesLine", () => {
-	test("reads as the card's footnote, in its language", () => {
-		const sources = [
-			{ label: "Wikipedia: Local Bubble" },
-			{ label: "Wallner et al. 2016, Nature" },
-		]
-		expect(formatEventSourcesLine(sources, "fr")).toBe(
-			"Sources : Wikipédia (Local Bubble) · Wallner et al. 2016, Nature",
-		)
-		expect(formatEventSourcesLine(sources, "en")).toBe(
-			"Sources: Wikipedia (Local Bubble) · Wallner et al. 2016, Nature",
-		)
-		expect(formatEventSourcesLine([], "en")).toBe("")
 	})
 })

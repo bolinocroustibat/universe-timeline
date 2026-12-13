@@ -484,3 +484,15 @@ export function formatEventSourceLabel(
 	const article = label.slice(WIKIPEDIA_LABEL_PREFIX.length)
 	return `${WIKIPEDIA_NAME[locale]} (${article})`
 }
+
+/** A footnote of sources as a card or period shows it, to measure it: "Sources : …" */
+export function formatSourcesLine(
+	sources: { label: string }[],
+	locale: SupportedLocales = "en",
+): string {
+	if (sources.length === 0) return ""
+	const labels = sources.map((source) =>
+		formatEventSourceLabel(source.label, locale),
+	)
+	return `Sources${locale === "fr" ? " :" : ":"} ${labels.join(" · ")}`
+}

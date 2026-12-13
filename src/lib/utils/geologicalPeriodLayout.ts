@@ -94,6 +94,11 @@ const UNFOLDED_TITLE_LINE_PX = 24
 const UNFOLDED_DATES_LINE_PX = 22
 const UNFOLDED_DESCRIPTION_GAP_PX = 8
 const UNFOLDED_DESCRIPTION_LINE_PX = 20.5
+/** Sources footnote: top margin, rule and padding, and line height (px). Matches SourcesNote. */
+const UNFOLDED_SOURCES_SPACING_Y = 17
+const UNFOLDED_SOURCES_LINE_PX = 15
+/** Added to the estimated text height, which can fall a few px short; too much is harmless */
+const UNFOLDED_TEXT_SLACK_PX = 4
 
 export type GeologicalPeriodUnfoldedGeometry = {
 	x: number
@@ -101,6 +106,8 @@ export type GeologicalPeriodUnfoldedGeometry = {
 	top: number
 	width: number
 	height: number
+	/** Never shorter than the band itself (px) */
+	minHeight: number
 	/** The description doesn't fit the room and scrolls inside the band */
 	scrolls: boolean
 }
@@ -110,8 +117,9 @@ export type GeologicalPeriodUnfoldedGeometry = {
  * top edge, with its own sides (pulled a margin in where the screen edge cuts it, so its
  * text is never cut), widened around its centre to at least
  * GEOLOGICAL_PERIOD_UNFOLDED_MIN_WIDTH_PX when narrower, growing down over the
- * bands and events below until its title, dates and description fit. Past `roomBottom`,
- * the description scrolls.
+ * bands and events below until its title, dates, description and sources fit. Past
+ * `roomBottom`, the description scrolls. The height is estimated generously from the
+ * text's length; rendered, the band shrinks to its content (GeologicalPeriodUnfolded).
  */
 export function getGeologicalPeriodUnfoldedGeometry({
 	bandX,
@@ -122,6 +130,7 @@ export function getGeologicalPeriodUnfoldedGeometry({
 	roomBottom,
 	title,
 	description,
+	sources = "",
 }: {
 	/** Visible part of the band (clamped to the viewport) */
 	bandX: number
@@ -134,6 +143,8 @@ export function getGeologicalPeriodUnfoldedGeometry({
 	roomBottom: number
 	title: string
 	description: string
+	/** The sources footnote as it reads (formatSourcesLine); empty when none */
+	sources?: string
 }): GeologicalPeriodUnfoldedGeometry {
 	const margin = GEOLOGICAL_PERIOD_UNFOLDED_MARGIN_PX
 	// The band's own edges, pulled in only where the screen edge cuts it
@@ -158,13 +169,20 @@ export function getGeologicalPeriodUnfoldedGeometry({
 	const titleLines = Math.min(2, Math.max(1, estimateLineCount(title, width)))
 	const descriptionHeight = description
 		? UNFOLDED_DESCRIPTION_GAP_PX +
+			UNFOLDED_TEXT_SLACK_PX +
 			estimateLineCount(description, width) * UNFOLDED_DESCRIPTION_LINE_PX
 		: 0
+	const sourcesHeight =
+		description && sources
+			? UNFOLDED_SOURCES_SPACING_Y +
+				estimateLineCount(sources, width) * UNFOLDED_SOURCES_LINE_PX
+			: 0
 	const contentHeight =
 		UNFOLDED_PADDING_Y +
 		titleLines * UNFOLDED_TITLE_LINE_PX +
 		UNFOLDED_DATES_LINE_PX +
-		descriptionHeight
+		descriptionHeight +
+		sourcesHeight
 	const fullHeight = Math.max(bandHeight, contentHeight)
 	const available = Math.max(bandHeight, roomBottom - margin - bandTop)
 
@@ -173,6 +191,7 @@ export function getGeologicalPeriodUnfoldedGeometry({
 		top: bandTop,
 		width,
 		height: Math.min(fullHeight, available),
+		minHeight: bandHeight,
 		scrolls: fullHeight > available,
 	}
 }
