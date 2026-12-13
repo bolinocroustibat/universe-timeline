@@ -5006,5 +5006,266 @@
 				"url": "https://www.conifers.org/pi/Pinus_longaeva.php"
 			}
 		]
+	},
+	{
+		"id": 226,
+		"importance": 2,
+		"ink": "graphite",
+		"startDate": -850000000,
+		"startUncertainty": null,
+		"endDate": -540000000,
+		"endUncertainty": null,
+		"name": {
+			"en": "Neoproterozoic Oxygenation Event",
+			"fr": "Oxygénation néoprotérozoïque"
+		},
+		"description": {
+			"en": "Between about 850 and 540 million years ago, oxygen in the air rises from less than 0.1% of today's level to more than 13% of it, and perhaps half of it at times. It is unclear whether this was one global event or a series of regional pulses. Some researchers link it to the spread of the first large animals in the Ediacaran, but evidence for the link is thin and it is debated; oxygen reaches roughly modern levels only in the Paleozoic.",
+			"fr": "Il y a environ 850 à 540 millions d'années, l'oxygène de l'air passe de moins de 0,1 % de son niveau actuel à plus de 13 %, et peut-être à la moitié par moments. On ignore s'il s'agit d'un seul événement mondial ou d'une série d'épisodes régionaux. Certains chercheurs le relient à l'essor des premiers grands animaux à l'Édiacarien, mais les preuves de ce lien sont minces et il est débattu ; l'oxygène n'atteint à peu près son niveau actuel qu'au Paléozoïque."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: Neoproterozoic oxygenation event",
+				"url": "https://en.wikipedia.org/wiki/Neoproterozoic_oxygenation_event"
+			},
+			{
+				"label": "Shields-Zhou & Och 2011, GSA Today",
+				"url": "https://doi.org/10.1130/GSATG102A.1"
+			},
+			{
+				"label": "Cooke et al. 2022, Royal Society Open Science",
+				"url": "https://doi.org/10.1098/rsos.211165"
+			}
+		]
+	},
+	{
+		"id": 227,
+		"importance": 3,
+		"ink": "madder",
+		"date": -113000000,
+		"dateUncertainty": null,
+		"name": {
+			"en": "First ants",
+			"fr": "Premières fourmis"
+		},
+		"description": {
+			"en": "The oldest undisputed ant, Vulcanidris, a 'hell ant' preserved as an impression in the limestone of the Crato Formation in Brazil, is about 113 million years old; the next oldest, in amber from Myanmar and France, are some 13 million years younger. Molecular clocks place the origin of modern ants earlier, about 139 to 158 million years ago. Ants become ecologically dominant only around 60 million years ago, after the Cretaceous; more than 13,800 species are described today.",
+			"fr": "La plus ancienne fourmi incontestée, Vulcanidris, une « fourmi de l'enfer » conservée en empreinte dans le calcaire de la formation de Crato, au Brésil, a environ 113 millions d'années ; les suivantes, prises dans l'ambre de Birmanie et de France, sont plus jeunes d'environ 13 millions d'années. Les horloges moléculaires placent l'origine des fourmis modernes plus tôt, il y a environ 139 à 158 millions d'années. Les fourmis ne deviennent écologiquement dominantes qu'il y a environ 60 millions d'années, après le Crétacé ; plus de 13 800 espèces sont décrites aujourd'hui."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: Ant",
+				"url": "https://en.wikipedia.org/wiki/Ant"
+			},
+			{
+				"label": "Wikipedia: Vulcanidris",
+				"url": "https://en.wikipedia.org/wiki/Vulcanidris"
+			},
+			{
+				"label": "Lepeco et al. 2025, Current Biology",
+				"url": "https://doi.org/10.1016/j.cub.2025.03.023"
+			},
+			{
+				"label": "Moreau & Bell 2013, Evolution",
+				"url": "https://doi.org/10.1111/evo.12105"
+			}
+		]
+	},
+	{
+		"id": 228,
+		"importance": 2,
+		"ink": "indigo",
+		"startDate": -66000000,
+		"startUncertainty": null,
+		"endDate": -48070000,
+		"endUncertainty": null,
+		"name": {
+			"en": "Radiation of placental mammals",
+			"fr": "Diversification des mammifères placentaires"
+		},
+		"description": {
+			"en": "After the Cretaceous–Paleogene extinction, placental mammals spread into the niches left empty and diversify quickly. Molecular clocks place their origin in the Cretaceous, but a 2013 study combining fossils and DNA finds that their last common ancestor and their orders arose after the extinction. The oldest fossils of most modern orders, such as primates, horses, bats and rodents, appear in the early Eocene; early placentals first grow larger bodies, and their brains enlarge only later.",
+			"fr": "Après l'extinction Crétacé-Paléogène, les mammifères placentaires occupent les niches laissées vides et se diversifient rapidement. Les horloges moléculaires placent leur origine au Crétacé, mais une étude de 2013 croisant fossiles et ADN conclut que leur dernier ancêtre commun et leurs ordres sont apparus après l'extinction. Les plus anciens fossiles de la plupart des ordres actuels, comme les primates, les chevaux, les chauves-souris et les rongeurs, datent du début de l'Éocène ; les premiers placentaires grandissent d'abord en taille, et leur cerveau ne grossit que plus tard."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: Placentalia",
+				"url": "https://en.wikipedia.org/wiki/Placentalia"
+			},
+			{
+				"label": "O'Leary et al. 2013, Science",
+				"url": "https://doi.org/10.1126/science.1229237"
+			},
+			{
+				"label": "Wikipedia: Eocene",
+				"url": "https://en.wikipedia.org/wiki/Eocene"
+			},
+			{
+				"label": "Wikipedia: Ypresian",
+				"url": "https://en.wikipedia.org/wiki/Ypresian"
+			},
+			{
+				"label": "Bertrand et al. 2022, Science",
+				"url": "https://doi.org/10.1126/science.abl5584"
+			}
+		]
+	},
+	{
+		"id": 229,
+		"importance": 3,
+		"ink": "bistre",
+		"date": -25000000,
+		"dateUncertainty": null,
+		"name": {
+			"en": "Opening of the East African Rift",
+			"fr": "Ouverture du rift est-africain"
+		},
+		"description": {
+			"en": "After huge flood basalts erupt in Ethiopia around 30 million years ago, East Africa begins to split along the East African Rift: by about 25 million years ago, rifting is under way in both its eastern and western branches. Still active, it is slowly tearing Africa into the Nubian and Somali plates, by 8 to 9 mm a year. The uplift it brings is linked to the drying of East Africa and the evolution of its fauna, hominins included, though the timing is debated; its fast-filling valleys have preserved many hominin fossils, such as Lucy.",
+			"fr": "Après d'immenses épanchements de basaltes en Éthiopie, il y a environ 30 millions d'années, l'Afrique de l'Est commence à se fracturer le long du rift est-africain : il y a environ 25 millions d'années, le rifting a commencé dans ses branches orientale et occidentale. Toujours actif, il sépare lentement l'Afrique en deux plaques, nubienne et somalienne, de 8 à 9 mm par an. Le soulèvement qui l'accompagne est relié à l'assèchement de l'Afrique de l'Est et à l'évolution de sa faune, hominines compris, mais sa chronologie est débattue ; ses vallées, vite comblées de sédiments, ont conservé de nombreux fossiles d'hominines, comme Lucy."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: East African Rift",
+				"url": "https://en.wikipedia.org/wiki/East_African_Rift"
+			},
+			{
+				"label": "Roberts et al. 2012, Nature Geoscience",
+				"url": "https://doi.org/10.1038/ngeo1432"
+			}
+		]
+	},
+	{
+		"id": 230,
+		"importance": 3,
+		"ink": "vermilion",
+		"startDate": -23000000,
+		"startUncertainty": null,
+		"endDate": -3600000,
+		"endUncertainty": null,
+		"name": {
+			"en": "Megalodon",
+			"fr": "Mégalodon"
+		},
+		"description": {
+			"en": "Otodus megalodon, a giant shark of the extinct family Otodontidae rather than a close relative of the great white, lives in oceans worldwide and probably preys on whales, seals and sea turtles. Known mostly from its teeth and some vertebrae, its size is uncertain: estimates of its maximum length range from about 14 to 24 metres. It dies out around 3.6 million years ago, probably from several causes, debated: cooling seas and falling sea levels, the decline of the small whales it hunted, and perhaps competition with the great white shark.",
+			"fr": "Otodus megalodon, un requin géant de la famille éteinte des Otodontidés, et non un proche parent du grand requin blanc, vit dans les océans du monde entier et chasse sans doute baleines, phoques et tortues marines. Connu surtout par ses dents et quelques vertèbres, sa taille reste incertaine : les estimations de sa longueur maximale vont d'environ 14 à 24 mètres. Il disparaît il y a environ 3,6 millions d'années, sans doute sous l'effet de plusieurs causes, débattues : le refroidissement des mers et la baisse du niveau marin, le déclin des petites baleines qu'il chassait, et peut-être la concurrence du grand requin blanc."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: Megalodon",
+				"url": "https://en.wikipedia.org/wiki/Megalodon"
+			},
+			{
+				"label": "Boessenecker et al. 2019, PeerJ",
+				"url": "https://doi.org/10.7717/peerj.6088"
+			}
+		]
+	},
+	{
+		"id": 231,
+		"importance": 3,
+		"ink": "violet",
+		"date": -3100,
+		"dateUncertainty": 300,
+		"name": {
+			"en": "Unification of Egypt",
+			"fr": "Unification de l'Égypte"
+		},
+		"description": {
+			"en": "Around 3100 BCE, Upper and Lower Egypt are united into a single kingdom. Tradition credits Menes, whom most Egyptologists identify with Narmer, founder of the First Dynasty; the unification may have begun under his predecessors. Its kings rule from Thinis and are buried at Abydos; radiocarbon dating places the accession of his successor, Aha, between 3218 and 3035 BCE.",
+			"fr": "Vers 3100 av. J.-C., la Haute et la Basse-Égypte sont réunies en un seul royaume. La tradition l'attribue à Ménès, que la plupart des égyptologues identifient à Narmer, fondateur de la Ire dynastie ; l'unification a pu commencer sous ses prédécesseurs. Ses rois gouvernent depuis Thinis et sont inhumés à Abydos ; la datation au radiocarbone place l'avènement de son successeur, Aha, entre 3218 et 3035 av. J.-C."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: Narmer",
+				"url": "https://en.wikipedia.org/wiki/Narmer"
+			},
+			{
+				"label": "Wikipedia: First Dynasty of Egypt",
+				"url": "https://en.wikipedia.org/wiki/First_Dynasty_of_Egypt"
+			}
+		]
+	},
+	{
+		"id": 232,
+		"importance": 3,
+		"ink": "indigo",
+		"startDate": -3000,
+		"startUncertainty": null,
+		"endDate": 500,
+		"endUncertainty": null,
+		"name": {
+			"en": "Bantu expansion",
+			"fr": "Expansion bantoue"
+		},
+		"description": {
+			"en": "From the highlands between Cameroon and Nigeria, Bantu-speaking peoples spread across Central, Eastern and Southern Africa, starting about 5,000 years ago by some estimates, a date still debated. They bring farming, then iron, attested from about 400 BCE, and absorb or push back hunter-gatherer groups. They reach South Africa probably by 300 CE; more than 500 Bantu languages are spoken today.",
+			"fr": "Depuis les hauts plateaux entre le Cameroun et le Nigeria, des peuples de langues bantoues se répandent en Afrique centrale, orientale et australe, à partir d'il y a environ 5 000 ans selon certaines estimations, une date encore débattue. Ils apportent l'agriculture, puis le fer, attesté vers 400 av. J.-C., et absorbent ou repoussent des groupes de chasseurs-cueilleurs. Ils atteignent l'Afrique du Sud probablement dès 300 apr. J.-C. ; on parle aujourd'hui plus de 500 langues bantoues."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: Bantu expansion",
+				"url": "https://en.wikipedia.org/wiki/Bantu_expansion"
+			},
+			{
+				"label": "Grollemund et al. 2015, PNAS",
+				"url": "https://doi.org/10.1073/pnas.1503793112"
+			},
+			{
+				"label": "Koile et al. 2022, PNAS",
+				"url": "https://doi.org/10.1073/pnas.2112853119"
+			}
+		]
+	},
+	{
+		"id": 233,
+		"importance": 3,
+		"ink": "graphite",
+		"startDate": -130,
+		"startUncertainty": null,
+		"endDate": 1450,
+		"endUncertainty": null,
+		"name": {
+			"en": "The Silk Road",
+			"fr": "La route de la soie"
+		},
+		"description": {
+			"en": "Around 130 BCE, after the missions of the envoy Zhang Qian, Han China extends its trade into Central Asia. Never a single road but a network of routes, over more than 6,400 km of land it links East Asia to India, West Asia, East Africa and southern Europe, carrying silk, paper and gunpowder, but also religions such as Buddhism, ideas and diseases. From 1453, the Ottoman Empire contests the overland routes, and European powers look for other ways to Asia.",
+			"fr": "Vers 130 av. J.-C., après les missions de l'envoyé Zhang Qian, la Chine des Han étend son commerce vers l'Asie centrale. Jamais une route unique mais un réseau d'itinéraires, sur plus de 6 400 km de terres, il relie l'Asie orientale à l'Inde, à l'Asie occidentale, à l'Afrique de l'Est et à l'Europe du Sud, et transporte la soie, le papier et la poudre à canon, mais aussi des religions comme le bouddhisme, des idées et des maladies. À partir de 1453, l'Empire ottoman dispute le contrôle des routes terrestres, et les puissances européennes cherchent d'autres voies vers l'Asie."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: Silk Road",
+				"url": "https://en.wikipedia.org/wiki/Silk_Road"
+			}
+		]
+	},
+	{
+		"id": 234,
+		"importance": 3,
+		"ink": "bistre",
+		"startDate": 1325,
+		"startUncertainty": null,
+		"endDate": 1521,
+		"endUncertainty": 0,
+		"name": {
+			"en": "Tenochtitlan and the Aztec Empire",
+			"fr": "Tenochtitlan et l'Empire aztèque"
+		},
+		"description": {
+			"en": "Around 1325, the Mexica found Tenochtitlan on an island in Lake Texcoco, linked to the shore by causeways and enlarged with farmed plots, the chinampas. From 1428, its alliance with Texcoco and Tlacopan rules most of central Mexico, which pays it tribute; with 200,000 to 400,000 inhabitants, the city is the largest of the pre-Columbian Americas, and in Europe only Paris, Venice and Constantinople might have rivalled it. On 13 August 1521, after a long siege and an outbreak of smallpox, it falls to the Spanish of Hernán Cortés and their Tlaxcaltec allies, who build Mexico City on its ruins.",
+			"fr": "Vers 1325, les Mexicas fondent Tenochtitlan sur une île du lac Texcoco, reliée à la rive par des chaussées et agrandie par des parcelles cultivées, les chinampas. À partir de 1428, son alliance avec Texcoco et Tlacopan domine la plus grande partie du centre du Mexique, qui lui verse un tribut ; avec 200 000 à 400 000 habitants, la ville est la plus grande de l'Amérique précolombienne, et en Europe seules Paris, Venise et Constantinople auraient pu rivaliser avec elle. Le 13 août 1521, après un long siège et une épidémie de variole, elle tombe aux mains des Espagnols d'Hernán Cortés et de leurs alliés tlaxcaltèques, qui bâtissent Mexico sur ses ruines."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: Tenochtitlan",
+				"url": "https://en.wikipedia.org/wiki/Tenochtitlan"
+			},
+			{
+				"label": "Wikipedia: Aztec Empire",
+				"url": "https://en.wikipedia.org/wiki/Aztec_Empire"
+			}
+		]
 	}
 ]
