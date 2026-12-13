@@ -9,6 +9,7 @@ import {
 } from "#lib/constants/index.js"
 import {
 	EXPANDED_CARD_MARGIN_PX,
+	formatEventSourcesLine,
 	getExpandedEventCardGeometry,
 } from "#lib/utils/eventCardExpansion.js"
 
@@ -111,6 +112,22 @@ describe("getExpandedEventCardGeometry", () => {
 		expect(g.height).toBeGreaterThan(g.footerHeight)
 	})
 
+	test("grows to hold its sources footnote too", () => {
+		const without = getExpandedEventCardGeometry(base)
+		const withSources = getExpandedEventCardGeometry({
+			...base,
+			sources: formatEventSourcesLine(
+				[
+					{ label: "Wikipedia: Local Bubble" },
+					{ label: "Wallner et al. 2016, Nature" },
+				],
+				"fr",
+			),
+		})
+		expect(withSources.scrolls).toBe(false)
+		expect(withSources.height).toBeGreaterThan(without.height)
+	})
+
 	test("caps the height to the room above the card; the description then scrolls", () => {
 		const g = getExpandedEventCardGeometry({
 			...base,
@@ -167,5 +184,21 @@ describe("getExpandedEventCardGeometry", () => {
 			const g = getExpandedEventCardGeometry({ ...base, bottom: 300 })
 			expect(g.direction).toBe("up")
 		})
+	})
+})
+
+describe("formatEventSourcesLine", () => {
+	test("reads as the card's footnote, in its language", () => {
+		const sources = [
+			{ label: "Wikipedia: Local Bubble" },
+			{ label: "Wallner et al. 2016, Nature" },
+		]
+		expect(formatEventSourcesLine(sources, "fr")).toBe(
+			"Sources : Wikipédia (Local Bubble) · Wallner et al. 2016, Nature",
+		)
+		expect(formatEventSourcesLine(sources, "en")).toBe(
+			"Sources: Wikipedia (Local Bubble) · Wallner et al. 2016, Nature",
+		)
+		expect(formatEventSourcesLine([], "en")).toBe("")
 	})
 })

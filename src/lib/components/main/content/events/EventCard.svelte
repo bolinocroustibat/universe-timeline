@@ -165,9 +165,29 @@ const expanded = $derived(expandedGeometry !== null)
 const cardX = $derived(expandedGeometry?.x ?? layout.card.x)
 const cardWidth = $derived(expandedGeometry?.width ?? layout.card.width)
 
-const cardHeight = $derived(expandedGeometry?.height ?? EVENT_CARD_HEIGHT)
-const cardBottom = $derived(expandedGeometry?.bottom ?? layout.bottom)
 const opensDown = $derived(expandedGeometry?.direction === "down")
+
+// The unfolded height is estimated from the text's length (unfoldEventCard); once
+// rendered, the card shrinks to what its text and sources really take, so no blank
+// space is left under them. Opening downwards, it keeps its top edge.
+/** Description block's vertical padding and the unfolded card's borders (px) */
+const UNFOLDED_CHROME_Y = 12 + 8 + 2 * 2
+let textHeight = $state(0)
+let footerHeight = $state(0)
+const cardHeight = $derived.by(() => {
+	if (!expandedGeometry) return EVENT_CARD_HEIGHT
+	if (textHeight === 0) return expandedGeometry.height
+	return Math.min(
+		expandedGeometry.height,
+		textHeight + footerHeight + UNFOLDED_CHROME_Y,
+	)
+})
+const cardBottom = $derived(
+	expandedGeometry
+		? expandedGeometry.bottom +
+				(opensDown ? expandedGeometry.height - cardHeight : 0)
+		: layout.bottom,
+)
 
 const markerX = $derived(layout.dateMarkerX)
 // The talon ends at the card's bottom edge, which moves down when it opens downwards
@@ -335,6 +355,7 @@ function handlePointerLeave(): void {
 			class="min-h-0 flex-1 overflow-y-auto px-3 pt-3 pb-2 text-[12.5px] leading-relaxed text-foreground/90"
 			use:bindDismissClick={select}
 		>
+			<div bind:offsetHeight={textHeight}>
 			{description}
 			{#if sources.length > 0}
 				<p class="mt-2.5 border-t border-foreground/15 pt-1.5 text-[10px] leading-normal text-muted">
@@ -350,10 +371,12 @@ function handlePointerLeave(): void {
 					{/each}
 				</p>
 			{/if}
+			</div>
 		</div>
 	{/if}
 
 	<button
+		bind:offsetHeight={footerHeight}
 		type="button"
 		class="event-card-footer w-full shrink-0 pl-3 pr-2.5 py-1.5 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-foreground {cardAlign}"
 		class:is-folded-open={expanded && !opensDown}

@@ -13,6 +13,7 @@ import {
 	clampCardToViewport,
 	type EventLayout,
 } from "#lib/utils/eventLayout.js"
+import { formatEventSourceLabel } from "#lib/utils/formatters.js"
 
 /**
  * Gap kept between an unfolded card and the viewport sides / zone top (px). On the
@@ -28,6 +29,18 @@ const FOOTER_MAX_TITLE_LINES = 2
 /** Description block: vertical padding and line height of its 12.5px text (px). Matches EventCard. */
 const DESCRIPTION_PADDING_Y = 20
 const DESCRIPTION_LINE_PX = 20.5
+/**
+ * Sources footnote under the description: its top margin, rule and padding, and its
+ * line height (px). Matches EventCard. Its lines are counted at the description's
+ * character width, which overestimates them: the card then shrinks to its content.
+ */
+const SOURCES_SPACING_Y = 17
+const SOURCES_LINE_PX = 15
+/**
+ * Added to the estimated text height, which can fall a few px short of the real one;
+ * too much is harmless, as the rendered card shrinks to its content (EventCard)
+ */
+const TEXT_ESTIMATE_SLACK_PX = 4
 
 export type ExpandedEventCardGeometry = {
 	x: number
@@ -68,6 +81,8 @@ type ExpandedEventCardParams = {
 	viewportWidth: number
 	title: string
 	description: string
+	/** The sources footnote as it reads ("Sources: Wikipedia (…) · …"); empty when none */
+	sources?: string
 }
 
 /**
@@ -80,7 +95,8 @@ type ExpandedEventCardParams = {
  * EVENT_CARD_EXPANDED_WIDTH, centred on the folded card and kept inside the viewport
  * with its talon inside it;
  * an interval already wider keeps its width and position, still spanning its duration.
- * The height is capped by the room on that side; past that, the description scrolls.
+ * The height, estimated generously from the text's length, is capped by the room on that
+ * side; past that, the description scrolls. Rendered, the card shrinks to its content.
  */
 export function getExpandedEventCardGeometry(
 	params: ExpandedEventCardParams,
@@ -96,6 +112,7 @@ export function getExpandedEventCardGeometry(
 		viewportWidth,
 		title,
 		description,
+		sources = "",
 	} = params
 
 	const maxWidth = Math.max(
@@ -125,9 +142,14 @@ export function getExpandedEventCardGeometry(
 
 	const descriptionHeight = description
 		? DESCRIPTION_PADDING_Y +
+			TEXT_ESTIMATE_SLACK_PX +
 			estimateLineCount(description, width) * DESCRIPTION_LINE_PX
 		: 0
-	const fullHeight = footerHeight + descriptionHeight
+	const sourcesHeight =
+		description && sources
+			? SOURCES_SPACING_Y + estimateLineCount(sources, width) * SOURCES_LINE_PX
+			: 0
+	const fullHeight = footerHeight + descriptionHeight + sourcesHeight
 
 	// Room to grow upwards (up to the top of the stage) and downwards (from the folded
 	// card's top edge down to a margin above the hill, or the axis)
@@ -204,6 +226,18 @@ type UnfoldEventCardParams = {
 	periodsStartX: number
 }
 
+/** The sources footnote of an unfolded card, as EventCard writes it, to measure it */
+export function formatEventSourcesLine(
+	sources: { label: string }[],
+	locale: SupportedLocales,
+): string {
+	if (sources.length === 0) return ""
+	const labels = sources.map((source) =>
+		formatEventSourceLabel(source.label, locale),
+	)
+	return `Sources${locale === "fr" ? " :" : ":"} ${labels.join(" · ")}`
+}
+
 /**
  * Unfolds the selected event's card (when it has a description) and makes room for it:
  * when it opens upwards without filling the stage, the cards it would cover rise above
@@ -233,6 +267,7 @@ export function unfoldEventCard(
 		viewportWidth,
 		title: layout.event.name[locale],
 		description,
+		sources: formatEventSourcesLine(layout.event.sources ?? [], locale),
 	})
 	// Opening downwards or scrolling, the card already has all the room there is
 	if (expanded.direction === "down" || expanded.scrolls) {
