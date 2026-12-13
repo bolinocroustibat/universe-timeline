@@ -4699,5 +4699,30 @@
 				"url": "https://doi.org/10.3847/1538-4357/aa992e"
 			}
 		]
+	},
+	{
+		"id": 215,
+		"importance": 1,
+		"ink": "vermilion",
+		"date": -4200000000,
+		"dateUncertainty": 240000000,
+		"name": {
+			"en": "LUCA, last universal common ancestor",
+			"fr": "LUCA, dernier ancêtre commun universel"
+		},
+		"description": {
+			"en": "All living things, bacteria, archaea and eukaryotes, descend from a single population of cells, LUCA. Using a molecular clock built on genes, a 2024 study dates it to about 4.2 billion years ago, between 4.33 and 4.09 billion years. It pictures LUCA as a prokaryote-like cell living without oxygen, with an early immune system, already part of an ecosystem. Its age is debated: older studies placed it between 3.8 and 3.5 billion years ago, and others before 3.9 billion years.",
+			"fr": "Tous les êtres vivants, bactéries, archées et eucaryotes, descendent d'une même population de cellules, LUCA. Grâce à une horloge moléculaire fondée sur les gènes, une étude de 2024 la date d'environ 4,2 milliards d'années, entre 4,33 et 4,09 milliards d'années. Elle décrit LUCA comme une cellule de type procaryote vivant sans oxygène, dotée d'un système immunitaire primitif et déjà intégrée à un écosystème. Son âge est débattu : des études plus anciennes la plaçaient entre 3,8 et 3,5 milliards d'années, d'autres avant 3,9 milliards d'années."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: Last universal common ancestor",
+				"url": "https://en.wikipedia.org/wiki/Last_universal_common_ancestor"
+			},
+			{
+				"label": "Moody et al. 2024, Nature Ecology & Evolution",
+				"url": "https://doi.org/10.1038/s41559-024-02461-1"
+			}
+		]
 	}
 ]
