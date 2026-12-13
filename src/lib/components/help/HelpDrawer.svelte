@@ -62,8 +62,8 @@ const text = {
 	},
 	sources: { en: "Sources", fr: "Sources" },
 	sourcesText: {
-		en: "Each event rests on the most complete and reliable source, often the English Wikipedia article and the paper its date depends on. For Earth's periods, when the chart gives no margin for a boundary, the paper that does is cited. Sources are listed at the bottom of each unfolded event or period.",
-		fr: "Chaque événement s'appuie sur la source la plus complète et fiable, souvent l'article Wikipédia en anglais et l'article scientifique dont dépend la date. Pour les périodes de la Terre, quand la charte ne donne pas la marge d'une limite, l'article qui la donne est cité. Les sources figurent au bas de chaque événement ou période déplié.",
+		en: "Each event and each of Earth's periods rests on the most complete and reliable sources, most often the English Wikipedia article and the paper its dates depend on.",
+		fr: "Chaque événement et chaque période de la Terre s'appuient sur les sources les plus complètes et fiables, le plus souvent l'article Wikipédia en anglais et l'article scientifique dont dépendent ses dates.",
 	},
 	mistake: { en: "Found a mistake?", fr: "Une erreur ?" },
 	report: { en: "Report it on GitHub", fr: "Signalez-la sur GitHub" },
