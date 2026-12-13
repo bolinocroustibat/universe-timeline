@@ -483,6 +483,9 @@ function handleWheel(e: WheelEvent) {
 
 	e.preventDefault()
 	if (!containerElement) return
+	// A touch pinch under way zooms through the fingers; some systems also report it as
+	// ctrl + wheel events, which would zoom a second time
+	if (pinch) return
 
 	// Map pointer position to layout coordinates (handles CSS rotation)
 	const pointerLocalX = screenToTimelineX(
