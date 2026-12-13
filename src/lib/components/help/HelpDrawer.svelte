@@ -8,6 +8,7 @@ import LegendGlyph, {
 	type LegendGlyphKind,
 } from "#lib/components/help/LegendGlyph.svelte"
 import PeriodBoundaryFigure from "#lib/components/help/PeriodBoundaryFigure.svelte"
+import { SITE_TITLE } from "#lib/constants/site.js"
 import { currentLocale } from "#lib/stores/localeStore.js"
 import type { LocalizedText } from "#lib/types/index.js"
 
@@ -170,9 +171,14 @@ function handleKeydown(event: KeyboardEvent): void {
 	transition:fly={{ x: 60, duration: 180 }}
 >
 	<div class="flex items-start justify-between gap-3">
-		<h2 id="help-drawer-title" class="font-serif text-[19px] leading-tight font-semibold">
-			{text.title[$currentLocale]}
-		</h2>
+		<div>
+			<p class="font-serif text-[11px] font-semibold tracking-[0.14em] uppercase text-muted">
+				{SITE_TITLE[$currentLocale]}
+			</p>
+			<h2 id="help-drawer-title" class="font-serif text-[19px] leading-tight font-semibold">
+				{text.title[$currentLocale]}
+			</h2>
+		</div>
 		<button
 			type="button"
 			bind:this={closeButton}
