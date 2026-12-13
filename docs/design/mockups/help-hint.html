@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Signal de l'aide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #15181f; --sf: #1b1f27; --sr: #1e222b; --bd: #3c4150; --mu: #a8a092; --fg: #ebe4d6; --ac: #e8775a;
+  --period: color-mix(in srgb, #AE027E 50%, #15181f);
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --bg: #f4efe6; --sf: #ebe4d7; --sr: #fbf8f2; --bd: #d6ccba; --mu: #5c5349; --fg: #1f1b16; --ac: #b4361c;
+    --period: color-mix(in srgb, #AE027E 45%, #f4efe6);
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 14px/1.5 Inter, system-ui, sans-serif; }
+main { max-width: 1040px; margin: 0 auto; padding: 32px 16px 48px; }
+h1 { font: 600 26px/1.2 Fraunces, Georgia, serif; margin: 0 0 6px; }
+.lede { color: var(--mu); max-width: 720px; margin: 0 0 28px; }
+figure { margin: 0 0 36px; }
+figcaption { margin-top: 12px; font-size: 13px; color: var(--mu); max-width: 720px; }
+figcaption b { display: block; color: var(--fg); font: 600 16px Fraunces, Georgia, serif; margin-bottom: 2px; }
+figcaption ul { margin: 6px 0 0; padding-left: 18px; }
+.reco { border-left: 2px solid var(--ac); background: color-mix(in srgb, var(--ac) 10%, transparent); padding: 10px 14px; max-width: 720px; }
+
+/* The app's top, at a smaller size */
+.app { position: relative; border: 1px solid var(--bd); background: var(--bg); overflow: hidden; height: 230px; }
+.header { height: 56px; display: flex; align-items: center; justify-content: space-between; padding: 0 20px; border-bottom: 1px solid var(--fg); }
+.title { font: 600 20px Fraunces, Georgia, serif; white-space: nowrap; }
+.tools { display: flex; align-items: center; gap: 22px; }
+.sq { display: grid; place-items: center; width: 32px; height: 26px; border: 1px solid var(--bd); color: var(--mu); font: 600 15px Fraunces, Georgia, serif; }
+.pair { display: flex; }
+.pair .sq + .sq { border-left: 0; }
+.lang { font-size: 14px; }
+.band { position: absolute; left: 8px; right: 8px; top: 72px; height: 150px; background: var(--period); display: grid; place-items: center; font: 600 13px Fraunces, Georgia, serif; letter-spacing: .2em; }
+.ico { width: 16px; height: 16px; border-radius: 50%; border: 1.3px solid currentColor; }
+
+/* A: a bubble under the button */
+.bubble { position: absolute; top: 50px; right: 8px; z-index: 2; background: var(--sr); border: 1px solid var(--ac); padding: 7px 12px; font-size: 13px; white-space: nowrap; box-shadow: 4px 4px 0 color-mix(in srgb, var(--ac) 30%, transparent); }
+.bubble::before { content: ""; position: absolute; top: -6px; right: 17px; width: 10px; height: 10px; background: var(--sr); border-left: 1px solid var(--ac); border-top: 1px solid var(--ac); transform: rotate(45deg); }
+.bubble b { font-weight: 600; }
+.bubble .x { color: var(--mu); margin-left: 10px; }
+
+/* B: a halo pulsing around the button */
+.halo { position: relative; color: var(--fg); border-color: var(--ac); }
+.halo::after { content: ""; position: absolute; inset: -1px; border: 1px solid var(--ac); animation: halo 1.8s ease-out infinite; }
+@keyframes halo { from { inset: -1px; opacity: .9; } to { inset: -9px; opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .halo::after { animation: none; inset: -4px; opacity: .6; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Signaler l'aide à la première visite</h1>
+  <p class="lede">L'aide reste fermée à l'arrivée, pour que la frise soit la première chose vue. À la première visite seulement, et pas quand on arrive par un lien partagé, le bouton « ? » est signalé. Le navigateur retient ensuite la visite.</p>
+
+  <figure>
+    <div class="app">
+      <div class="header">
+        <span class="title">La Chronologie de l'Univers</span>
+        <span class="tools"><span class="sq"><span class="ico"></span></span><span class="pair"><span class="sq">☀</span><span class="sq">☾</span></span><span class="lang">Français ⌄</span><span class="sq" style="color:var(--fg)">?</span></span>
+      </div>
+      <div class="bubble"><b>Comment lire la frise ?</b> Tout est expliqué ici.<span class="x">×</span></div>
+      <div class="band">HADÉEN</div>
+    </div>
+    <figcaption><b>A. Une bulle sous le bouton</b>Elle disparaît au premier clic, où qu'il soit, ou après une dizaine de secondes. Cliquer dessus ouvre l'aide.
+      <ul><li>dit clairement ce que contient le bouton</li><li>couvre un petit bout de la frise pendant quelques secondes</li></ul></figcaption>
+  </figure>
+
+  <figure>
+    <div class="app">
+      <div class="header">
+        <span class="title">La Chronologie de l'Univers</span>
+        <span class="tools"><span class="sq"><span class="ico"></span></span><span class="pair"><span class="sq">☀</span><span class="sq">☾</span></span><span class="lang">Français ⌄</span><span class="sq halo">?</span></span>
+      </div>
+      <div class="band">HADÉEN</div>
+    </div>
+    <figcaption><b>B. Un halo autour du bouton</b>Un anneau à l'encre de la frise s'élargit et s'efface, en boucle, jusqu'au premier clic (fixe si le système demande moins d'animations).
+      <ul><li>ne couvre rien</li><li>attire l'œil sans dire pourquoi : le « ? » doit suffire</li></ul></figcaption>
+  </figure>
+
+  <p class="reco"><b>Recommandation : A.</b> La bulle dit ce qu'on trouvera en cliquant, et ne s'affiche qu'une fois ; le halo est plus discret, mais un « ? » qui clignote sans explication peut passer pour une alerte.</p>
+</main>
+</body>
+</html>
