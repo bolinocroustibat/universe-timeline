@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>En-tête sur mobile</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #15181f; --sf: #1b1f27; --sr: #1e222b; --bd: #3c4150; --mu: #a8a092; --fg: #ebe4d6; --ac: #e8775a;
+  --i0: #e8775a; --i1: #8fb0e8; --i2: #d9a441; --i3: #6cc4ad; --i4: #b893d6;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --bg: #f4efe6; --sf: #ebe4d7; --sr: #fbf8f2; --bd: #d6ccba; --mu: #5c5349; --fg: #1f1b16; --ac: #b4361c;
+    --i0: #b4361c; --i1: #2f4f8a; --i2: #8a5d0c; --i3: #2e7d6b; --i4: #6b3f86;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 14px/1.5 Inter, system-ui, sans-serif; }
+main { max-width: 900px; margin: 0 auto; padding: 32px 16px 48px; }
+h1 { font: 600 26px/1.2 Fraunces, Georgia, serif; margin: 0 0 6px; }
+.lede { color: var(--mu); max-width: 720px; margin: 0 0 28px; }
+figure { margin: 0 0 40px; }
+.pair { display: grid; gap: 12px; }
+figcaption { margin-top: 12px; font-size: 13px; color: var(--mu); max-width: 760px; }
+figcaption b { display: block; color: var(--fg); font: 600 16px Fraunces, Georgia, serif; margin-bottom: 2px; }
+figcaption ul { margin: 6px 0 0; padding-left: 18px; }
+.tag { display: inline-block; font-size: 11px; color: var(--mu); margin-bottom: 4px; }
+.reco { border-left: 2px solid var(--ac); background: color-mix(in srgb, var(--ac) 10%, transparent); padding: 10px 14px; max-width: 760px; }
+.scroll { overflow-x: auto; }
+
+/* A phone held sideways, 844 × 390 */
+.phone { position: relative; width: 844px; height: 390px; background: var(--bg); border: 1px solid var(--bd); border-radius: 18px; overflow: hidden; font-size: 12px; }
+.stage { position: absolute; left: 0; right: 0; }
+.neat { position: absolute; inset: 0; border-top: 4px solid var(--fg); border-bottom: 4px solid var(--fg); }
+.card { position: absolute; height: 34px; padding: 3px 8px; border: 1px solid var(--k); background: color-mix(in srgb, var(--k) 16%, var(--sr)); font: 13px/1.2 Fraunces, Georgia, serif; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.card i { display: block; font-style: normal; font-weight: 600; font-size: 11.5px; color: var(--k); }
+.talon { position: absolute; width: 2px; background: var(--k); }
+.hill { position: absolute; height: 26px; border-radius: 50% 50% 0 0 / 100% 100% 0 0; background: repeating-linear-gradient(45deg, var(--k) 0 1px, transparent 1px 4px); border: 1.3px solid var(--k); border-bottom: 0; }
+.axis { position: absolute; left: 0; right: 0; height: 1px; background: var(--fg); }
+.ticks { position: absolute; left: 0; right: 0; display: flex; justify-content: space-around; font: 11px Fraunces, Georgia, serif; color: var(--fg); }
+
+/* Bottom bar */
+.dock { position: absolute; left: 12px; right: 12px; bottom: 10px; height: 56px; display: flex; gap: 8px; align-items: stretch; }
+.box { border: 1px solid var(--fg); background: var(--bg); position: relative; }
+.nav { flex: 1; }
+.nav .thumb { position: absolute; top: 4px; bottom: 16px; width: 14px; border: 2px solid var(--ac); background: color-mix(in srgb, var(--ac) 15%, transparent); right: 18px; }
+.nav .lbl { position: absolute; bottom: 2px; font: 10px Fraunces, Georgia, serif; color: var(--mu); }
+.nav .ic { position: absolute; top: 12px; font-size: 16px; color: var(--mu); }
+.zoom { width: 190px; display: flex; align-items: center; gap: 8px; padding: 0 10px; color: var(--mu); }
+.wedge { flex: 1; height: 14px; clip-path: polygon(0 100%, 100% 0, 100% 100%); background: repeating-linear-gradient(90deg, var(--mu) 0 1px, transparent 1px 4px); position: relative; }
+.lens { width: 14px; height: 14px; border: 2px solid var(--ac); border-radius: 50%; background: var(--bg); margin-left: -110px; z-index: 1; }
+.tools { display: flex; gap: 4px; align-items: center; padding: 0 6px; }
+.tools.col { flex-direction: column; justify-content: center; padding: 3px 5px; gap: 3px; }
+.sq { display: grid; place-items: center; width: 30px; height: 24px; border: 1px solid var(--bd); color: var(--mu); font: 600 13px Fraunces, Georgia, serif; background: var(--bg); }
+.sq.on { color: var(--fg); background: color-mix(in srgb, var(--ac) 16%, transparent); box-shadow: inset 0 -2px 0 var(--ac); }
+.sq.sm { width: 26px; height: 21px; font-size: 11px; }
+
+/* Overlays */
+.ghost { position: absolute; top: 10px; left: 16px; font: 600 18px Fraunces, Georgia, serif; padding: 2px 8px; background: color-mix(in srgb, var(--bg) 80%, transparent); opacity: .85; }
+.ghost small { display: block; font: 10px Inter, sans-serif; color: var(--mu); }
+.overbar { position: absolute; top: 0; left: 0; right: 0; height: 40px; display: flex; align-items: center; justify-content: space-between; padding: 0 14px; background: color-mix(in srgb, var(--bg) 92%, transparent); border-bottom: 1px solid var(--fg); box-shadow: 0 6px 14px rgba(0,0,0,.35); z-index: 3; }
+.overbar .t { font: 600 17px Fraunces, Georgia, serif; }
+.overbar .r { display: flex; gap: 6px; align-items: center; color: var(--mu); font-size: 12px; }
+.tab { position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 46px; height: 14px; border: 1px solid var(--bd); border-top: 0; background: var(--bg); display: grid; place-items: center; color: var(--mu); font-size: 10px; z-index: 3; }
+.pop { position: absolute; right: 12px; bottom: 72px; width: 230px; border: 1px solid var(--fg); background: var(--sr); box-shadow: 4px 4px 0 rgba(0,0,0,.35); padding: 8px 10px; z-index: 3; font-size: 12px; }
+.pop .row { display: flex; align-items: center; justify-content: space-between; padding: 4px 0; border-bottom: 1px solid var(--bd); }
+.pop .row:last-child { border: 0; color: var(--mu); font: italic 11px Fraunces, Georgia, serif; }
+.strip { position: absolute; left: 12px; right: 12px; bottom: 6px; height: 6px; border: 1px solid var(--fg); }
+.strip::after { content: ""; position: absolute; top: -2px; bottom: -2px; right: 18px; width: 14px; border: 2px solid var(--ac); }
+.fsb { position: absolute; top: 8px; right: 10px; z-index: 2; }
+</style>
+</head>
+<body>
+<main>
+  <h1>L'en-tête sur mobile</h1>
+  <p class="lede">Téléphone à l'horizontale (844 × 390). Aujourd'hui, l'en-tête (40 px) et les crédits (16 px) prennent 56 px sur 390 ; la frise n'a qu'environ 230 px. Toutes les pistes suppriment l'en-tête et rangent ses boutons dans la barre du bas (piste 3) ; B ajoute un menu ; C et D des éléments qui n'apparaissent qu'à certains moments (piste 2) ; E replie la barre de navigation (piste 4).</p>
+
+  <div class="scroll"><figure>
+    <div class="phone" id="now"></div>
+    <figcaption><b>Aujourd'hui</b>En-tête, frise, barre de navigation, crédits.</figcaption>
+  </figure></div>
+
+  <div class="scroll"><figure>
+    <div class="phone" id="a"></div>
+    <figcaption><b>A. Une seule barre, en bas</b>Plus d'en-tête ni de crédits : strates, thème, langue et aide passent en icônes à droite du zoom, sur deux rangées. Le titre s'affiche quelques secondes au chargement, par-dessus la frise, puis s'efface. Les crédits et l'installation vont dans l'aide.
+      <ul><li>+56 px pour la frise, rien ne bouge ensuite</li><li>quatre petits boutons serrés ; le navigateur rétrécit un peu</li></ul></figcaption>
+  </figure></div>
+
+  <div class="scroll"><figure>
+    <div class="phone" id="b"></div>
+    <figcaption><b>B. Une seule barre, avec un menu « ⋯ »</b>Seuls les boutons les plus utiles restent dans la barre : les strates et l'aide. « ⋯ » ouvre un petit menu par-dessus la frise, avec le thème, la langue, l'installation et les crédits (montré ouvert).
+      <ul><li>barre plus aérée, navigateur plus large</li><li>thème et langue à un clic de plus, mais on les change rarement</li></ul></figcaption>
+  </figure></div>
+
+  <div class="scroll"><figure>
+    <div class="pair"><span class="tag">Au repos</span><div class="phone" id="c1"></div><span class="tag">Pendant un déplacement de la frise</span><div class="phone" id="c2"></div></div>
+    <figcaption><b>C. Une barre qui s'efface pendant le déplacement</b>La barre de A glisse vers le bas dès qu'on fait défiler ou zoome la frise, ne laissant qu'un fin rappel du navigateur, et revient une seconde après l'arrêt.
+      <ul><li>pendant l'exploration, la frise a presque tout l'écran</li><li>la barre bouge souvent ; on ne peut pas glisser le navigateur en même temps qu'on déplace la frise</li></ul></figcaption>
+  </figure></div>
+
+  <div class="scroll"><figure>
+    <div class="pair"><span class="tag">D'ordinaire : une languette en haut</span><div class="phone" id="d1"></div><span class="tag">Languette touchée : l'en-tête descend par-dessus la frise</span><div class="phone" id="d2"></div></div>
+    <figcaption><b>D. Un en-tête à la demande</b>La barre du bas garde la navigation, les strates et l'aide. Une languette en haut fait descendre, par-dessus la frise, l'en-tête complet : titre, thème, langue, installation, crédits. Il remonte seul après quelques secondes ou au premier tap sur la frise.
+      <ul><li>l'en-tête actuel reste tel quel, juste caché</li><li>la languette est petite et peut passer inaperçue</li></ul></figcaption>
+  </figure></div>
+
+  <div class="scroll"><figure>
+    <div class="pair"><span class="tag">Repliée : une fine bande, les strates et l'aide</span><div class="phone" id="e1"></div><span class="tag">Bande touchée : la barre complète se déploie par-dessus la frise</span><div class="phone" id="e2"></div></div>
+    <figcaption><b>E. Une barre de navigation repliable (piste 4)</b>Au repos, la barre du bas n'est qu'une fine bande : le navigateur réduit à sa ligne et sa fenêtre, plus les strates, l'aide et « ⋯ ». La toucher déploie par-dessus la frise le navigateur complet et le zoom ; elle se replie après quelques secondes sans contact. Le pincement et le glisser sur la frise restent les gestes principaux.
+      <ul><li>la frise a presque tout l'écran, en permanence</li><li>le zoom par boutons et les repères du navigateur sont à un tap de plus</li></ul></figcaption>
+  </figure></div>
+
+  <p class="reco"><b>Recommandation : B, puis E si la hauteur manque encore.</b> Rien n'apparaît ni ne disparaît pendant qu'on explore ; la frise gagne 56 px ; les strates et l'aide restent à portée de pouce, le reste à un clic. E, qui replie en plus la barre de navigation, donne presque tout l'écran à la frise, au prix d'un tap pour le zoom par boutons. Dans tous les cas, un bouton plein écran (ou l'app installée) supprimerait en plus la barre d'adresse du navigateur.</p>
+</main>
+<script>
+{
+const cards = [
+  [70, "Premiers amniotes (Hylonomus)", "317 millions av. J.-C.", "--i2", 0],
+  [230, "Premiers conifères", "311 millions av. J.-C.", "--i3", 1],
+  [380, "La lignée du ginkgo", "296 millions av. J.-C.", "--i4", 2],
+  [600, "Extinction du Permien-Trias", "251,9 millions av. J.-C.", "--i0", 0],
+  [520, "Éruptions des trapps de Sibérie", "252 millions av. J.-C.", "--i1", 1],
+];
+function stage(top, bottom) {
+  const h = 390 - top - bottom, axis = h - 34;
+  let s = `<div class="stage" style="top:${top}px;height:${h}px"><div class="neat"></div>`;
+  for (const [x, t, d, k, lane] of cards) {
+    const y = axis - 40 - 26 - lane * 44;
+    s += `<div class="hill" style="--k:var(${k});left:${x + 40}px;width:70px;top:${axis - 26}px"></div>`;
+    s += `<div class="talon" style="--k:var(${k});left:${x + 75}px;top:${y + 34}px;height:${axis - 26 - y - 34}px"></div>`;
+    s += `<div class="card" style="--k:var(${k});left:${x}px;top:${y}px;width:190px">${t}<i>${d}</i></div>`;
+  }
+  s += `<div class="axis" style="top:${axis}px"></div><div class="ticks" style="top:${axis + 4}px"><span>-320 millions</span><span>-300 millions</span><span>-280 millions</span><span>-260 millions</span><span>-240 millions</span></div>`;
+  return s + `<div style="position:absolute;right:10px;top:6px;font:10px Inter;color:var(--mu)">frise : ${h} px</div></div>`;
+}
+const nav = (right = 0) => `<div class="box nav"><span class="ic" style="left:16px">✺</span><span class="ic" style="left:38%">☼</span><span class="ic" style="left:62%">◎</span><span class="ic" style="right:${46 + right}px">𓆟</span><div class="thumb"></div><span class="lbl" style="left:30%">-10 milliards</span><span class="lbl" style="left:62%">-5 milliards</span></div>`;
+const zoom = () => `<div class="box zoom">⊖<div class="wedge"></div><div class="lens"></div>⊕</div>`;
+const amm = `<span class="sq sm on">◍</span>`;
+const toolsA = `<div class="box tools col"><div style="display:flex;gap:3px">${amm}<span class="sq sm">☾</span></div><div style="display:flex;gap:3px"><span class="sq sm">FR</span><span class="sq sm" style="color:var(--fg)">?</span></div></div>`;
+const toolsB = `<div class="box tools">${amm}<span class="sq sm" style="color:var(--fg)">?</span><span class="sq sm on">⋯</span></div>`;
+const dock = tools => `<div class="dock">${nav()}${zoom()}${tools}</div>`;
+const header = `<div class="overbar" style="position:absolute;box-shadow:none;background:var(--bg)"><span class="t">La Chronologie de l'Univers</span><span class="r"><span class="sq sm on">◍</span><span class="sq sm">☼</span><span class="sq sm on">☾</span><span>Français ⌄</span><span class="sq sm" style="color:var(--fg)">?</span></span></div>`;
+const set = (id, html) => document.getElementById(id).innerHTML = html;
+set("now", header + stage(40, 16 + 76) + `<div class="dock" style="bottom:22px">${nav()}${zoom()}</div><div style="position:absolute;right:16px;bottom:2px;font:italic 10px Fraunces,serif;color:var(--mu)">By bolino · v1.1.0 · code source</div>`);
+set("a", stage(0, 76) + dock(toolsA) + `<div class="ghost">La Chronologie de l'Univers<small>s'efface après quelques secondes</small></div>`);
+set("b", stage(0, 76) + dock(toolsB) + `<div class="pop"><div class="row">Thème <span><span class="sq sm">☼</span> <span class="sq sm on">☾</span></span></div><div class="row">Langue <span>Français ⌄</span></div><div class="row">Installer l'application <span>↓</span></div><div class="row">By bolino · v1.1.0 · code source</div></div>`);
+set("c1", stage(0, 76) + dock(toolsA));
+set("c2", stage(0, 16) + `<div class="strip"></div>`);
+set("d1", `<div class="tab">⌄</div>` + stage(0, 76) + dock(`<div class="box tools">${amm}<span class="sq sm" style="color:var(--fg)">?</span></div>`));
+const thin = `<div style="position:absolute;left:12px;right:12px;bottom:6px;height:22px;display:flex;gap:6px;align-items:center"><div class="box" style="flex:1;height:10px"><div style="position:absolute;top:-4px;bottom:-4px;right:18px;width:12px;border:2px solid var(--ac);background:color-mix(in srgb,var(--ac) 15%,transparent)"></div></div>${amm}<span class="sq sm" style="color:var(--fg)">?</span><span class="sq sm">⋯</span></div>`;
+set("e1", stage(0, 32) + thin);
+set("e2", stage(0, 32) + `<div class="dock" style="bottom:36px;z-index:3;box-shadow:0 -6px 14px rgba(0,0,0,.35)">${nav()}${zoom()}</div>` + thin);
+set("d2", stage(0, 76) + dock(`<div class="box tools">${amm}<span class="sq sm" style="color:var(--fg)">?</span></div>`) + `<div class="overbar"><span class="t">La Chronologie de l'Univers</span><span class="r"><span class="sq sm">☼</span><span class="sq sm on">☾</span><span>Français ⌄</span><span>Installer</span><span style="font:italic 10px Fraunces,serif">By bolino · v1.1.0</span></span></div>`);
+}
+</script>
+</body>
+</html>
