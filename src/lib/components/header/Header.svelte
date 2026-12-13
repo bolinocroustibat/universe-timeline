@@ -6,8 +6,32 @@ import LocaleSelector from "#lib/components/header/LocaleSelector.svelte"
 import HelpDrawer from "#lib/components/help/HelpDrawer.svelte"
 import { SITE_TITLE } from "#lib/constants/site.js"
 import { currentLocale } from "#lib/stores/localeStore.js"
+import { safeGetItem, safeSetItem } from "#lib/utils/safeStorage.js"
 
 let helpOpen = $state(false)
+
+/** Set once the help button has been pointed out, on a first visit */
+const HELP_HINT_SEEN_KEY = "helpHintSeen"
+// On a first visit, a halo points out the help button until the first click anywhere.
+// Not when arriving on a shared event or period, which the halo would distract from.
+let helpHinted = $state(false)
+$effect(() => {
+	const params = new URLSearchParams(window.location.search)
+	if (
+		safeGetItem(HELP_HINT_SEEN_KEY) ||
+		params.has("event") ||
+		params.has("period")
+	) {
+		return
+	}
+	safeSetItem(HELP_HINT_SEEN_KEY, "1")
+	helpHinted = true
+	const stop = () => {
+		helpHinted = false
+	}
+	window.addEventListener("pointerdown", stop, { once: true, capture: true })
+	return () => window.removeEventListener("pointerdown", stop, true)
+})
 let helpButton: HTMLDivElement | undefined = $state()
 
 function closeHelp(): void {
@@ -28,7 +52,7 @@ function closeHelp(): void {
 			<DisplayToggles />
 			<LocaleSelector />
 			<div bind:this={helpButton}>
-				<HelpButton open={helpOpen} onToggle={() => (helpOpen ? closeHelp() : (helpOpen = true))} />
+				<HelpButton open={helpOpen} hinted={helpHinted} onToggle={() => (helpOpen ? closeHelp() : (helpOpen = true))} />
 			</div>
 		</div>
 	</nav>
