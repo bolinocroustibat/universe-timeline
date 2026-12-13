@@ -556,7 +556,7 @@
 		"parentPeriodId": 4,
 		"start": -66000000,
 		"end": 2015,
-		"startUncertainty": 86000,
+		"startUncertainty": 0,
 		"endUncertainty": 0,
 		"duration": 66002015,
 		"name": {
@@ -796,7 +796,7 @@
 		"parentPeriodId": 30,
 		"start": -66000000,
 		"end": -23040000,
-		"startUncertainty": 86000,
+		"startUncertainty": 0,
 		"endUncertainty": 0,
 		"duration": 42960000,
 		"name": {
@@ -1572,7 +1572,7 @@
 		"parentPeriodId": 40,
 		"start": -66000000,
 		"end": -56000000,
-		"startUncertainty": 86000,
+		"startUncertainty": 0,
 		"endUncertainty": 0,
 		"duration": 10000000,
 		"name": {
