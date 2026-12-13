@@ -97,7 +97,7 @@
 	--neatline-inner-line: 0px;
 	/* Around the navigation dock: the margin above it, the credits line's height below
 	   it (kept equal), and its side margins */
-	--dock-gap: 16px;
+	--dock-gap: 8px;
 	--dock-inline: 12px;
 	/* The header's height; its side margins are the dock's. None on small screens,
 	   where its buttons are in the navigation dock */

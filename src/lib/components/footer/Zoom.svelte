@@ -1,7 +1,9 @@
 <script lang="ts">
+import { MediaQuery } from "svelte/reactivity"
 import {
 	getZoomScale,
 	MAX_ZOOM_LEVEL,
+	SMALL_SCREEN_MEDIA,
 	ZOOM_SCALES,
 } from "#lib/constants/index.js"
 import { currentLocale } from "#lib/stores/localeStore.js"
@@ -15,8 +17,10 @@ import {
 
 let { onZoomRequest }: { onZoomRequest: (zoomLevel: number) => void } = $props()
 
-// Engraved wedge: thin at "Universe", thick at "Centuries" (more detail to the right)
+// Engraved wedge: thin at "Universe", thick at "Centuries" (more detail to the right).
+// Shorter on small screens, so the navigator beside it keeps its width
 const WEDGE_WIDTH_PX = 260
+const WEDGE_COMPACT_WIDTH_PX = 130
 const WEDGE_HEIGHT_PX = 20
 const WEDGE_HATCH_STEP_PX = 4
 
@@ -26,32 +30,43 @@ const labels = {
 	zoomLevel: { en: "Zoom level", fr: "Niveau de zoom" },
 }
 
+const smallScreen = new MediaQuery(SMALL_SCREEN_MEDIA, false)
+const wedgeWidth = $derived(
+	smallScreen.current ? WEDGE_COMPACT_WIDTH_PX : WEDGE_WIDTH_PX,
+)
+
 function levelToX(level: number): number {
-	return ((level - 1) / (MAX_ZOOM_LEVEL - 1)) * WEDGE_WIDTH_PX
+	return ((level - 1) / (MAX_ZOOM_LEVEL - 1)) * wedgeWidth
 }
 
 /** Height of the wedge's slanted top edge at `x`, measured from its base. */
 function wedgeTopY(x: number): number {
-	return WEDGE_HEIGHT_PX - ((WEDGE_HEIGHT_PX - 1) * x) / WEDGE_WIDTH_PX
+	return WEDGE_HEIGHT_PX - ((WEDGE_HEIGHT_PX - 1) * x) / wedgeWidth
 }
 
-const wedgePath = `M0 ${WEDGE_HEIGHT_PX} L${WEDGE_WIDTH_PX} ${WEDGE_HEIGHT_PX} L${WEDGE_WIDTH_PX} 1 Z`
+const wedgePath = $derived(
+	`M0 ${WEDGE_HEIGHT_PX} L${wedgeWidth} ${WEDGE_HEIGHT_PX} L${wedgeWidth} 1 Z`,
+)
 
 // Vertical engraving lines filling the wedge
-const hatchLines = Array.from(
-	{ length: Math.floor(WEDGE_WIDTH_PX / WEDGE_HATCH_STEP_PX) - 1 },
-	(_, index) => {
-		const x = (index + 1) * WEDGE_HATCH_STEP_PX
-		return { x, topY: wedgeTopY(x) }
-	},
+const hatchLines = $derived(
+	Array.from(
+		{ length: Math.floor(wedgeWidth / WEDGE_HATCH_STEP_PX) - 1 },
+		(_, index) => {
+			const x = (index + 1) * WEDGE_HATCH_STEP_PX
+			return { x, topY: wedgeTopY(x) }
+		},
+	),
 )
 
 // One tick per level under the wedge; the first level of each tier is longer
-const levelTicks = ZOOM_SCALES.map((scale, index) => ({
-	level: scale.level,
-	x: levelToX(scale.level),
-	isTierStart: index === 0 || ZOOM_SCALES[index - 1].tierId !== scale.tierId,
-}))
+const levelTicks = $derived(
+	ZOOM_SCALES.map((scale, index) => ({
+		level: scale.level,
+		x: levelToX(scale.level),
+		isTierStart: index === 0 || ZOOM_SCALES[index - 1].tierId !== scale.tierId,
+	})),
+)
 
 const lensX = $derived(levelToX($zoomLevel))
 // The tier name and exact level are no longer printed (the scale bar under the wedge
@@ -100,10 +115,10 @@ function handleSliderInput(e: Event) {
 	<!-- Engraved wedge with a vermilion lens, the scale bar under it; a transparent native
 	     range input on top keeps drag + keyboard support -->
 	<div class="flex flex-col items-center gap-1.5">
-	<div class="relative h-[32px]" style:width="{WEDGE_WIDTH_PX}px">
+	<div class="relative h-[32px]" style:width="{wedgeWidth}px">
 		<svg
 			class="absolute left-0 top-[5px] overflow-visible text-foreground"
-			width={WEDGE_WIDTH_PX}
+			width={wedgeWidth}
 			height={WEDGE_HEIGHT_PX + 6}
 			aria-hidden="true"
 		>
@@ -161,9 +176,10 @@ function handleSliderInput(e: Event) {
 		</div>
 	</div>
 	{#if scaleBar}
-		<!-- Cartographer's scale bar, under the wedge -->
+		<!-- Cartographer's scale bar, under the wedge; not on small screens, to keep the
+		     navigation dock low -->
 		<div
-			class="flex items-center gap-2 text-foreground"
+			class="hidden items-center gap-2 text-foreground large:flex"
 			role="img"
 			aria-label={scaleLabel}
 			title={scaleLabel}

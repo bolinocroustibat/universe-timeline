@@ -7,12 +7,12 @@ import { helpHinted, helpOpen, toggleHelp } from "#lib/stores/helpStore.js"
 
 /**
  * The header's buttons on small screens, where there is no header: in the navigation
- * dock, right of the zoom, on two rows (Earth's history and the theme, the language
- * and the help). The install button and the credits are in the help.
+ * dock, right of the zoom, on one row: Earth's history, the theme, the language and the
+ * help. The install button and the credits are in the help.
  */
 </script>
 
-<div class="grid grid-cols-[auto_auto] items-center justify-items-center gap-x-2 gap-y-1.5">
+<div class="flex items-center gap-2">
 	<StrataToggle />
 	<ThemeToggle />
 	<LocaleSelector compact />

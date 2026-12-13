@@ -36,6 +36,13 @@ export const STAGE_AXIS_PX = 14
 
 /** Total height of the timeline navigator strip below the content area (px). */
 export const TIMELINE_NAVIGATOR_HEIGHT_PX = 80
+/**
+ * On small screens (a phone), the navigator is lower: its window, ruler and landmarks
+ * only, without the date labels and the handle hanging among them (px).
+ */
+export const TIMELINE_NAVIGATOR_COMPACT_HEIGHT_PX = 40
+/** Compact navigator: the ruler's ticks hang in this much room under the window (px) */
+export const TIMELINE_NAVIGATOR_COMPACT_RULER_PX = 7
 
 /**
  * Grip at the end of the handle hanging from the navigator's window, among the date
@@ -65,6 +72,7 @@ export const TIMELINE_NAVIGATOR_MINOR_TICK_INTERVAL = 100_000_000
 
 /** Display size of milestone icons on the navigator track (px). */
 export const NAVIGATOR_MILESTONE_ICON_SIZE_PX = 30
+export const NAVIGATOR_MILESTONE_ICON_COMPACT_SIZE_PX = 22
 
 /**
  * Event inks, in the order of `--ink-0` … `--ink-7` in app.css. An event names its ink

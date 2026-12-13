@@ -1,8 +1,13 @@
 <script lang="ts">
+import { MediaQuery } from "svelte/reactivity"
 import NavigatorMilestoneIcon from "#lib/components/main/NavigatorMilestoneIcon.svelte"
 import {
+	NAVIGATOR_MILESTONE_ICON_COMPACT_SIZE_PX,
 	NAVIGATOR_MILESTONE_ICON_SIZE_PX,
+	SMALL_SCREEN_MEDIA,
 	TIME_CONSTANTS,
+	TIMELINE_NAVIGATOR_COMPACT_HEIGHT_PX,
+	TIMELINE_NAVIGATOR_COMPACT_RULER_PX,
 	TIMELINE_NAVIGATOR_GRIP_BOTTOM_PX,
 	TIMELINE_NAVIGATOR_GRIP_HEIGHT_PX,
 	TIMELINE_NAVIGATOR_GRIP_LABEL_CLEARANCE_PX,
@@ -42,15 +47,30 @@ let {
 	onTrackWidthChange,
 }: Props = $props()
 
-const thumbHeightPx =
-	TIMELINE_NAVIGATOR_HEIGHT_PX * TIMELINE_NAVIGATOR_THUMB_HEIGHT_RATIO
+// On small screens, compact: lower, without the date labels and the handle
+const smallScreen = new MediaQuery(SMALL_SCREEN_MEDIA, false)
+const compact = $derived(smallScreen.current)
+const navigatorHeightPx = $derived(
+	compact ? TIMELINE_NAVIGATOR_COMPACT_HEIGHT_PX : TIMELINE_NAVIGATOR_HEIGHT_PX,
+)
+const thumbHeightPx = $derived(
+	compact
+		? TIMELINE_NAVIGATOR_COMPACT_HEIGHT_PX - TIMELINE_NAVIGATOR_COMPACT_RULER_PX
+		: TIMELINE_NAVIGATOR_HEIGHT_PX * TIMELINE_NAVIGATOR_THUMB_HEIGHT_RATIO,
+)
+const milestoneSizePx = $derived(
+	compact
+		? NAVIGATOR_MILESTONE_ICON_COMPACT_SIZE_PX
+		: NAVIGATOR_MILESTONE_ICON_SIZE_PX,
+)
 const milestoneCenterYPx = $derived(thumbHeightPx / 2)
 // The handle's stem, from the ruler down to the grip
-const handleStemPx =
+const handleStemPx = $derived(
 	TIMELINE_NAVIGATOR_HEIGHT_PX -
-	TIMELINE_NAVIGATOR_GRIP_BOTTOM_PX -
-	TIMELINE_NAVIGATOR_GRIP_HEIGHT_PX -
-	thumbHeightPx
+		TIMELINE_NAVIGATOR_GRIP_BOTTOM_PX -
+		TIMELINE_NAVIGATOR_GRIP_HEIGHT_PX -
+		thumbHeightPx,
+)
 
 let trackElement: HTMLDivElement | undefined = $state()
 let trackWidth = $state(0)
@@ -214,7 +234,7 @@ $effect(() => {
 <div
 	bind:this={trackElement}
 	class="timeline-navigator relative flex-shrink-0 w-full overflow-hidden bg-surface touch-none cursor-pointer"
-	style:height="{TIMELINE_NAVIGATOR_HEIGHT_PX}px"
+	style:height="{navigatorHeightPx}px"
 	onpointerdown={handleTrackPointerDown}
 >
 	<!-- Ruler: line under the thumb area, ticks hanging below, labels at the bottom -->
@@ -235,7 +255,7 @@ $effect(() => {
 				class="absolute w-px h-1.5 bg-foreground"
 				style="transform: translateX({tick.position}px); top: {thumbHeightPx}px;"
 			></div>
-			{#if Math.round(tick.year / TIMELINE_NAVIGATOR_MAJOR_TICK_INTERVAL) % navLabelEvery === 0 && Math.abs(tick.position - thumbGeometry.centerX) >= TIMELINE_NAVIGATOR_GRIP_LABEL_CLEARANCE_PX}
+			{#if !compact && Math.round(tick.year / TIMELINE_NAVIGATOR_MAJOR_TICK_INTERVAL) % navLabelEvery === 0 && Math.abs(tick.position - thumbGeometry.centerX) >= TIMELINE_NAVIGATOR_GRIP_LABEL_CLEARANCE_PX}
 				<div
 					class="absolute -translate-x-1/2 font-serif text-[11px] leading-none text-muted text-center whitespace-nowrap"
 					style:left="{tick.position}px"
@@ -256,7 +276,7 @@ $effect(() => {
 		class="absolute top-0 z-10 border-2 border-accent bg-accent/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent before:absolute before:-inset-x-2 before:-top-0.5 before:-bottom-(--thumb-hit-below) before:content-['']"
 		class:cursor-grab={!isDraggingThumb}
 		class:cursor-grabbing={isDraggingThumb}
-		style:--thumb-hit-below="{TIMELINE_NAVIGATOR_HEIGHT_PX - thumbHeightPx}px"
+		style:--thumb-hit-below="{navigatorHeightPx - thumbHeightPx}px"
 		style:left="{thumbGeometry.leftX}px"
 		style:width="{thumbGeometry.width}px"
 		style:height="{thumbHeightPx}px"
@@ -269,22 +289,24 @@ $effect(() => {
 		aria-valuetext={formatDate(Math.round(centerYear), $currentLocale)}
 		onpointerdown={handleThumbPointerDown}
 	>
-		<!-- Positioned from the padding box: + 2px for the frame's bottom border -->
-		<div
-			class="pointer-events-none absolute left-1/2 w-0.5 -translate-x-1/2 bg-accent"
-			style:top="calc(100% + 2px)"
-			style:height="{handleStemPx}px"
-		></div>
-		<div
-			class="pointer-events-none absolute left-1/2 flex -translate-x-1/2 items-center justify-center gap-0.5 rounded-full bg-accent"
-			style:top="calc(100% + 2px + {handleStemPx}px)"
-			style:width="{TIMELINE_NAVIGATOR_GRIP_WIDTH_PX}px"
-			style:height="{TIMELINE_NAVIGATOR_GRIP_HEIGHT_PX}px"
-		>
-			<i class="h-1.5 w-px bg-surface"></i>
-			<i class="h-1.5 w-px bg-surface"></i>
-			<i class="h-1.5 w-px bg-surface"></i>
-		</div>
+		{#if !compact}
+			<!-- Positioned from the padding box: + 2px for the frame's bottom border -->
+			<div
+				class="pointer-events-none absolute left-1/2 w-0.5 -translate-x-1/2 bg-accent"
+				style:top="calc(100% + 2px)"
+				style:height="{handleStemPx}px"
+			></div>
+			<div
+				class="pointer-events-none absolute left-1/2 flex -translate-x-1/2 items-center justify-center gap-0.5 rounded-full bg-accent"
+				style:top="calc(100% + 2px + {handleStemPx}px)"
+				style:width="{TIMELINE_NAVIGATOR_GRIP_WIDTH_PX}px"
+				style:height="{TIMELINE_NAVIGATOR_GRIP_HEIGHT_PX}px"
+			>
+				<i class="h-1.5 w-px bg-surface"></i>
+				<i class="h-1.5 w-px bg-surface"></i>
+				<i class="h-1.5 w-px bg-surface"></i>
+			</div>
+		{/if}
 	</div>
 
 	<div class="pointer-events-none absolute inset-0 z-20 overflow-hidden">
@@ -297,8 +319,8 @@ $effect(() => {
 				title={milestone.label[$currentLocale]}
 				style:left="{centerX}px"
 				style:top="{milestoneCenterYPx}px"
-				style:width="{NAVIGATOR_MILESTONE_ICON_SIZE_PX}px"
-				style:height="{NAVIGATOR_MILESTONE_ICON_SIZE_PX}px"
+				style:width="{milestoneSizePx}px"
+				style:height="{milestoneSizePx}px"
 				style:transform="translate(-50%, -50%)"
 			>
 				<NavigatorMilestoneIcon icon={milestone.icon} />
