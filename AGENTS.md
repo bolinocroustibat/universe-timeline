@@ -49,3 +49,7 @@ This is a single self-contained **SvelteKit 5 + Bun** static-data web app ("The 
 - The URL mirrors the view and the open card (`/<locale>?at=<centre year>&zoom=<level>&event=<id>` or `&period=<id>`). Its format lives in `src/lib/utils/timelineUrl.ts`; reading it at load and writing it (debounced, `replaceState`) live in `Main.svelte`. The URL is read in the browser only: the zoom store is a module singleton and must not be set during SSR.
 - Localize user-facing text with `$currentLocale`. The locale is the path: `/fr` or `/en` (`src/routes/[lang=locale]`, matcher in `src/params.ts`); `+layout.svelte` sets `currentLocale` from it, including during SSR. `/` redirects (307) to the locale in the `locale` cookie, set by the selector, else the `Accept-Language` one. Helpers live in `src/lib/utils/locale.ts`.
 - Plans for larger features live in `docs/plans/`; do not implement them unless asked.
+
+### Event sources
+- `sources` in `events.jsonc` record where the scientific information comes from: pick the most complete and reliable source, whatever its language. That is often the English Wikipedia article, plus the paper (a `https://doi.org/...` URL) when a date rests on one. A source does not need to match the card's language, so English sources serve the French texts too: do not add French articles for that or flag it in reviews.
+- Add a source only after opening it and checking it backs the event's date and the claims of its description. When it disagrees, fix the event or leave it unsourced; never cite a page that contradicts the card.
