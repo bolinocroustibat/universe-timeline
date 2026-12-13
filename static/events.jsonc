@@ -3726,5 +3726,908 @@
 				"url": "https://en.wikipedia.org/wiki/Magellan_expedition"
 			}
 		]
+	},
+	{
+		"id": 178,
+		"importance": 2,
+		"ink": "graphite",
+		"date": -8000000000,
+		"dateUncertainty": 2000000000,
+		"name": {
+			"en": "Formation of the Milky Way's bar",
+			"fr": "Formation de la barre de la Voie lactée"
+		},
+		"description": {
+			"en": "The Milky Way is a barred spiral galaxy: from its centre stretches a bar of stars whose half-length is estimated at 3,000 to 16,000 light-years. When it formed, gas was likely funnelled to the centre, where it built a nuclear disc of stars; the oldest of them, like the bar's own stars, point to a formation about 8 billion years ago. A 2024 study of Gaia data suggests instead that the bar could be young, its formation ending about 3 billion years ago, so its age is still debated.",
+			"fr": "La Voie lactée est une galaxie spirale barrée : de son centre part une barre d'étoiles dont la demi-longueur est estimée entre 3 000 et 16 000 années-lumière. À sa formation, du gaz a sans doute été canalisé vers le centre, où il a formé un disque nucléaire d'étoiles ; les plus anciennes, comme les étoiles de la barre elle-même, indiquent une formation il y a environ 8 milliards d'années. Une étude de 2024 fondée sur les données de Gaia suggère au contraire que la barre pourrait être jeune, sa formation s'achevant il y a environ 3 milliards d'années : son âge reste débattu."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: Milky Way",
+				"url": "https://en.wikipedia.org/wiki/Milky_Way"
+			},
+			{
+				"label": "Sanders et al. 2024, MNRAS",
+				"url": "https://doi.org/10.1093/mnras/stae711"
+			},
+			{
+				"label": "Bovy et al. 2019, MNRAS",
+				"url": "https://doi.org/10.1093/mnras/stz2891"
+			},
+			{
+				"label": "Nepal et al. 2024, Astronomy & Astrophysics",
+				"url": "https://doi.org/10.1051/0004-6361/202348365"
+			}
+		]
+	},
+	{
+		"id": 179,
+		"importance": 2,
+		"ink": "violet",
+		"date": -4565500000,
+		"dateUncertainty": 1900000,
+		"name": {
+			"en": "Formation of Mars",
+			"fr": "Formation de Mars"
+		},
+		"description": {
+			"en": "Mars grows very fast: the decay of hafnium into tungsten, measured in Martian meteorites, shows that it reached about half its present size within about 2 million years of the birth of the Solar System, while the disc still held its gas. Models of planet formation struggle to explain why Mars is so small, about a tenth of Earth's mass. Its quick growth suggests it is a planetary embryo that escaped the giant collisions that went on building the Earth until the impact that formed the Moon, 50 to 150 million years after the start.",
+			"fr": "Mars grandit très vite : la désintégration du hafnium en tungstène, mesurée dans des météorites martiennes, montre qu'elle atteint environ la moitié de sa taille actuelle en quelque 2 millions d'années après la naissance du système solaire, quand le disque contient encore son gaz. Les modèles de formation des planètes peinent à expliquer la petite taille de Mars, environ un dixième de la masse de la Terre. Sa croissance rapide suggère qu'il s'agit d'un embryon planétaire qui a échappé aux collisions géantes, lesquelles ont continué de bâtir la Terre jusqu'à l'impact qui a formé la Lune, 50 à 150 millions d'années après le début."
+		},
+		"sources": [
+			{
+				"label": "Dauphas & Pourmand 2011, Nature",
+				"url": "https://doi.org/10.1038/nature10077"
+			},
+			{
+				"label": "Wikipedia: Calcium–aluminium-rich inclusion",
+				"url": "https://en.wikipedia.org/wiki/Calcium%E2%80%93aluminium-rich_inclusion"
+			},
+			{
+				"label": "Wikipedia: Mars",
+				"url": "https://en.wikipedia.org/wiki/Mars"
+			}
+		]
+	},
+	{
+		"id": 180,
+		"importance": 2,
+		"ink": "bistre",
+		"startDate": -3500000000,
+		"startUncertainty": null,
+		"endDate": -3000000000,
+		"endUncertainty": null,
+		"name": {
+			"en": "The maria, volcanic seas of the Moon",
+			"fr": "Les mers lunaires, plaines volcaniques de la Lune"
+		},
+		"description": {
+			"en": "Basaltic lava erupts into, or flows into, low-lying impact basins on the Moon, forming the maria, the dark plains that cover about 16% of its surface, mostly on the side facing Earth. Their iron-rich basalt reflects less light than the highlands, hence their dark colour. Most erupt between about 3.5 and 3 billion years ago, but dated basalts range from 4.2 to 2 billion years old, the youngest brought back by China's Chang'e 5 mission.",
+			"fr": "Des laves basaltiques jaillissent dans les bassins d'impact de la Lune, ou s'y écoulent, et forment les mers lunaires, les plaines sombres qui couvrent environ 16 % de sa surface, surtout sur la face tournée vers la Terre. Leur basalte riche en fer réfléchit moins la lumière que les hauts plateaux, d'où leur teinte sombre. La plupart se mettent en place il y a 3,5 à 3 milliards d'années environ, mais les basaltes datés ont de 4,2 à 2 milliards d'années, les plus jeunes ayant été rapportés par la mission chinoise Chang'e 5."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: Lunar mare",
+				"url": "https://en.wikipedia.org/wiki/Lunar_mare"
+			},
+			{
+				"label": "Li et al. 2021, Nature",
+				"url": "https://doi.org/10.1038/s41586-021-04100-2"
+			}
+		]
+	},
+	{
+		"id": 181,
+		"importance": 2,
+		"ink": "bistre",
+		"date": -2023000000,
+		"dateUncertainty": 8000000,
+		"name": {
+			"en": "Vredefort impact",
+			"fr": "Impact de Vredefort"
+		},
+		"description": {
+			"en": "An asteroid more than 10 km across strikes what is now South Africa, near the town of Vredefort, leaving a crater an estimated 170 to 300 km wide. It is the largest verified impact structure on Earth. Erosion has since removed 7 to 11 km of rock, wiping out the crater itself and leaving only its deep roots.",
+			"fr": "Un astéroïde de plus de 10 km de diamètre frappe l'actuelle Afrique du Sud, près de la ville de Vredefort, et creuse un cratère estimé entre 170 et 300 km de large. C'est la plus grande structure d'impact avérée sur Terre. L'érosion a depuis enlevé 7 à 11 km de roche, effaçant le cratère lui-même pour n'en laisser que les racines profondes."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: Vredefort impact structure",
+				"url": "https://en.wikipedia.org/wiki/Vredefort_impact_structure"
+			},
+			{
+				"label": "Kamo et al. 1996, Earth and Planetary Science Letters",
+				"url": "https://doi.org/10.1016/S0012-821X(96)00180-X"
+			}
+		]
+	},
+	{
+		"id": 182,
+		"importance": 2,
+		"ink": "madder",
+		"date": -1849000000,
+		"dateUncertainty": null,
+		"name": {
+			"en": "Sudbury impact",
+			"fr": "Impact de Sudbury"
+		},
+		"description": {
+			"en": "About 1.85 billion years ago, an asteroid or comet 10 to 15 km across strikes what is now Ontario, in Canada, leaving a crater about 130 km wide. Deformed and eroded since, the Sudbury Basin is among the oldest and largest known impact structures on Earth. It is also one of the world's largest sources of nickel and copper ores.",
+			"fr": "Il y a environ 1,85 milliard d'années, un astéroïde ou une comète de 10 à 15 km de diamètre percute l'actuel Ontario, au Canada, et creuse un cratère d'environ 130 km de large. Déformé et érodé depuis, le bassin de Sudbury compte parmi les plus anciennes et les plus grandes structures d'impact connues sur Terre. C'est aussi l'une des principales sources mondiales de minerais de nickel et de cuivre."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: Sudbury Basin",
+				"url": "https://en.wikipedia.org/wiki/Sudbury_Basin"
+			}
+		]
+	},
+	{
+		"id": 183,
+		"importance": 2,
+		"ink": "graphite",
+		"startDate": -1800000000,
+		"startUncertainty": null,
+		"endDate": -800000000,
+		"endUncertainty": null,
+		"name": {
+			"en": "The Boring Billion",
+			"fr": "Le « milliard ennuyeux »"
+		},
+		"description": {
+			"en": "Between about 1.8 and 0.8 billion years ago, the Earth goes through a long stretch of relative stability, sometimes called Earth's Middle Ages: a stable climate, fairly quiet tectonics, low oxygen levels and slow biological evolution. Eukaryotes, cells with a nucleus, may have appeared around its start, but they evolve slowly. Its boundaries, and how calm it really was, are debated.",
+			"fr": "Il y a environ 1,8 à 0,8 milliard d'années, la Terre traverse une longue période de relative stabilité, parfois appelée « Moyen Âge de la Terre » : un climat stable, une tectonique assez calme, peu d'oxygène et une évolution biologique lente. Les eucaryotes, cellules dotées d'un noyau, sont peut-être apparus à son début, mais ils évoluent lentement. Ses limites, et son calme réel, sont débattus."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: Boring Billion",
+				"url": "https://en.wikipedia.org/wiki/Boring_Billion"
+			}
+		]
+	},
+	{
+		"id": 184,
+		"importance": 3,
+		"ink": "madder",
+		"date": -506500000,
+		"dateUncertainty": 3000000,
+		"name": {
+			"en": "Burgess Shale",
+			"fr": "Schistes de Burgess"
+		},
+		"description": {
+			"en": "In the Canadian Rockies of British Columbia, a black shale 508 to 505 million years old preserves soft-bodied animals as thin dark films, buried by sediment-laden currents before they could decay. Discovered by Charles Walcott in 1909, it reveals strange creatures such as the five-eyed Opabinia, Anomalocaris and Hallucigenia. It is one of the key records of the Cambrian explosion.",
+			"fr": "Dans les Rocheuses canadiennes, en Colombie-Britannique, un schiste noir vieux de 508 à 505 millions d'années conserve des animaux à corps mou sous forme de fines pellicules sombres, ensevelis par des courants chargés de sédiments avant d'avoir pu se décomposer. Découvert par Charles Walcott en 1909, il révèle d'étranges créatures comme Opabinia, aux cinq yeux, Anomalocaris et Hallucigenia. C'est l'un des principaux témoignages de l'explosion cambrienne."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: Burgess Shale",
+				"url": "https://en.wikipedia.org/wiki/Burgess_Shale"
+			}
+		]
+	},
+	{
+		"id": 185,
+		"importance": 3,
+		"ink": "violet",
+		"date": -468000000,
+		"dateUncertainty": 600000,
+		"name": {
+			"en": "Ordovician meteor event",
+			"fr": "Pluie de météorites de l'Ordovicien"
+		},
+		"description": {
+			"en": "In the asteroid belt, a body about 150 km across, the parent of the L-chondrite meteorites, is shattered. Its fragments start a rain of meteorites on Earth that continues today, and fossil meteorites are abundant in rocks of that age in southern Sweden. A 2019 study proposes that its dust cooled the Earth; a link with the Ordovician boom in marine life was also suggested, but a 2017 dating found none.",
+			"fr": "Dans la ceinture d'astéroïdes, un corps d'environ 150 km de diamètre, à l'origine des météorites de type chondrite L, vole en éclats. Ses fragments déclenchent sur la Terre une pluie de météorites qui dure encore aujourd'hui, et les météorites fossiles abondent dans les roches de cet âge du sud de la Suède. Une étude de 2019 suggère que sa poussière a refroidi la Terre ; un lien avec l'essor de la vie marine à l'Ordovicien a aussi été proposé, mais une datation de 2017 l'a écarté."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: Ordovician meteor event",
+				"url": "https://en.wikipedia.org/wiki/Ordovician_meteor_event"
+			},
+			{
+				"label": "Lindskog et al. 2017, Nature Communications",
+				"url": "https://doi.org/10.1038/ncomms14066"
+			},
+			{
+				"label": "Schmitz et al. 2019, Science Advances",
+				"url": "https://doi.org/10.1126/sciadv.aax4184"
+			}
+		]
+	},
+	{
+		"id": 186,
+		"importance": 3,
+		"ink": "verdigris",
+		"date": -365000000,
+		"dateUncertainty": null,
+		"name": {
+			"en": "First seed plants",
+			"fr": "Premières plantes à graines"
+		},
+		"description": {
+			"en": "The oldest known seeds, about 365 million years old, belong to Elkinsia polymorpha, an early seed fern from the Late Devonian of West Virginia. Earlier plants reproduced with spores, and their sperm had to swim across moist ground to reach an egg; in seed plants, pollen carries the male cell and a waterproof coat encloses the seed. Later, seeds that could wait out drought before sprouting let trees spread into drier places such as dry mountain slopes.",
+			"fr": "Les plus anciennes graines connues, vieilles d'environ 365 millions d'années, appartiennent à Elkinsia polymorpha, une fougère à graines primitive du Dévonien supérieur de Virginie-Occidentale. Les plantes plus anciennes se reproduisaient par des spores, et leurs spermatozoïdes devaient nager sur un sol humide pour atteindre un ovule ; chez les plantes à graines, le pollen transporte la cellule mâle et une enveloppe imperméable enferme la graine. Plus tard, des graines capables d'attendre la fin d'une sécheresse avant de germer permettent aux arbres de gagner des milieux plus secs, comme les pentes arides des montagnes."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: Seed",
+				"url": "https://en.wikipedia.org/wiki/Seed"
+			},
+			{
+				"label": "Wikipedia: Evolutionary history of plants",
+				"url": "https://en.wikipedia.org/wiki/Evolutionary_history_of_plants"
+			}
+		]
+	},
+	{
+		"id": 187,
+		"importance": 3,
+		"ink": "verdigris",
+		"date": -108000000,
+		"dateUncertainty": null,
+		"name": {
+			"en": "Tycho crater on the Moon",
+			"fr": "Cratère Tycho sur la Lune"
+		},
+		"description": {
+			"en": "An impact in the Moon's southern highlands digs Tycho, a crater 85 km wide. Impact-melted glass brought back by Apollo 17, thought to come from Tycho, is dated to 108 million years, young by lunar standards, so its bright rays of ejected material have not yet faded. They stretch across much of the near side and are easily seen with binoculars at full Moon.",
+			"fr": "Un impact dans les hautes terres du sud de la Lune creuse Tycho, un cratère de 85 km de diamètre. Du verre fondu par l'impact, rapporté par Apollo 17 et que l'on pense issu de Tycho, est daté de 108 millions d'années : c'est jeune à l'échelle lunaire, si bien que ses rayons brillants de matériaux éjectés ne se sont pas encore estompés. Ils s'étendent sur une grande partie de la face visible et se voient facilement aux jumelles à la pleine Lune."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: Tycho (lunar crater)",
+				"url": "https://en.wikipedia.org/wiki/Tycho_(lunar_crater)"
+			},
+			{
+				"label": "NASA: Tycho Crater on the Moon",
+				"url": "https://science.nasa.gov/resource/tycho-crater-on-the-moon-labeled/"
+			},
+			{
+				"label": "NASA SVS: Tycho",
+				"url": "https://svs.gsfc.nasa.gov/4220"
+			}
+		]
+	},
+	{
+		"id": 188,
+		"importance": 3,
+		"ink": "verdigris",
+		"date": -56000000,
+		"dateUncertainty": null,
+		"name": {
+			"en": "First horses",
+			"fr": "Premiers chevaux"
+		},
+		"description": {
+			"en": "At the start of the Eocene, about 56 million years ago, the first equids, the horse family, appear in North America; the oldest known, Sifrhippus from Wyoming, weighs only 4 to 5 kg, and these early horses grow smaller still as the climate warms during the Paleocene–Eocene Thermal Maximum. Another early horse, Eohippus, the size of a fox, has four toes on its front feet and three on its hind feet, and browses in forests. Both were long classed under Hyracotherium, a genus now no longer counted among horses.",
+			"fr": "Au début de l'Éocène, il y a environ 56 millions d'années, les premiers équidés, la famille du cheval, apparaissent en Amérique du Nord ; le plus ancien connu, Sifrhippus, du Wyoming, ne pèse que 4 à 5 kg, et ces premiers chevaux rapetissent encore quand le climat se réchauffe lors du maximum thermique du passage Paléocène-Éocène. Un autre cheval primitif, Eohippus, de la taille d'un renard, porte quatre doigts aux pattes avant et trois aux pattes arrière, et broute en forêt. Tous deux ont longtemps été rangés dans le genre Hyracotherium, qui n'est plus compté parmi les chevaux."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: Sifrhippus",
+				"url": "https://en.wikipedia.org/wiki/Sifrhippus"
+			},
+			{
+				"label": "Wikipedia: Eohippus",
+				"url": "https://en.wikipedia.org/wiki/Eohippus"
+			},
+			{
+				"label": "Wikipedia: Evolution of the horse",
+				"url": "https://en.wikipedia.org/wiki/Evolution_of_the_horse"
+			},
+			{
+				"label": "Secord et al. 2012, Science",
+				"url": "https://doi.org/10.1126/science.1213859"
+			}
+		]
+	},
+	{
+		"id": 189,
+		"importance": 3,
+		"ink": "bistre",
+		"startDate": -5960000,
+		"startUncertainty": 40000,
+		"endDate": -5330000,
+		"endUncertainty": null,
+		"name": {
+			"en": "Messinian salinity crisis",
+			"fr": "Crise de salinité messinienne"
+		},
+		"description": {
+			"en": "Cut off from the Atlantic, the Mediterranean dries out partly or nearly completely, in several cycles, leaving thick deposits of salt and gypsum on its floor, up to 3 to 5 km below sea level. The crisis ends 5.33 million years ago with the Zanclean flood: the Atlantic breaks through at Gibraltar and refills most of the basin within a few months to two years. Whether the sea ever dried out completely is still debated.",
+			"fr": "Coupée de l'Atlantique, la Méditerranée s'assèche en partie ou presque entièrement, en plusieurs cycles, et laisse d'épais dépôts de sel et de gypse sur son fond, jusqu'à 3 à 5 km sous le niveau de la mer. La crise s'achève il y a 5,33 millions d'années avec l'inondation zancléenne : l'Atlantique s'engouffre par Gibraltar et remplit l'essentiel du bassin en quelques mois à deux ans. La question de savoir si la mer s'est jamais entièrement asséchée reste débattue."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: Messinian salinity crisis",
+				"url": "https://en.wikipedia.org/wiki/Messinian_salinity_crisis"
+			},
+			{
+				"label": "Wikipedia: Zanclean flood",
+				"url": "https://en.wikipedia.org/wiki/Zanclean_flood"
+			},
+			{
+				"label": "Garcia-Castellanos et al. 2009, Nature",
+				"url": "https://doi.org/10.1038/nature08555"
+			}
+		]
+	},
+	{
+		"id": 190,
+		"importance": 3,
+		"ink": "madder",
+		"date": -3660000,
+		"dateUncertainty": null,
+		"name": {
+			"en": "Laetoli footprints",
+			"fr": "Empreintes de Laetoli"
+		},
+		"description": {
+			"en": "At Laetoli, in Tanzania, three hominins walk upright across fresh volcanic ash, which rain then hardens into rock. Found by Mary Leakey's team in the late 1970s and usually attributed to Australopithecus afarensis, their tracks are the oldest known hominin footprints. Prints of two more individuals were found nearby in 2015.",
+			"fr": "À Laetoli, en Tanzanie, trois hominines marchent debout sur une cendre volcanique fraîche, que la pluie durcit ensuite en roche. Découvertes par l'équipe de Mary Leakey à la fin des années 1970 et le plus souvent attribuées à Australopithecus afarensis, leurs traces sont les plus anciennes empreintes de pas d'hominines connues. Celles de deux autres individus ont été mises au jour non loin en 2015."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: Laetoli",
+				"url": "https://en.wikipedia.org/wiki/Laetoli"
+			},
+			{
+				"label": "Masao et al. 2016, eLife",
+				"url": "https://doi.org/10.7554/eLife.19568"
+			}
+		]
+	},
+	{
+		"id": 191,
+		"importance": 2,
+		"ink": "violet",
+		"date": -3180000,
+		"dateUncertainty": null,
+		"name": {
+			"en": "Lucy (Australopithecus afarensis)",
+			"fr": "Lucy (Australopithecus afarensis)"
+		},
+		"description": {
+			"en": "Lucy, a female Australopithecus afarensis, lived about 3.2 million years ago at Hadar, in the Afar region of Ethiopia, where Donald Johanson's team found her on 24 November 1974. About 40% of her skeleton survives; she stood about 1.1 m tall and walked upright. She was named after the Beatles song \"Lucy in the Sky with Diamonds\", played at the camp that evening.",
+			"fr": "Lucy, une femelle Australopithecus afarensis, a vécu il y a environ 3,2 millions d'années à Hadar, dans la région de l'Afar en Éthiopie, où l'équipe de Donald Johanson l'a découverte le 24 novembre 1974. Environ 40 % de son squelette est conservé ; elle mesurait environ 1,10 m et marchait debout. Elle doit son nom à la chanson des Beatles « Lucy in the Sky with Diamonds », écoutée au camp ce soir-là."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: Lucy (Australopithecus)",
+				"url": "https://en.wikipedia.org/wiki/Lucy_(Australopithecus)"
+			},
+			{
+				"label": "Walter 1994, Geology",
+				"url": "https://doi.org/10.1130/0091-7613(1994)022<0006:AOLATF>2.3.CO;2"
+			}
+		]
+	},
+	{
+		"id": 192,
+		"importance": 2,
+		"ink": "verdigris",
+		"date": -2775000,
+		"dateUncertainty": 50000,
+		"name": {
+			"en": "Earliest known Homo (Ledi-Geraru jaw)",
+			"fr": "Plus ancien Homo connu (mâchoire de Ledi-Geraru)"
+		},
+		"description": {
+			"en": "A partial lower jaw with teeth, found in 2013 at Ledi-Geraru in the Afar region of Ethiopia and dated to 2.80 to 2.75 million years ago. It mixes primitive traits of Australopithecus with features of later Homo, and is the earliest known fossil attributed to our genus. Some later studies find it closer to Australopithecus, so its place is still debated.",
+			"fr": "Une mâchoire inférieure partielle avec ses dents, découverte en 2013 à Ledi-Geraru, dans la région Afar en Éthiopie, et datée de 2,80 à 2,75 millions d'années. Elle associe des traits primitifs d'Australopithecus à des caractères des Homo plus tardifs : c'est le plus ancien fossile connu attribué à notre genre. Des études plus récentes la rapprochent d'Australopithecus, et sa place reste débattue."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: LD 350-1",
+				"url": "https://en.wikipedia.org/wiki/LD_350-1"
+			},
+			{
+				"label": "Villmoare et al. 2015, Science",
+				"url": "https://doi.org/10.1126/science.aaa1343"
+			}
+		]
+	},
+	{
+		"id": 193,
+		"importance": 3,
+		"ink": "graphite",
+		"date": -2700000,
+		"dateUncertainty": null,
+		"name": {
+			"en": "Great American Biotic Interchange",
+			"fr": "Grand échange interaméricain"
+		},
+		"description": {
+			"en": "About 2.7 million years ago, as the Isthmus of Panama joins the two Americas, land animals start crossing between them on a large scale. Camelids, deer, horses, cats, dogs and bears head south; armadillos, opossums, porcupines, ground sloths, glyptodonts and terror birds head north. In the long run, the northern species fare far better than the southern ones.",
+			"fr": "Il y a environ 2,7 millions d'années, alors que l'isthme de Panama relie les deux Amériques, les animaux terrestres commencent à passer en masse de l'une à l'autre. Camélidés, cerfs, chevaux, félins, chiens et ours descendent vers le sud ; tatous, opossums, porcs-épics, paresseux terrestres, glyptodontes et oiseaux-terreurs montent vers le nord. À long terme, les espèces venues du nord s'en sortent bien mieux que celles du sud."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: Great American Interchange",
+				"url": "https://en.wikipedia.org/wiki/Great_American_Interchange"
+			}
+		]
+	},
+	{
+		"id": 194,
+		"importance": 3,
+		"ink": "verdigris",
+		"date": -98050,
+		"dateUncertainty": 38000,
+		"name": {
+			"en": "Earliest burials of Homo sapiens",
+			"fr": "Premières sépultures d'Homo sapiens"
+		},
+		"description": {
+			"en": "In the caves of Qafzeh and Skhul, in Israel, Homo sapiens bury their dead around 100,000 years ago: a teenager at Qafzeh holds the antlers of a red deer against its chest, and lumps of red ochre lie near the bones. They are the oldest known intentional burials of our species. Homo naledi is claimed to have buried its dead much earlier, but that claim is widely disputed.",
+			"fr": "Dans les grottes de Qafzeh et de Skhul, en Israël, des Homo sapiens enterrent leurs morts il y a environ 100 000 ans : à Qafzeh, un adolescent serre contre sa poitrine des bois de cerf élaphe, et des morceaux d'ocre rouge sont posés près des ossements. Ce sont les plus anciennes sépultures intentionnelles connues de notre espèce. Homo naledi aurait enterré ses morts bien plus tôt, mais cette hypothèse est très contestée."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: Skhul and Qafzeh hominins",
+				"url": "https://en.wikipedia.org/wiki/Skhul_and_Qafzeh_hominins"
+			},
+			{
+				"label": "Smithsonian: Qafzeh, oldest intentional burial",
+				"url": "https://humanorigins.si.edu/evidence/behavior/qafzeh-oldest-intentional-burial"
+			},
+			{
+				"label": "Wikipedia: Homo naledi",
+				"url": "https://en.wikipedia.org/wiki/Homo_naledi"
+			}
+		]
+	},
+	{
+		"id": 195,
+		"importance": 3,
+		"ink": "violet",
+		"date": -85550,
+		"dateUncertainty": 25000,
+		"name": {
+			"en": "Engraved ochre of Blombos Cave",
+			"fr": "Ocres gravées de la grotte de Blombos"
+		},
+		"description": {
+			"en": "In Blombos Cave, on the southern coast of South Africa, Homo sapiens engrave cross-hatched lines on pieces of red ochre, in layers between about 100,000 and 75,000 years old. Such abstract designs are rare before 40,000 years ago and are read as early signs of symbolic thought. A cross-hatched pattern drawn with an ochre crayon on a stone flake, about 73,000 years old, is at least 30,000 years older than any drawing known before.",
+			"fr": "Dans la grotte de Blombos, sur la côte sud de l'Afrique du Sud, des Homo sapiens gravent des croisillons sur des morceaux d'ocre rouge, dans des couches vieilles d'environ 100 000 à 75 000 ans. De tels motifs abstraits sont rares avant 40 000 ans et passent pour des signes précoces de pensée symbolique. Un motif en croisillons tracé au crayon d'ocre sur un éclat de pierre, vieux d'environ 73 000 ans, est plus ancien d'au moins 30 000 ans que tous les dessins connus auparavant."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: Blombos Cave",
+				"url": "https://en.wikipedia.org/wiki/Blombos_Cave"
+			},
+			{
+				"label": "Henshilwood et al. 2009, Journal of Human Evolution",
+				"url": "https://doi.org/10.1016/j.jhevol.2009.01.005"
+			},
+			{
+				"label": "Henshilwood et al. 2018, Nature",
+				"url": "https://doi.org/10.1038/s41586-018-0514-3"
+			}
+		]
+	},
+	{
+		"id": 196,
+		"importance": 3,
+		"ink": "indigo",
+		"date": -55550,
+		"dateUncertainty": 15000,
+		"name": {
+			"en": "Arrival of humans in Australia",
+			"fr": "Arrivée des humains en Australie"
+		},
+		"description": {
+			"en": "Homo sapiens reach Sahul, the single landmass then formed by Australia and New Guinea. Even at low sea level, the journey from Asia means crossing the sea, which makes them some of the world's earliest mariners. Most scholars date the arrival between 65,000 and 50,000 years ago: tools at Madjedbebe, in northern Australia, are dated to about 65,000 years, but critics argue that the site's layers were disturbed.",
+			"fr": "Des Homo sapiens atteignent le Sahul, la terre unique que forment alors l'Australie et la Nouvelle-Guinée. Même avec une mer plus basse, venir d'Asie impose de traverser la mer, ce qui fait d'eux parmi les plus anciens navigateurs du monde. La plupart des chercheurs datent leur arrivée d'il y a 65 000 à 50 000 ans : à Madjedbebe, dans le nord de l'Australie, des outils sont datés d'environ 65 000 ans, mais des critiques estiment que les couches du site ont été remaniées."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: Prehistory of Australia",
+				"url": "https://en.wikipedia.org/wiki/Prehistory_of_Australia"
+			},
+			{
+				"label": "Wikipedia: Madjedbebe",
+				"url": "https://en.wikipedia.org/wiki/Madjedbebe"
+			},
+			{
+				"label": "Clarkson et al. 2017, Nature",
+				"url": "https://doi.org/10.1038/nature22968"
+			}
+		]
+	},
+	{
+		"id": 197,
+		"importance": 3,
+		"ink": "violet",
+		"date": -49250,
+		"dateUncertainty": null,
+		"name": {
+			"en": "Leang Karampuang cave painting",
+			"fr": "Peinture de la grotte de Leang Karampuang"
+		},
+		"description": {
+			"en": "In Leang Karampuang cave, on the Indonesian island of Sulawesi, a red painting shows three human-like figures interacting with a wild pig. Dated by uranium series to at least 51,200 years ago, it is the oldest known figurative art, and the oldest known scene that tells a story.",
+			"fr": "Dans la grotte de Leang Karampuang, sur l'île indonésienne de Sulawesi, une peinture rouge montre trois figures d'allure humaine face à un cochon sauvage. Datée par les séries de l'uranium d'au moins 51 200 ans, c'est le plus ancien art figuratif connu, et la plus ancienne scène connue qui raconte une histoire."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: Karampuang cave",
+				"url": "https://en.wikipedia.org/wiki/Karampuang_cave"
+			},
+			{
+				"label": "Oktaviana et al. 2024, Nature",
+				"url": "https://doi.org/10.1038/s41586-024-07541-7"
+			}
+		]
+	},
+	{
+		"id": 198,
+		"importance": 3,
+		"ink": "bistre",
+		"date": -47750,
+		"dateUncertainty": 1700,
+		"name": {
+			"en": "Meteor Crater, Arizona",
+			"fr": "Meteor Crater, en Arizona"
+		},
+		"description": {
+			"en": "A nickel-iron meteorite about 50 m across strikes the plains of northern Arizona and digs a crater about 1.2 km wide and 170 m deep. Thanks to the dry climate and its young age, it is called the best-preserved meteorite crater on Earth. In 1960, Eugene Shoemaker and Edward Chao found coesite there, a form of silica made only by extreme shocks, which volcanism cannot produce.",
+			"fr": "Une météorite de fer et de nickel d'environ 50 m de diamètre frappe les plaines du nord de l'Arizona et creuse un cratère d'environ 1,2 km de large et 170 m de profondeur. Grâce au climat sec et à son jeune âge, on le dit le cratère météoritique le mieux conservé de la Terre. En 1960, Eugene Shoemaker et Edward Chao y trouvent de la coésite, une forme de silice produite seulement par des chocs extrêmes, que le volcanisme ne peut pas former."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: Meteor Crater",
+				"url": "https://en.wikipedia.org/wiki/Meteor_Crater"
+			},
+			{
+				"label": "Phillips et al. 1991, Geochimica et Cosmochimica Acta",
+				"url": "https://doi.org/10.1016/0016-7037(91)90387-k"
+			}
+		]
+	},
+	{
+		"id": 199,
+		"importance": 3,
+		"ink": "indigo",
+		"startDate": -24550,
+		"startUncertainty": null,
+		"endDate": -17550,
+		"endUncertainty": 1000,
+		"name": {
+			"en": "Last Glacial Maximum",
+			"fr": "Dernier maximum glaciaire"
+		},
+		"description": {
+			"en": "The ice sheets of the last glacial period reach their greatest extent, over much of North America, northern Europe and Asia. With so much water locked up in ice, the sea is about 125 m lower than today: the western islands of Indonesia are joined to Asia, and Australia to New Guinea. The Earth is on average about 6 °C colder than now.",
+			"fr": "Les calottes de la dernière période glaciaire atteignent leur plus grande extension, sur une grande partie de l'Amérique du Nord, du nord de l'Europe et de l'Asie. Avec tant d'eau retenue dans la glace, la mer est environ 125 m plus basse qu'aujourd'hui : les îles occidentales de l'Indonésie sont reliées à l'Asie, et l'Australie à la Nouvelle-Guinée. La Terre est en moyenne plus froide d'environ 6 °C qu'aujourd'hui."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: Last Glacial Maximum",
+				"url": "https://en.wikipedia.org/wiki/Last_Glacial_Maximum"
+			},
+			{
+				"label": "Clark et al. 2009, Science",
+				"url": "https://doi.org/10.1126/science.1172873"
+			}
+		]
+	},
+	{
+		"id": 200,
+		"importance": 3,
+		"ink": "graphite",
+		"date": -17550,
+		"dateUncertainty": 1000,
+		"name": {
+			"en": "Earliest pottery, at Xianrendong",
+			"fr": "Les plus anciennes poteries, à Xianrendong"
+		},
+		"description": {
+			"en": "In Xianrendong Cave, in Jiangxi province, China, hunter-gatherers make pottery 20,000 to 19,000 years ago, the earliest yet known anywhere in the world. These mobile foragers live during the Last Glacial Maximum, thousands of years before farming begins. Scorch marks on many of the shards suggest the pots were used for cooking.",
+			"fr": "Dans la grotte de Xianrendong, dans la province chinoise du Jiangxi, des chasseurs-cueilleurs fabriquent des poteries il y a 20 000 à 19 000 ans, les plus anciennes connues au monde. Ces nomades vivent pendant le dernier maximum glaciaire, des milliers d'années avant les débuts de l'agriculture. Des traces de brûlure sur de nombreux tessons suggèrent que les pots servaient à cuire les aliments."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: Xianrendong Cave",
+				"url": "https://en.wikipedia.org/wiki/Xianrendong_Cave"
+			},
+			{
+				"label": "Wu et al. 2012, Science",
+				"url": "https://doi.org/10.1126/science.1218643"
+			}
+		]
+	},
+	{
+		"id": 201,
+		"importance": 3,
+		"ink": "vermilion",
+		"date": -3550,
+		"dateUncertainty": 1000,
+		"name": {
+			"en": "End of the Green Sahara",
+			"fr": "Fin du Sahara vert"
+		},
+		"description": {
+			"en": "From about 14,500 years ago, more rain falls on North Africa, and much of the Sahara is covered by grass, trees and lakes, home to large herds of animals and to hunters and cattle herders. This African humid period ends about 6,000 to 5,000 years ago; the lakes dry up, the Sahara becomes a desert and people gradually leave for places with more secure water such as the Nile Valley. Whether the drying was abrupt or took millennia is debated: marine cores usually show an abrupt change, pollen records do not, and it seems to have moved in steps from north to south.",
+			"fr": "À partir d'il y a environ 14 500 ans, les pluies augmentent sur l'Afrique du Nord, et une grande partie du Sahara se couvre d'herbe, d'arbres et de lacs, où vivent de grands troupeaux d'animaux ainsi que des chasseurs et des éleveurs de bovins. Cette période humide africaine prend fin il y a environ 6 000 à 5 000 ans : les lacs s'assèchent, le Sahara devient un désert et les populations le quittent peu à peu pour des régions où l'eau est plus sûre, comme la vallée du Nil. La brutalité de cet assèchement est débattue : les carottes marines montrent le plus souvent un changement brusque, les pollens non, et il semble avoir progressé par étapes du nord vers le sud."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: African humid period",
+				"url": "https://en.wikipedia.org/wiki/African_humid_period"
+			}
+		]
+	},
+	{
+		"id": 202,
+		"importance": 3,
+		"ink": "madder",
+		"date": -3232,
+		"dateUncertainty": 254,
+		"name": {
+			"en": "Ötzi the Iceman",
+			"fr": "Ötzi, l'homme des glaces"
+		},
+		"description": {
+			"en": "A man of the Copper Age, aged about 45, dies high in the Ötztal Alps, on today's border between Austria and Italy, probably bleeding to death from an arrow lodged in his left shoulder. Preserved in the glacier ice, his body is found by hikers in 1991 along with his clothes and gear, among them a copper axe. Europe's oldest known natural human mummy, he gives an unprecedented view of the Europeans of his time.",
+			"fr": "Un homme de l'âge du cuivre, âgé d'environ 45 ans, meurt en haute montagne dans les Alpes de l'Ötztal, sur l'actuelle frontière entre l'Autriche et l'Italie, probablement vidé de son sang par une flèche logée dans son épaule gauche. Conservé dans la glace du glacier, son corps est découvert par des randonneurs en 1991 avec ses vêtements et son équipement, dont une hache en cuivre. Plus ancienne momie humaine naturelle connue d'Europe, il offre un aperçu sans précédent des Européens de son époque."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: Ötzi",
+				"url": "https://en.wikipedia.org/wiki/%C3%96tzi"
+			}
+		]
+	},
+	{
+		"id": 203,
+		"importance": 3,
+		"ink": "graphite",
+		"startDate": -3100,
+		"startUncertainty": null,
+		"endDate": -1600,
+		"endUncertainty": null,
+		"name": {
+			"en": "Construction of Stonehenge",
+			"fr": "Construction de Stonehenge"
+		},
+		"description": {
+			"en": "On Salisbury Plain in southern England, Stonehenge is built in several phases, from a circular bank and ditch about 3100 BCE to the last rearrangements of its stones about 1600 BCE. Its famous circle of large sarsen stones, topped by lintels, is raised between 2600 and 2400 BCE; the smaller bluestones are thought to come from the Preseli Hills in Wales, some 240 km away. The monument is aligned on the sunrise at the summer solstice and the sunset at the winter solstice.",
+			"fr": "Dans la plaine de Salisbury, dans le sud de l'Angleterre, Stonehenge est construit en plusieurs phases, d'un talus et d'un fossé circulaires vers 3100 av. J.-C. aux derniers réaménagements de ses pierres vers 1600 av. J.-C. Son célèbre cercle de grands blocs de sarsen, coiffés de linteaux, est dressé entre 2600 et 2400 av. J.-C. ; les « pierres bleues », plus petites, proviendraient des Preseli Hills, au pays de Galles, à quelque 240 km de là. Le monument est orienté vers le lever du soleil au solstice d'été et son coucher au solstice d'hiver."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: Stonehenge",
+				"url": "https://en.wikipedia.org/wiki/Stonehenge"
+			}
+		]
+	},
+	{
+		"id": 204,
+		"importance": 3,
+		"ink": "madder",
+		"date": -2200,
+		"dateUncertainty": null,
+		"name": {
+			"en": "Domestication of the modern horse",
+			"fr": "Domestication du cheval moderne"
+		},
+		"description": {
+			"en": "Today's domestic horses descend from a lineage that emerges around 2200 BCE in the western Eurasian steppes, near the lower Volga and Don rivers. From about 2000 BCE it spreads rapidly across Eurasia along with spoke-wheeled chariots, replacing almost all other horse populations; selection favoured genes probably linked to a stronger back and a calmer temperament. Horses herded earlier at Botai, in Central Asia, around 3500 BCE are not their ancestors.",
+			"fr": "Les chevaux domestiques actuels descendent d'une lignée apparue vers 2200 av. J.-C. dans les steppes de l'ouest de l'Eurasie, près du cours inférieur de la Volga et du Don. À partir de 2000 av. J.-C. environ, elle se répand rapidement à travers l'Eurasie avec les chars à roues à rayons, et remplace presque toutes les autres populations de chevaux ; la sélection favorise des gènes probablement liés à un dos plus solide et à un tempérament plus docile. Les chevaux élevés plus tôt à Botaï, en Asie centrale, vers 3500 av. J.-C., ne sont pas leurs ancêtres."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: Domestication of the horse",
+				"url": "https://en.wikipedia.org/wiki/Domestication_of_the_horse"
+			},
+			{
+				"label": "Librado et al. 2021, Nature",
+				"url": "https://doi.org/10.1038/s41586-021-04018-9"
+			}
+		]
+	},
+	{
+		"id": 205,
+		"importance": 3,
+		"ink": "graphite",
+		"date": -2050,
+		"dateUncertainty": null,
+		"name": {
+			"en": "Last woolly mammoths, on Wrangel Island",
+			"fr": "Derniers mammouths laineux, sur l'île Wrangel"
+		},
+		"description": {
+			"en": "The last woolly mammoths live on Wrangel Island, in the Arctic Ocean, cut off there by rising seas after the last ice age. They disappear about 4,000 years ago, centuries after the Great Pyramid of Giza was built. Their small, inbred population stayed stable for millennia, so a sudden event rather than genetic decline may have ended it.",
+			"fr": "Les derniers mammouths laineux vivent sur l'île Wrangel, dans l'océan Arctique, où la montée des mers les a isolés après la dernière glaciation. Ils disparaissent il y a environ 4 000 ans, des siècles après la construction de la grande pyramide de Gizeh. Leur petite population consanguine est restée stable pendant des millénaires : un événement soudain, plutôt qu'un déclin génétique, pourrait l'avoir éteinte."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: Woolly mammoth",
+				"url": "https://en.wikipedia.org/wiki/Woolly_mammoth"
+			},
+			{
+				"label": "Dehasque et al. 2024, Cell",
+				"url": "https://doi.org/10.1016/j.cell.2024.05.033"
+			}
+		]
+	},
+	{
+		"id": 206,
+		"importance": 3,
+		"ink": "madder",
+		"startDate": -1300,
+		"startUncertainty": null,
+		"endDate": -900,
+		"endUncertainty": null,
+		"name": {
+			"en": "Lapita voyagers settle the remote Pacific",
+			"fr": "Les navigateurs lapita peuplent le Pacifique lointain"
+		},
+		"description": {
+			"en": "Austronesian seafarers of the Lapita culture, known for their pottery decorated with toothed stamps, sail east from the Bismarck Archipelago, off New Guinea. In three or four centuries they cross 6,000 km of ocean, through Vanuatu and New Caledonia, to Fiji, Tonga and Samoa. They found Polynesia's first settlement at Nukuleka, in Tonga, around 890 BCE; after a pause of about 1,000 years, their descendants go on to settle the rest of Polynesia.",
+			"fr": "Des navigateurs austronésiens de la culture lapita, connue pour ses poteries décorées au peigne denté, partent vers l'est depuis l'archipel Bismarck, au large de la Nouvelle-Guinée. En trois ou quatre siècles, ils franchissent 6 000 km d'océan, par le Vanuatu et la Nouvelle-Calédonie, jusqu'aux Fidji, aux Tonga et aux Samoa. Ils fondent le premier établissement de Polynésie à Nukuleka, aux Tonga, vers 890 av. J.-C. ; après une pause d'environ 1 000 ans, leurs descendants peuplent le reste de la Polynésie."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: Lapita culture",
+				"url": "https://en.wikipedia.org/wiki/Lapita_culture"
+			},
+			{
+				"label": "Wikipedia: Polynesia",
+				"url": "https://en.wikipedia.org/wiki/Polynesia"
+			},
+			{
+				"label": "Burley et al. 2012, PLoS ONE",
+				"url": "https://doi.org/10.1371/journal.pone.0048769"
+			}
+		]
+	},
+	{
+		"id": 207,
+		"importance": 3,
+		"ink": "indigo",
+		"startDate": 802,
+		"startUncertainty": 0,
+		"endDate": 1431,
+		"endUncertainty": 0,
+		"name": {
+			"en": "Khmer Empire of Angkor",
+			"fr": "L'Empire khmer d'Angkor"
+		},
+		"description": {
+			"en": "In 802, the Khmer prince Jayavarman II proclaims himself universal ruler, founding an empire that comes to rule or hold as vassals most of mainland Southeast Asia. Its capital, Angkor, home to temples such as Angkor Wat and the Bayon, is a vast low-density city whose canals and reservoirs cover more than 1,000 km², the most extensive urban complex of the pre-industrial world. Strong monsoon rains followed by severe droughts damage this water network, and the empire's end is traditionally dated to the fall of Angkor to the Siamese kingdom of Ayutthaya in 1431.",
+			"fr": "En 802, le prince khmer Jayavarman II se proclame souverain universel et fonde un empire qui finit par dominer, directement ou par ses vassaux, la majeure partie de l'Asie du Sud-Est continentale. Sa capitale, Angkor, où s'élèvent des temples comme Angkor Vat et le Bayon, est une immense ville peu dense dont les canaux et les réservoirs couvrent plus de 1 000 km², le plus vaste ensemble urbain du monde préindustriel. De fortes moussons suivies de graves sécheresses endommagent ce réseau hydraulique, et la fin de l'empire est traditionnellement fixée à la prise d'Angkor par le royaume siamois d'Ayutthaya, en 1431."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: Khmer Empire",
+				"url": "https://en.wikipedia.org/wiki/Khmer_Empire"
+			},
+			{
+				"label": "Evans et al. 2007, PNAS",
+				"url": "https://doi.org/10.1073/pnas.0702525104"
+			}
+		]
+	},
+	{
+		"id": 208,
+		"importance": 3,
+		"ink": "bistre",
+		"date": 1021,
+		"dateUncertainty": 0,
+		"name": {
+			"en": "Norse at L'Anse aux Meadows",
+			"fr": "Les Vikings à L'Anse aux Meadows"
+		},
+		"description": {
+			"en": "At L'Anse aux Meadows, on the northern tip of Newfoundland, Norse sailors leave a settlement of eight sod-covered buildings, the only confirmed Norse site in North America outside Greenland. Three pieces of wood from different trees, cut with metal tools that the local Indigenous peoples did not make, were all felled in 1021, a year found by counting tree rings from a jump in radiocarbon caused by a burst of cosmic rays in 993. It is the earliest secure date for Europeans in the Americas, nearly five centuries before Columbus.",
+			"fr": "À L'Anse aux Meadows, à la pointe nord de Terre-Neuve, des navigateurs vikings laissent un établissement de huit bâtiments couverts de mottes de gazon, le seul site viking confirmé en Amérique du Nord en dehors du Groenland. Trois morceaux de bois issus d'arbres différents, coupés avec des outils en métal que les peuples autochtones de la région ne fabriquaient pas, ont tous été abattus en 1021 : une année trouvée en comptant les cernes à partir d'un pic de radiocarbone dû à une bouffée de rayons cosmiques en 993. C'est la plus ancienne date sûre d'une présence européenne en Amérique, près de cinq siècles avant Colomb."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: L'Anse aux Meadows",
+				"url": "https://en.wikipedia.org/wiki/L%27Anse_aux_Meadows"
+			},
+			{
+				"label": "Kuitems et al. 2021, Nature",
+				"url": "https://doi.org/10.1038/s41586-021-03972-8"
+			}
+		]
+	},
+	{
+		"id": 209,
+		"importance": 3,
+		"ink": "ochre",
+		"startDate": 1235,
+		"startUncertainty": null,
+		"endDate": 1610,
+		"endUncertainty": null,
+		"name": {
+			"en": "Mali Empire",
+			"fr": "Empire du Mali"
+		},
+		"description": {
+			"en": "Around 1235, Sundiata Keita conquers the Sosso kingdom and makes Mali, on the upper Niger, the major power of West Africa; at its peak it is the region's largest empire. Its golden age comes under Mansa Musa, who annexes Timbuktu and helps make it a centre of Islamic learning; on his pilgrimage to Mecca in 1324, the gold he spends and gives away in Cairo is said to have lowered its value in Egypt. Squeezed by its neighbours from 1507, the empire breaks up into independent chiefdoms after a defeat in 1599.",
+			"fr": "Vers 1235, Soundiata Keïta conquiert le royaume de Sosso et fait du Mali, sur le haut Niger, la grande puissance d'Afrique de l'Ouest ; à son apogée, c'est le plus vaste empire de la région. Son âge d'or vient sous Mansa Moussa, qui annexe Tombouctou et contribue à en faire un centre du savoir islamique ; lors de son pèlerinage à La Mecque, en 1324, l'or qu'il dépense et distribue au Caire en aurait fait baisser la valeur en Égypte. Grignoté par ses voisins à partir de 1507, l'empire se morcelle en chefferies indépendantes après une défaite en 1599."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: Mali Empire",
+				"url": "https://en.wikipedia.org/wiki/Mali_Empire"
+			},
+			{
+				"label": "Wikipedia: Mansa Musa",
+				"url": "https://en.wikipedia.org/wiki/Mansa_Musa"
+			}
+		]
+	},
+	{
+		"id": 210,
+		"importance": 3,
+		"ink": "madder",
+		"startDate": 1300,
+		"startUncertainty": 200,
+		"endDate": 1850,
+		"endUncertainty": null,
+		"name": {
+			"en": "Little Ice Age",
+			"fr": "Petit âge glaciaire"
+		},
+		"description": {
+			"en": "A period of cooling, strongest around the North Atlantic, rather than a true global ice age: the Northern Hemisphere cools by less than 1 °C. Yet glaciers advance in the Alps, and in London frost fairs are held on the frozen Thames from 1608 to 1814. Climate models point to large volcanic eruptions as the main driver; the roles of low solar activity and of ocean currents are still debated.",
+			"fr": "Une période de refroidissement, surtout marquée autour de l'Atlantique Nord, plutôt qu'une véritable glaciation mondiale : l'hémisphère Nord se refroidit de moins de 1 °C. Les glaciers avancent pourtant dans les Alpes, et à Londres des foires se tiennent sur la Tamise gelée de 1608 à 1814. Les modèles climatiques désignent les grandes éruptions volcaniques comme principal moteur ; le rôle d'une faible activité solaire et des courants océaniques reste débattu."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: Little Ice Age",
+				"url": "https://en.wikipedia.org/wiki/Little_Ice_Age"
+			}
+		]
+	},
+	{
+		"id": 211,
+		"importance": 3,
+		"ink": "verdigris",
+		"startDate": 1438,
+		"startUncertainty": null,
+		"endDate": 1533,
+		"endUncertainty": 0,
+		"name": {
+			"en": "Inca Empire",
+			"fr": "Empire inca"
+		},
+		"description": {
+			"en": "From 1438, under Pachacuti, the Incas of Cusco build the largest empire of the pre-Columbian Americas, along the Andes from present-day Ecuador to Chile, ruling around 10 million people. Without the wheel, draft animals, iron or writing, it is held together by a road network reaching all its corners and keeps records on knotted cords, the quipus. Weakened by a civil war and probably by epidemics of European diseases, it falls to the Spanish conquistadors of Francisco Pizarro, who execute the emperor Atahualpa in 1533.",
+			"fr": "À partir de 1438, sous Pachacutec, les Incas de Cuzco bâtissent le plus vaste empire de l'Amérique précolombienne, le long des Andes, de l'actuel Équateur au Chili, qui gouverne environ 10 millions de personnes. Sans roue, sans animaux de trait, sans fer ni écriture, il est tenu par un réseau de routes qui en atteint tous les recoins, et tient ses registres sur des cordelettes nouées, les quipus. Affaibli par une guerre civile et probablement par des épidémies de maladies européennes, il tombe aux mains des conquistadors espagnols de Francisco Pizarro, qui exécutent l'empereur Atahualpa en 1533."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: Inca Empire",
+				"url": "https://en.wikipedia.org/wiki/Inca_Empire"
+			}
+		]
+	},
+	{
+		"id": 212,
+		"importance": 3,
+		"ink": "indigo",
+		"date": 1908,
+		"dateUncertainty": 0,
+		"name": {
+			"en": "Tunguska event",
+			"fr": "Événement de la Toungouska"
+		},
+		"description": {
+			"en": "On the morning of 30 June 1908, an asteroid or comet explodes in the air several kilometres above the Tunguska basin, in Siberia. The blast flattens several million trees over about 2,150 km² but leaves no crater, and kills at least three people. It is the most violent impact on Earth recorded in modern times.",
+			"fr": "Le matin du 30 juin 1908, un astéroïde ou une comète explose en l'air à plusieurs kilomètres au-dessus du bassin de la Toungouska, en Sibérie. Le souffle couche plusieurs millions d'arbres sur environ 2 150 km² sans laisser de cratère, et tue au moins trois personnes. C'est l'impact le plus violent enregistré sur Terre à l'époque moderne."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: Tunguska event",
+				"url": "https://en.wikipedia.org/wiki/Tunguska_event"
+			}
+		]
 	}
 ]
