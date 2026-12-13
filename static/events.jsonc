@@ -2884,5 +2884,460 @@
 				"url": "https://en.wikipedia.org/wiki/World_War_II"
 			}
 		]
+	},
+	{
+		"id": 144,
+		"importance": 1,
+		"ink": "bistre",
+		"date": -13157000000,
+		"dateUncertainty": 20000000,
+		"name": {
+			"en": "Oldest known quasar",
+			"fr": "Plus ancien quasar connu"
+		},
+		"description": {
+			"en": "Quasars are powered by gas falling onto a supermassive black hole, and the brightest outshine a galaxy like the Milky Way thousands of times. The most distant known, J1504+6252, found by Euclid and confirmed in 2026, shines 630 million years after the Big Bang. Its black hole already weighs several hundred million Suns, which requires a massive seed or very fast early growth, an open question.",
+			"fr": "Les quasars sont alimentés par du gaz qui tombe sur un trou noir supermassif, et les plus brillants surpassent des milliers de fois une galaxie comme la Voie lactée. Le plus lointain connu, J1504+6252, repéré par Euclid et confirmé en 2026, brille 630 millions d'années après le big-bang. Son trou noir pèse déjà plusieurs centaines de millions de Soleils, ce qui suppose une graine très massive ou une croissance initiale très rapide, une question encore ouverte."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: Quasar",
+				"url": "https://en.wikipedia.org/wiki/Quasar"
+			},
+			{
+				"label": "Wolf et al. 2026, Astronomy & Astrophysics",
+				"url": "https://doi.org/10.1051/0004-6361/202662243"
+			},
+			{
+				"label": "Bañados et al. 2017, Nature",
+				"url": "https://doi.org/10.1038/nature25180"
+			}
+		]
+	},
+	{
+		"id": 145,
+		"importance": 1,
+		"ink": "madder",
+		"date": -13507000000,
+		"dateUncertainty": 20000000,
+		"name": {
+			"en": "Most distant galaxy observed (MoM-z14)",
+			"fr": "Galaxie la plus lointaine observée (MoM-z14)"
+		},
+		"description": {
+			"en": "MoM-z14, the most distant galaxy known, is seen about 280 million years after the Big Bang, at a redshift of 14.44. Detected by the James Webb Space Telescope in 2025, it is about one percent the size of the Milky Way, yet remarkably bright. It overtook JADES-GS-z14-0, found in 2024. Such bright galaxies turn out to be more than ten times more common so early than expected before Webb.",
+			"fr": "MoM-z14, la galaxie la plus lointaine connue, est vue environ 280 millions d'années après le big-bang, à un décalage vers le rouge de 14,44. Détectée par le télescope spatial James Webb en 2025, elle fait environ un centième de la taille de la Voie lactée, mais elle est remarquablement brillante. Elle a détrôné JADES-GS-z14-0, découverte en 2024. Ces galaxies brillantes se révèlent plus de dix fois plus nombreuses si tôt qu'on ne le prévoyait avant Webb."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: MoM-z14",
+				"url": "https://en.wikipedia.org/wiki/MoM-z14"
+			},
+			{
+				"label": "Wikipedia: JADES-GS-z14-0",
+				"url": "https://en.wikipedia.org/wiki/JADES-GS-z14-0"
+			}
+		]
+	},
+	{
+		"id": 146,
+		"importance": 2,
+		"ink": "ochre",
+		"startDate": -4567000000,
+		"startUncertainty": 1000000,
+		"endDate": -4564000000,
+		"endUncertainty": 2000000,
+		"name": {
+			"en": "Formation of Jupiter",
+			"fr": "Formation de Jupiter"
+		},
+		"description": {
+			"en": "Jupiter is the oldest planet: isotopes in meteorites show that its core formed within about 1 million years of the start of the Solar System, and it reaches its final mass within 3 to 4 million years, some 50 million years before the Earth. Its early growth splits the disc of gas and dust in two, which may explain why the Solar System has no super-Earths. In the Grand Tack hypothesis, still debated, its migration toward the Sun and back would also have starved Mars of material.",
+			"fr": "Jupiter est la plus ancienne planète : les isotopes des météorites montrent que son noyau s'est formé en environ 1 million d'années après le début du système solaire, et elle atteint sa masse finale en 3 à 4 millions d'années, quelque 50 millions d'années avant la Terre. Sa croissance précoce coupe en deux le disque de gaz et de poussière, ce qui pourrait expliquer l'absence de super-Terres dans le système solaire. Selon l'hypothèse du Grand Tack, encore débattue, sa migration vers le Soleil puis en sens inverse aurait aussi privé Mars de matière."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: Jupiter",
+				"url": "https://en.wikipedia.org/wiki/Jupiter"
+			},
+			{
+				"label": "Kruijer et al. 2017, PNAS",
+				"url": "https://doi.org/10.1073/pnas.1704461114"
+			},
+			{
+				"label": "Wikipedia: Grand tack hypothesis",
+				"url": "https://en.wikipedia.org/wiki/Grand_tack_hypothesis"
+			}
+		]
+	},
+	{
+		"id": 147,
+		"importance": 2,
+		"ink": "indigo",
+		"date": -3250000000,
+		"dateUncertainty": 1000000000,
+		"name": {
+			"en": "Onset of plate tectonics",
+			"fr": "Début de la tectonique des plaques"
+		},
+		"description": {
+			"en": "When plate tectonics began is one of the most debated questions in geology, with estimates spanning 85% of Earth's history. Magnetised rocks of the Pilbara, in Western Australia, show a crust already drifting 3.25 billion years ago, as plates do, and record the oldest known reversal of the magnetic field. Zircons suggest that subduction may have begun as early as 3.8 billion years ago.",
+			"fr": "La date du début de la tectonique des plaques est l'une des questions les plus débattues de la géologie : les estimations couvrent 85 % de l'histoire de la Terre. Des roches aimantées du Pilbara, en Australie-Occidentale, montrent une croûte qui dérive déjà il y a 3,25 milliards d'années, comme le font les plaques, et gardent la plus ancienne inversion connue du champ magnétique. Des zircons suggèrent que la subduction aurait pu commencer dès 3,8 milliards d'années."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: Plate tectonics",
+				"url": "https://en.wikipedia.org/wiki/Plate_tectonics"
+			},
+			{
+				"label": "Brenner et al. 2022, PNAS",
+				"url": "https://doi.org/10.1073/pnas.2210258119"
+			}
+		]
+	},
+	{
+		"id": 148,
+		"importance": 2,
+		"ink": "madder",
+		"date": -2800000000,
+		"dateUncertainty": 700000000,
+		"name": {
+			"en": "First cyanobacteria, oxygen-producing photosynthesis",
+			"fr": "Premières cyanobactéries, la photosynthèse qui produit de l'oxygène"
+		},
+		"description": {
+			"en": "Photosynthesis that releases oxygen probably appears in the ancestors of cyanobacteria, by 2.7 billion years ago or earlier, a much debated date. Cyanobacteria are the only prokaryotes that make oxygen this way. A whiff of oxygen appears in 2.5-billion-year-old shales in Australia, but it takes at least 400 million years, as iron, sulphur and methane soak it up, before oxygen builds up in the air with the Great Oxidation Event, which they caused.",
+			"fr": "La photosynthèse qui libère de l'oxygène apparaît sans doute chez les ancêtres des cyanobactéries, il y a 2,7 milliards d'années ou plus tôt, une date très débattue. Les cyanobactéries sont les seuls procaryotes à produire ainsi de l'oxygène. Une trace d'oxygène apparaît dans des schistes australiens de 2,5 milliards d'années, mais il faut au moins 400 millions d'années, le fer, le soufre et le méthane l'absorbant d'abord, pour que l'oxygène s'accumule dans l'air avec la Grande Oxydation, qu'elles ont provoquée."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: Great Oxidation Event",
+				"url": "https://en.wikipedia.org/wiki/Great_Oxidation_Event"
+			},
+			{
+				"label": "Wikipedia: Cyanobacteria",
+				"url": "https://en.wikipedia.org/wiki/Cyanobacteria"
+			},
+			{
+				"label": "Anbar et al. 2007, Science",
+				"url": "https://doi.org/10.1126/science.1140325"
+			}
+		]
+	},
+	{
+		"id": 149,
+		"importance": 2,
+		"ink": "violet",
+		"date": -555000000,
+		"dateUncertainty": 15000000,
+		"name": {
+			"en": "Dickinsonia, among the first confirmed animals",
+			"fr": "Dickinsonia, l'un des premiers animaux confirmés"
+		},
+		"description": {
+			"en": "Dickinsonia, a flat, oval and segmented creature from a few millimetres to about 1.4 m long, lives on the late Ediacaran seafloor, which it probably grazes through its underside, without mouth or gut. Long taken for a jellyfish, a lichen or even a giant single cell, it was found in 2018 to contain cholesterol, a molecule made only by animals, which makes it one of the oldest confirmed large animals; some researchers question this result.",
+			"fr": "Dickinsonia, créature plate, ovale et segmentée, de quelques millimètres à environ 1,4 m de long, vit sur les fonds marins de la fin de l'Édiacarien, qu'elle broute sans doute par sa face inférieure, sans bouche ni intestin. Longtemps prise pour une méduse, un lichen ou même une cellule géante, on y a trouvé en 2018 du cholestérol, une molécule que seuls les animaux produisent, ce qui en fait l'un des plus anciens grands animaux confirmés ; certains chercheurs contestent ce résultat."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: Dickinsonia",
+				"url": "https://en.wikipedia.org/wiki/Dickinsonia"
+			},
+			{
+				"label": "Bobrovskiy et al. 2018, Science",
+				"url": "https://doi.org/10.1126/science.aat7228"
+			}
+		]
+	},
+	{
+		"id": 150,
+		"importance": 2,
+		"ink": "indigo",
+		"startDate": -497050000,
+		"startUncertainty": null,
+		"endDate": -467330000,
+		"endUncertainty": null,
+		"name": {
+			"en": "Great Ordovician Biodiversification Event",
+			"fr": "Grande biodiversification ordovicienne"
+		},
+		"description": {
+			"en": "For about 30 million years, marine life diversifies again: the number of marine orders doubles and families triple, reaching levels comparable to today. If the Cambrian explosion produced the main groups of animals, this event fills them with new classes and lower groups. Brachiopods, snails and bivalves boom, and trilobites and cephalopods move into open water. It happens at different times in different places.",
+			"fr": "Pendant environ 30 millions d'années, la vie marine se diversifie de nouveau : le nombre d'ordres marins double et celui des familles triple, pour atteindre des niveaux comparables à ceux d'aujourd'hui. Si l'explosion cambrienne a produit les grands groupes d'animaux, cet événement les remplit de nouvelles classes et de groupes de rang inférieur. Brachiopodes, gastéropodes et bivalves prolifèrent, et trilobites et céphalopodes gagnent la pleine eau. Elle survient à des moments différents selon les régions."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: Great Ordovician Biodiversification Event",
+				"url": "https://en.wikipedia.org/wiki/Great_Ordovician_Biodiversification_Event"
+			}
+		]
+	},
+	{
+		"id": 151,
+		"importance": 3,
+		"ink": "madder",
+		"date": -228000000,
+		"dateUncertainty": 10000000,
+		"name": {
+			"en": "First pterosaurs, the first flying vertebrates",
+			"fr": "Premiers ptérosaures, les premiers vertébrés volants"
+		},
+		"description": {
+			"en": "In the Late Triassic, pterosaurs become the first vertebrates to evolve powered flight, long before birds and bats. Their wing is a membrane of skin and muscle stretched from a hugely lengthened fourth finger to the ankles, and the oldest known are already fully built for flight. They are not dinosaurs, but their closest relatives are small dinosaur cousins that ran on the ground, the lagerpetids. They die out 66 million years ago.",
+			"fr": "À la fin du Trias, les ptérosaures deviennent les premiers vertébrés à acquérir le vol battu, bien avant les oiseaux et les chauves-souris. Leur aile est une membrane de peau et de muscle tendue d'un quatrième doigt très allongé jusqu'aux chevilles, et les plus anciens connus sont déjà pleinement adaptés au vol. Ce ne sont pas des dinosaures, mais leurs plus proches parents sont de petits cousins des dinosaures qui couraient au sol, les lagerpétidés. Ils disparaissent il y a 66 millions d'années."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: Pterosaur",
+				"url": "https://en.wikipedia.org/wiki/Pterosaur"
+			},
+			{
+				"label": "Ezcurra et al. 2020, Nature",
+				"url": "https://doi.org/10.1038/s41586-020-3011-4"
+			}
+		]
+	},
+	{
+		"id": 152,
+		"importance": 3,
+		"ink": "madder",
+		"date": -7000000,
+		"dateUncertainty": 2000000,
+		"name": {
+			"en": "Spread of C4 grasslands",
+			"fr": "Expansion des prairies d'herbes C4"
+		},
+		"description": {
+			"en": "Between about 8 and 6 million years ago, grasses using C4 photosynthesis, which use carbon dioxide and water more efficiently, spread on four continents, as the tooth enamel of fossil herbivores shows. A fall in atmospheric carbon dioxide may have favoured them. These abrasive, silica-rich grasses favour grazers such as horses, and herbivores without high-crowned teeth die out.",
+			"fr": "Entre environ 8 et 6 millions d'années, des herbes à photosynthèse C4, qui utilisent mieux le dioxyde de carbone et l'eau, s'étendent sur quatre continents, comme le montre l'émail des dents d'herbivores fossiles. Une baisse du dioxyde de carbone dans l'air les aurait favorisées. Ces herbes abrasives, riches en silice, avantagent les brouteurs comme les chevaux, et les herbivores sans dents à couronne haute disparaissent."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: Miocene",
+				"url": "https://en.wikipedia.org/wiki/Miocene"
+			},
+			{
+				"label": "Cerling et al. 1997, Nature",
+				"url": "https://doi.org/10.1038/38229"
+			}
+		]
+	},
+	{
+		"id": 153,
+		"importance": 2,
+		"ink": "violet",
+		"startDate": -198000,
+		"startUncertainty": 40000,
+		"endDate": -38000,
+		"endUncertainty": 16000,
+		"name": {
+			"en": "Denisovans",
+			"fr": "Dénisoviens"
+		},
+		"description": {
+			"en": "Archaic humans, sister to the Neanderthals, known mostly from their DNA: they were identified in 2010 from a child's finger bone found in Denisova Cave, in Siberia. They lived across Asia, up to the Tibetan Plateau, where a rib shows they were still present between 48,000 and 32,000 years ago. They interbred with Neanderthals and with modern humans: about 5% of the DNA of Melanesians and Aboriginal Australians is Denisovan.",
+			"fr": "Humains archaïques, groupe frère des Néandertaliens, connus surtout par leur ADN : ils ont été identifiés en 2010 grâce à un os de doigt d'enfant trouvé dans la grotte de Denisova, en Sibérie. Ils vivaient à travers l'Asie, jusqu'au plateau tibétain, où une côte montre qu'ils étaient encore présents entre 48 000 et 32 000 ans. Ils se sont mêlés aux Néandertaliens et aux humains modernes : environ 5 % de l'ADN des Mélanésiens et des Aborigènes d'Australie est dénisovien."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: Denisovan",
+				"url": "https://en.wikipedia.org/wiki/Denisovan"
+			},
+			{
+				"label": "Reich et al. 2010, Nature",
+				"url": "https://doi.org/10.1038/nature09710"
+			},
+			{
+				"label": "Xia et al. 2024, Nature",
+				"url": "https://doi.org/10.1038/s41586-024-07612-9"
+			}
+		]
+	},
+	{
+		"id": 154,
+		"importance": 3,
+		"ink": "graphite",
+		"startDate": -188000,
+		"startUncertainty": 20000,
+		"endDate": -48000,
+		"endUncertainty": 10000,
+		"name": {
+			"en": "Homo floresiensis",
+			"fr": "Homo floresiensis, l'homme de Florès"
+		},
+		"description": {
+			"en": "A small archaic human, discovered in 2003 in Liang Bua cave on the Indonesian island of Flores: an adult female stood about 1.06 m tall. Its skeletons are 100,000 to 60,000 years old and its stone tools 190,000 to 50,000 years old, dates that overturned an earlier estimate of 12,000 years. Its small size is most likely island dwarfism.",
+			"fr": "Petit humain archaïque découvert en 2003 dans la grotte de Liang Bua, sur l'île indonésienne de Florès : une femme adulte mesurait environ 1,06 m. Ses squelettes ont de 100 000 à 60 000 ans et ses outils de pierre de 190 000 à 50 000 ans, des dates qui ont remplacé une première estimation de 12 000 ans. Sa petite taille vient très probablement du nanisme insulaire."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: Homo floresiensis",
+				"url": "https://en.wikipedia.org/wiki/Homo_floresiensis"
+			},
+			{
+				"label": "Sutikna et al. 2016, Nature",
+				"url": "https://doi.org/10.1038/nature17179"
+			}
+		]
+	},
+	{
+		"id": 155,
+		"importance": 3,
+		"ink": "verdigris",
+		"startDate": -2600,
+		"startUncertainty": 200,
+		"endDate": -1900,
+		"endUncertainty": 200,
+		"name": {
+			"en": "Indus Valley Civilisation",
+			"fr": "Civilisation de l'Indus"
+		},
+		"description": {
+			"en": "In its mature phase, from 2600 to 1900 BCE, this Bronze Age civilisation of the Indus basin is the most widespread of the three early civilisations, with Egypt and Mesopotamia. Its cities, such as Mohenjo-daro and Harappa, home to 30,000 to 60,000 people each, are laid out on grids, with baked-brick houses and drainage systems. Its script is still undeciphered.",
+			"fr": "Dans sa phase de maturité, de 2600 à 1900 av. J.-C., cette civilisation de l'âge du bronze du bassin de l'Indus est la plus étendue des trois premières civilisations, avec l'Égypte et la Mésopotamie. Ses villes, comme Mohenjo-daro et Harappa, qui comptent chacune de 30 000 à 60 000 habitants, sont tracées en damier, avec des maisons de brique cuite et des égouts. Son écriture n'est toujours pas déchiffrée."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: Indus Valley Civilisation",
+				"url": "https://en.wikipedia.org/wiki/Indus_Valley_Civilisation"
+			}
+		]
+	},
+	{
+		"id": 156,
+		"importance": 3,
+		"ink": "vermilion",
+		"startDate": -7400,
+		"startUncertainty": 1000,
+		"endDate": -4800,
+		"endUncertainty": 400,
+		"name": {
+			"en": "Rice domestication in China",
+			"fr": "Domestication du riz en Chine"
+		},
+		"description": {
+			"en": "In the Yangtze basin, people begin cultivating rice about 9,400 years ago, at Shangshan. Domestication is slow: at Tianluoshan, 6,900 to 6,600 years ago, the share of rice whose grains no longer fall off is still rising, from 27% to 39%. All Asian rice comes from this single domestication of a wild rice.",
+			"fr": "Dans le bassin du Yangzi, on commence à cultiver le riz il y a environ 9 400 ans, à Shangshan. La domestication est lente : à Tianluoshan, il y a 6 900 à 6 600 ans, la part de riz dont les grains ne tombent plus augmente encore, de 27 % à 39 %. Tout le riz asiatique vient de cette domestication unique d'un riz sauvage."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: History of rice cultivation",
+				"url": "https://en.wikipedia.org/wiki/History_of_rice_cultivation"
+			},
+			{
+				"label": "Fuller et al. 2009, Science",
+				"url": "https://doi.org/10.1126/science.1166605"
+			},
+			{
+				"label": "Zuo et al. 2017, PNAS",
+				"url": "https://doi.org/10.1073/pnas.1704304114"
+			}
+		]
+	},
+	{
+		"id": 157,
+		"importance": 3,
+		"ink": "indigo",
+		"date": -7000,
+		"dateUncertainty": 2000,
+		"name": {
+			"en": "Maize domestication in Mexico",
+			"fr": "Domestication du maïs au Mexique"
+		},
+		"description": {
+			"en": "All maize comes from a single domestication in southern Mexico, about 9,000 years ago, from a wild grass, Balsas teosinte. In the Balsas valley, maize is present by 8,700 years ago, along with domesticated squash. Unlike teosinte, it keeps its kernels on the cob. It spreads through the Americas and reaches highland Ecuador at least 8,000 years ago.",
+			"fr": "Tout le maïs vient d'une domestication unique dans le sud du Mexique, il y a environ 9 000 ans, à partir d'une herbe sauvage, la téosinte du Balsas. Dans la vallée du Balsas, le maïs est présent il y a 8 700 ans, avec des courges domestiquées. Contrairement à la téosinte, il garde ses grains sur l'épi. Il se répand dans les Amériques et atteint les hautes terres de l'Équateur il y a au moins 8 000 ans."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: Maize",
+				"url": "https://en.wikipedia.org/wiki/Maize"
+			},
+			{
+				"label": "Matsuoka et al. 2002, PNAS",
+				"url": "https://doi.org/10.1073/pnas.052125199"
+			},
+			{
+				"label": "Piperno et al. 2009, PNAS",
+				"url": "https://doi.org/10.1073/pnas.0812525106"
+			}
+		]
+	},
+	{
+		"id": 158,
+		"importance": 3,
+		"ink": "madder",
+		"startDate": 250,
+		"startUncertainty": 50,
+		"endDate": 900,
+		"endUncertainty": 50,
+		"name": {
+			"en": "Classic Maya civilisation",
+			"fr": "Civilisation maya classique"
+		},
+		"description": {
+			"en": "From about 250, the Maya raise sculpted monuments dated in their Long Count calendar. Many city-states linked by trade compete, dominated by two great rivals, Tikal and Calakmul. Their writing is the most developed of the pre-Columbian Americas, and their mathematics use one of the earliest known zeros. In the 9th century the cities of the central lowlands collapse and are abandoned; the last Long Count date is carved in 909.",
+			"fr": "À partir de 250 environ, les Mayas dressent des monuments sculptés datés dans leur calendrier du Compte long. De nombreuses cités-États reliées par le commerce rivalisent, dominées par deux grandes rivales, Tikal et Calakmul. Leur écriture est la plus élaborée des Amériques précolombiennes, et leurs mathématiques utilisent l'un des plus anciens zéros connus. Au IXe siècle, les cités des basses terres centrales s'effondrent et sont abandonnées ; la dernière date du Compte long est gravée en 909."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: Maya civilization",
+				"url": "https://en.wikipedia.org/wiki/Maya_civilization"
+			}
+		]
+	},
+	{
+		"id": 159,
+		"importance": 3,
+		"ink": "verdigris",
+		"date": 1928,
+		"dateUncertainty": null,
+		"name": {
+			"en": "Fleming discovers penicillin",
+			"fr": "Fleming découvre la pénicilline"
+		},
+		"description": {
+			"en": "At St Mary's Hospital in London, Alexander Fleming finds a culture plate contaminated by a mould, around which bacteria do not grow. The mould secretes a substance he names penicillin, the first antibiotic discovered. Purified at Oxford by Howard Florey and Ernst Chain in 1940, it is produced in such quantities that by D-Day, in 1944, it can treat all the wounded Allied troops.",
+			"fr": "À l'hôpital St Mary de Londres, Alexander Fleming trouve une boîte de culture contaminée par une moisissure, autour de laquelle les bactéries ne poussent pas. La moisissure sécrète une substance qu'il nomme pénicilline, le premier antibiotique découvert. Purifiée à Oxford par Howard Florey et Ernst Chain en 1940, elle est produite en telles quantités qu'au débarquement de 1944, elle peut soigner tous les blessés alliés."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: History of penicillin",
+				"url": "https://en.wikipedia.org/wiki/History_of_penicillin"
+			},
+			{
+				"label": "Wikipedia: Alexander Fleming",
+				"url": "https://en.wikipedia.org/wiki/Alexander_Fleming"
+			}
+		]
+	},
+	{
+		"id": 160,
+		"importance": 3,
+		"ink": "indigo",
+		"date": 1953,
+		"dateUncertainty": null,
+		"name": {
+			"en": "The double helix of DNA",
+			"fr": "La double hélice de l'ADN"
+		},
+		"description": {
+			"en": "On 25 April 1953, Francis Crick and James Watson describe the double helix structure of DNA in Nature. Their model relies on Rosalind Franklin's unpublished X-ray work, which Watson saw without her permission; her data and Maurice Wilkins' appear in the same issue. The pairing of the bases suggests how genetic material copies itself.",
+			"fr": "Le 25 avril 1953, Francis Crick et James Watson décrivent dans Nature la structure en double hélice de l'ADN. Leur modèle s'appuie sur les travaux de diffraction X inédits de Rosalind Franklin, que Watson a vus sans son autorisation ; ses données et celles de Maurice Wilkins paraissent dans le même numéro. L'appariement des bases suggère comment le matériel génétique se copie."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: Molecular Structure of Nucleic Acids: A Structure for Deoxyribose Nucleic Acid",
+				"url": "https://en.wikipedia.org/wiki/Molecular_Structure_of_Nucleic_Acids:_A_Structure_for_Deoxyribose_Nucleic_Acid"
+			},
+			{
+				"label": "Watson & Crick 1953, Nature",
+				"url": "https://doi.org/10.1038/171737a0"
+			},
+			{
+				"label": "Franklin & Gosling 1953, Nature",
+				"url": "https://doi.org/10.1038/171740a0"
+			}
+		]
 	}
 ]
