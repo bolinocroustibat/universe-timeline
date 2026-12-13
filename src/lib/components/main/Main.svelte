@@ -1,5 +1,8 @@
 <script lang="ts">
 import { onMount } from "svelte"
+import { cubicOut } from "svelte/easing"
+import { Tween } from "svelte/motion"
+import { MediaQuery } from "svelte/reactivity"
 import Zoom from "#lib/components/footer/Zoom.svelte"
 import LeftArrow from "#lib/components/main/ArrowLeft.svelte"
 import RightArrow from "#lib/components/main/ArrowRight.svelte"
@@ -41,6 +44,8 @@ import {
 	getAnchoredLeftEdgeOffset,
 	getCenteredLeftEdgeOffset,
 	getMinLeftEdgeOffset,
+	getNearestZoomLevel,
+	interpolateYearSpan,
 } from "#lib/utils/timelineViewport.js"
 import { pinchLevelChange } from "#lib/utils/touchPinch.js"
 import {
@@ -113,6 +118,7 @@ function handleSelectionChange(next: {
 // A link that opens a card without a position (e.g. ?event=3): centre on its date
 function centerOn(year: number): void {
 	if (initialUrlState.centerYear !== undefined) return
+	finishZoomAnimation()
 	leftEdgeYearOffset = getCenteredLeftEdgeOffset(year, viewportYearSpan)
 }
 // Wheel zoom pacing; not reactive, only read by the wheel handler
@@ -260,7 +266,41 @@ onMount(() => {
 
 // Calculate base measurements based on viewport
 let currentScale = $derived(getZoomScale($zoomLevel))
-let viewportYearSpan = $derived(currentScale.viewportYearSpan)
+
+// The span on screen glides from one zoom level's to the next (on a log scale, so each
+// frame scales the view by the same factor) instead of jumping; the year under the
+// pointer, or between the fingers, stays in place meanwhile (zoomAnchor)
+const ZOOM_ANIMATION_MS = 180
+const reducedMotion = new MediaQuery("(prefers-reduced-motion: reduce)", false)
+const yearSpanTween = new Tween(getZoomScale($zoomLevel).viewportYearSpan, {
+	duration: ZOOM_ANIMATION_MS,
+	easing: cubicOut,
+	interpolate: (from: number, to: number) => (t: number) =>
+		interpolateYearSpan(from, to, t),
+})
+let zoomAnchor = $state<{ year: number; screenFraction: number } | null>(null)
+let viewportYearSpan = $derived(yearSpanTween.current)
+// The axis takes the graduations of the level nearest to the span on screen
+let gridZoomLevel = $derived(getNearestZoomLevel(viewportYearSpan))
+
+$effect(() => {
+	const span = yearSpanTween.current
+	if (!zoomAnchor) return
+	leftEdgeYearOffset = getAnchoredLeftEdgeOffset(
+		zoomAnchor.year,
+		zoomAnchor.screenFraction,
+		span,
+	)
+})
+
+/**
+ * Ends a zoom animation at once, at its target, and lets the view move freely: before
+ * anything else moves it (a drag, the arrows, the navigator…).
+ */
+function finishZoomAnimation(): void {
+	zoomAnchor = null
+	yearSpanTween.set(currentScale.viewportYearSpan, { duration: 0 })
+}
 let yearsPerPixel: number = $derived(
 	viewportWidth > 0 ? viewportYearSpan / viewportWidth : 0,
 )
@@ -304,8 +344,12 @@ $effect(() => {
 })
 
 // Calculate years per major tick based on zoom level (for debug info)
-let majorTickInterval: number = $derived(currentScale.majorTickInterval)
-let minorTickInterval: number = $derived(currentScale.minorTickInterval)
+let majorTickInterval: number = $derived(
+	getZoomScale(gridZoomLevel).majorTickInterval,
+)
+let minorTickInterval: number = $derived(
+	getZoomScale(gridZoomLevel).minorTickInterval,
+)
 
 // Calculate viewport boundaries
 let leftEdgeYear = $derived(TIME_CONSTANTS.START_YEAR + leftEdgeYearOffset)
@@ -333,6 +377,8 @@ let canPanLater = $derived(
 
 function handlePointerDown(e: PointerEvent) {
 	if (!containerElement || e.button !== 0) return
+	// A finger or a click takes the view over from a zoom still gliding
+	if (!pinch) finishZoomAnimation()
 	if (e.pointerType === "touch") {
 		trackTouch(e)
 		// A second finger: the drag of the first becomes a pinch
@@ -434,12 +480,9 @@ function handleTouchMove(e: PointerEvent): void {
 	if (level !== $zoomLevel) {
 		performZoom(level, pinch.anchorYear, screenFraction)
 	} else {
-		// Same level: the fingers moving together pan the timeline
-		leftEdgeYearOffset = getAnchoredLeftEdgeOffset(
-			pinch.anchorYear,
-			screenFraction,
-			viewportYearSpan,
-		)
+		// Same level: the fingers moving together pan the timeline, through the anchor
+		// that also keeps them on their year while a zoom glides
+		zoomAnchor = { year: pinch.anchorYear, screenFraction }
 	}
 }
 
@@ -522,6 +565,7 @@ function handleWheel(e: WheelEvent) {
 	const zoomScreenDelta = wheelDeltaToZoomDelta(deltaX, deltaY)
 
 	if (Math.abs(panLayoutDelta) > Math.abs(zoomScreenDelta)) {
+		finishZoomAnimation()
 		const newLeftEdgeYearOffset =
 			leftEdgeYearOffset + panLayoutDelta * yearsPerPixel
 		leftEdgeYearOffset = clampLeftEdgeOffset(
@@ -563,6 +607,7 @@ function applyWheelZoom(
 }
 
 function navigateToCenterYear(targetCenterYear: number) {
+	finishZoomAnimation()
 	leftEdgeYearOffset = getCenteredLeftEdgeOffset(
 		targetCenterYear,
 		viewportYearSpan,
@@ -570,28 +615,27 @@ function navigateToCenterYear(targetCenterYear: number) {
 }
 
 function navigateToLeftEdgeYear(targetLeftEdgeYear: number) {
+	finishZoomAnimation()
 	const offset = targetLeftEdgeYear - TIME_CONSTANTS.START_YEAR
 	leftEdgeYearOffset = clampLeftEdgeOffset(offset, viewportYearSpan)
 }
 
 /**
  * Zooms keeping `anchorYear` (by default the centre's) at `screenFraction` of the
- * screen's width (by default its centre).
+ * screen's width (by default its centre), the span gliding to the new level's.
  */
 function performZoom(
 	newZoomLevel: number,
 	anchorYear: number = centerYear,
 	screenFraction: number = 0.5,
 ) {
-	// Update zoom level
 	$zoomLevel = newZoomLevel
+	const newViewportYearSpan = getZoomScale(newZoomLevel).viewportYearSpan
 
-	// Calculate new viewport span and years per pixel
-	const newScale = getZoomScale(newZoomLevel)
-	const newViewportYearSpan = newScale.viewportYearSpan
-
-	// Viewport not laid out yet: keep the current position, clamped to the new span
+	// Viewport not laid out yet: no animation, keep the position clamped to the new span
 	if (viewportWidth <= 0) {
+		zoomAnchor = null
+		yearSpanTween.set(newViewportYearSpan, { duration: 0 })
 		leftEdgeYearOffset = clampLeftEdgeOffset(
 			leftEdgeYearOffset,
 			newViewportYearSpan,
@@ -599,17 +643,18 @@ function performZoom(
 		return
 	}
 
-	leftEdgeYearOffset = getAnchoredLeftEdgeOffset(
-		anchorYear,
-		screenFraction,
-		newViewportYearSpan,
-	)
+	// The span glides to the new level's; the anchor effect keeps the year in place
+	zoomAnchor = { year: anchorYear, screenFraction }
+	yearSpanTween.set(newViewportYearSpan, {
+		duration: reducedMotion.current ? 0 : ZOOM_ANIMATION_MS,
+	})
 }
 
 // Arrow panning functions
 let panInterval: ReturnType<typeof setInterval> | undefined
 
 function panEarlier() {
+	finishZoomAnimation()
 	const panDistance = viewportWidth * 0.01 // Pan 1% of viewport width per step
 	const newLeftEdgeYearOffset = leftEdgeYearOffset - panDistance * yearsPerPixel
 	leftEdgeYearOffset = clampLeftEdgeOffset(
@@ -622,6 +667,7 @@ function panEarlier() {
 }
 
 function panLater() {
+	finishZoomAnimation()
 	const panDistance = viewportWidth * 0.01 // Pan 1% of viewport width per step
 	const newLeftEdgeYearOffset = leftEdgeYearOffset + panDistance * yearsPerPixel
 	leftEdgeYearOffset = clampLeftEdgeOffset(
@@ -719,7 +765,7 @@ function handleNavigatorTrackWidthChange(width: number) {
 		>
 			<Content
 				bind:this={contentInstance}
-				zoomLevel={$zoomLevel}
+				zoomLevel={gridZoomLevel}
 				{viewportWidth}
 				{viewportYearSpan}
 				{yearsPerPixel}

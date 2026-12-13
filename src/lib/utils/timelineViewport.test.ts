@@ -11,6 +11,8 @@ import {
 	getAnchoredLeftEdgeOffset,
 	getCenteredLeftEdgeOffset,
 	getEdgePaddingYears,
+	getNearestZoomLevel,
+	interpolateYearSpan,
 } from "#lib/utils/timelineViewport.js"
 
 const TOTAL_SPAN = TIME_CONSTANTS.END_YEAR - TIME_CONSTANTS.START_YEAR
@@ -85,5 +87,31 @@ describe("getCenteredLeftEdgeOffset", () => {
 		expect(
 			getCenteredLeftEdgeOffset(TIME_CONSTANTS.START_YEAR, span),
 		).toBeCloseTo(-getEdgePaddingYears(span))
+	})
+})
+
+describe("getNearestZoomLevel", () => {
+	test("a level's own span gives that level", () => {
+		for (const scale of ZOOM_SCALES) {
+			expect(getNearestZoomLevel(scale.viewportYearSpan)).toBe(scale.level)
+		}
+	})
+
+	test("between two levels, the nearer one on a log scale", () => {
+		const [a, b] = [ZOOM_SCALES[4], ZOOM_SCALES[5]]
+		const geometricMiddle = Math.sqrt(a.viewportYearSpan * b.viewportYearSpan)
+		expect(getNearestZoomLevel(geometricMiddle * 1.01)).toBe(a.level)
+		expect(getNearestZoomLevel(geometricMiddle * 0.99)).toBe(b.level)
+	})
+})
+
+describe("interpolateYearSpan", () => {
+	test("goes from one span to the other", () => {
+		expect(interpolateYearSpan(1000, 10, 0)).toBe(1000)
+		expect(interpolateYearSpan(1000, 10, 1)).toBeCloseTo(10)
+	})
+
+	test("halfway is the geometric middle, not the arithmetic one", () => {
+		expect(interpolateYearSpan(1000, 10, 0.5)).toBeCloseTo(100)
 	})
 })

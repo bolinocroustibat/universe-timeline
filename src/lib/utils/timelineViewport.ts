@@ -1,7 +1,41 @@
 import {
 	TIME_CONSTANTS,
 	TIMELINE_EDGE_PADDING_RATIO,
+	ZOOM_SCALES,
 } from "#lib/constants/index.js"
+
+/**
+ * The zoom level whose span is closest to `viewportYearSpan`, on a log scale: while a
+ * zoom is animated, the span lies between two levels, and the axis takes the
+ * graduations of the nearer one.
+ */
+export function getNearestZoomLevel(viewportYearSpan: number): number {
+	let nearest = ZOOM_SCALES[0]
+	let nearestDistance = Number.POSITIVE_INFINITY
+	for (const scale of ZOOM_SCALES) {
+		const distance = Math.abs(
+			Math.log(scale.viewportYearSpan / Math.max(1, viewportYearSpan)),
+		)
+		if (distance < nearestDistance) {
+			nearest = scale
+			nearestDistance = distance
+		}
+	}
+	return nearest.level
+}
+
+/**
+ * The span shown `t` of the way (0 to 1) from `from` to `to`, on a log scale: each
+ * frame of a zoom animation scales the view by the same factor, as a zoom should.
+ */
+export function interpolateYearSpan(
+	from: number,
+	to: number,
+	t: number,
+): number {
+	if (from <= 0 || to <= 0) return to
+	return from * (to / from) ** t
+}
 
 /** Years of margin kept before the start and after the present, for a visible span. */
 export function getEdgePaddingYears(viewportYearSpan: number): number {
