@@ -75,6 +75,10 @@ summary::-webkit-details-marker{display:none}
 summary::after{content:"+";font:400 16px Inter;color:var(--mu)}
 details[open] summary::after{content:"−"}
 details>div{padding-top:8px;font-size:12.5px;display:grid;gap:8px}
+.sec{border-top:1px solid var(--bd);padding:10px 0}
+.sec:last-of-type{border-bottom:1px solid var(--bd)}
+.sec h5{font:600 15px Fraunces,Georgia,serif;margin:0}
+.sec>div{padding-top:8px;font-size:12.5px;display:grid;gap:8px}
 .tabs{display:flex;gap:18px;border-bottom:1px solid var(--bd);margin-top:10px}
 .tabs span{padding:6px 0;font-weight:500;color:var(--mu);font-size:13px}
 .tabs span.on{color:var(--fg);box-shadow:inset 0 -2px 0 var(--ac)}
@@ -139,7 +143,7 @@ details>div{padding-top:8px;font-size:12.5px;display:grid;gap:8px}
     </div>
   </section>
 
-  <div class="reco"><b>Choix : B</b>, l'anatomie d'un événement. La légende ne garde que les formes qui portent une information scientifique (trait, cloche, plateau, mur, carte étalée, fondu entre périodes). La navigation est expliquée par un schéma du navigateur, de sa fenêtre et du zoom, pas par une liste de gestes. Les sections Méthode sont dépliables sur la planche. A et C restent ici pour mémoire.</div>
+  <div class="reco"><b>Choix : B</b>, l'anatomie d'un événement. La légende ne garde que les formes qui portent une information scientifique (date précise, date incertaine, période certaine, début ou fin précis), nommées par ce qu'elles signifient et non par les noms de l'interface. Le zoom qui fait apparaître d'autres événements est mis en avant juste sous l'anatomie. La navigation n'a pas de section : elle se découvre en manipulant la frise, et seul ce qu'on ne devine pas reste, dans l'encadré du zoom (zoomer fait apparaître d'autres événements, l'échelle est linéaire). La légende suit l'exemple sans titre propre et ne garde que les cas qu'il ne montre pas ; les sections suivantes sont de simples titres, sans repli. A et C restent ici pour mémoire.</div>
 </div>
 
 <div class="band"><div class="foot">
@@ -191,7 +195,14 @@ const L = [
   ["age", "« ± » sans colline", "Incertitude sur l'âge, pas sur l'ordre. L'univers primordial est daté depuis le Big Bang : tout glisserait ensemble."],
   ["period", "Fondu entre périodes", "Limite entre deux périodes géologiques, connue à la largeur du fondu près."],
 ];
-const legendDl = keys => `<dl class="lg">${L.filter(l => keys.includes(l[0])).map(([k, t, d]) => `<div class="row"><dt>${G[k]()}</dt><dd><b>${t}</b>${d}</dd></div>`).join("")}</dl>`;
+// B speaks of what the shapes mean, never of the interface's own names
+const P = [
+  ["point", "Date précise", "Ou incertitude trop petite pour être visible à ce zoom : zoomez pour la voir."],
+  ["bell", "Date incertaine", "La colline couvre toutes les dates possibles. La carte donne la date retenue, avec son « ± »."],
+  ["plateau", "Période certaine", "L'événement a eu lieu à coup sûr sur tout le haut plat ; les pentes de chaque côté sont l'incertitude sur son début et sa fin."],
+  ["wall", "Début ou fin précis", "Un bord droit : cette limite est connue précisément."],
+];
+const legendDl = (keys, plain = false) => `<dl class="lg">${(plain ? P : L).filter(l => keys.includes(l[0])).map(([k, t, d]) => `<div class="row"><dt>${G[k]()}</dt><dd><b>${t}</b>${d}</dd></div>`).join("")}</dl>`;
 const legendGrid = () => `<div class="lg2">${L.map(([k, t, d]) => `<figure>${G[k]()}<figcaption><b>${t}</b>${d}</figcaption></figure>`).join("")}</div>`;
 
 // Background timeline slice: periods band on top, a few events on the axis
@@ -246,28 +257,10 @@ function specimen() {
   s += `<rect x="${tx - 82}" y="30" width="164" height="34" style="fill:color-mix(in srgb,var(--i0) 18%,var(--sr));stroke:var(--i0)"/><text x="${tx}" y="45" text-anchor="middle" style="fill:var(--fg);font:600 12px Fraunces,serif">Explosion cambrienne</text><text x="${tx}" y="58" text-anchor="middle" style="fill:var(--mu);font:9.5px Inter">539 – 520 Ma</text>`;
   s += `<line x1="0" y1="${ax}" x2="360" y2="${ax}" style="stroke:var(--fg)"/>`;
   [-550, -540, -530, -520, -510].forEach(m => s += `<line x1="${X(m)}" y1="${ax}" x2="${X(m)}" y2="${ax + 4}" style="stroke:var(--fg)"/><text x="${X(m)}" y="${ax + 16}" text-anchor="middle" style="fill:var(--mu);font:9.5px Inter">${-m} Ma</text>`);
-  s += co(1, tx - 82, 40, 40, 20) + co(2, tx, 80, tx - 40, 84) + co(3, x0 + 3, 110, 92, 70) + co(4, (c0 + c1) / 2 + 20, top, 230, 82) + co(5, x1 - 14, 124, 320, 92);
+  s += co(1, tx - 82, 40, 40, 20) + co(2, x0 + 3, 110, 92, 70) + co(3, (c0 + c1) / 2 + 20, top, 230, 82) + co(4, x1 - 14, 124, 320, 92);
   return s + "</svg>";
 }
 // The navigator and its window, magnified into the view below
-function navFig() {
-  const T0 = 22, T1 = 44, th0 = 236, th1 = 262, V0 = 74, V1 = 170, vax = 152;
-  let s = `<svg viewBox="-6 0 384 178" style="width:100%;height:auto;display:block" role="img" aria-label="Le navigateur, sa fenêtre et le zoom, agrandis dans la vue">`;
-  s += `<rect x="0" y="${T0}" width="300" height="${T1 - T0}" style="fill:var(--sf);stroke:var(--fg)"/>`;
-  for (let x = 30; x < 300; x += 30) s += `<line x1="${x}" y1="${T1 - 5}" x2="${x}" y2="${T1}" style="stroke:var(--mu)"/>`;
-  [6, 70, 140, 214, 292].forEach(x => s += `<circle cx="${x}" cy="${(T0 + T1) / 2}" r="3" style="fill:var(--mu)"/>`);
-  s += `<rect x="${th0}" y="${T0 - 4}" width="${th1 - th0}" height="${T1 - T0 + 8}" style="fill:color-mix(in srgb,var(--ac) 22%,transparent);stroke:var(--ac);stroke-width:2"/>`;
-  s += `<text x="2" y="${T1 + 13}" style="fill:var(--mu);font:9px Inter">Big Bang</text><text x="232" y="${T1 + 13}" text-anchor="end" style="fill:var(--mu);font:9px Inter">aujourd'hui</text>`;
-  s += `<rect x="310" y="${T0}" width="62" height="${T1 - T0}" style="fill:var(--sf);stroke:var(--fg)"/><line x1="330" y1="${T0}" x2="330" y2="${T1}" style="stroke:var(--fg)"/><line x1="352" y1="${T0}" x2="352" y2="${T1}" style="stroke:var(--fg)"/><text x="320" y="${T1 - 6}" text-anchor="middle" style="fill:var(--fg);font:14px Inter">−</text><text x="341" y="${T1 - 7}" text-anchor="middle" style="fill:var(--mu);font:10px Inter">12</text><text x="362" y="${T1 - 6}" text-anchor="middle" style="fill:var(--fg);font:14px Inter">+</text>`;
-  s += `<path d="M${th0} ${T1 + 4} L0 ${V0} M${th1} ${T1 + 4} L372 ${V0}" style="fill:none;stroke:var(--ac);stroke-width:1;stroke-dasharray:3 3"/>`;
-  s += `<rect x="0" y="${V0}" width="372" height="${V1 - V0}" style="fill:var(--bg);stroke:var(--fg)"/>`;
-  s += `<line x1="0" y1="${vax}" x2="372" y2="${vax}" style="stroke:var(--fg)"/>`;
-  s += hillEl(hill(40, 150, 70, 112, false, false, 14, vax), "--i3", -45) + `<line x1="91" y1="${vax - 14}" x2="91" y2="118" style="stroke:var(--i3);stroke-width:2"/>` + card(50, 104, 82, 14, "--i3");
-  s += hillEl(hill(196, 244, 220, 220, false, false, 14, vax), "--i1", 15) + `<line x1="220" y1="${vax - 14}" x2="220" y2="104" style="stroke:var(--i1);stroke-width:2"/>` + card(180, 90, 80, 14, "--i1");
-  s += `<line x1="320" y1="${vax}" x2="320" y2="124" style="stroke:var(--i2);stroke-width:2"/>` + card(282, 110, 76, 14, "--i2");
-  s += co("A", 60, T0, 60, 8) + co("B", 249, T0 - 4, 268, 6) + co("C", 341, T0, 341, 8) + co("D", 16, V0 + 2, 16, V0 + 14);
-  return s + "</svg>";
-}
 // A period boundary magnified: Cambrian–Ordovician, 486.85 Ma ± 1.5 Ma (startUncertainty 3 Ma)
 function strataFig() {
   const X = ma => (492 - ma) * 36, b = X(486.85), f0 = X(488.35), f1 = X(485.35);
@@ -295,29 +288,23 @@ function ammonite() {
   return `<svg viewBox="0 0 24 24" fill="none" style="width:18px;height:18px;overflow:visible" aria-hidden="true"><path d="M${sp.join("L")}" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/><path d="${ribs}" stroke="currentColor" stroke-width=".9" stroke-linecap="round"/><path d="M${pt(r(SPAN) - GAP, SPAN)}L${pt(r(SPAN), SPAN)}" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>`;
 }
 const strataBtn = () => `<span style="display:inline-grid;place-items:center;width:32px;height:26px;border:1px solid var(--bd);color:var(--fg);background:color-mix(in srgb,var(--ac) 16%,transparent);box-shadow:inset 0 -2px 0 var(--ac);vertical-align:middle;flex-shrink:0">${ammonite()}</span>`;
-const sec = (t, body, open = false) => `<details${open ? " open" : ""}><summary>${t}</summary><div>${body}</div></details>`;
+const sec = (t, body) => `<section class="sec"><h5>${t}</h5><div>${body}</div></section>`;
 const B = `<div class="panel" style="top:44px;right:0;bottom:0;width:min(420px,100%);border-width:0 0 0 1px;box-shadow:-5px 0 0 var(--shadow);padding:18px 18px 22px">
 <span class="x">×</span><h4>Comment lire la frise</h4>
 <p class="note" style="margin:2px 0 12px">Exemple : l'explosion cambrienne, dont le début est bien mieux daté que la fin.</p>
 ${specimen()}
 <ol class="anat">
-<li><span class="callout">1</span><span><b>La carte</b>, titre et dates. Cliquez-la pour lire sa description et ses sources.</span></li>
-<li><span class="callout">2</span><span><b>Le talon</b> relie la carte à sa marge sur l'axe du temps.</span></li>
-<li><span class="callout">3</span><span><b>Pente étroite</b> : le début est daté à ± 0,5 million d'années.</span></li>
-<li><span class="callout">4</span><span><b>Plateau</b> : la période que l'événement couvre à coup sûr.</span></li>
-<li><span class="callout">5</span><span><b>Pente large</b> : la fin est datée à ± 6 millions d'années.</span></li>
+<li><span class="callout">1</span><span><b>L'événement</b> : son nom et ses dates. Cliquez dessus pour lire sa description.</span></li>
+<li><span class="callout">2</span><span><b>Son début</b> est daté assez précisément (± 0,5 million d'années) : la pente est étroite.</span></li>
+<li><span class="callout">3</span><span><b>Sa période certaine</b> : il a eu lieu à coup sûr sur tout le haut plat.</span></li>
+<li><span class="callout">4</span><span><b>Sa fin</b> est bien plus incertaine (± 6 millions d'années) : la pente est large.</span></li>
 </ol>
+<p style="margin-top:14px">Selon ce qu'on sait des dates, la forme change :</p>
+${legendDl(["point", "bell", "wall"], true)}<p class="note">Les couleurs et le sens des hachures ne codent rien : ils servent seulement à distinguer les événements voisins.</p>
+<p style="margin-top:14px;border-left:2px solid var(--ac);background:color-mix(in srgb,var(--ac) 10%,transparent);padding:8px 12px"><b>Zoomez pour en voir plus.</b> De loin, seuls les grands événements s'affichent ; d'autres apparaissent à mesure que vous zoomez. L'échelle est linéaire : l'histoire humaine n'apparaît qu'en zoomant fortement.</p>
 <div style="margin-top:16px">
-${sec("Les autres formes", legendDl(["point", "bell", "wall", "interval"]) + `<p class="note">Les couleurs des cartes ne codent rien : elles distinguent les voisins.</p>`, true)}
-${sec("Comment naviguer", navFig() + `<ol class="anat">
-<li><span><b>L'échelle est linéaire</b> : un pixel vaut le même nombre d'années partout, si bien que l'histoire humaine n'apparaît qu'en zoomant fortement.</span></li>
-<li><span class="callout">A</span><span><b>Le navigateur</b> montre toute l'histoire, du Big Bang à aujourd'hui. Touchez un repère pour y aller.</span></li>
-<li><span class="callout">B</span><span><b>Sa fenêtre</b> est la part de l'histoire affichée. Faites-la glisser pour voyager.</span></li>
-<li><span class="callout">C</span><span><b>Zoomer</b> rétrécit la fenêtre, comme la molette ou le pincement, autour du pointeur.</span></li>
-<li><span class="callout">D</span><span><b>La vue</b> s'enrichit en zoomant : les événements secondaires apparaissent, et les marges trop fines pour être dessinées deviennent des collines.</span></li>
-</ol>`, true)}
-${sec("L'histoire de la Terre", `<p style="display:flex;gap:10px;align-items:center">${strataBtn()}<span>Ce bouton affiche ou masque l'histoire de la Terre, en haut de la frise, de sa formation il y a 4,57 milliards d'années à aujourd'hui.</span></p><p>Ses grandes divisions, leurs dates et leurs couleurs suivent la charte internationale des géologues (Commission internationale de stratigraphie).</p>` + strataFig() + `<p>Le fondu entre deux périodes représente l'incertitude sur la date de leur limite : plus il est large, moins on la connaît précisément. Il s'étend sur ± 1,5 million d'années entre le Cambrien et l'Ordovicien, mais ± 24 000 ans seulement entre le Permien et le Trias, si fin qu'il n'apparaît qu'en zoomant fortement.</p>`, true)}
-${sec("Sources", `<p>Chaque événement s'appuie sur la source la plus complète et fiable, souvent l'article Wikipédia en anglais et l'article scientifique dont dépend la date. Une erreur ? <a href="#">Signalez-la sur GitHub</a>.</p><div class="src"><span>Wikipedia: Big Bang</span><span>Planck 2020 · doi</span></div>`)}
+${sec("L'histoire de la Terre", `<p style="display:flex;gap:12px;align-items:flex-start;border-left:2px solid var(--ac);background:color-mix(in srgb,var(--ac) 10%,transparent);padding:8px 12px">${strataBtn()}<span><b>Affichez l'histoire de la Terre.</b> Ce bouton, en haut de l'écran, montre ses grandes périodes en haut de la frise, de sa formation il y a 4,57 milliards d'années à aujourd'hui.</span></p><p>Ses grandes divisions, leurs dates et leurs couleurs suivent la charte internationale des géologues (Commission internationale de stratigraphie).</p>` + strataFig() + `<p>Le fondu entre deux périodes représente l'incertitude sur la date de leur limite : plus il est large, moins on la connaît précisément. Il s'étend sur ± 1,5 million d'années entre le Cambrien et l'Ordovicien, mais ± 24 000 ans seulement entre le Permien et le Trias, si fin qu'il n'apparaît qu'en zoomant fortement.</p>`)}
+${sec("Sources", `<p>Chaque événement s'appuie sur la source la plus complète et fiable, souvent l'article Wikipédia en anglais et l'article scientifique dont dépend la date. Une erreur ? <a href="#">Signalez-la sur GitHub</a>.</p>`)}
 </div></div>`;
 
 // C — tabbed notice

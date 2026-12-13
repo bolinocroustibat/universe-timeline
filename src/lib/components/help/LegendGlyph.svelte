@@ -1,6 +1,6 @@
 <script lang="ts" module>
 /** One shape of the help legend, drawn small on its own stretch of the time axis. */
-export type LegendGlyphKind = "point" | "bell" | "wall" | "interval"
+export type LegendGlyphKind = "point" | "bell" | "plateau" | "wall"
 </script>
 
 <script lang="ts">
@@ -24,11 +24,11 @@ const HILL = 16
 	{:else if kind === "bell"}
 		<HelpHill x0={26} x1={70} coreX0={48} coreX1={48} axisY={AXIS} height={HILL} ink={1} />
 		<HelpCard x={22} y={4} width={52} height={13} ink={1} talonX={48} talonTo={AXIS - HILL} />
+	{:else if kind === "plateau"}
+		<HelpHill x0={8} x1={88} coreX0={24} coreX1={72} axisY={AXIS} height={HILL} ink={3} />
+		<HelpCard x={22} y={4} width={52} height={13} ink={3} talonX={48} talonTo={AXIS - HILL} />
 	{:else if kind === "wall"}
 		<HelpHill x0={14} x1={90} coreX0={14} coreX1={70} axisY={AXIS} height={HILL} ink={2} startFixed />
 		<HelpCard x={22} y={4} width={52} height={13} ink={2} talonX={44} talonTo={AXIS - HILL} />
-	{:else if kind === "interval"}
-		<HelpHill x0={4} x1={92} coreX0={40} coreX1={56} axisY={AXIS} height={HILL} ink={4} />
-		<HelpCard x={4} y={8} width={88} height={13} ink={4} talonX={48} talonTo={AXIS - HILL} />
 	{/if}
 </svg>
