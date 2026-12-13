@@ -26,6 +26,7 @@ import {
 import {
 	formatDate,
 	formatDateRange,
+	formatEventSourceLabel,
 	formatUncertaintyMargin,
 } from "#lib/utils/formatters.js"
 import {
@@ -83,6 +84,8 @@ let {
 
 const label = $derived(layout.event.name[$currentLocale])
 const description = $derived(layout.event.description[$currentLocale])
+const sources = $derived(layout.event.sources ?? [])
+const sourcesLabel = { en: "Sources", fr: "Sources" }
 // While another event is open, this one fades back: its ink is mixed with the paper,
 // and the faded ink is used everywhere (card, date, talon, hill), so they still match
 const inkColor = $derived(
@@ -333,6 +336,20 @@ function handlePointerLeave(): void {
 			use:bindDismissClick={select}
 		>
 			{description}
+			{#if sources.length > 0}
+				<p class="mt-2.5 border-t border-foreground/15 pt-1.5 text-[10px] leading-normal text-muted">
+					{sourcesLabel[$currentLocale]}{$currentLocale === "fr" ? " :" : ":"}
+					{#each sources as source, index (source.url)}
+						{#if index > 0}<span aria-hidden="true">{" · "}</span>{/if}<a
+							href={source.url}
+							target="_blank"
+							rel="noopener noreferrer"
+							class="underline decoration-muted/50 underline-offset-2 transition-colors hover:text-foreground"
+							>{formatEventSourceLabel(source.label, $currentLocale)}</a
+						>
+					{/each}
+				</p>
+			{/if}
 		</div>
 	{/if}
 

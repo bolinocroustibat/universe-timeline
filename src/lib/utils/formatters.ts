@@ -464,3 +464,23 @@ export function formatGeologicalPeriodSpan({
 	const to = withWord(bound(toAge, endUncertainty, toUnit), toUnit, [toAge])
 	return words.ago(`${from} – ${to}`, toUnit !== "year")
 }
+
+const WIKIPEDIA_LABEL_PREFIX = "Wikipedia: "
+const WIKIPEDIA_NAME: Record<SupportedLocales, string> = {
+	en: "Wikipedia",
+	fr: "Wikipédia",
+}
+
+/**
+ * A source's label as a card's footnote shows it: "Wikipedia: Local Bubble" becomes
+ * "Wikipédia (Local Bubble)" in French, a paper ("Wallner et al. 2016, Nature") is
+ * left as it is.
+ */
+export function formatEventSourceLabel(
+	label: string,
+	locale: SupportedLocales = "en",
+): string {
+	if (!label.startsWith(WIKIPEDIA_LABEL_PREFIX)) return label
+	const article = label.slice(WIKIPEDIA_LABEL_PREFIX.length)
+	return `${WIKIPEDIA_NAME[locale]} (${article})`
+}

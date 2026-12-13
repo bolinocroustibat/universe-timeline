@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sources des cartes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #15181f; --sr: #1e222b; --bd: #3c4150; --mu: #a8a092; --fg: #ebe4d6; --ac: #e8775a;
+  --ink: #8fb0e8;
+  --shadow: 0 1px 0 rgba(0,0,0,.4), 0 10px 24px -8px rgba(0,0,0,.6);
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --bg: #f4efe6; --sr: #fbf8f2; --bd: #d6ccba; --mu: #5c5349; --fg: #1f1b16; --ac: #b4361c;
+    --ink: #2f4f8a; --shadow: 0 1px 0 rgba(0,0,0,.08), 0 10px 24px -10px rgba(60,40,20,.35);
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 14px/1.5 Inter, system-ui, sans-serif; }
+main { max-width: 1040px; margin: 0 auto; padding: 32px 16px 48px; }
+h1 { font: 600 26px/1.2 Fraunces, Georgia, serif; margin: 0 0 6px; }
+.lede { color: var(--mu); max-width: 720px; margin: 0 0 28px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 28px; }
+figure { margin: 0; }
+figcaption { margin-top: 14px; font-size: 13px; color: var(--mu); }
+figcaption b { display: block; color: var(--fg); font: 600 16px Fraunces, Georgia, serif; margin-bottom: 2px; }
+figcaption ul { margin: 6px 0 0; padding-left: 18px; }
+.reco { border-left: 2px solid var(--ac); background: color-mix(in srgb, var(--ac) 10%, transparent); padding: 10px 14px; margin: 0 0 28px; max-width: 720px; }
+
+.card {
+  width: 100%; max-width: 300px; height: 330px; display: flex; flex-direction: column;
+  background: color-mix(in srgb, var(--ink) 16%, var(--sr)); border: 2px solid var(--ink);
+  box-shadow: var(--shadow); overflow: hidden;
+}
+.desc { flex: 1; min-height: 0; overflow-y: auto; padding: 12px 12px 8px; font-size: 12.5px; line-height: 1.6; color: color-mix(in srgb, var(--fg) 90%, transparent); }
+.foot { flex-shrink: 0; border-top: 1px dashed color-mix(in srgb, var(--ink) 60%, transparent); padding: 6px 10px 7px 12px; }
+.title { font: 14px/1.25 Fraunces, Georgia, serif; }
+.date { font: 600 13px Fraunces, Georgia, serif; color: var(--ink); }
+.date i { font-weight: 400; font-size: 12px; color: var(--mu); }
+
+/* A: a footnote at the end of the description */
+.note { margin-top: 10px; padding-top: 6px; border-top: 1px solid color-mix(in srgb, var(--fg) 15%, transparent); font-size: 10px; line-height: 1.5; color: var(--mu); }
+.note a { color: inherit; text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--mu) 50%, transparent); text-underline-offset: 2px; }
+.note a:hover { color: var(--fg); }
+
+/* B: a line pinned above the title */
+.pinned { flex-shrink: 0; padding: 4px 12px 5px; font-size: 10.5px; color: var(--mu); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; border-top: 1px solid color-mix(in srgb, var(--fg) 10%, transparent); }
+.pinned a { color: inherit; text-underline-offset: 2px; }
+
+/* C: a toggle that opens the list */
+.toggle { margin-top: 10px; font-size: 11px; color: var(--mu); }
+.toggle summary { cursor: pointer; list-style: none; display: inline-flex; gap: 4px; align-items: center; }
+.toggle summary::-webkit-details-marker { display: none; }
+.toggle summary::before { content: "▸"; font-size: 9px; }
+.toggle[open] summary::before { content: "▾"; }
+.toggle ol { margin: 4px 0 0; padding-left: 16px; }
+.toggle a { color: inherit; text-underline-offset: 2px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Les sources sur les cartes</h1>
+  <p class="lede">Où et comment afficher, en petit, les sources d'un événement dans sa carte dépliée. Exemple : « Le fer 60 de supernovae proches », qui cite un article Wikipédia et un article scientifique. Les liens s'ouvrent dans un nouvel onglet.</p>
+
+  <div class="grid">
+    <figure>
+      <div class="card">
+        <div class="desc">
+          Des croûtes et des sédiments des grands fonds de tous les océans renferment des atomes de fer 60, un isotope radioactif d'une demi-vie de 2,6 millions d'années, produit par les supernovae et les étoiles massives. Il est tombé sur la Terre il y a environ 3,2 à 1,6 millions d'années, et plus tôt il y a 8,7 à 6,5 millions d'années, signe de plusieurs explosions à moins de 300 années-lumière environ.
+          <p class="note">Sources : <a href="#">Wikipédia (Local Bubble)</a> · <a href="#">Wallner et al. 2016, Nature</a></p>
+        </div>
+        <div class="foot"><div class="title">Le fer 60 de supernovae proches</div><div class="date">3,2 – 1,6 millions av. J.-C. <i>± 100 000</i></div></div>
+      </div>
+      <figcaption><b>A. Note en fin de texte (retenue)</b>Une ligne grise sous la description, comme une note de bas de page. Elle défile avec le texte.
+        <ul><li>discrète, se lit après le texte, au moment où on se demande d'où il vient</li><li>aucune place prise quand le texte est long : il faut défiler pour la voir</li></ul></figcaption>
+    </figure>
+
+    <figure>
+      <div class="card">
+        <div class="desc">
+          Des croûtes et des sédiments des grands fonds de tous les océans renferment des atomes de fer 60, un isotope radioactif d'une demi-vie de 2,6 millions d'années, produit par les supernovae et les étoiles massives. Il est tombé sur la Terre il y a environ 3,2 à 1,6 millions d'années, et plus tôt il y a 8,7 à 6,5 millions d'années, signe de plusieurs explosions à moins de 300 années-lumière environ.
+        </div>
+        <div class="pinned">Sources : <a href="#">Wikipédia</a> · <a href="#">Wallner et al. 2016</a></div>
+        <div class="foot"><div class="title">Le fer 60 de supernovae proches</div><div class="date">3,2 – 1,6 millions av. J.-C. <i>± 100 000</i></div></div>
+      </div>
+      <figcaption><b>B. Ligne fixe au-dessus du titre</b>Toujours visible, même quand la description défile.
+        <ul><li>on voit tout de suite que la carte est sourcée</li><li>une ligne de moins pour le texte ; avec trois ou quatre sources, il faut abréger ou couper</li></ul></figcaption>
+    </figure>
+
+    <figure>
+      <div class="card">
+        <div class="desc">
+          Des croûtes et des sédiments des grands fonds de tous les océans renferment des atomes de fer 60, un isotope radioactif d'une demi-vie de 2,6 millions d'années, produit par les supernovae et les étoiles massives. Il est tombé sur la Terre il y a environ 3,2 à 1,6 millions d'années, et plus tôt il y a 8,7 à 6,5 millions d'années, signe de plusieurs explosions à moins de 300 années-lumière environ.
+          <details class="toggle" open><summary>2 sources</summary><ol><li><a href="#">Wikipédia : Local Bubble</a></li><li><a href="#">Wallner et al. 2016, Nature</a></li></ol></details>
+        </div>
+        <div class="foot"><div class="title">Le fer 60 de supernovae proches</div><div class="date">3,2 – 1,6 millions av. J.-C. <i>± 100 000</i></div></div>
+      </div>
+      <figcaption><b>C. « 2 sources », à déplier</b>Repliée, une seule petite ligne ; dépliée (montrée ici), la liste complète.
+        <ul><li>le plus compact, quel que soit le nombre de sources</li><li>un clic de plus, et un repli dans une carte qui se déplie déjà</li></ul></figcaption>
+    </figure>
+  </div>
+
+  <p class="reco" style="margin-top:32px"><b>Choix : A</b>, en 10 px, plus petit encore que sur la planche d'origine. Une note en fin de texte, en petit et en gris, comme dans un livre : elle ne prend aucune place au texte, se lit au bon moment, et tient trois ou quatre sources sur deux lignes. Les articles Wikipédia y sont nommés « Wikipédia (titre) », les articles scientifiques par leurs auteurs, leur année et leur revue.</p>
+</main>
+</body>
+</html>

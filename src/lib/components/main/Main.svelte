@@ -325,7 +325,9 @@ function handlePointerDown(e: PointerEvent) {
 	) {
 		return
 	}
-	if ((e.target as Element).closest("[data-pan-arrow]")) return
+	// Nor on a link (a card's sources): capturing the pointer would retarget its click
+	// to the container, and the link would not open
+	if ((e.target as Element).closest("[data-pan-arrow], a[href]")) return
 
 	pointerDownTarget = e.target as Element
 	dragPointerId = e.pointerId

@@ -62,25 +62,27 @@ export function bindPointerClick(
 /**
  * A click that closes an open card or period from anywhere inside it, like a click
  * outside does. Goes through bindPointerClick (so a drag still pans the timeline), and
- * leaves alone a click on the scrollbar of a `[data-scrollable]` description.
+ * leaves alone a click on the scrollbar of a `[data-scrollable]` description, or on a
+ * link (a source), which opens in a new tab and leaves the card open.
  */
 export function bindDismissClick(
 	node: HTMLElement,
 	onDismiss: () => void,
 ): { destroy: () => void } {
-	let onScrollbar = false
+	let ignored = false
 
 	function handlePointerDown(e: PointerEvent) {
-		const scroller =
-			e.target instanceof Element ? e.target.closest("[data-scrollable]") : null
-		onScrollbar =
+		const target = e.target instanceof Element ? e.target : null
+		const scroller = target?.closest("[data-scrollable]")
+		const onScrollbar =
 			scroller instanceof HTMLElement &&
 			e.clientX > scroller.getBoundingClientRect().left + scroller.clientWidth
+		ignored = onScrollbar || target?.closest("a") != null
 	}
 
 	node.addEventListener("pointerdown", handlePointerDown, true)
 	const click = bindPointerClick(node, () => {
-		if (!onScrollbar) onDismiss()
+		if (!ignored) onDismiss()
 	})
 
 	return {

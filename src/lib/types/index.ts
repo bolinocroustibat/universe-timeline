@@ -64,7 +64,7 @@ interface EventBase {
 	ink?: EventInk
 	name: LocalizedText
 	description: LocalizedText
-	/** Optional references, not shown yet. */
+	/** Optional references, shown as a footnote under the unfolded card's description. */
 	sources?: EventSource[]
 }
 

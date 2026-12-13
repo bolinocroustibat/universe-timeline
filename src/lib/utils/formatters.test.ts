@@ -3,6 +3,7 @@ import {
 	CSS_PX_PER_CM,
 	formatDate,
 	formatDateRange,
+	formatEventSourceLabel,
 	formatGeologicalPeriodSpan,
 	formatTimelineScale,
 	formatUncertaintyMargin,
@@ -269,5 +270,22 @@ describe("formatGeologicalPeriodSpan shared units", () => {
 				locale: "fr",
 			}),
 		).toBe("il y a 2\u202f500 – 538,8 millions d'années")
+	})
+})
+
+describe("formatEventSourceLabel", () => {
+	test("names a Wikipedia article in brackets, in the card's language", () => {
+		expect(formatEventSourceLabel("Wikipedia: Local Bubble", "fr")).toBe(
+			"Wikipédia (Local Bubble)",
+		)
+		expect(formatEventSourceLabel("Wikipedia: Local Bubble", "en")).toBe(
+			"Wikipedia (Local Bubble)",
+		)
+	})
+
+	test("leaves a paper as it is", () => {
+		expect(formatEventSourceLabel("Wallner et al. 2016, Nature", "fr")).toBe(
+			"Wallner et al. 2016, Nature",
+		)
 	})
 })
