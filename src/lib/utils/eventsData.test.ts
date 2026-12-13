@@ -79,6 +79,19 @@ describe("static/events.jsonc", () => {
 			}
 		})
 
+		test(`${label} has well-formed sources, if any`, () => {
+			if (!("sources" in event)) return
+			const sources = event.sources as Record<string, unknown>[]
+			expect(Array.isArray(sources) && sources.length > 0).toBe(true)
+			for (const source of sources) {
+				expect(Object.keys(source).sort()).toEqual(["label", "url"])
+				expect(
+					typeof source.label === "string" && source.label.trim() !== "",
+				).toBe(true)
+				expect(new URL(source.url as string).protocol).toBe("https:")
+			}
+		})
+
 		test(`${label} has a known importance`, () => {
 			expect(EVENT_IMPORTANCES).toContain(event.importance as EventImportance)
 		})

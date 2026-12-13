@@ -48,6 +48,12 @@ export type EventInk =
  */
 export type EventImportance = 1 | 2 | 3
 
+/** A reference backing an event's dates and text: a Wikipedia article, a paper (via doi.org). */
+export interface EventSource {
+	label: string
+	url: string
+}
+
 interface EventBase {
 	id: number
 	importance: EventImportance
@@ -58,6 +64,8 @@ interface EventBase {
 	ink?: EventInk
 	name: LocalizedText
 	description: LocalizedText
+	/** Optional references, not shown yet. */
+	sources?: EventSource[]
 }
 
 /**
