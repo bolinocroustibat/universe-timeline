@@ -1627,5 +1627,422 @@
 			"en": "Until then, the gravity of matter slowed the expansion of the universe. About 5 to 6 billion years ago, as matter thins out, dark energy takes over and the expansion speeds up. This acceleration was discovered in 1998 by observing distant supernovae, and earned the 2011 Nobel Prize in Physics.",
 			"fr": "Jusque-là, la gravité de la matière freinait l'expansion de l'univers. Il y a environ 5 à 6 milliards d'années, à mesure que la matière se dilue, l'énergie sombre prend le dessus et l'expansion s'accélère. Cette accélération a été découverte en 1998 grâce à l'observation de supernovae lointaines, et récompensée par le prix Nobel de physique 2011."
 		}
+	},
+	{
+		"id": 127,
+		"importance": 2,
+		"ink": "ochre",
+		"startDate": -1800000000,
+		"startUncertainty": 100000000,
+		"endDate": -1300000000,
+		"endUncertainty": 300000000,
+		"name": {
+			"en": "Columbia (Nuna), the first known supercontinent",
+			"fr": "Columbia (Nuna), premier supercontinent connu"
+		},
+		"description": {
+			"en": "Collisions between 2.1 and 1.8 billion years ago weld most of the continental crust of the time into one landmass, the oldest supercontinent that can be reconstructed. It breaks apart slowly, from about 1.5 to 1.2 billion years ago, before its pieces gather again into Rodinia.",
+			"fr": "Des collisions entre 2,1 et 1,8 milliards d'années soudent l'essentiel de la croûte continentale de l'époque en une seule masse, le plus ancien supercontinent que l'on sache reconstituer. Il se fragmente lentement, d'environ 1,5 à 1,2 milliard d'années, avant que ses morceaux ne se rassemblent en Rodinia."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: Columbia (supercontinent)",
+				"url": "https://en.wikipedia.org/wiki/Columbia_(supercontinent)"
+			},
+			{
+				"label": "Zhao et al. 2002, Earth-Science Reviews",
+				"url": "https://doi.org/10.1016/S0012-8252(02)00073-9"
+			}
+		]
+	},
+	{
+		"id": 128,
+		"importance": 2,
+		"ink": "violet",
+		"startDate": -1100000000,
+		"startUncertainty": 300000000,
+		"endDate": -750000000,
+		"endUncertainty": 100000000,
+		"name": {
+			"en": "Rodinia",
+			"fr": "Rodinia"
+		},
+		"description": {
+			"en": "A supercontinent assembled between about 1.26 and 0.9 billion years ago, surrounded by a single ocean, Mirovia. Its breakup, from about 750 million years ago, opens new oceans and may have helped trigger the Snowball Earth glaciations by increasing rock weathering.",
+			"fr": "Supercontinent assemblé entre environ 1,26 et 0,9 milliard d'années, entouré d'un océan unique, la Mirovia. Sa fragmentation, à partir d'environ 750 millions d'années, ouvre de nouveaux océans et pourrait avoir contribué à déclencher les glaciations de la Terre boule de neige en accélérant l'altération des roches."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: Rodinia",
+				"url": "https://en.wikipedia.org/wiki/Rodinia"
+			},
+			{
+				"label": "Li et al. 2008, Precambrian Research",
+				"url": "https://doi.org/10.1016/j.precamres.2007.04.021"
+			}
+		]
+	},
+	{
+		"id": 129,
+		"importance": 2,
+		"ink": "indigo",
+		"date": -386000000,
+		"dateUncertainty": 6000000,
+		"name": {
+			"en": "First forests",
+			"fr": "Premières forêts"
+		},
+		"description": {
+			"en": "In the Middle Devonian, plants grow into trees several metres tall: cladoxylopsids at Gilboa, then Archaeopteris, with deep roots and true wood, near Cairo, New York, about 386 million years ago. A fossil forest found in Somerset, England, may be older still, about 390 million years. Forests deepen soils, draw carbon dioxide from the air and change the climate.",
+			"fr": "Au Dévonien moyen, des plantes deviennent des arbres de plusieurs mètres : les cladoxylopsides de Gilboa, puis Archaeopteris, aux racines profondes et au vrai bois, près de Cairo, dans l'État de New York, il y a environ 386 millions d'années. Une forêt fossile du Somerset, en Angleterre, serait plus ancienne encore, vers 390 millions d'années. Les forêts creusent les sols, retirent du dioxyde de carbone de l'air et modifient le climat."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: Archaeopteris",
+				"url": "https://en.wikipedia.org/wiki/Archaeopteris"
+			},
+			{
+				"label": "Stein et al. 2020, Current Biology",
+				"url": "https://doi.org/10.1016/j.cub.2019.11.067"
+			},
+			{
+				"label": "Davies et al. 2024, Journal of the Geological Society",
+				"url": "https://doi.org/10.1144/jgs2023-204"
+			}
+		]
+	},
+	{
+		"id": 130,
+		"importance": 2,
+		"ink": "bistre",
+		"date": -317000000,
+		"dateUncertainty": 4000000,
+		"name": {
+			"en": "First amniotes (Hylonomus)",
+			"fr": "Premiers amniotes (Hylonomus)"
+		},
+		"description": {
+			"en": "Hylonomus, a small lizard-like animal found in fossil tree stumps at Joggins, Nova Scotia, is one of the oldest known amniotes, about 318 to 315 million years ago. Their egg, protected by membranes and a shell, frees vertebrates from water to reproduce. Reptiles, birds and mammals all descend from them.",
+			"fr": "Hylonomus, petit animal à l'allure de lézard retrouvé dans des souches d'arbres fossiles à Joggins, en Nouvelle-Écosse, est l'un des plus anciens amniotes connus, il y a 318 à 315 millions d'années. Leur œuf, protégé par des membranes et une coquille, affranchit les vertébrés de l'eau pour se reproduire. Reptiles, oiseaux et mammifères en descendent tous."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: Hylonomus",
+				"url": "https://en.wikipedia.org/wiki/Hylonomus"
+			}
+		]
+	},
+	{
+		"id": 131,
+		"importance": 3,
+		"ink": "madder",
+		"date": -49000000,
+		"dateUncertainty": 4000000,
+		"name": {
+			"en": "First cetaceans (Pakicetus)",
+			"fr": "Premiers cétacés (Pakicetus)"
+		},
+		"description": {
+			"en": "Pakicetus, a wolf-sized land mammal living along rivers in what is now Pakistan, is one of the earliest known relatives of whales, about 49 million years ago. Its ear bones already have the shape of cetaceans'. In about ten million years, its descendants become fully marine.",
+			"fr": "Pakicetus, mammifère terrestre de la taille d'un loup qui vivait au bord des rivières dans l'actuel Pakistan, est l'un des plus anciens parents connus des baleines, il y a environ 49 millions d'années. Les os de son oreille ont déjà la forme de ceux des cétacés. En une dizaine de millions d'années, ses descendants deviennent entièrement marins."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: Pakicetus",
+				"url": "https://en.wikipedia.org/wiki/Pakicetus"
+			},
+			{
+				"label": "Wikipedia: Evolution of cetaceans",
+				"url": "https://en.wikipedia.org/wiki/Evolution_of_cetaceans"
+			}
+		]
+	},
+	{
+		"id": 132,
+		"importance": 2,
+		"ink": "indigo",
+		"date": -2580000,
+		"dateUncertainty": null,
+		"name": {
+			"en": "Start of the Quaternary glaciations",
+			"fr": "Début des glaciations du Quaternaire"
+		},
+		"description": {
+			"en": "Ice sheets spread over North America and Europe, and glacial and interglacial periods start to alternate, every 41,000 then about 100,000 years. The base of the Quaternary is set at 2.58 million years. The genus Homo evolves in this changing climate, and we still live in one of its interglacials.",
+			"fr": "Des calottes de glace s'étendent sur l'Amérique du Nord et l'Europe, et les périodes glaciaires et interglaciaires se mettent à alterner, tous les 41 000 puis environ 100 000 ans. La base du Quaternaire est fixée à 2,58 millions d'années. Le genre Homo évolue dans ce climat changeant, et nous vivons encore dans l'un de ses interglaciaires."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: Quaternary glaciation",
+				"url": "https://en.wikipedia.org/wiki/Quaternary_glaciation"
+			},
+			{
+				"label": "Gibbard et al. 2010, Journal of Quaternary Science",
+				"url": "https://doi.org/10.1002/jqs.1338"
+			}
+		]
+	},
+	{
+		"id": 133,
+		"importance": 2,
+		"ink": "madder",
+		"startDate": -1000000,
+		"startUncertainty": 200000,
+		"endDate": -398000,
+		"endUncertainty": 100000,
+		"name": {
+			"en": "Control of fire",
+			"fr": "Maîtrise du feu"
+		},
+		"description": {
+			"en": "Burnt bones and ashes in Wonderwerk Cave, South Africa, about 1 million years old, are the earliest secure trace of fire in a human site. Its regular use, with hearths, becomes widespread between about 400,000 and 300,000 years ago. Fire brings warmth, protection and cooking, which makes food easier to digest.",
+			"fr": "Des os brûlés et des cendres dans la grotte de Wonderwerk, en Afrique du Sud, vieux d'environ 1 million d'années, sont la plus ancienne trace sûre de feu dans un site humain. Son usage régulier, avec des foyers, se généralise entre environ 400 000 et 300 000 ans. Le feu apporte chaleur, protection et cuisson, qui rend les aliments plus faciles à digérer."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: Control of fire by early humans",
+				"url": "https://en.wikipedia.org/wiki/Control_of_fire_by_early_humans"
+			},
+			{
+				"label": "Berna et al. 2012, PNAS",
+				"url": "https://doi.org/10.1073/pnas.1117620109"
+			},
+			{
+				"label": "Roebroeks & Villa 2011, PNAS",
+				"url": "https://doi.org/10.1073/pnas.1018116108"
+			}
+		]
+	},
+	{
+		"id": 134,
+		"importance": 3,
+		"ink": "violet",
+		"startDate": -4000,
+		"startUncertainty": 200,
+		"endDate": -3100,
+		"endUncertainty": 200,
+		"name": {
+			"en": "Uruk period, the first cities",
+			"fr": "Période d'Uruk, les premières villes"
+		},
+		"description": {
+			"en": "In southern Mesopotamia, Uruk grows into one of the first cities, with tens of thousands of inhabitants, monumental temples and an administration. To keep its accounts, writing appears there around 3300 BCE. Other towns, such as Tell Brak in Syria, grow at the same time.",
+			"fr": "Dans le sud de la Mésopotamie, Uruk devient l'une des premières villes, avec des dizaines de milliers d'habitants, des temples monumentaux et une administration. Pour tenir ses comptes, l'écriture y apparaît vers 3300 av. J.-C. D'autres agglomérations, comme Tell Brak en Syrie, se développent à la même époque."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: Uruk period",
+				"url": "https://en.wikipedia.org/wiki/Uruk_period"
+			},
+			{
+				"label": "Wikipedia: Uruk",
+				"url": "https://en.wikipedia.org/wiki/Uruk"
+			}
+		]
+	},
+	{
+		"id": 135,
+		"importance": 3,
+		"ink": "vermilion",
+		"date": 1610,
+		"dateUncertainty": null,
+		"name": {
+			"en": "Galileo turns his telescope to the sky",
+			"fr": "Galilée tourne sa lunette vers le ciel"
+		},
+		"description": {
+			"en": "From late 1609, Galileo observes the sky with a telescope he improved himself. In 1610, Sidereus Nuncius describes the mountains of the Moon, countless stars in the Milky Way and four moons orbiting Jupiter. Then the phases of Venus give strong support to Copernicus' heliocentrism.",
+			"fr": "À partir de la fin de 1609, Galilée observe le ciel avec une lunette qu'il a lui-même améliorée. En 1610, le Sidereus Nuncius décrit les montagnes de la Lune, d'innombrables étoiles dans la Voie lactée et quatre lunes en orbite autour de Jupiter. Les phases de Vénus apportent ensuite un appui de poids à l'héliocentrisme de Copernic."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: Sidereus Nuncius",
+				"url": "https://en.wikipedia.org/wiki/Sidereus_Nuncius"
+			},
+			{
+				"label": "Wikipedia: Galileo Galilei",
+				"url": "https://en.wikipedia.org/wiki/Galileo_Galilei"
+			}
+		]
+	},
+	{
+		"id": 136,
+		"importance": 3,
+		"ink": "madder",
+		"date": 1687,
+		"dateUncertainty": null,
+		"name": {
+			"en": "Newton publishes the Principia",
+			"fr": "Newton publie les Principia"
+		},
+		"description": {
+			"en": "In Philosophiæ Naturalis Principia Mathematica, Isaac Newton sets out the laws of motion and universal gravitation. The same force makes an apple fall and keeps the Moon and planets in their orbits, which explains Kepler's laws. It founds classical mechanics.",
+			"fr": "Dans les Philosophiæ Naturalis Principia Mathematica, Isaac Newton énonce les lois du mouvement et la gravitation universelle. La même force fait tomber une pomme et maintient la Lune et les planètes sur leurs orbites, ce qui explique les lois de Kepler. L'ouvrage fonde la mécanique classique."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: Philosophiæ Naturalis Principia Mathematica",
+				"url": "https://en.wikipedia.org/wiki/Philosophi%C3%A6_Naturalis_Principia_Mathematica"
+			}
+		]
+	},
+	{
+		"id": 137,
+		"importance": 3,
+		"ink": "ochre",
+		"date": 1915,
+		"dateUncertainty": null,
+		"name": {
+			"en": "Einstein's general relativity",
+			"fr": "Relativité générale d'Einstein"
+		},
+		"description": {
+			"en": "On 25 November 1915, Albert Einstein presents the field equations of general relativity: gravity is the curvature of space-time by mass and energy. The theory explains the orbit of Mercury and predicts the bending of light, black holes, gravitational waves and an expanding universe.",
+			"fr": "Le 25 novembre 1915, Albert Einstein présente les équations de la relativité générale : la gravitation est la courbure de l'espace-temps par la masse et l'énergie. La théorie explique l'orbite de Mercure et prédit la déviation de la lumière, les trous noirs, les ondes gravitationnelles et un univers en expansion."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: History of general relativity",
+				"url": "https://en.wikipedia.org/wiki/History_of_general_relativity"
+			}
+		]
+	},
+	{
+		"id": 138,
+		"importance": 3,
+		"ink": "vermilion",
+		"date": 1957,
+		"dateUncertainty": null,
+		"name": {
+			"en": "Sputnik 1, the first artificial satellite",
+			"fr": "Spoutnik 1, premier satellite artificiel"
+		},
+		"description": {
+			"en": "On 4 October 1957, the Soviet Union launches Sputnik 1, a 58 cm sphere that orbits the Earth in 96 minutes, broadcasting a radio beep heard around the world. It opens the space age and the space race with the United States, which leads to the Moon twelve years later.",
+			"fr": "Le 4 octobre 1957, l'Union soviétique lance Spoutnik 1, une sphère de 58 cm qui fait le tour de la Terre en 96 minutes en émettant un bip radio capté dans le monde entier. Il ouvre l'ère spatiale et la course à l'espace avec les États-Unis, qui mène à la Lune douze ans plus tard."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: Sputnik 1",
+				"url": "https://en.wikipedia.org/wiki/Sputnik_1"
+			}
+		]
+	},
+	{
+		"id": 139,
+		"importance": 3,
+		"ink": "violet",
+		"date": 1995,
+		"dateUncertainty": null,
+		"name": {
+			"en": "51 Pegasi b, the first planet around a Sun-like star",
+			"fr": "51 Pegasi b, première planète autour d'une étoile semblable au Soleil"
+		},
+		"description": {
+			"en": "Michel Mayor and Didier Queloz detect a giant planet orbiting the star 51 Pegasi in only four days, by the wobble it gives its star. Planets had been found around a pulsar in 1992, but this is the first around a Sun-like star. Thousands of exoplanets are known today, and the discovery earned the 2019 Nobel Prize in Physics.",
+			"fr": "Michel Mayor et Didier Queloz détectent une planète géante qui fait le tour de l'étoile 51 Pegasi en seulement quatre jours, par l'oscillation qu'elle imprime à son étoile. Des planètes avaient été trouvées autour d'un pulsar en 1992, mais c'est la première autour d'une étoile semblable au Soleil. Des milliers d'exoplanètes sont connues aujourd'hui, et la découverte a été récompensée par le prix Nobel de physique 2019."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: 51 Pegasi b",
+				"url": "https://en.wikipedia.org/wiki/51_Pegasi_b"
+			},
+			{
+				"label": "Mayor & Queloz 1995, Nature",
+				"url": "https://doi.org/10.1038/378355a0"
+			}
+		]
+	},
+	{
+		"id": 140,
+		"importance": 3,
+		"ink": "verdigris",
+		"date": -508,
+		"dateUncertainty": null,
+		"name": {
+			"en": "Cleisthenes founds Athenian democracy",
+			"fr": "Clisthène fonde la démocratie athénienne"
+		},
+		"description": {
+			"en": "In 508–507 BCE, Cleisthenes reorganises the citizens of Athens into ten tribes mixing the city, the coast and the inland, and gives power to the assembly of citizens and a council chosen by lot. Women, foreigners and slaves are excluded, but this is the first known democracy.",
+			"fr": "En 508-507 av. J.-C., Clisthène réorganise les citoyens d'Athènes en dix tribus mêlant la ville, la côte et l'intérieur, et confie le pouvoir à l'assemblée des citoyens et à un conseil tiré au sort. Les femmes, les étrangers et les esclaves en sont exclus, mais c'est la première démocratie connue."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: Cleisthenes",
+				"url": "https://en.wikipedia.org/wiki/Cleisthenes"
+			},
+			{
+				"label": "Wikipedia: Athenian democracy",
+				"url": "https://en.wikipedia.org/wiki/Athenian_democracy"
+			}
+		]
+	},
+	{
+		"id": 141,
+		"importance": 3,
+		"ink": "bistre",
+		"date": 1453,
+		"dateUncertainty": null,
+		"name": {
+			"en": "Fall of Constantinople",
+			"fr": "Prise de Constantinople"
+		},
+		"description": {
+			"en": "On 29 May 1453, after a siege of nearly two months, the Ottoman army of Mehmed II takes Constantinople, whose walls its cannons have breached. The Byzantine Empire, heir to the Roman Empire in the East, comes to an end, a date often used to mark the end of the Middle Ages.",
+			"fr": "Le 29 mai 1453, après un siège de près de deux mois, l'armée ottomane de Mehmed II prend Constantinople, dont ses canons ont ouvert les murailles. L'Empire byzantin, héritier de l'Empire romain en Orient, prend fin, une date souvent retenue pour marquer la fin du Moyen Âge."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: Fall of Constantinople",
+				"url": "https://en.wikipedia.org/wiki/Fall_of_Constantinople"
+			}
+		]
+	},
+	{
+		"id": 142,
+		"importance": 2,
+		"ink": "graphite",
+		"startDate": 1914,
+		"startUncertainty": null,
+		"endDate": 1918,
+		"endUncertainty": null,
+		"name": {
+			"en": "First World War",
+			"fr": "Première Guerre mondiale"
+		},
+		"description": {
+			"en": "From July 1914 to the armistice of 11 November 1918, the Allies, led by France, the United Kingdom, Russia and then the United States, fight the Central Powers led by Germany and Austria-Hungary. About 20 million people die. Four empires collapse: the German, Austro-Hungarian, Russian and Ottoman.",
+			"fr": "De juillet 1914 à l'armistice du 11 novembre 1918, les Alliés, menés par la France, le Royaume-Uni, la Russie puis les États-Unis, affrontent les Empires centraux menés par l'Allemagne et l'Autriche-Hongrie. Environ 20 millions de personnes meurent. Quatre empires s'effondrent : allemand, austro-hongrois, russe et ottoman."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: World War I",
+				"url": "https://en.wikipedia.org/wiki/World_War_I"
+			}
+		]
+	},
+	{
+		"id": 143,
+		"importance": 2,
+		"ink": "bistre",
+		"startDate": 1939,
+		"startUncertainty": null,
+		"endDate": 1945,
+		"endUncertainty": null,
+		"name": {
+			"en": "Second World War",
+			"fr": "Seconde Guerre mondiale"
+		},
+		"description": {
+			"en": "From the invasion of Poland on 1 September 1939 to the surrender of Japan on 2 September 1945, the Allies fight Germany, Italy and Japan. It is the deadliest conflict in history, with some 70 to 85 million dead, including six million Jews murdered in the Holocaust. It ends with the first use of atomic bombs.",
+			"fr": "De l'invasion de la Pologne le 1er septembre 1939 à la capitulation du Japon le 2 septembre 1945, les Alliés affrontent l'Allemagne, l'Italie et le Japon. C'est le conflit le plus meurtrier de l'histoire, avec 70 à 85 millions de morts, dont six millions de Juifs assassinés lors de la Shoah. Il s'achève par les premières bombes atomiques."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: World War II",
+				"url": "https://en.wikipedia.org/wiki/World_War_II"
+			}
+		]
 	}
 ]
