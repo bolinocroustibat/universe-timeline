@@ -82,9 +82,19 @@
 			"fr": "Formation des premières galaxies"
 		},
 		"description": {
-			"en": "Gravity begins pulling together groups of stars to form the first galaxies. These early galaxies are smaller and more irregular than modern ones, but they mark the beginning of large-scale cosmic structure.",
-			"fr": "La gravité commence à rassembler des groupes d'étoiles pour former les premières galaxies. Ces galaxies primitives sont plus petites et plus irrégulières que les modernes, mais elles marquent le début de la structure cosmique à grande échelle."
-		}
+			"en": "Gravity begins pulling together groups of stars to form the first galaxies. These early galaxies are small dwarf galaxies, which later merge into larger ones, but they mark the beginning of large-scale cosmic structure.",
+			"fr": "La gravité commence à rassembler des groupes d'étoiles pour former les premières galaxies. Ces galaxies primitives sont de petites galaxies naines, qui fusionneront ensuite en galaxies plus grandes, mais elles marquent le début de la structure cosmique à grande échelle."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: Chronology of the universe",
+				"url": "https://en.wikipedia.org/wiki/Chronology_of_the_universe"
+			},
+			{
+				"label": "Wikipedia: Galaxy formation and evolution",
+				"url": "https://en.wikipedia.org/wiki/Galaxy_formation_and_evolution"
+			}
+		]
 	},
 	{
 		"id": 78,
@@ -99,16 +109,26 @@
 			"fr": "Réionisation de l'univers"
 		},
 		"description": {
-			"en": "The intense radiation from the first stars and galaxies ionizes the neutral hydrogen gas that fills the universe. This process transforms the universe from opaque to transparent, allowing light to travel freely through space. It begins with the first stars, between 150 and 330 million years after the Big Bang depending on the estimate, and ends around 1 billion years.",
-			"fr": "Le rayonnement intense des premières étoiles et galaxies ionise le gaz d'hydrogène neutre qui remplit l'univers. Ce processus transforme l'univers d'opaque à transparent, permettant à la lumière de voyager librement dans l'espace. Elle commence avec les premières étoiles, entre 150 et 330 millions d'années après le Big Bang selon les estimations, et s'achève vers 1 milliard d'années."
-		}
+			"en": "The intense radiation from the first stars and galaxies ionizes the neutral hydrogen gas that fills the universe. The gas between galaxies becomes a plasma again, which stays transparent because the expansion has spread it thin. It begins with the first stars, between about 150 and 250 million years after the Big Bang depending on the estimate, and ends around 1 billion years.",
+			"fr": "Le rayonnement intense des premières étoiles et galaxies ionise le gaz d'hydrogène neutre qui remplit l'univers. Le gaz entre les galaxies redevient un plasma, qui reste transparent car l'expansion l'a dilué. Elle commence avec les premières étoiles, entre environ 150 et 250 millions d'années après le Big Bang selon les estimations, et s'achève vers 1 milliard d'années."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: Reionization",
+				"url": "https://en.wikipedia.org/wiki/Reionization"
+			},
+			{
+				"label": "Wikipedia: Chronology of the universe",
+				"url": "https://en.wikipedia.org/wiki/Chronology_of_the_universe"
+			}
+		]
 	},
 	{
 		"id": 79,
 		"importance": 1,
 		"ink": "graphite",
-		"date": -12700000000,
-		"dateUncertainty": 1000000000,
+		"date": -13300000000,
+		"dateUncertainty": 400000000,
 		"name": {
 			"en": "Formation of Population II stars",
 			"fr": "Formation des étoiles de Population II"
@@ -116,7 +136,17 @@
 		"description": {
 			"en": "The second generation of stars begins forming from gas enriched with heavy elements from the first supernovae. These stars have longer lifespans and are more similar to the stars we see today in our galaxy.",
 			"fr": "La deuxième génération d'étoiles commence à se former à partir de gaz enrichi en éléments lourds des premières supernovae. Ces étoiles ont une durée de vie plus longue et sont plus similaires aux étoiles que nous voyons aujourd'hui dans notre galaxie."
-		}
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: Stellar population",
+				"url": "https://en.wikipedia.org/wiki/Stellar_population"
+			},
+			{
+				"label": "Wikipedia: Milky Way",
+				"url": "https://en.wikipedia.org/wiki/Milky_Way"
+			}
+		]
 	},
 	{
 		"id": 80,
@@ -129,9 +159,19 @@
 			"fr": "Formation des étoiles de Population I"
 		},
 		"description": {
-			"en": "The third generation of stars begins forming, including our Sun. These stars contain the highest abundance of heavy elements and are the most common type of star in the modern universe.",
-			"fr": "La troisième génération d'étoiles commence à se former, incluant notre Soleil. Ces étoiles contiennent la plus forte abondance d'éléments lourds et sont le type d'étoile le plus commun dans l'univers moderne."
-		}
+			"en": "The third generation of stars begins forming, including our Sun. These stars contain the highest abundance of heavy elements and are found mostly in the disc and spiral arms of galaxies like ours.",
+			"fr": "La troisième génération d'étoiles commence à se former, incluant notre Soleil. Ces étoiles contiennent la plus forte abondance d'éléments lourds et se trouvent surtout dans le disque et les bras spiraux des galaxies comme la nôtre."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: Stellar population",
+				"url": "https://en.wikipedia.org/wiki/Stellar_population"
+			},
+			{
+				"label": "Wikipedia: Milky Way",
+				"url": "https://en.wikipedia.org/wiki/Milky_Way"
+			}
+		]
 	},
 	{
 		"id": 81,
@@ -186,15 +226,21 @@
 			"fr": "Grande collision et formation de la Lune"
 		},
 		"description": {
-			"en": "A Mars-sized body called Theia crashes into early Earth, ejecting massive amounts of material into orbit. This debris gradually coalesces to form the Moon, while the impact tilts Earth's axis and contributes to its magnetic field.",
-			"fr": "Un corps de la taille de Mars appelé Théia s'écrase sur la Terre primitive, éjectant d'énormes quantités de matériel en orbite. Ces débris s'agglomèrent progressivement pour former la Lune, tandis que l'impact incline l'axe de la Terre et contribue à son champ magnétique."
-		}
+			"en": "A Mars-sized body called Theia crashes into early Earth, ejecting massive amounts of material into orbit. This debris gradually coalesces to form the Moon, while the impact leaves Earth spinning so fast that a day lasts only about five hours.",
+			"fr": "Un corps de la taille de Mars appelé Théia s'écrase sur la Terre primitive, éjectant d'énormes quantités de matériel en orbite. Ces débris s'agglomèrent progressivement pour former la Lune, tandis qu'après l'impact la Terre tourne si vite qu'une journée ne dure qu'environ cinq heures."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: Giant-impact hypothesis",
+				"url": "https://en.wikipedia.org/wiki/Giant-impact_hypothesis"
+			}
+		]
 	},
 	{
 		"id": 5,
 		"importance": 1,
 		"ink": "verdigris",
-		"date": -3800000000,
+		"date": -3700000000,
 		"dateUncertainty": 100000000,
 		"name": {
 			"en": "Earliest evidence of life",
@@ -203,7 +249,13 @@
 		"description": {
 			"en": "The oldest proposed traces of life on Earth, in the rocks of Isua, in Greenland: graphite whose carbon may come from living cells, and mounds that may be stromatolites. They are debated; the first traces most scientists accept are younger, about 3.48 billion years old. Life itself most likely emerged earlier, between about 4.3 and 3.5 billion years ago, from chemical processes in the early oceans.",
 			"fr": "Les plus anciennes traces de vie proposées sur Terre, dans les roches d'Isua, au Groenland : du graphite dont le carbone pourrait venir de cellules vivantes, et des dômes qui pourraient être des stromatolithes. Elles sont discutées ; les premières traces admises par la plupart des scientifiques sont plus récentes, vieilles d'environ 3,48 milliards d'années. La vie elle-même est sans doute apparue plus tôt, entre environ 4,3 et 3,5 milliards d'années, par des processus chimiques dans les océans primitifs."
-		}
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: Earliest known life forms",
+				"url": "https://en.wikipedia.org/wiki/Earliest_known_life_forms"
+			}
+		]
 	},
 	{
 		"id": 6,
@@ -239,9 +291,19 @@
 			"fr": "Extinction du Permien-Trias"
 		},
 		"description": {
-			"en": "The largest mass extinction in Earth's history unfolds, known as the 'Great Dying.' Massive volcanic eruptions in Siberia trigger catastrophic climate change, wiping out 90% of marine species and 70% of terrestrial vertebrates.",
-			"fr": "La plus grande extinction de masse de l'histoire de la Terre se déroule, connue sous le nom de 'Grande Mort.' D'énormes éruptions volcaniques en Sibérie déclenchent un changement climatique catastrophique, éliminant 90% des espèces marines et 70% des vertébrés terrestres."
-		}
+			"en": "The largest mass extinction in Earth's history unfolds, known as the 'Great Dying.' Massive volcanic eruptions in Siberia trigger catastrophic climate change, wiping out about 80% of marine species and 70% of terrestrial vertebrates.",
+			"fr": "La plus grande extinction de masse de l'histoire de la Terre se déroule, connue sous le nom de 'Grande Mort.' D'énormes éruptions volcaniques en Sibérie déclenchent un changement climatique catastrophique, éliminant environ 80% des espèces marines et 70% des vertébrés terrestres."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: Permian–Triassic extinction event",
+				"url": "https://en.wikipedia.org/wiki/Permian%E2%80%93Triassic_extinction_event"
+			},
+			{
+				"label": "Burgess et al. 2014, PNAS",
+				"url": "https://doi.org/10.1073/pnas.1317692111"
+			}
+		]
 	},
 	{
 		"id": 8,
@@ -446,7 +508,17 @@
 		"description": {
 			"en": "Christopher Columbus lands in the Bahamas, on an island its Taíno inhabitants call Guanahani, believing he has found a route to Asia. The Americas had been inhabited for at least 15,000 years, and Norse sailors had already reached Newfoundland around the year 1000. The voyage begins the lasting contact between the two hemispheres: European colonisation, epidemics that devastate Indigenous peoples, and the Columbian exchange of plants, animals and diseases that transforms societies worldwide.",
 			"fr": "Christophe Colomb accoste aux Bahamas, sur une île que ses habitants taïnos nomment Guanahani, croyant avoir trouvé une route vers l'Asie. Les Amériques étaient peuplées depuis au moins 15 000 ans, et des navigateurs scandinaves avaient déjà atteint Terre-Neuve vers l'an mille. Ce voyage ouvre le contact durable entre les deux hémisphères : colonisation européenne, épidémies qui déciment les peuples autochtones, et échange colombien de plantes, d'animaux et de maladies qui transforme les sociétés du monde entier."
-		}
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: Voyages of Christopher Columbus",
+				"url": "https://en.wikipedia.org/wiki/Voyages_of_Christopher_Columbus"
+			},
+			{
+				"label": "Wikipedia: Settlement of the Americas",
+				"url": "https://en.wikipedia.org/wiki/Settlement_of_the_Americas"
+			}
+		]
 	},
 	{
 		"id": 21,
@@ -459,9 +531,19 @@
 			"fr": "Formation de la Voie Lactée, notre galaxie"
 		},
 		"description": {
-			"en": "The Milky Way galaxy begins forming through the gravitational collapse of a giant molecular cloud. Over billions of years, it grows through mergers with smaller galaxies and the accretion of gas, eventually forming the spiral galaxy we see today.",
-			"fr": "La galaxie de la Voie Lactée commence à se former par l'effondrement gravitationnel d'un nuage moléculaire géant. Sur des milliards d'années, elle grandit par des fusions avec des galaxies plus petites et l'accrétion de gaz, formant finalement la galaxie spirale que nous voyons aujourd'hui."
-		}
+			"en": "The Milky Way galaxy begins forming as gas gathers and collapses inside a clump of dark matter. Over billions of years, it grows through mergers with smaller galaxies and the accretion of gas, eventually forming the spiral galaxy we see today.",
+			"fr": "La galaxie de la Voie Lactée commence à se former quand du gaz s'accumule et s'effondre au sein d'un amas de matière noire. Sur des milliards d'années, elle grandit par des fusions avec des galaxies plus petites et l'accrétion de gaz, formant finalement la galaxie spirale que nous voyons aujourd'hui."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: Milky Way",
+				"url": "https://en.wikipedia.org/wiki/Milky_Way"
+			},
+			{
+				"label": "Wikipedia: Chronology of the universe",
+				"url": "https://en.wikipedia.org/wiki/Chronology_of_the_universe"
+			}
+		]
 	},
 	{
 		"id": 22,
@@ -474,9 +556,19 @@
 			"fr": "Grande fusion de la galaxie d'Andromède"
 		},
 		"description": {
-			"en": "Andromeda, our closest large galactic neighbour, absorbs another galaxy, which forms much of its halo and disc. Andromeda is now on a collision course with the Milky Way, expected to merge in about 4 billion years.",
-			"fr": "Andromède, notre plus proche grande voisine, absorbe une autre galaxie, qui forme une grande partie de son halo et de son disque. Andromède est aujourd'hui sur une trajectoire de collision avec la Voie lactée, prévue pour fusionner dans environ 4 milliards d'années."
-		}
+			"en": "Andromeda, our closest large galactic neighbour, absorbs another galaxy, which forms much of its halo and disc. Andromeda is now approaching the Milky Way, with about a 50% chance that the two collide within the next 10 billion years.",
+			"fr": "Andromède, notre plus proche grande voisine, absorbe une autre galaxie, qui forme une grande partie de son halo et de son disque. Andromède se rapproche aujourd'hui de la Voie lactée, avec environ 50 % de chances que les deux entrent en collision dans les 10 prochains milliards d'années."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: Andromeda Galaxy",
+				"url": "https://en.wikipedia.org/wiki/Andromeda_Galaxy"
+			},
+			{
+				"label": "D'Souza & Bell 2018, Nature Astronomy",
+				"url": "https://doi.org/10.1038/s41550-018-0533-x"
+			}
+		]
 	},
 	{
 		"id": 23,
@@ -585,9 +677,23 @@
 			"fr": "Premiers mammifères"
 		},
 		"description": {
-			"en": "The first mammals, or their closest relatives, appear in the Late Triassic, descended from cynodonts, mammal-like reptiles. Small, furry and probably nocturnal, they live in the shadow of dinosaurs for more than 150 million years.",
-			"fr": "Les premiers mammifères, ou leurs plus proches parents, apparaissent à la fin du Trias, descendants des cynodontes, des reptiles mammaliens. Petits, couverts de poils et probablement nocturnes, ils vivent dans l'ombre des dinosaures pendant plus de 150 millions d'années."
-		}
+			"en": "The first mammals, or their closest relatives, appear in the Late Triassic, descended from cynodonts, synapsids long mistaken for reptiles. Small, furry and probably nocturnal, they live in the shadow of dinosaurs for more than 150 million years.",
+			"fr": "Les premiers mammifères, ou leurs plus proches parents, apparaissent à la fin du Trias, descendants des cynodontes, des synapsides longtemps pris pour des reptiles. Petits, couverts de poils et probablement nocturnes, ils vivent dans l'ombre des dinosaures pendant plus de 150 millions d'années."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: Mammaliaformes",
+				"url": "https://en.wikipedia.org/wiki/Mammaliaformes"
+			},
+			{
+				"label": "Wikipedia: Evolution of mammals",
+				"url": "https://en.wikipedia.org/wiki/Evolution_of_mammals"
+			},
+			{
+				"label": "Wikipedia: Synapsid",
+				"url": "https://en.wikipedia.org/wiki/Synapsid"
+			}
+		]
 	},
 	{
 		"id": 29,
@@ -986,9 +1092,19 @@
 			"fr": "Éruptions de la province magmatique centre-atlantique"
 		},
 		"description": {
-			"en": "Massive volcanic eruptions, in pulses over about 200,000 years, which cause the Triassic–Jurassic extinction.",
-			"fr": "Éruptions volcaniques massives, par impulsions sur environ 200 000 ans, qui causent l'extinction du Trias-Jurassique."
-		}
+			"en": "The first pulses of massive volcanic eruptions, over about 200,000 years, in a province that stays active for about 600,000 years. They cause the Triassic–Jurassic extinction.",
+			"fr": "Premières impulsions d'éruptions volcaniques massives, sur environ 200 000 ans, d'une province restée active environ 600 000 ans. Elles causent l'extinction du Trias-Jurassique."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: Central Atlantic magmatic province",
+				"url": "https://en.wikipedia.org/wiki/Central_Atlantic_magmatic_province"
+			},
+			{
+				"label": "Blackburn et al. 2013, Science",
+				"url": "https://doi.org/10.1126/science.1234204"
+			}
+		]
 	},
 	{
 		"id": 51,
@@ -1047,9 +1163,23 @@
 			"fr": "Collision de l'Inde avec l'Asie"
 		},
 		"description": {
-			"en": "After crossing the ocean, the Indian plate meets Asia around 55 to 50 million years ago. The collision, still going on at about 4 to 5 cm a year, raises the Himalayas and the Tibetan Plateau. It also changes atmospheric circulation and creates the Asian monsoon.",
-			"fr": "Après avoir traversé l'océan, la plaque indienne rencontre l'Asie il y a environ 55 à 50 millions d'années. La collision, qui se poursuit encore à 4 ou 5 cm par an, soulève l'Himalaya et le plateau tibétain. Elle modifie aussi la circulation atmosphérique et donne naissance à la mousson asiatique."
-		}
+			"en": "After crossing the ocean, the Indian plate meets Asia around 55 to 50 million years ago. The collision, still going on at about 4 to 5 cm a year, raises the Himalayas and the Tibetan Plateau. It also changes atmospheric circulation and strengthens the Asian monsoon.",
+			"fr": "Après avoir traversé l'océan, la plaque indienne rencontre l'Asie il y a environ 55 à 50 millions d'années. La collision, qui se poursuit encore à 4 ou 5 cm par an, soulève l'Himalaya et le plateau tibétain. Elle modifie aussi la circulation atmosphérique et renforce la mousson asiatique."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: Indian plate",
+				"url": "https://en.wikipedia.org/wiki/Indian_plate"
+			},
+			{
+				"label": "Wikipedia: Himalayas",
+				"url": "https://en.wikipedia.org/wiki/Himalayas"
+			},
+			{
+				"label": "Wikipedia: Monsoon",
+				"url": "https://en.wikipedia.org/wiki/Monsoon"
+			}
+		]
 	},
 	{
 		"id": 54,
@@ -1160,9 +1290,19 @@
 			"fr": "Éruption du volcan Campi Flegrei"
 		},
 		"description": {
-			"en": "Near Naples, the Campi Flegrei caldera produces the Campanian Ignimbrite eruption, the largest in Europe in the last 200,000 years. Its ash falls as far as Russia. The cooling that followed coincides with the time when Neanderthals were disappearing from Europe.",
-			"fr": "Près de Naples, la caldeira des champs Phlégréens produit l'éruption de l'ignimbrite campanienne, la plus importante d'Europe depuis 200 000 ans. Ses cendres retombent jusqu'en Russie. Le refroidissement qui suit coïncide avec l'époque où les Néandertaliens disparaissent d'Europe."
-		}
+			"en": "Near Naples, the Campi Flegrei caldera produces the Campanian Ignimbrite eruption, the largest in Europe in the last 200,000 years. Its ash falls as far as Russia. The cooling that followed comes just after the time when Neanderthals were disappearing from Europe.",
+			"fr": "Près de Naples, la caldeira des champs Phlégréens produit l'éruption de l'ignimbrite campanienne, la plus importante d'Europe depuis 200 000 ans. Ses cendres retombent jusqu'en Russie. Le refroidissement qui suit survient juste après l'époque où les Néandertaliens disparaissent d'Europe."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: Campanian Ignimbrite eruption",
+				"url": "https://en.wikipedia.org/wiki/Campanian_Ignimbrite_eruption"
+			},
+			{
+				"label": "Hoffecker et al. 2008, Journal of Human Evolution",
+				"url": "https://doi.org/10.1016/j.jhevol.2008.08.018"
+			}
+		]
 	},
 	{
 		"id": 59,
@@ -1244,9 +1384,19 @@
 			"fr": "Éruption du Tambora"
 		},
 		"description": {
-			"en": "In April 1815, Mount Tambora, on the island of Sumbawa in Indonesia, explodes: the most powerful eruption in recorded history, ten times larger than Krakatoa in 1883. It kills tens of thousands of people, directly and through the famine that follows. Its ash and sulphur veil the planet: 1816 becomes the \"year without a summer\", with snow in June, lost harvests and famines in Europe and North America.",
-			"fr": "En avril 1815, le volcan Tambora, sur l'île de Sumbawa en Indonésie, explose : c'est l'éruption la plus puissante de l'histoire connue, dix fois plus importante que celle du Krakatoa en 1883. Elle tue des dizaines de milliers de personnes, directement puis par la famine qui suit. Ses cendres et son soufre voilent la planète : 1816 devient « l'année sans été », avec de la neige en juin, des récoltes perdues et des famines en Europe et en Amérique du Nord."
-		}
+			"en": "In April 1815, Mount Tambora, on the island of Sumbawa in Indonesia, explodes: the most powerful eruption in recorded history, four to ten times more powerful than Krakatoa in 1883. It kills tens of thousands of people, directly and through the famine that follows. Its ash and sulphur veil the planet: 1816 becomes the \"year without a summer\", with snow in June, lost harvests and famines in Europe and North America.",
+			"fr": "En avril 1815, le volcan Tambora, sur l'île de Sumbawa en Indonésie, explose : c'est l'éruption la plus puissante de l'histoire connue, quatre à dix fois plus puissante que celle du Krakatoa en 1883. Elle tue des dizaines de milliers de personnes, directement puis par la famine qui suit. Ses cendres et son soufre voilent la planète : 1816 devient « l'année sans été », avec de la neige en juin, des récoltes perdues et des famines en Europe et en Amérique du Nord."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: 1815 eruption of Mount Tambora",
+				"url": "https://en.wikipedia.org/wiki/1815_eruption_of_Mount_Tambora"
+			},
+			{
+				"label": "Wikipedia: Mount Tambora",
+				"url": "https://en.wikipedia.org/wiki/Mount_Tambora"
+			}
+		]
 	},
 	{
 		"id": 68,
@@ -1541,9 +1691,15 @@
 			"fr": "Âges sombres"
 		},
 		"description": {
-			"en": "The universe is transparent but there is no star yet: only the fading glow of the cosmic microwave background. They end as the first stars light up, a few hundred million years after the Big Bang. Its date is given relative to the Big Bang, whose own date is known to ± 20 million years.",
-			"fr": "L'univers est transparent mais aucune étoile ne brille encore : seule la lueur déclinante du fond diffus cosmologique. Ils s'achèvent quand s'allument les premières étoiles, quelques centaines de millions d'années après le Big Bang. Sa date est donnée par rapport au Big Bang, lui-même daté à ± 20 millions d'années près."
-		}
+			"en": "The universe is transparent but there is no star yet: only the fading glow of the cosmic microwave background. They fade as the first stars light up, a few hundred million years after the Big Bang, and only end fully with reionization, around 1 billion years. Its date is given relative to the Big Bang, whose own date is known to ± 20 million years.",
+			"fr": "L'univers est transparent mais aucune étoile ne brille encore : seule la lueur déclinante du fond diffus cosmologique. Ils s'estompent quand s'allument les premières étoiles, quelques centaines de millions d'années après le Big Bang, et ne s'achèvent tout à fait qu'avec la réionisation, vers 1 milliard d'années. Sa date est donnée par rapport au Big Bang, lui-même daté à ± 20 millions d'années près."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: Chronology of the universe",
+				"url": "https://en.wikipedia.org/wiki/Chronology_of_the_universe"
+			}
+		]
 	},
 	{
 		"id": 92,
@@ -1769,9 +1925,15 @@
 			"fr": "Extinction de l'Ordovicien-Silurien"
 		},
 		"description": {
-			"en": "The first of the five great mass extinctions strikes in two pulses, about 445 to 443 million years ago, as a glaciation cools the climate and lowers the sea. About 85% of marine species disappear.",
-			"fr": "La première des cinq grandes extinctions de masse frappe en deux vagues, il y a environ 445 à 443 millions d'années, quand une glaciation refroidit le climat et fait baisser le niveau des mers. Environ 85 % des espèces marines disparaissent."
-		}
+			"en": "The first of the five great mass extinctions strikes in two pulses, about 445 to 443 million years ago, as a glaciation cools the climate and lowers the sea, then as the ice melts and the oceans lose their oxygen. About 71% of marine species disappear.",
+			"fr": "La première des cinq grandes extinctions de masse frappe en deux vagues, il y a environ 445 à 443 millions d'années, quand une glaciation refroidit le climat et fait baisser le niveau des mers, puis quand la glace fond et que les océans perdent leur oxygène. Environ 71 % des espèces marines disparaissent."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: Late Ordovician mass extinction",
+				"url": "https://en.wikipedia.org/wiki/Late_Ordovician_mass_extinction"
+			}
+		]
 	},
 	{
 		"id": 102,
@@ -1968,9 +2130,19 @@
 			"fr": "Peintures de la grotte de Lascaux"
 		},
 		"description": {
-			"en": "In the Dordogne, in France, hundreds of paintings and engravings of horses, aurochs and deer cover the walls of the Lascaux cave. They are usually dated 17,000 to 22,000 years ago; a 2019 study places them about 21,000 years ago.",
-			"fr": "En Dordogne, des centaines de peintures et de gravures de chevaux, d'aurochs et de cerfs couvrent les parois de la grotte de Lascaux. Elles sont généralement datées de 17 000 à 22 000 ans ; une étude de 2019 les situe vers 21 000 ans."
-		}
+			"en": "In the Dordogne, in France, hundreds of paintings and engravings of horses, aurochs and deer cover the walls of the Lascaux cave. They are usually dated 17,000 to 22,000 years ago; a 2019 study dates the human occupation of the cave to about 21,000 years ago.",
+			"fr": "En Dordogne, des centaines de peintures et de gravures de chevaux, d'aurochs et de cerfs couvrent les parois de la grotte de Lascaux. Elles sont généralement datées de 17 000 à 22 000 ans ; une étude de 2019 date l'occupation humaine de la grotte vers 21 000 ans."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: Lascaux",
+				"url": "https://en.wikipedia.org/wiki/Lascaux"
+			},
+			{
+				"label": "Ducasse & Langlais 2019, Paléo",
+				"url": "https://doi.org/10.4000/paleo.4558"
+			}
+		]
 	},
 	{
 		"id": 111,
@@ -2006,9 +2178,15 @@
 			"fr": "Göbekli Tepe"
 		},
 		"description": {
-			"en": "In south-eastern Turkey, hunter-gatherers raise circles of carved stone pillars, up to 5.5 metres high, decorated with animals. Built from about 9500 BCE, the site is among the oldest known monumental constructions, older than farming in the region.",
-			"fr": "Dans le sud-est de la Turquie, des chasseurs-cueilleurs dressent des cercles de piliers de pierre sculptés, hauts jusqu'à 5,5 mètres et ornés d'animaux. Bâti à partir de 9500 av. J.-C. environ, le site compte parmi les plus anciennes constructions monumentales connues, antérieures à l'agriculture dans la région."
-		}
+			"en": "In south-eastern Turkey, hunter-gatherers raise circles of carved stone pillars decorated with animals. Built from about 9500 BCE, the site is among the oldest known monumental constructions, built before farming took hold in the region.",
+			"fr": "Dans le sud-est de la Turquie, des chasseurs-cueilleurs dressent des cercles de piliers de pierre sculptés et ornés d'animaux. Bâti à partir de 9500 av. J.-C. environ, le site compte parmi les plus anciennes constructions monumentales connues, bâties avant que l'agriculture ne s'impose dans la région."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: Göbekli Tepe",
+				"url": "https://en.wikipedia.org/wiki/G%C3%B6bekli_Tepe"
+			}
+		]
 	},
 	{
 		"id": 113,
@@ -2073,9 +2251,15 @@
 			"fr": "Peste noire"
 		},
 		"description": {
-			"en": "The plague, carried from Central Asia, sweeps across Europe, the Middle East and North Africa. It kills between a third and a half of Europe's population, the deadliest pandemic in recorded history.",
-			"fr": "La peste, venue d'Asie centrale, ravage l'Europe, le Moyen-Orient et l'Afrique du Nord. Elle tue entre un tiers et la moitié de la population européenne : c'est la pandémie la plus meurtrière de l'histoire connue."
-		}
+			"en": "The plague, carried from Central Asia, sweeps across Europe, the Middle East and North Africa. It kills between a third and a half of Europe's population, one of the deadliest pandemics in recorded history.",
+			"fr": "La peste, venue d'Asie centrale, ravage l'Europe, le Moyen-Orient et l'Afrique du Nord. Elle tue entre un tiers et la moitié de la population européenne : c'est l'une des pandémies les plus meurtrières de l'histoire connue."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: Black Death",
+				"url": "https://en.wikipedia.org/wiki/Black_Death"
+			}
+		]
 	},
 	{
 		"id": 116,
@@ -2228,9 +2412,15 @@
 			"fr": "Midi cosmique"
 		},
 		"description": {
-			"en": "About 3.5 billion years after the Big Bang, the universe forms stars faster than at any other time, and quasars, fed by supermassive black holes, are at their most active. More than half of the stars that exist today formed in this era; star formation has been slowing down ever since.",
-			"fr": "Environ 3,5 milliards d'années après le Big-bang, l'univers forme des étoiles plus vite qu'à aucune autre époque, et les quasars, alimentés par des trous noirs supermassifs, sont au sommet de leur activité. Plus de la moitié des étoiles qui existent aujourd'hui se sont formées à cette époque ; depuis, la formation d'étoiles ralentit."
-		}
+			"en": "About 3.5 billion years after the Big Bang, the universe forms stars faster than at any other time, and quasars, fed by supermassive black holes, are at their most active. About a quarter of the stars that exist today formed before this peak, and half had formed some 1.5 billion years later; star formation has been slowing down ever since.",
+			"fr": "Environ 3,5 milliards d'années après le Big-bang, l'univers forme des étoiles plus vite qu'à aucune autre époque, et les quasars, alimentés par des trous noirs supermassifs, sont au sommet de leur activité. Environ un quart des étoiles qui existent aujourd'hui se sont formées avant ce pic, et la moitié l'étaient quelque 1,5 milliard d'années plus tard ; depuis, la formation d'étoiles ralentit."
+		},
+		"sources": [
+			{
+				"label": "Madau & Dickinson 2014, Annual Review of Astronomy and Astrophysics",
+				"url": "https://doi.org/10.1146/annurev-astro-081811-125615"
+			}
+		]
 	},
 	{
 		"id": 123,
