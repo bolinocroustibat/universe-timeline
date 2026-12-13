@@ -3285,5 +3285,446 @@
 				"url": "https://en.wikipedia.org/wiki/Maya_civilization"
 			}
 		]
+	},
+	{
+		"id": 161,
+		"importance": 2,
+		"ink": "graphite",
+		"startDate": -3700000000,
+		"startUncertainty": null,
+		"endDate": -3000000000,
+		"endUncertainty": null,
+		"name": {
+			"en": "Mars dries out",
+			"fr": "Mars s'assèche"
+		},
+		"description": {
+			"en": "During the Hesperian period, Mars changes from the wetter, perhaps warmer world of the Noachian, with its rivers and lakes, to the cold, dry planet seen today. Its groundwater freezes, and water bursting out now and then carves huge outflow channels. Without its magnetic field, lost around 3.8 billion years ago, it has much of its atmosphere stripped by the solar wind; part of its water escapes to space, part sinks deep underground, and what remains is frozen in the polar caps.",
+			"fr": "Au cours de l'Hespérien, Mars passe du monde plus humide, peut-être plus chaud, du Noachien, avec ses rivières et ses lacs, à la planète froide et sèche que l'on connaît. Son eau souterraine gèle, et de l'eau jaillissant par endroits creuse d'immenses chenaux de débâcle. Privée de son champ magnétique depuis environ 3,8 milliards d'années, elle se fait arracher une grande partie de son atmosphère par le vent solaire ; une part de son eau s'échappe dans l'espace, une autre s'enfonce en profondeur, et ce qui reste est gelé dans les calottes polaires."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: Hesperian",
+				"url": "https://en.wikipedia.org/wiki/Hesperian"
+			},
+			{
+				"label": "Wikipedia: Water on Mars",
+				"url": "https://en.wikipedia.org/wiki/Water_on_Mars"
+			}
+		]
+	},
+	{
+		"id": 162,
+		"importance": 2,
+		"ink": "violet",
+		"date": -4031000000,
+		"dateUncertainty": 6000000,
+		"name": {
+			"en": "Acasta Gneiss, oldest known rocks",
+			"fr": "Gneiss d'Acasta, plus anciennes roches connues"
+		},
+		"description": {
+			"en": "In the Northwest Territories of Canada, zircons date a granodiorite of the Acasta Gneiss to 4.031 billion years, ± 3 million years. These are the oldest well-dated rocks on Earth; an age of over 4.3 billion years proposed for the Nuvvuagittuq belt, in Quebec, remains disputed. They show that Earth was already producing granite-like crust.",
+			"fr": "Dans les Territoires du Nord-Ouest, au Canada, des zircons datent une granodiorite du gneiss d'Acasta de 4,031 milliards d'années, à 3 millions d'années près. Ce sont les plus anciennes roches bien datées de la Terre ; l'âge de plus de 4,3 milliards d'années proposé pour la ceinture de Nuvvuagittuq, au Québec, reste contesté. Elles montrent que la Terre produisait déjà une croûte proche du granite."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: Acasta Gneiss",
+				"url": "https://en.wikipedia.org/wiki/Acasta_Gneiss"
+			},
+			{
+				"label": "Bowring & Williams 1999, Contributions to Mineralogy and Petrology",
+				"url": "https://doi.org/10.1007/s004100050465"
+			}
+		]
+	},
+	{
+		"id": 163,
+		"importance": 3,
+		"ink": "graphite",
+		"date": -439000000,
+		"dateUncertainty": null,
+		"name": {
+			"en": "First cartilaginous fishes",
+			"fr": "Premiers poissons cartilagineux"
+		},
+		"description": {
+			"en": "Fossils from southern China, about 439 million years old, are the oldest undisputed remains of cartilaginous fishes, the group of sharks and rays. Older scales from the Late Ordovician, 458 to 444 million years ago, look like theirs, but their classification remains uncertain. Shark-like forms such as Cladoselache appear in the Devonian, and modern sharks only about 200 million years ago.",
+			"fr": "Des fossiles du sud de la Chine, vieux d'environ 439 millions d'années, sont les plus anciens restes incontestés de poissons cartilagineux, le groupe des requins et des raies. Des écailles plus anciennes, de l'Ordovicien supérieur, il y a 458 à 444 millions d'années, ressemblent aux leurs, mais leur classification reste incertaine. Des formes proches des requins, comme Cladoselache, apparaissent au Dévonien, et les requins modernes seulement il y a environ 200 millions d'années."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: Chondrichthyes",
+				"url": "https://en.wikipedia.org/wiki/Chondrichthyes"
+			},
+			{
+				"label": "Wikipedia: Shark",
+				"url": "https://en.wikipedia.org/wiki/Shark"
+			},
+			{
+				"label": "Andreev et al. 2022, Nature",
+				"url": "https://doi.org/10.1038/s41586-022-05233-8"
+			}
+		]
+	},
+	{
+		"id": 164,
+		"importance": 3,
+		"ink": "graphite",
+		"startDate": -234000000,
+		"startUncertainty": null,
+		"endDate": -232000000,
+		"endUncertainty": null,
+		"name": {
+			"en": "Carnian Pluvial Episode",
+			"fr": "Épisode pluvial du Carnien"
+		},
+		"description": {
+			"en": "For one to two million years, the climate turns much more humid across the globe, probably because of the eruption of the Wrangellia flood basalts. About a third of marine genera disappear. Dinosaurs, rare until then, diversify right after it, though how much the episode drove their rise is still debated.",
+			"fr": "Pendant un à deux millions d'années, le climat devient beaucoup plus humide sur tout le globe, probablement à cause des éruptions des basaltes de Wrangellia. Environ un tiers des genres marins disparaît. Les dinosaures, rares jusque-là, se diversifient juste après, mais le rôle de l'épisode dans leur essor reste débattu."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: Carnian pluvial episode",
+				"url": "https://en.wikipedia.org/wiki/Carnian_pluvial_episode"
+			},
+			{
+				"label": "Dal Corso et al. 2020, Science Advances",
+				"url": "https://doi.org/10.1126/sciadv.aba0099"
+			},
+			{
+				"label": "Bernardi et al. 2018, Nature Communications",
+				"url": "https://doi.org/10.1038/s41467-018-03996-1"
+			},
+			{
+				"label": "Langer & Godoy 2022, Frontiers in Earth Science",
+				"url": "https://doi.org/10.3389/feart.2022.899562"
+			}
+		]
+	},
+	{
+		"id": 165,
+		"importance": 3,
+		"ink": "madder",
+		"startDate": -68000000,
+		"startUncertainty": null,
+		"endDate": -66040000,
+		"endUncertainty": 100000,
+		"name": {
+			"en": "Tyrannosaurus rex",
+			"fr": "Tyrannosaurus rex"
+		},
+		"description": {
+			"en": "Tyrannosaurus rex lives in western North America, then an island continent called Laramidia, from about 68 million years ago until the Cretaceous–Paleogene extinction. The largest reach about 12 to 13 m long and nearly 9 tonnes, among the largest land predators known. It is by far the largest carnivore of its environment and one of the last non-avian dinosaurs.",
+			"fr": "Tyrannosaurus rex vit dans l'ouest de l'Amérique du Nord, alors un continent insulaire appelé Laramidia, d'il y a environ 68 millions d'années jusqu'à l'extinction Crétacé-Paléogène. Les plus grands atteignent 12 à 13 m de long et près de 9 tonnes, ce qui le place parmi les plus grands prédateurs terrestres connus. C'est de loin le plus grand carnivore de son milieu et l'un des derniers dinosaures non aviens."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: Tyrannosaurus",
+				"url": "https://en.wikipedia.org/wiki/Tyrannosaurus"
+			}
+		]
+	},
+	{
+		"id": 166,
+		"importance": 3,
+		"ink": "violet",
+		"startDate": -66300000,
+		"startUncertainty": null,
+		"endDate": -65600000,
+		"endUncertainty": null,
+		"name": {
+			"en": "Deccan Traps eruptions",
+			"fr": "Éruptions des trapps du Deccan"
+		},
+		"description": {
+			"en": "In west-central India, floods of basalt lava pour out for 600,000 to 800,000 years, piling up layers more than 2 km thick over about 500,000 km². Most of the volume erupts in less than a million years, about three quarters of it after the Cretaceous–Paleogene boundary. The Chicxulub impact is now considered the main cause of the extinction; the eruptions' part in it is debated and, for most researchers, minor at most.",
+			"fr": "Dans le centre-ouest de l'Inde, des coulées de basalte se répandent pendant 600 000 à 800 000 ans, empilant des couches de plus de 2 km d'épaisseur sur environ 500 000 km². L'essentiel du volume s'épanche en moins d'un million d'années, dont environ les trois quarts après la limite Crétacé-Paléogène. L'impact de Chicxulub est aujourd'hui considéré comme la cause principale de l'extinction ; le rôle des éruptions reste débattu et, pour la plupart des chercheurs, au plus secondaire."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: Deccan Traps",
+				"url": "https://en.wikipedia.org/wiki/Deccan_Traps"
+			},
+			{
+				"label": "Sprain et al. 2019, Science",
+				"url": "https://doi.org/10.1126/science.aav1446"
+			},
+			{
+				"label": "Schoene et al. 2019, Science",
+				"url": "https://doi.org/10.1126/science.aau2422"
+			}
+		]
+	},
+	{
+		"id": 167,
+		"importance": 3,
+		"ink": "graphite",
+		"startDate": -3200000,
+		"startUncertainty": null,
+		"endDate": -1600000,
+		"endUncertainty": 200000,
+		"name": {
+			"en": "Iron-60 from nearby supernovae",
+			"fr": "Le fer 60 de supernovae proches"
+		},
+		"description": {
+			"en": "Deep-sea crusts and sediments from all the major oceans hold atoms of iron-60, a radioactive isotope with a half-life of 2.6 million years, made by supernovae and massive stars. It fell on Earth between about 3.2 and 1.6 million years ago, and earlier between 8.7 and 6.5 million years ago, pointing to several explosions within about 300 light-years. The younger wave is linked to the Solar System's entry into the Local Bubble.",
+			"fr": "Des croûtes et des sédiments des grands fonds de tous les océans renferment des atomes de fer 60, un isotope radioactif d'une demi-vie de 2,6 millions d'années, produit par les supernovae et les étoiles massives. Il est tombé sur la Terre il y a environ 3,2 à 1,6 millions d'années, et plus tôt il y a 8,7 à 6,5 millions d'années, signe de plusieurs explosions à moins de 300 années-lumière environ. La vague la plus récente est liée à l'entrée du système solaire dans la Bulle locale."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: Local Bubble",
+				"url": "https://en.wikipedia.org/wiki/Local_Bubble"
+			},
+			{
+				"label": "Wallner et al. 2016, Nature",
+				"url": "https://doi.org/10.1038/nature17196"
+			}
+		]
+	},
+	{
+		"id": 168,
+		"importance": 3,
+		"ink": "graphite",
+		"date": -14000000,
+		"dateUncertainty": null,
+		"name": {
+			"en": "Formation of the Local Bubble",
+			"fr": "Formation de la Bulle locale"
+		},
+		"description": {
+			"en": "Starting about 14 million years ago, a burst of star births followed by supernovae blew out a cavity of hot, thin gas at least 1,000 light-years across: the Local Bubble. Its expanding shell swept up gas into the nearby molecular clouds, where almost all the young stars around us formed. The Solar System entered it about 5 million years ago and still lies inside.",
+			"fr": "À partir d'il y a environ 14 millions d'années, une vague de naissances d'étoiles suivie de supernovae creuse une cavité de gaz chaud et ténu d'au moins 1 000 années-lumière : la Bulle locale. Sa coquille en expansion balaie le gaz vers les nuages moléculaires voisins, où sont nées presque toutes les jeunes étoiles qui nous entourent. Le système solaire y est entré il y a environ 5 millions d'années et s'y trouve toujours."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: Local Bubble",
+				"url": "https://en.wikipedia.org/wiki/Local_Bubble"
+			},
+			{
+				"label": "Zucker et al. 2022, Nature",
+				"url": "https://doi.org/10.1038/s41586-021-04286-5"
+			}
+		]
+	},
+	{
+		"id": 169,
+		"importance": 2,
+		"ink": "violet",
+		"date": -33800000,
+		"dateUncertainty": 800000,
+		"name": {
+			"en": "Antarctic ice sheet forms",
+			"fr": "Formation de la calotte glaciaire de l'Antarctique"
+		},
+		"description": {
+			"en": "About 34 million years ago, at the passage from the Eocene to the Oligocene, Antarctica is covered for the first time by a lasting ice sheet, which grows in two main steps. The Earth leaves its warm greenhouse climate for an icehouse one: sea level falls by about 70 m and many marine and land species die out. The main suggested causes are a fall in atmospheric CO₂ and changes in the ocean passages around Antarctica.",
+			"fr": "Il y a environ 34 millions d'années, au passage de l'Éocène à l'Oligocène, l'Antarctique se couvre pour la première fois d'une calotte glaciaire durable, qui grandit en deux grandes étapes. La Terre quitte son climat chaud de serre pour un climat glaciaire : le niveau des mers baisse d'environ 70 m et de nombreuses espèces marines et terrestres disparaissent. Les causes avancées sont surtout une baisse du CO₂ atmosphérique et l'ouverture de passages océaniques autour de l'Antarctique."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: Eocene–Oligocene extinction event",
+				"url": "https://en.wikipedia.org/wiki/Eocene%E2%80%93Oligocene_extinction_event"
+			},
+			{
+				"label": "Hutchinson et al. 2021, Climate of the Past",
+				"url": "https://doi.org/10.5194/cp-17-269-2021"
+			}
+		]
+	},
+	{
+		"id": 170,
+		"importance": 3,
+		"ink": "madder",
+		"startDate": -48050,
+		"startUncertainty": null,
+		"endDate": -8050,
+		"endUncertainty": null,
+		"name": {
+			"en": "Late Pleistocene megafauna extinction",
+			"fr": "Extinction de la mégafaune du Pléistocène supérieur"
+		},
+		"description": {
+			"en": "Between about 50,000 and 10,000 years ago, around two thirds of the world's large animal species (45 kg or more) die out, among them mammoths, woolly rhinoceroses, ground sloths and sabre-toothed cats. Losses are heaviest in Australia and the Americas, where every mammal over 1,000 kg disappears, and milder in Africa and South Asia. They often coincide with the arrival of modern humans; the relative weight of hunting and climate change is still debated, though most scholars accept at least a contributing role for humans.",
+			"fr": "Il y a environ 50 000 à 10 000 ans, près des deux tiers des espèces de grands animaux du monde (45 kg ou plus) disparaissent, dont les mammouths, les rhinocéros laineux, les paresseux terrestres et les tigres à dents de sabre. Les pertes sont les plus lourdes en Australie et dans les Amériques, où tous les mammifères de plus de 1 000 kg s'éteignent, et plus modérées en Afrique et en Asie du Sud. Elles coïncident souvent avec l'arrivée des humains modernes ; le poids respectif de la chasse et du climat reste débattu, mais la plupart des chercheurs admettent au moins un rôle des humains."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: Late Pleistocene extinctions",
+				"url": "https://en.wikipedia.org/wiki/Late_Pleistocene_extinctions"
+			}
+		]
+	},
+	{
+		"id": 171,
+		"importance": 3,
+		"ink": "madder",
+		"date": -6200,
+		"dateUncertainty": 60,
+		"name": {
+			"en": "Storegga Slides and tsunami",
+			"fr": "Glissements de Storegga et tsunami"
+		},
+		"description": {
+			"en": "Off Norway, three huge underwater landslides carry about 3,500 km³ of sediment down the edge of the continental shelf and set off a tsunami across the North Atlantic, whose deposits reach up to 29 km inland in Scotland. It also hits what remains of Doggerland, the land under today's southern North Sea, by then probably reduced by rising seas to low islands. Its toll there is debated: Doggerland's final drowning came from the slow rise of the sea, not from the wave.",
+			"fr": "Au large de la Norvège, trois gigantesques glissements sous-marins entraînent environ 3 500 km³ de sédiments le long du rebord du plateau continental et déclenchent un tsunami dans l'Atlantique Nord, dont les dépôts s'enfoncent jusqu'à 29 km dans les terres en Écosse. Il frappe aussi ce qui reste du Doggerland, la terre aujourd'hui sous le sud de la mer du Nord, sans doute déjà réduite à des îles basses par la montée des eaux. Son bilan y est débattu : le Doggerland a fini englouti par la lente montée de la mer, non par la vague."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: Storegga Slide",
+				"url": "https://en.wikipedia.org/wiki/Storegga_Slide"
+			},
+			{
+				"label": "Wikipedia: Doggerland",
+				"url": "https://en.wikipedia.org/wiki/Doggerland"
+			}
+		]
+	},
+	{
+		"id": 172,
+		"importance": 3,
+		"ink": "bistre",
+		"startDate": -335000,
+		"startUncertainty": null,
+		"endDate": -236000,
+		"endUncertainty": null,
+		"name": {
+			"en": "Homo naledi",
+			"fr": "Homo naledi"
+		},
+		"description": {
+			"en": "An archaic human found in 2013 deep in the Rising Star Cave system in South Africa: about 1,550 bone fragments from at least 15 individuals. It mixes traits of Australopithecus and early Homo with a small brain of 465–610 cm³, yet its fossils are only 335,000 to 236,000 years old, much younger than expected. Its discoverers' claim that it buried its dead is disputed.",
+			"fr": "Humain archaïque découvert en 2013 au fond du réseau de grottes de Rising Star, en Afrique du Sud : environ 1 550 fragments d'os d'au moins 15 individus. Il mêle des traits d'Australopithecus et des premiers Homo à un petit cerveau de 465 à 610 cm³, et pourtant ses fossiles n'ont que 335 000 à 236 000 ans, bien moins qu'attendu. L'idée de ses découvreurs selon laquelle il enterrait ses morts est contestée."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: Homo naledi",
+				"url": "https://en.wikipedia.org/wiki/Homo_naledi"
+			},
+			{
+				"label": "Dirks et al. 2017, eLife",
+				"url": "https://doi.org/10.7554/eLife.24231"
+			}
+		]
+	},
+	{
+		"id": 173,
+		"importance": 3,
+		"ink": "graphite",
+		"date": -40550,
+		"dateUncertainty": 1000,
+		"name": {
+			"en": "Oldest known musical instruments",
+			"fr": "Plus anciens instruments de musique connus"
+		},
+		"description": {
+			"en": "In the Geissenklösterle cave, in the Swabian Jura of southern Germany, early modern humans leave flutes carved from bird bone and mammoth ivory. Dated to 42,000 to 43,000 years ago, they are among the oldest known musical instruments, and could play distinct melodies.",
+			"fr": "Dans la grotte de Geissenklösterle, dans le Jura souabe au sud de l'Allemagne, les premiers humains modernes laissent des flûtes taillées dans des os d'oiseaux et de l'ivoire de mammouth. Datées de 42 000 à 43 000 ans, elles comptent parmi les plus anciens instruments de musique connus, et permettaient de jouer des mélodies distinctes."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: Geissenklösterle",
+				"url": "https://en.wikipedia.org/wiki/Geissenkl%C3%B6sterle"
+			}
+		]
+	},
+	{
+		"id": 174,
+		"importance": 3,
+		"ink": "graphite",
+		"startDate": -7100,
+		"startUncertainty": null,
+		"endDate": -5950,
+		"endUncertainty": null,
+		"name": {
+			"en": "Çatalhöyük",
+			"fr": "Çatalhöyük"
+		},
+		"description": {
+			"en": "On the Konya Plain in central Turkey, early farmers live for nearly 12 centuries on the East Mound of Çatalhöyük, a very large Neolithic settlement with the features of a proto-city. Its mud-brick houses are packed so tightly that there are no streets: people walk across the roofs and enter through openings in them. The dead are buried beneath the floors, and many walls bear paintings.",
+			"fr": "Dans la plaine de Konya, au centre de la Turquie, des agriculteurs vivent pendant près de 12 siècles sur le tertre Est de Çatalhöyük, un très grand village néolithique qui a déjà les traits d'une proto-ville. Ses maisons de brique crue sont si serrées qu'il n'y a pas de rues : on circule sur les toits et on entre par des ouvertures percées dans ceux-ci. Les morts sont enterrés sous les sols, et de nombreux murs sont peints."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: Çatalhöyük",
+				"url": "https://en.wikipedia.org/wiki/%C3%87atalh%C3%B6y%C3%BCk"
+			},
+			{
+				"label": "Larsen et al. 2019, PNAS",
+				"url": "https://doi.org/10.1073/pnas.1904345116"
+			}
+		]
+	},
+	{
+		"id": 175,
+		"importance": 3,
+		"ink": "violet",
+		"startDate": -1225,
+		"startUncertainty": 50,
+		"endDate": -1150,
+		"endUncertainty": 50,
+		"name": {
+			"en": "Late Bronze Age collapse",
+			"fr": "Effondrement de l'âge du bronze"
+		},
+		"description": {
+			"en": "Around 1200 BCE, many societies of the eastern Mediterranean and the Near East break down, often violently. The Hittite Empire collapses, the palace economy of Mycenaean Greece gives way to small isolated villages, cities such as Ugarit are destroyed, and Egypt survives only in a weakened form; literacy falls sharply across much of the region. Proposed causes include droughts and climate change, earthquakes, invasions by the Sea Peoples and disrupted trade, with no consensus: a combination of factors is likely.",
+			"fr": "Vers 1200 av. J.-C., de nombreuses sociétés de la Méditerranée orientale et du Proche-Orient s'effondrent, souvent dans la violence. L'Empire hittite disparaît, l'économie palatiale de la Grèce mycénienne laisse place à de petits villages isolés, des villes comme Ougarit sont détruites, et l'Égypte ne survit qu'affaiblie ; l'écriture recule fortement dans une grande partie de la région. Parmi les causes avancées figurent sécheresses et changements climatiques, séismes, invasions des Peuples de la mer et rupture des échanges, sans consensus : une combinaison de facteurs est probable."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: Late Bronze Age collapse",
+				"url": "https://en.wikipedia.org/wiki/Late_Bronze_Age_collapse"
+			}
+		]
+	},
+	{
+		"id": 176,
+		"importance": 3,
+		"ink": "violet",
+		"date": 1270,
+		"dateUncertainty": 50,
+		"name": {
+			"en": "Polynesians settle New Zealand",
+			"fr": "Les Polynésiens s'installent en Nouvelle-Zélande"
+		},
+		"description": {
+			"en": "Polynesian voyagers in ocean-going canoes reach New Zealand, the last large habitable land on Earth to be settled by humans. Radiocarbon dates place their arrival in the North Island around 1250–1275, and in the South Island a decade or two later. Their descendants develop Māori culture.",
+			"fr": "Des navigateurs polynésiens, à bord de pirogues de haute mer, atteignent la Nouvelle-Zélande, la dernière grande terre habitable colonisée par l'humanité. Les datations au radiocarbone situent leur arrivée dans l'île du Nord vers 1250-1275, et dans l'île du Sud une à deux décennies plus tard. Leurs descendants développent la culture maorie."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: New Zealand",
+				"url": "https://en.wikipedia.org/wiki/New_Zealand"
+			},
+			{
+				"label": "Bunbury et al. 2022, PNAS",
+				"url": "https://doi.org/10.1073/pnas.2207609119"
+			}
+		]
+	},
+	{
+		"id": 177,
+		"importance": 3,
+		"ink": "verdigris",
+		"startDate": 1519,
+		"startUncertainty": 0,
+		"endDate": 1522,
+		"endUncertainty": 0,
+		"name": {
+			"en": "First circumnavigation of the Earth",
+			"fr": "Premier tour du monde"
+		},
+		"description": {
+			"en": "A Spanish fleet of five ships and about 270 men, led by the Portuguese navigator Ferdinand Magellan, sails west to reach the Spice Islands and makes the first European crossing of the Pacific. Magellan is killed in the Philippines in 1521; Juan Sebastián Elcano brings the expedition home, with a single ship, the Victoria, and 18 men, completing the first circumnavigation of the Earth.",
+			"fr": "Une flotte espagnole de cinq navires et d'environ 270 hommes, menée par le navigateur portugais Fernand de Magellan, fait route vers l'ouest pour gagner les îles aux épices et réalise la première traversée européenne du Pacifique. Magellan est tué aux Philippines en 1521 ; Juan Sebastián Elcano ramène l'expédition en Espagne avec un seul navire, la Victoria, et 18 hommes, achevant le premier tour du monde."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: Magellan expedition",
+				"url": "https://en.wikipedia.org/wiki/Magellan_expedition"
+			}
+		]
 	}
 ]
