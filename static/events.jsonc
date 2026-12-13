@@ -4724,5 +4724,287 @@
 				"url": "https://doi.org/10.1038/s41559-024-02461-1"
 			}
 		]
+	},
+	{
+		"id": 216,
+		"importance": 2,
+		"ink": "bistre",
+		"date": -1600000000,
+		"dateUncertainty": null,
+		"name": {
+			"en": "Origin of the chloroplast",
+			"fr": "Origine du chloroplaste"
+		},
+		"description": {
+			"en": "A eukaryotic cell engulfs a cyanobacterium that lives on inside it and becomes the chloroplast, where photosynthesis takes place. The glaucophytes, the red algae, the green algae and the land plants all descend from this cell. The date is uncertain: a molecular clock places this endosymbiosis before 1.56 billion years ago, and probable red algae about 1.6 billion years old, found in India, suggest it had already happened by then.",
+			"fr": "Une cellule eucaryote englobe une cyanobactérie qui continue de vivre en elle et devient le chloroplaste, siège de la photosynthèse. Les glaucophytes, les algues rouges, les algues vertes et les plantes terrestres descendent toutes de cette cellule. La date reste incertaine : une horloge moléculaire place cette endosymbiose avant 1,56 milliard d'années, et des algues rouges probables d'environ 1,6 milliard d'années, découvertes en Inde, suggèrent qu'elle avait déjà eu lieu."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: Archaeplastida",
+				"url": "https://en.wikipedia.org/wiki/Archaeplastida"
+			},
+			{
+				"label": "Yoon et al. 2004, Molecular Biology and Evolution",
+				"url": "https://doi.org/10.1093/molbev/msh075"
+			},
+			{
+				"label": "Bengtson et al. 2017, PLoS Biology",
+				"url": "https://doi.org/10.1371/journal.pbio.2000735"
+			}
+		]
+	},
+	{
+		"id": 217,
+		"importance": 2,
+		"ink": "madder",
+		"date": -1000000000,
+		"dateUncertainty": 108000000,
+		"name": {
+			"en": "Early green algae (Proterocladus)",
+			"fr": "Premières algues vertes (Proterocladus)"
+		},
+		"description": {
+			"en": "Proterocladus antiquus, found in the Nanfen Formation of northern China and about 1 billion years old, is one of the earliest known green algae made of many cells. Up to about 3 millimetres tall, branched and fixed to the sea floor by a holdfast, it resembles today's green seaweeds of the order Cladophorales. It suggests that green algae became large and multicellular, with specialised cells, much earlier than thought.",
+			"fr": "Proterocladus antiquus, découverte dans la formation de Nanfen, dans le nord de la Chine, et âgée d'environ 1 milliard d'années, est l'une des plus anciennes algues vertes multicellulaires connues. Haute d'environ 3 millimètres au plus, ramifiée et fixée au fond de la mer par un crampon, elle ressemble aux algues vertes actuelles de l'ordre des Cladophorales. Elle suggère que les algues vertes sont devenues grandes et multicellulaires, avec des cellules spécialisées, bien plus tôt qu'on ne le pensait."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: Proterocladus",
+				"url": "https://en.wikipedia.org/wiki/Proterocladus"
+			},
+			{
+				"label": "Tang et al. 2020, Nature Ecology & Evolution",
+				"url": "https://doi.org/10.1038/s41559-020-1122-9"
+			}
+		]
+	},
+	{
+		"id": 218,
+		"importance": 3,
+		"ink": "verdigris",
+		"date": -430000000,
+		"dateUncertainty": 6000000,
+		"name": {
+			"en": "First vascular plants (Cooksonia)",
+			"fr": "Premières plantes vasculaires (Cooksonia)"
+		},
+		"description": {
+			"en": "Cooksonia, a plant a few centimetres tall with no leaves or roots, whose branching stems each end in a spore capsule, appears in the middle of the Silurian, about 433 to 427 million years ago. It is among the oldest known fossils with water-conducting tissue (xylem) in their stems. Some Cooksonia species lacked this tissue, however, and the name probably groups several different plants.",
+			"fr": "Cooksonia, une plante de quelques centimètres sans feuilles ni racines, dont chaque tige ramifiée se termine par une capsule à spores, apparaît au milieu du Silurien, il y a environ 433 à 427 millions d'années. Elle compte parmi les plus anciens fossiles connus dont la tige contient un tissu conducteur d'eau (le xylème). Certaines espèces de Cooksonia en étaient pourtant dépourvues, et ce nom regroupe sans doute plusieurs plantes différentes."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: Cooksonia",
+				"url": "https://en.wikipedia.org/wiki/Cooksonia"
+			},
+			{
+				"label": "Wikipedia: Evolutionary history of plants",
+				"url": "https://en.wikipedia.org/wiki/Evolutionary_history_of_plants"
+			},
+			{
+				"label": "Wikipedia: Wenlock epoch",
+				"url": "https://en.wikipedia.org/wiki/Wenlock_epoch"
+			}
+		]
+	},
+	{
+		"id": 219,
+		"importance": 3,
+		"ink": "violet",
+		"date": -409000000,
+		"dateUncertainty": 8000000,
+		"name": {
+			"en": "Rhynie chert, a fossilised early land ecosystem",
+			"fr": "Le chert de Rhynie, un écosystème terrestre primitif fossilisé"
+		},
+		"description": {
+			"en": "In the Early Devonian, about 411 to 407 million years ago, silica-rich water from volcanic hot springs near Rhynie, Scotland, turns a small ecosystem to stone. Plants, fungi, lichens, algae and animals such as mites, springtails and harvestmen are preserved so finely that individual cell walls can be seen. It shows life on land at an early stage, including the oldest known fungi living in partnership with plants (mycorrhizae).",
+			"fr": "Au Dévonien inférieur, il y a environ 411 à 407 millions d'années, l'eau riche en silice de sources chaudes volcaniques, près de Rhynie en Écosse, pétrifie un petit écosystème. Plantes, champignons, lichens, algues et animaux comme des acariens, des collemboles et des opilions y sont conservés si finement qu'on distingue les parois de chaque cellule. Il montre la vie sur la terre ferme à un stade précoce, dont les plus anciens champignons connus vivant en association avec des plantes (mycorhizes)."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: Rhynie chert",
+				"url": "https://en.wikipedia.org/wiki/Rhynie_chert"
+			},
+			{
+				"label": "Parry et al. 2011, Journal of the Geological Society",
+				"url": "https://doi.org/10.1144/0016-76492010-043"
+			},
+			{
+				"label": "Mark et al. 2011, Geochimica et Cosmochimica Acta",
+				"url": "https://doi.org/10.1016/j.gca.2010.10.014"
+			}
+		]
+	},
+	{
+		"id": 220,
+		"importance": 3,
+		"ink": "ochre",
+		"date": -311100000,
+		"dateUncertainty": 8200000,
+		"name": {
+			"en": "First conifers",
+			"fr": "Premiers conifères"
+		},
+		"description": {
+			"en": "The oldest known conifers, the walchian conifers, appear in the Late Carboniferous, during the Moscovian age, about 315 to 307 million years ago. These small trees probably arose in dry uplands. Their order holds the ancestral lineages of today's conifers, more than 600 species including pines, firs, spruces and cedars, which dominate the land plants of the Mesozoic.",
+			"fr": "Les plus anciens conifères connus, les conifères walchiens, apparaissent au Carbonifère supérieur, au Moscovien, il y a environ 315 à 307 millions d'années. Ces petits arbres sont sans doute nés dans des hautes terres sèches. Leur ordre renferme les lignées ancestrales des conifères actuels, plus de 600 espèces dont les pins, les sapins, les épicéas et les cèdres, qui dominent la flore terrestre du Mésozoïque."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: Conifer",
+				"url": "https://en.wikipedia.org/wiki/Conifer"
+			},
+			{
+				"label": "Wikipedia: Voltziales",
+				"url": "https://en.wikipedia.org/wiki/Voltziales"
+			},
+			{
+				"label": "Wikipedia: Moscovian age",
+				"url": "https://en.wikipedia.org/wiki/Moscovian_age"
+			}
+		]
+	},
+	{
+		"id": 221,
+		"importance": 3,
+		"ink": "indigo",
+		"date": -305000000,
+		"dateUncertainty": null,
+		"name": {
+			"en": "Carboniferous rainforest collapse",
+			"fr": "Effondrement des forêts tropicales du Carbonifère"
+		},
+		"description": {
+			"en": "Around 305 million years ago, the vast coal forests of equatorial Euramerica break up into shrinking, ever more isolated patches as the climate becomes cooler and drier. The lycopsids, tree-sized relatives of clubmosses that dominated these forests, suffer an abrupt extinction, and tree ferns take over. Coal forests survive in places, but many plant and animal species disappear.",
+			"fr": "Il y a environ 305 millions d'années, les vastes forêts houillères de l'Euramérique équatoriale se morcellent en îlots de plus en plus réduits et isolés, à mesure que le climat devient plus froid et plus sec. Les lycophytes arborescents, parents des lycopodes qui dominaient ces forêts, subissent une extinction brutale, et les fougères arborescentes prennent le relais. Des forêts houillères subsistent par endroits, mais de nombreuses espèces végétales et animales disparaissent."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: Carboniferous rainforest collapse",
+				"url": "https://en.wikipedia.org/wiki/Carboniferous_rainforest_collapse"
+			},
+			{
+				"label": "Wikipedia: Kasimovian",
+				"url": "https://en.wikipedia.org/wiki/Kasimovian"
+			},
+			{
+				"label": "Wikipedia: Evolutionary history of plants",
+				"url": "https://en.wikipedia.org/wiki/Evolutionary_history_of_plants"
+			}
+		]
+	},
+	{
+		"id": 222,
+		"importance": 3,
+		"ink": "violet",
+		"date": -296000000,
+		"dateUncertainty": 6000000,
+		"name": {
+			"en": "The ginkgo lineage",
+			"fr": "La lignée du ginkgo"
+		},
+		"description": {
+			"en": "The probable oldest member of the ginkgo's lineage, Trichopitys, grew in France at the start of the Permian, about 299 to 293 million years ago. The group was common in Permian and Triassic floras, then declined as flowering plants rose, and Ginkgo biloba is its only living species. From the Middle Jurassic, about 170 million years ago, Ginkgo fossils already bear reproductive organs similar to the living tree's, which is why it is often called a living fossil.",
+			"fr": "Le plus ancien représentant probable de la lignée du ginkgo, Trichopitys, pousse en France au tout début du Permien, il y a environ 299 à 293 millions d'années. Le groupe est courant dans les flores du Permien et du Trias, puis décline avec l'essor des plantes à fleurs ; Ginkgo biloba en est la seule espèce vivante. Dès le Jurassique moyen, il y a environ 170 millions d'années, des fossiles de Ginkgo portent déjà des organes reproducteurs semblables à ceux de l'arbre actuel, d'où son surnom de « fossile vivant »."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: Ginkgoales",
+				"url": "https://en.wikipedia.org/wiki/Ginkgoales"
+			},
+			{
+				"label": "Wikipedia: Ginkgo biloba",
+				"url": "https://en.wikipedia.org/wiki/Ginkgo_biloba"
+			}
+		]
+	},
+	{
+		"id": 223,
+		"importance": 3,
+		"ink": "bistre",
+		"date": -107000000,
+		"dateUncertainty": 12000000,
+		"name": {
+			"en": "First grasses",
+			"fr": "Premières graminées"
+		},
+		"description": {
+			"en": "The oldest known grass fossils are tiny bits of leaf skin and silica bodies (phytoliths) caught on the teeth of an early relative of the duck-billed dinosaurs, in north-western China, about 113 to 101 million years old. By the end of the Cretaceous, some 66 million years ago, dinosaur dung from India already holds several kinds of grasses, including relatives of rice. Today grasses count about 12,000 species, and three of them, rice, wheat and maize, provide more than half of the calories humans eat.",
+			"fr": "Les plus anciens fossiles de graminées connus sont de minuscules fragments d'épiderme de feuille et des corps siliceux (phytolithes) pris dans les dents d'un proche parent ancien des dinosaures à bec de canard, dans le nord-ouest de la Chine, vieux d'environ 113 à 101 millions d'années. À la fin du Crétacé, il y a quelque 66 millions d'années, des excréments de dinosaures d'Inde renferment déjà plusieurs sortes de graminées, dont des parentes du riz. Les graminées comptent aujourd'hui environ 12 000 espèces, et trois d'entre elles, le riz, le blé et le maïs, fournissent plus de la moitié des calories consommées par l'humanité."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: Poaceae",
+				"url": "https://en.wikipedia.org/wiki/Poaceae"
+			},
+			{
+				"label": "Wu et al. 2018, National Science Review",
+				"url": "https://doi.org/10.1093/nsr/nwx145"
+			},
+			{
+				"label": "Prasad et al. 2005, Science",
+				"url": "https://doi.org/10.1126/science.1118806"
+			}
+		]
+	},
+	{
+		"id": 224,
+		"importance": 3,
+		"ink": "ochre",
+		"date": -6500,
+		"dateUncertainty": 3000,
+		"name": {
+			"en": "Potato domestication in the Andes",
+			"fr": "Domestication de la pomme de terre dans les Andes"
+		},
+		"description": {
+			"en": "Between about 8000 and 5000 BCE, farmers in southern Peru and north-western Bolivia, around Lake Titicaca, domesticate the potato from a wild species of the Solanum brevicaule group. Genetic studies point to a single origin, from which the many Andean varieties spread north and south, from Venezuela to Argentina and Chile. The oldest potato tubers found by archaeologists, at Ancón on the coast of Peru, date from about 2500 BCE.",
+			"fr": "Entre 8000 et 5000 av. J.-C. environ, des agriculteurs du sud du Pérou et du nord-ouest de la Bolivie, autour du lac Titicaca, domestiquent la pomme de terre à partir d'une espèce sauvage du groupe de Solanum brevicaule. Les études génétiques indiquent une origine unique, d'où les nombreuses variétés andines se répandent vers le nord et le sud, du Venezuela à l'Argentine et au Chili. Les plus anciens tubercules de pomme de terre découverts par les archéologues, à Ancón, sur la côte du Pérou, datent d'environ 2500 av. J.-C."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: Potato",
+				"url": "https://en.wikipedia.org/wiki/Potato"
+			},
+			{
+				"label": "Wikipedia: History of the potato",
+				"url": "https://en.wikipedia.org/wiki/History_of_the_potato"
+			},
+			{
+				"label": "Spooner et al. 2005, PNAS",
+				"url": "https://doi.org/10.1073/pnas.0507400102"
+			}
+		]
+	},
+	{
+		"id": 225,
+		"importance": 3,
+		"ink": "vermilion",
+		"date": -2833,
+		"dateUncertainty": null,
+		"name": {
+			"en": "The oldest known living tree",
+			"fr": "Le plus vieil arbre vivant connu"
+		},
+		"description": {
+			"en": "A Great Basin bristlecone pine nicknamed Methuselah, in the White Mountains of California, is the oldest known living tree that is not a clone. Sampled in 1957, its oldest dated ring formed in 2800 BCE, and it probably sprouted a few decades earlier, around 2833 BCE. A tree in the same mountains was reported in 2010 to be 5,062 years old, but its age cannot be confirmed: the core it was dated from has never been found.",
+			"fr": "Un pin de Bristlecone du Grand Bassin surnommé Mathusalem, dans les White Mountains, en Californie, est le plus vieil arbre vivant connu qui ne soit pas un clone. Échantillonné en 1957, son plus ancien cerne daté s'est formé en 2800 av. J.-C., et il a sans doute germé quelques décennies plus tôt, vers 2833 av. J.-C. Un arbre des mêmes montagnes aurait eu 5 062 ans en 2010, mais cet âge ne peut être confirmé : la carotte qui avait servi à le dater n'a jamais été retrouvée."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: Methuselah (pine tree)",
+				"url": "https://en.wikipedia.org/wiki/Methuselah_(pine_tree)"
+			},
+			{
+				"label": "Wikipedia: Pinus longaeva",
+				"url": "https://en.wikipedia.org/wiki/Pinus_longaeva"
+			},
+			{
+				"label": "Gymnosperm Database: Pinus longaeva",
+				"url": "https://www.conifers.org/pi/Pinus_longaeva.php"
+			}
+		]
 	}
 ]
