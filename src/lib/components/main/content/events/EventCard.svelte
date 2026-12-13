@@ -171,7 +171,8 @@ const opensDown = $derived(expandedGeometry?.direction === "down")
 // space is left under them. Opening downwards, it keeps its top edge.
 /** Description block's vertical padding and the unfolded card's borders (px) */
 const UNFOLDED_CHROME_Y = 12 + 8 + 2 * 2
-let textHeight = $state(0)
+let textRect: DOMRectReadOnly | undefined = $state()
+const textHeight = $derived(Math.ceil(textRect?.height ?? 0))
 let footerHeight = $state(0)
 const cardHeight = $derived.by(() => {
 	if (!expandedGeometry) return EVENT_CARD_HEIGHT
@@ -354,7 +355,7 @@ function handlePointerLeave(): void {
 			class="min-h-0 flex-1 overflow-y-auto px-3 pt-3 pb-2 text-[12.5px] leading-relaxed text-foreground/90"
 			use:bindDismissClick={select}
 		>
-			<div bind:offsetHeight={textHeight}>
+			<div bind:contentRect={textRect}>
 				{description}
 				<SourcesNote {sources} />
 			</div>
