@@ -3547,9 +3547,9 @@
 		"id": 170,
 		"importance": 3,
 		"ink": "madder",
-		"startDate": -48050,
+		"startDate": -48000,
 		"startUncertainty": null,
-		"endDate": -8050,
+		"endDate": -8000,
 		"endUncertainty": null,
 		"name": {
 			"en": "Late Pleistocene megafauna extinction",
@@ -3595,9 +3595,9 @@
 		"id": 172,
 		"importance": 3,
 		"ink": "bistre",
-		"startDate": -335000,
+		"startDate": -333000,
 		"startUncertainty": null,
-		"endDate": -236000,
+		"endDate": -234000,
 		"endUncertainty": null,
 		"name": {
 			"en": "Homo naledi",
@@ -3622,7 +3622,7 @@
 		"id": 173,
 		"importance": 3,
 		"ink": "graphite",
-		"date": -40550,
+		"date": -40500,
 		"dateUncertainty": 1000,
 		"name": {
 			"en": "Oldest known musical instruments",
@@ -4163,7 +4163,7 @@
 		"id": 194,
 		"importance": 3,
 		"ink": "verdigris",
-		"date": -98050,
+		"date": -98000,
 		"dateUncertainty": 38000,
 		"name": {
 			"en": "Earliest burials of Homo sapiens",
@@ -4192,7 +4192,7 @@
 		"id": 195,
 		"importance": 3,
 		"ink": "violet",
-		"date": -85550,
+		"date": -85500,
 		"dateUncertainty": 25000,
 		"name": {
 			"en": "Engraved ochre of Blombos Cave",
@@ -4221,7 +4221,7 @@
 		"id": 196,
 		"importance": 3,
 		"ink": "indigo",
-		"date": -55550,
+		"date": -55500,
 		"dateUncertainty": 15000,
 		"name": {
 			"en": "Arrival of humans in Australia",
@@ -4250,7 +4250,7 @@
 		"id": 197,
 		"importance": 3,
 		"ink": "violet",
-		"date": -49250,
+		"date": -49200,
 		"dateUncertainty": null,
 		"name": {
 			"en": "Leang Karampuang cave painting",
@@ -4275,7 +4275,7 @@
 		"id": 198,
 		"importance": 3,
 		"ink": "bistre",
-		"date": -47750,
+		"date": -47700,
 		"dateUncertainty": 1700,
 		"name": {
 			"en": "Meteor Crater, Arizona",
@@ -4300,9 +4300,9 @@
 		"id": 199,
 		"importance": 3,
 		"ink": "indigo",
-		"startDate": -24550,
+		"startDate": -24500,
 		"startUncertainty": null,
-		"endDate": -17550,
+		"endDate": -17500,
 		"endUncertainty": 1000,
 		"name": {
 			"en": "Last Glacial Maximum",
@@ -4327,7 +4327,7 @@
 		"id": 200,
 		"importance": 3,
 		"ink": "graphite",
-		"date": -17550,
+		"date": -17500,
 		"dateUncertainty": 1000,
 		"name": {
 			"en": "Earliest pottery, at Xianrendong",
@@ -4352,7 +4352,7 @@
 		"id": 201,
 		"importance": 3,
 		"ink": "vermilion",
-		"date": -3550,
+		"date": -3500,
 		"dateUncertainty": 1000,
 		"name": {
 			"en": "End of the Green Sahara",
@@ -4442,7 +4442,7 @@
 		"id": 205,
 		"importance": 3,
 		"ink": "graphite",
-		"date": -2050,
+		"date": -2000,
 		"dateUncertainty": null,
 		"name": {
 			"en": "Last woolly mammoths, on Wrangel Island",
