@@ -21,7 +21,11 @@ import {
 import { debugEnabled } from "#lib/stores/debugStore.js"
 import { yearsPerPixel as yearsPerPixelStore } from "#lib/stores/viewportStore.js"
 import { zoomLevel } from "#lib/stores/zoomStore.js"
-import { POINTER_DRAG_THRESHOLD_PX } from "#lib/utils/pointerClickOrDrag.js"
+import {
+	cancelPointerClicks,
+	forgetPointerClick,
+	POINTER_DRAG_THRESHOLD_PX,
+} from "#lib/utils/pointerClickOrDrag.js"
 import {
 	screenToTimelinePanDelta,
 	screenToTimelineX,
@@ -447,6 +451,8 @@ function startPinch(): void {
 		window.removeEventListener("pointercancel", stopDragging)
 		containerElement.style.cursor = "grab"
 	}
+	// Neither finger clicks the card it may rest on when lifted
+	cancelPointerClicks(touchPoints.keys())
 	pinch = {
 		startDistance: geometry.distance,
 		startLevel: $zoomLevel,
@@ -488,8 +494,12 @@ function handleTouchMove(e: PointerEvent): void {
 
 function handleTouchEnd(e: PointerEvent): void {
 	if (!touchPoints.delete(e.pointerId)) return
-	// One finger lifted ends the pinch; the other doesn't pan until put down again
-	if (touchPoints.size < 2) pinch = null
+	forgetPointerClick(e.pointerId)
+	// One of three fingers lifted: the two left start a pinch of their own (a third
+	// finger freezes the pinch, as its fingers are no longer a pair). One of two lifted
+	// ends the pinch; the other doesn't pan until put down again
+	if (touchPoints.size === 2) startPinch()
+	else if (touchPoints.size < 2) pinch = null
 	if (touchPoints.size === 0) {
 		window.removeEventListener("pointermove", handleTouchMove)
 		window.removeEventListener("pointerup", handleTouchEnd)

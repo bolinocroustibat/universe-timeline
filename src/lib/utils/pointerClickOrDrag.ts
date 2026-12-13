@@ -1,5 +1,22 @@
 export const POINTER_DRAG_THRESHOLD_PX = 5
 
+/** Pointers that took part in another gesture (a pinch): lifting them is no click */
+const cancelledPointers = new Set<number>()
+
+/**
+ * Lifting these pointers won't click whatever they were pressed on: a finger held still
+ * on a card while another one pinches is not a tap on that card. Main.svelte calls it
+ * when a pinch begins, and forgetPointerClick once each finger is lifted.
+ */
+export function cancelPointerClicks(pointerIds: Iterable<number>): void {
+	for (const id of pointerIds) cancelledPointers.add(id)
+}
+
+/** After the pointer's release has been handled everywhere: it may click again */
+export function forgetPointerClick(pointerId: number): void {
+	queueMicrotask(() => cancelledPointers.delete(pointerId))
+}
+
 export function bindPointerClick(
 	node: HTMLElement | SVGElement,
 	onClick: () => void,
@@ -28,6 +45,9 @@ export function bindPointerClick(
 		if (e.pointerId !== pointerId) return
 
 		cleanup()
+
+		// Part of a pinch: no click
+		if (cancelledPointers.has(e.pointerId)) return
 
 		if (!dragged) {
 			onClick()
