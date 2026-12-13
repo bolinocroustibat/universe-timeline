@@ -34,17 +34,22 @@ const description = $derived(layout.description[$currentLocale])
 const sources = $derived(layout.sources ?? [])
 
 // The height is estimated from the text's length; once rendered, the band shrinks to
-// what its text really takes (plus its 2px borders), never shorter than the band itself
-const BORDERS_Y = 2 * 2
-let contentRect: DOMRectReadOnly | undefined = $state()
-const contentHeight = $derived(Math.ceil(contentRect?.height ?? 0))
+// what its title and text really take, never shorter than the band itself. Both are
+// measured inside their padded boxes, which the band's flex column never squeezes, so
+// the band can grow again when its text does (another language, a narrower band)
+/** The title block's top padding, the text's padding, the band's 2px borders (px) */
+const CHROME_Y = 16 + 8 + 16 + 2 * 2
+let titleRect: DOMRectReadOnly | undefined = $state()
+let textRect: DOMRectReadOnly | undefined = $state()
+const contentHeight = $derived(
+	titleRect && titleRect.height > 0
+		? Math.ceil(titleRect.height + (textRect?.height ?? 0)) + CHROME_Y
+		: 0,
+)
 const height = $derived(
 	contentHeight === 0
 		? geometry.height
-		: Math.min(
-				geometry.height,
-				Math.max(geometry.minHeight, contentHeight + BORDERS_Y),
-			),
+		: Math.min(geometry.height, Math.max(geometry.minHeight, contentHeight)),
 )
 const span = $derived(
 	formatGeologicalPeriodSpan({
@@ -66,23 +71,23 @@ const span = $derived(
 	use:bindDismissClick={onClose}
 	style="--tint: {tint}; left: {geometry.x}px; top: {geometry.top}px; width: {geometry.width}px; height: {height}px; z-index: {DETAIL_POPOVER_Z_INDEX};"
 >
-	<div class="flex min-h-0 flex-col" bind:contentRect>
-		<div class="shrink-0 px-4 pt-4">
-			<div class="font-serif font-semibold text-[17px] leading-[1.4] line-clamp-2 text-foreground">
-				{label}
-			</div>
-			<div class="font-serif text-[13px] leading-[1.7] font-semibold text-foreground/80">{span}</div>
+	<div class="shrink-0 px-4 pt-4" bind:contentRect={titleRect}>
+		<div class="font-serif font-semibold text-[17px] leading-[1.4] line-clamp-2 text-foreground">
+			{label}
 		</div>
-		{#if description}
-			<div
-				data-scrollable
-				class="min-h-0 flex-1 overflow-y-auto px-4 pt-2 pb-4 text-[12.5px] leading-relaxed text-foreground/90"
-			>
+		<div class="font-serif text-[13px] leading-[1.7] font-semibold text-foreground/80">{span}</div>
+	</div>
+	{#if description}
+		<div
+			data-scrollable
+			class="min-h-0 flex-1 overflow-y-auto px-4 pt-2 pb-4 text-[12.5px] leading-relaxed text-foreground/90"
+		>
+			<div bind:contentRect={textRect}>
 				{description}
 				<SourcesNote {sources} />
 			</div>
-		{/if}
-	</div>
+		</div>
+	{/if}
 </div>
 
 <style>
