@@ -447,7 +447,7 @@
 	},
 	{
 		"id": 14,
-		"importance": 1,
+		"importance": 2,
 		"ink": "violet",
 		"startDate": -27,
 		"startUncertainty": 0,
@@ -497,7 +497,7 @@
 	},
 	{
 		"id": 17,
-		"importance": 1,
+		"importance": 2,
 		"ink": "indigo",
 		"date": 1492,
 		"dateUncertainty": null,
@@ -1006,7 +1006,7 @@
 	},
 	{
 		"id": 44,
-		"importance": 1,
+		"importance": 2,
 		"ink": "indigo",
 		"startDate": 1440,
 		"startUncertainty": 10,
@@ -1033,7 +1033,7 @@
 	},
 	{
 		"id": 47,
-		"importance": 1,
+		"importance": 3,
 		"ink": "indigo",
 		"date": 1969,
 		"dateUncertainty": null,
@@ -1680,7 +1680,7 @@
 	},
 	{
 		"id": 91,
-		"importance": 2,
+		"importance": 1,
 		"ink": "graphite",
 		"startDate": -13786620000,
 		"startUncertainty": 20000,
@@ -2284,7 +2284,7 @@
 	},
 	{
 		"id": 117,
-		"importance": 1,
+		"importance": 3,
 		"ink": "verdigris",
 		"startDate": 1760,
 		"startUncertainty": 20,
@@ -2307,7 +2307,7 @@
 	},
 	{
 		"id": 118,
-		"importance": 1,
+		"importance": 3,
 		"ink": "madder",
 		"date": 1859,
 		"dateUncertainty": null,
@@ -2353,7 +2353,7 @@
 	},
 	{
 		"id": 120,
-		"importance": 2,
+		"importance": 1,
 		"ink": "ochre",
 		"date": -12700000000,
 		"dateUncertainty": 1000000000,
@@ -2378,7 +2378,7 @@
 	},
 	{
 		"id": 121,
-		"importance": 2,
+		"importance": 1,
 		"ink": "vermilion",
 		"date": -11200000000,
 		"dateUncertainty": 2000000000,
