@@ -27,8 +27,8 @@ const text = {
 	title: { en: "How to read the timeline", fr: "Comment lire la frise" },
 	close: { en: "Close help", fr: "Fermer l'aide" },
 	example: {
-		en: "Example: the Cambrian explosion, whose start is dated far more precisely than its end.",
-		fr: "Exemple : l'explosion cambrienne, dont le début est bien mieux daté que la fin.",
+		en: "Each event stands above the time axis, and the shape drawn beneath it shows how sure its dates are. Take the Cambrian explosion, whose start is dated far more precisely than its end:",
+		fr: "Chaque événement se tient au-dessus de l'axe du temps, et la forme dessinée sous lui montre à quel point ses dates sont sûres. Prenons l'explosion cambrienne, dont le début est bien mieux daté que la fin :",
 	},
 	shapes: {
 		en: "Depending on what is known of its dates, the shape changes:",
@@ -62,8 +62,8 @@ const text = {
 	},
 	sources: { en: "Sources", fr: "Sources" },
 	sourcesText: {
-		en: "Each event rests on the most complete and reliable source, often the English Wikipedia article and the paper its date depends on.",
-		fr: "Chaque événement s'appuie sur la source la plus complète et fiable, souvent l'article Wikipédia en anglais et l'article scientifique dont dépend la date.",
+		en: "Each event rests on the most complete and reliable source, often the English Wikipedia article and the paper its date depends on. Earth's periods follow geologists' international chart, and the paper behind a boundary's margin when the chart gives none. Sources are listed at the bottom of each unfolded event or period.",
+		fr: "Chaque événement s'appuie sur la source la plus complète et fiable, souvent l'article Wikipédia en anglais et l'article scientifique dont dépend la date. Les périodes de la Terre suivent la charte internationale des géologues, et l'article qui donne la marge d'une limite quand la charte n'en donne pas. Les sources figurent au bas de chaque événement ou période déplié.",
 	},
 	mistake: { en: "Found a mistake?", fr: "Une erreur ?" },
 	report: { en: "Report it on GitHub", fr: "Signalez-la sur GitHub" },
