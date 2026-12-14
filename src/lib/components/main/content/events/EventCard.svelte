@@ -8,15 +8,12 @@ import {
 	EVENT_HILL_HEIGHT_PX,
 	EVENT_TALON_HIT_WIDTH_PX,
 	EVENT_TALON_WIDTH_PX,
-	EVENT_Z_INDEX_BASE,
-	EVENT_Z_INDEX_HOVERED,
-	EVENT_Z_INDEX_SELECTED,
 	STAGE_AXIS_PX,
 } from "#lib/constants/index.js"
 import { currentLocale } from "#lib/stores/localeStore.js"
 import type { Event } from "#lib/types/index.js"
-import { DETAIL_POPOVER_Z_INDEX } from "#lib/utils/detailPopoverLayout.js"
 import type { ExpandedEventCardGeometry } from "#lib/utils/eventCardExpansion.js"
+import { getEventCardLayers } from "#lib/utils/eventCardLayers.js"
 import type { EventLayout } from "#lib/utils/eventLayout.js"
 import { getEventBounds, isLastingEvent } from "#lib/utils/eventSpan.js"
 import {
@@ -106,32 +103,14 @@ const hatchAngle = $derived(
 // Card and talon share this lift: the card rises, the talon stretches by as much
 const lift = $derived(isHovered || isSelected ? EVENT_CARD_HOVER_LIFT_PX : 0)
 
-// Cards overlap like a deck: lower lanes sit on top, so each card higher up still
-// shows its title line above the one below. All cards at rest share one z-index; the
-// depth comes from the painting order (Content renders them highest lane first).
-// An unfolded card is read like a notice: above the pan arrows (z-index 1001) too
-const zIndex = $derived(
-	isSelected && description
-		? DETAIL_POPOVER_Z_INDEX
-		: isSelected
-			? EVENT_Z_INDEX_SELECTED
-			: isHovered
-				? EVENT_Z_INDEX_HOVERED
-				: EVENT_Z_INDEX_BASE,
-)
-// Talons, hills and talon hit areas stay behind every card at rest; a hovered/selected
-// one comes to the front with its card, so you can follow it down to the axis.
-const talonZIndex = $derived(
-	isSelected || isHovered ? zIndex : EVENT_Z_INDEX_BASE - 100,
-)
-
-// Aerial perspective: cards further back in the pile get slightly darker paper, easing
-// towards AERIAL_MAX_DARKENING so a high pile darkens smoothly, with no step at a lane
-const AERIAL_MAX_DARKENING = 0.15
-const cardFilter = $derived(
-	isSelected || isHovered || isDimmed
-		? "none"
-		: `brightness(${(1 - AERIAL_MAX_DARKENING * (1 - Math.exp(-layout.lane / 6))).toFixed(3)})`,
+const layers = $derived(
+	getEventCardLayers({
+		isSelected,
+		isHovered,
+		isDimmed,
+		hasDescription: !!description,
+		lane: layout.lane,
+	}),
 )
 
 const shape = $derived(layout.shape)
@@ -274,7 +253,7 @@ function handlePointerLeave(): void {
 		in:fadeIn|global={layout.event}
 		out:fadeOut|global={layout.event}
 		class="absolute pointer-events-none overflow-visible"
-		style="left: {hillView.left}px; bottom: {STAGE_AXIS_PX}px; width: {hillView.width}px; height: {EVENT_HILL_HEIGHT_PX}px; z-index: {talonZIndex};"
+		style="left: {hillView.left}px; bottom: {STAGE_AXIS_PX}px; width: {hillView.width}px; height: {EVENT_HILL_HEIGHT_PX}px; z-index: {layers.talonZIndex};"
 		viewBox="0 0 {hillView.width} {EVENT_HILL_HEIGHT_PX}"
 		aria-hidden="true"
 	>
@@ -336,7 +315,7 @@ function handlePointerLeave(): void {
 		out:fadeOut|global={layout.event}
 		data-event-talon
 		class="event-talon-line absolute cursor-pointer"
-		style="--lift: {lift}px; left: {markerX - EVENT_TALON_HIT_WIDTH_PX / 2}px; width: {EVENT_TALON_HIT_WIDTH_PX}px; bottom: {talonHitBottom}px; height: calc({talonHitLength}px + var(--lift)); z-index: {talonZIndex};"
+		style="--lift: {lift}px; left: {markerX - EVENT_TALON_HIT_WIDTH_PX / 2}px; width: {EVENT_TALON_HIT_WIDTH_PX}px; bottom: {talonHitBottom}px; height: calc({talonHitLength}px + var(--lift)); z-index: {layers.talonZIndex};"
 		aria-hidden="true"
 		use:bindPointerClick={select}
 		onpointerenter={handlePointerEnter}
@@ -360,7 +339,7 @@ function handlePointerLeave(): void {
 	class:is-folding={folding}
 	class:border-l-dashed={shape === "interval" && clipped.left && !expanded}
 	class:border-r-dashed={shape === "interval" && clipped.right && !expanded}
-	style="--ink: {inkColor}; --lift: {lift}px; left: {cardX}px; width: {cardWidth}px; bottom: {cardBottom}px; height: {cardHeight}px; z-index: {zIndex}; filter: {cardFilter};"
+	style="--ink: {inkColor}; --lift: {lift}px; left: {cardX}px; width: {cardWidth}px; bottom: {cardBottom}px; height: {cardHeight}px; z-index: {layers.cardZIndex}; filter: {layers.cardFilter};"
 	onpointerenter={handlePointerEnter}
 	onpointerleave={handlePointerLeave}
 >
@@ -415,7 +394,7 @@ function handlePointerLeave(): void {
 		in:fadeIn|global={layout.event}
 		out:fadeOut|global={layout.event}
 		class="event-talon-line absolute pointer-events-none"
-		style="--lift: {lift}px; left: {markerX - EVENT_TALON_WIDTH_PX / 2}px; width: {EVENT_TALON_WIDTH_PX}px; bottom: {talonHitBottom}px; height: calc({talonHitLength}px + var(--lift)); background: {inkColor}; z-index: {talonZIndex};"
+		style="--lift: {lift}px; left: {markerX - EVENT_TALON_WIDTH_PX / 2}px; width: {EVENT_TALON_WIDTH_PX}px; bottom: {talonHitBottom}px; height: calc({talonHitLength}px + var(--lift)); background: {inkColor}; z-index: {layers.talonZIndex};"
 		aria-hidden="true"
 	></div>
 {/if}
