@@ -73,9 +73,9 @@ let events: Event[] = $state([])
 let geologicalPeriods: GeologicalPeriod[] = $state([])
 let isLoading = $state(true)
 
-let topCardType = $state<"event" | "geologicalPeriod" | null>(null)
-let topCardEventId = $state<number | null>(null)
-let topCardGeologicalPeriodId = $state<number | null>(null)
+/** The open card: an event or a geological period, or none */
+type Selection = { kind: "event" | "geologicalPeriod"; id: number } | null
+let selection = $state<Selection>(null)
 let hoveredCardEventId = $state<number | null>(null)
 
 let loadFailed = $state(false)
@@ -134,7 +134,10 @@ const stage = $derived(
 const eventInkById = $derived(assignEventInks(events))
 
 const selectedEventId = $derived(
-	topCardType === "event" ? topCardEventId : null,
+	selection?.kind === "event" ? selection.id : null,
+)
+const selectedGeologicalPeriodId = $derived(
+	selection?.kind === "geologicalPeriod" ? selection.id : null,
 )
 
 // On screen, and of a tier drawn at this zoom; the open event stays, whatever the zoom
@@ -244,9 +247,9 @@ const visibleGeologicalPeriodLayouts = $derived(
 )
 
 const selectedGeologicalPeriodLayout = $derived(
-	topCardType === "geologicalPeriod" && topCardGeologicalPeriodId != null
+	selectedGeologicalPeriodId !== null
 		? (visibleGeologicalPeriodLayouts.find(
-				(layout) => layout.id === topCardGeologicalPeriodId,
+				(layout) => layout.id === selectedGeologicalPeriodId,
 			) ?? null)
 		: null,
 )
@@ -320,8 +323,7 @@ function openInitialSelection(): void {
 	const { eventId, periodId } = initialSelection ?? {}
 	const event = events.find((candidate) => candidate.id === eventId)
 	if (event) {
-		topCardType = "event"
-		topCardEventId = event.id
+		selection = { kind: "event", id: event.id }
 		onCenterOn?.(getEventDateRange(event).center)
 		return
 	}
@@ -329,8 +331,7 @@ function openInitialSelection(): void {
 		(candidate) => candidate.id === periodId,
 	)
 	if (period && $displaySettings.showGeologicalPeriods) {
-		topCardType = "geologicalPeriod"
-		topCardGeologicalPeriodId = period.id
+		selection = { kind: "geologicalPeriod", id: period.id }
 		onCenterOn?.((period.start + period.end) / 2)
 	}
 }
@@ -340,7 +341,7 @@ function openInitialSelection(): void {
 $effect(() => {
 	if (
 		!$displaySettings.showGeologicalPeriods &&
-		topCardType === "geologicalPeriod"
+		selectedGeologicalPeriodId !== null
 	) {
 		deselectCards()
 	}
@@ -351,19 +352,17 @@ $effect(() => {
 	if (isLoading) return
 	onSelectionChange?.({
 		eventId: selectedEventId,
-		periodId:
-			topCardType === "geologicalPeriod" ? topCardGeologicalPeriodId : null,
+		periodId: selectedGeologicalPeriodId,
 	})
 })
 
 // Clicking the selected card again puts it back in the pile
 function handleEventClick(eventId: number) {
-	if (topCardType === "event" && topCardEventId === eventId) {
+	if (selectedEventId === eventId) {
 		deselectCards()
 		return
 	}
-	topCardType = "event"
-	topCardEventId = eventId
+	selection = { kind: "event", id: eventId }
 }
 
 function handleEventHover(eventId: number | null) {
@@ -371,14 +370,11 @@ function handleEventHover(eventId: number | null) {
 }
 
 function handleGeologicalPeriodClick(geologicalPeriodId: number) {
-	topCardType = "geologicalPeriod"
-	topCardGeologicalPeriodId = geologicalPeriodId
+	selection = { kind: "geologicalPeriod", id: geologicalPeriodId }
 }
 
 export function deselectCards() {
-	topCardType = null
-	topCardEventId = null
-	topCardGeologicalPeriodId = null
+	selection = null
 }
 
 const messages = {
@@ -442,8 +438,7 @@ const messages = {
 							{leftEdgeYear}
 							{rightEdgeYear}
 							{yearsPerPixel}
-							isTopCard={topCardType === "geologicalPeriod" &&
-								topCardGeologicalPeriodId === layout.id}
+							isTopCard={selectedGeologicalPeriodId === layout.id}
 							onCardClick={handleGeologicalPeriodClick}
 						/>
 					{/each}
