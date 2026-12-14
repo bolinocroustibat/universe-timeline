@@ -88,7 +88,7 @@ function assignLanes(drafts: LaneDraft[]): number[] {
 		.sort((a, b) => a.draft.collisionLeft - b.draft.collisionLeft)
 
 	const laneRights: number[] = []
-	const laneByIndex = new Map<number, number>()
+	const lanes: number[] = []
 
 	for (const { draft, index } of sorted) {
 		let assignedLane = -1
@@ -106,10 +106,10 @@ function assignLanes(drafts: LaneDraft[]): number[] {
 			laneRights.push(draft.collisionRight)
 		}
 
-		laneByIndex.set(index, assignedLane)
+		lanes[index] = assignedLane
 	}
 
-	return drafts.map((_, index) => laneByIndex.get(index) ?? 0)
+	return lanes
 }
 
 /** Spacing of one pile: the step between lanes, and the gap under its lane-0 card. */
@@ -165,12 +165,7 @@ function computePileSpacing(
 function findCollisionGroups(drafts: LaneDraft[]): number[][] {
 	const sortedIndices = drafts
 		.map((_, index) => index)
-		.sort((a, b) => {
-			const draftA = drafts[a]
-			const draftB = drafts[b]
-			if (!draftA || !draftB) return 0
-			return draftA.collisionLeft - draftB.collisionLeft
-		})
+		.sort((a, b) => drafts[a].collisionLeft - drafts[b].collisionLeft)
 
 	const groups: number[][] = []
 	let currentGroup: number[] = []
@@ -178,7 +173,6 @@ function findCollisionGroups(drafts: LaneDraft[]): number[][] {
 
 	for (const index of sortedIndices) {
 		const draft = drafts[index]
-		if (!draft) continue
 
 		// Strict `<`: touching edges (left === previous right) stay in separate groups,
 		// matching assignLanes which treats that as non-overlapping.
@@ -205,24 +199,13 @@ function assignLanesForGroup(
 	drafts: LaneDraft[],
 	groupIndices: number[],
 ): Map<number, number> {
-	const groupDrafts: LaneDraft[] = []
-	const validIndices: number[] = []
-
-	for (const index of groupIndices) {
-		const draft = drafts[index]
-		if (!draft) continue
-		groupDrafts.push(draft)
-		validIndices.push(index)
-	}
-
-	const groupLanes = assignLanes(groupDrafts)
-	const laneByIndex = new Map<number, number>()
-
-	validIndices.forEach((index, groupPosition) => {
-		laneByIndex.set(index, groupLanes[groupPosition] ?? 0)
-	})
-
-	return laneByIndex
+	const groupLanes = assignLanes(groupIndices.map((index) => drafts[index]))
+	return new Map(
+		groupIndices.map((index, groupPosition) => [
+			index,
+			groupLanes[groupPosition],
+		]),
+	)
 }
 
 /** Whether two collision boxes overlap (touching edges don't, as in assignLanes). */
@@ -258,7 +241,6 @@ function computeGroupMarkerHeights(
 
 	for (const index of ordered) {
 		const draft = drafts[index]
-		if (!draft) continue
 		const cardLane = lane(index)
 
 		// The local pile: the cards it overlaps, spaced to fit under the lowest ceiling
@@ -267,7 +249,7 @@ function computeGroupMarkerHeights(
 		let localCeiling = ownCeiling
 		for (const other of groupIndices) {
 			const otherDraft = drafts[other]
-			if (otherDraft && draftsOverlap(draft, otherDraft)) {
+			if (draftsOverlap(draft, otherDraft)) {
 				localMaxLane = Math.max(localMaxLane, lane(other))
 				localCeiling = Math.min(localCeiling, ceilingOver(otherDraft, params))
 			}
@@ -285,12 +267,7 @@ function computeGroupMarkerHeights(
 		// the ceiling among the lanes still above
 		const localTop = localCeiling - STAGE_AXIS_PX - cardHeight
 		for (const [other, otherHeight] of heights) {
-			const otherDraft = drafts[other]
-			if (
-				otherDraft &&
-				lane(other) < cardLane &&
-				draftsOverlap(draft, otherDraft)
-			) {
+			if (lane(other) < cardLane && draftsOverlap(draft, drafts[other])) {
 				const fitStep = (localTop - otherHeight) / (localMaxLane - lane(other))
 				height = Math.max(
 					height,
@@ -361,17 +338,13 @@ export function makeRoomForUnfoldedCard(
 	const order = cards
 		.map((_, index) => index)
 		.filter(
-			(index) =>
-				index !== unfoldedIndex && (cards[index]?.bottom ?? 0) >= box.bottom,
+			(index) => index !== unfoldedIndex && cards[index].bottom >= box.bottom,
 		)
-		.sort((a, b) => (cards[a]?.bottom ?? 0) - (cards[b]?.bottom ?? 0))
+		.sort((a, b) => cards[a].bottom - cards[b].bottom)
 
 	const capOf = (card: PushableCard): number =>
 		ceilingOver(card, params) - params.cardHeight
-	const covered = order.flatMap((index) => {
-		const card = cards[index]
-		return card && covers(card) ? [card] : []
-	})
+	const covered = order.map((index) => cards[index]).filter(covers)
 	const lowestCap = Math.min(...covered.map(capOf))
 	if (covered.length === 0 || box.top + clearance.min > lowestCap) {
 		return bottoms
@@ -385,12 +358,10 @@ export function makeRoomForUnfoldedCard(
 	const wanted = new Map<number, number>()
 	for (const index of order) {
 		const card = cards[index]
-		if (!card) continue
 		let target = covers(card) ? floor : card.bottom
 		for (const [other, otherWanted] of wanted) {
 			const below = cards[other]
 			if (
-				below &&
 				below.bottom < card.bottom &&
 				overlapsHorizontally(
 					card.cardLeft,
@@ -409,7 +380,7 @@ export function makeRoomForUnfoldedCard(
 	let squeeze = 1
 	for (const [index, target] of wanted) {
 		const card = cards[index]
-		if (card && target > capOf(card) && target > floor) {
+		if (target > capOf(card) && target > floor) {
 			squeeze = Math.min(squeeze, (capOf(card) - floor) / (target - floor))
 		}
 	}
@@ -417,7 +388,6 @@ export function makeRoomForUnfoldedCard(
 
 	for (const [index, target] of wanted) {
 		const card = cards[index]
-		if (!card) continue
 		const compressed = Math.max(floor, floor + (target - floor) * squeeze)
 		bottoms[index] = Math.max(card.bottom, Math.min(compressed, capOf(card)))
 	}
