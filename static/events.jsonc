@@ -1021,7 +1021,7 @@
 		"startDate": 1440,
 		"startUncertainty": 10,
 		"endDate": 1455,
-		"endUncertainty": 0,
+		"endUncertainty": 2,
 		"name": {
 			"en": "Gutenberg's printing press",
 			"fr": "Imprimerie de Gutenberg"
@@ -4551,9 +4551,9 @@
 		"importance": 3,
 		"ink": "ochre",
 		"startDate": 1235,
-		"startUncertainty": null,
+		"startUncertainty": 10,
 		"endDate": 1610,
-		"endUncertainty": null,
+		"endUncertainty": 20,
 		"name": {
 			"en": "Mali Empire",
 			"fr": "Empire du Mali"
@@ -4579,8 +4579,8 @@
 		"ink": "madder",
 		"startDate": 1300,
 		"startUncertainty": 200,
-		"endDate": 1850,
-		"endUncertainty": null,
+		"endDate": 1875,
+		"endUncertainty": 50,
 		"name": {
 			"en": "Little Ice Age",
 			"fr": "Petit âge glaciaire"
@@ -5223,9 +5223,9 @@
 		"importance": 3,
 		"ink": "graphite",
 		"startDate": -130,
-		"startUncertainty": null,
+		"startUncertainty": 40,
 		"endDate": 1450,
-		"endUncertainty": null,
+		"endUncertainty": 30,
 		"name": {
 			"en": "The Silk Road",
 			"fr": "La route de la soie"
