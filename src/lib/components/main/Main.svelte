@@ -390,6 +390,8 @@ function handlePointerDown(e: PointerEvent) {
 			return
 		}
 		if (pinch) return
+		// A finger on an unfolded card's description scrolls it, natively
+		if ((e.target as Element).closest("[data-scrollable]")) return
 	}
 	// A drag is under way: ignore this finger (unless the drag's pointer was lost)
 	if (

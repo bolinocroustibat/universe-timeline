@@ -164,6 +164,12 @@
 	touch-action: none;
 }
 
+/* Except an unfolded card's long description, which a finger scrolls */
+.pan-container [data-scrollable],
+.pan-container [data-scrollable] * {
+	touch-action: pan-y;
+}
+
 /*
   Neatline: the atlas-plate frame around the timeline. An outer line, then a band (the
   graduated scale along the top and bottom edges, drawn by TimelineGrid; blank paper on
