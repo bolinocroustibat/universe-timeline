@@ -1,4 +1,5 @@
 <script lang="ts">
+import type { TransitionConfig } from "svelte/transition"
 import SourcesNote from "#lib/components/main/content/SourcesNote.svelte"
 import {
 	EVENT_CARD_HEIGHT,
@@ -13,6 +14,7 @@ import {
 	STAGE_AXIS_PX,
 } from "#lib/constants/index.js"
 import { currentLocale } from "#lib/stores/localeStore.js"
+import type { Event } from "#lib/types/index.js"
 import { DETAIL_POPOVER_Z_INDEX } from "#lib/utils/detailPopoverLayout.js"
 import type { ExpandedEventCardGeometry } from "#lib/utils/eventCardExpansion.js"
 import type { EventLayout } from "#lib/utils/eventLayout.js"
@@ -67,6 +69,9 @@ interface Props {
 	isDimmed: boolean
 	onCardClick: (eventId: number) => void
 	onCardHover: (eventId: number | null) => void
+	/** Fade the card's elements in and out as the event comes and goes */
+	fadeIn: (node: Element, event: Event) => TransitionConfig
+	fadeOut: (node: Element, event: Event) => TransitionConfig
 }
 
 let {
@@ -80,6 +85,8 @@ let {
 	isDimmed,
 	onCardClick,
 	onCardHover,
+	fadeIn,
+	fadeOut,
 }: Props = $props()
 
 const label = $derived(layout.event.name[$currentLocale])
@@ -264,6 +271,8 @@ function handlePointerLeave(): void {
 <!-- Talon: its height includes the card's lift, so it stretches as the card rises -->
 {#if hillView}
 	<svg
+		in:fadeIn|global={layout.event}
+		out:fadeOut|global={layout.event}
 		class="absolute pointer-events-none overflow-visible"
 		style="left: {hillView.left}px; bottom: {STAGE_AXIS_PX}px; width: {hillView.width}px; height: {EVENT_HILL_HEIGHT_PX}px; z-index: {talonZIndex};"
 		viewBox="0 0 {hillView.width} {EVENT_HILL_HEIGHT_PX}"
@@ -298,6 +307,8 @@ function handlePointerLeave(): void {
      rise when hovered and hide the smaller margins drawn over it. -->
 {#if hillView}
 	<svg
+		in:fadeIn|global={layout.event}
+		out:fadeOut|global={layout.event}
 		class="absolute pointer-events-none overflow-visible"
 		style="left: {hillView.left}px; bottom: {STAGE_AXIS_PX}px; width: {hillView.width}px; height: {EVENT_HILL_HEIGHT_PX}px; z-index: {hillHitZIndex};"
 		viewBox="0 0 {hillView.width} {EVENT_HILL_HEIGHT_PX}"
@@ -321,6 +332,8 @@ function handlePointerLeave(): void {
      its card. Behind cards at rest like the talon, so it only catches the visible part. -->
 {#if talonHitLength > 0}
 	<div
+		in:fadeIn|global={layout.event}
+		out:fadeOut|global={layout.event}
 		data-event-talon
 		class="event-talon-line absolute cursor-pointer"
 		style="--lift: {lift}px; left: {markerX - EVENT_TALON_HIT_WIDTH_PX / 2}px; width: {EVENT_TALON_HIT_WIDTH_PX}px; bottom: {talonHitBottom}px; height: calc({talonHitLength}px + var(--lift)); z-index: {talonZIndex};"
@@ -333,6 +346,8 @@ function handlePointerLeave(): void {
 
 <!-- Card: an optional description above a footer (title + date), which is the clickable part -->
 <div
+	in:fadeIn|global={layout.event}
+	out:fadeOut|global={layout.event}
 	data-event-card
 	role="group"
 	aria-label={label}
@@ -397,6 +412,8 @@ function handlePointerLeave(): void {
      ends at the card's bottom edge, so it never covers the card. -->
 {#if talonHitLength > 0}
 	<div
+		in:fadeIn|global={layout.event}
+		out:fadeOut|global={layout.event}
 		class="event-talon-line absolute pointer-events-none"
 		style="--lift: {lift}px; left: {markerX - EVENT_TALON_WIDTH_PX / 2}px; width: {EVENT_TALON_WIDTH_PX}px; bottom: {talonHitBottom}px; height: calc({talonHitLength}px + var(--lift)); background: {inkColor}; z-index: {talonZIndex};"
 		aria-hidden="true"

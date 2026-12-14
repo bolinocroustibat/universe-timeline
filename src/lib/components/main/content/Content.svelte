@@ -1,6 +1,7 @@
 <script lang="ts">
 import * as Sentry from "@sentry/sveltekit"
 import { onMount } from "svelte"
+import type { TransitionConfig } from "svelte/transition"
 import { fetchEvents, fetchGeologicalPeriods } from "#lib/api.js"
 import EventCard from "#lib/components/main/content/events/EventCard.svelte"
 import GeologicalPeriodCard from "#lib/components/main/content/GeologicalPeriodCard.svelte"
@@ -149,6 +150,54 @@ const visibleEvents = $derived(
 				isEventShownAtViewSpan(event, viewportYearSpan)),
 	),
 )
+
+// The span before the latest zoom, for one frame: an event hidden there and shown now
+// was revealed by the zoom, not panned in from an edge
+let previousViewSpan = 0
+let renderedViewSpan = 0
+$effect.pre(() => {
+	if (viewportYearSpan === renderedViewSpan) return
+	previousViewSpan = renderedViewSpan
+	renderedViewSpan = viewportYearSpan
+	requestAnimationFrame(() => {
+		previousViewSpan = renderedViewSpan
+	})
+})
+
+const EVENT_FADE_MS = 220
+
+function fadeTransition(fades: boolean): TransitionConfig {
+	const reducedMotion = window.matchMedia(
+		"(prefers-reduced-motion: reduce)",
+	).matches
+	return {
+		duration: fades && !reducedMotion ? EVENT_FADE_MS : 0,
+		css: (t: number) => `opacity: ${t}`,
+	}
+}
+
+/** Fades an event in when a zoom reveals its tier; one panned in appears at once */
+function fadeEventIn(_node: Element, event: Event): TransitionConfig {
+	return fadeTransition(
+		!isEventShownAtViewSpan(event, previousViewSpan) &&
+			isEventShownAtViewSpan(event, viewportYearSpan),
+	)
+}
+
+/**
+ * Fades an event out when it goes while its date is still on screen (a zoom hides its
+ * tier, or it is no longer open); one panned out, or a part of a card that goes,
+ * disappears at once.
+ */
+function fadeEventOut(_node: Element, event: Event): TransitionConfig {
+	return fadeTransition(
+		isEventRangeVisible(
+			getEventDateRange(event),
+			leftEdgeYear,
+			rightEdgeYear,
+		) && !visibleEvents.some((visible) => visible.id === event.id),
+	)
+}
 
 const eventLayouts = $derived(
 	buildEventLayouts({
@@ -416,6 +465,8 @@ const messages = {
 					isHovered={hoveredCardEventId === layout.event.id}
 					onCardClick={handleEventClick}
 					onCardHover={handleEventHover}
+					fadeIn={fadeEventIn}
+					fadeOut={fadeEventOut}
 				/>
 			{/each}
 		</div>
