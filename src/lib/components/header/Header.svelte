@@ -16,8 +16,11 @@ import { safeGetItem, safeSetItem } from "#lib/utils/safeStorage.js"
 
 /** Set once the help button has been pointed out, on a first visit */
 const HELP_HINT_SEEN_KEY = "helpHintSeen"
-// On a first visit, a halo points out the help button until the first click anywhere.
-// Not when arriving on a shared event or period, which the halo would distract from.
+/** How long the bubble pointing out the help stays, without a click or a key */
+const HELP_HINT_DURATION_MS = 10_000
+// On a first visit, a bubble points out the help button until the first click or key
+// anywhere, or for a few seconds. Not when arriving on a shared event or period, which
+// it would distract from.
 $effect(() => {
 	const params = new URLSearchParams(window.location.search)
 	if (
@@ -29,11 +32,27 @@ $effect(() => {
 	}
 	safeSetItem(HELP_HINT_SEEN_KEY, "1")
 	helpHinted.set(true)
+
 	const stop = () => {
 		helpHinted.set(false)
+		window.removeEventListener("pointerdown", handlePointerDown, true)
+		window.removeEventListener("keydown", stop, true)
+		window.clearTimeout(timer)
 	}
-	window.addEventListener("pointerdown", stop, { once: true, capture: true })
-	return () => window.removeEventListener("pointerdown", stop, true)
+	// The bubble is gone before its own click: a press on it opens the help here
+	const handlePointerDown = (e: PointerEvent) => {
+		const onHint =
+			e.target instanceof Element && e.target.closest("[data-help-hint]")
+		stop()
+		if (onHint) {
+			e.preventDefault()
+			helpOpen.set(true)
+		}
+	}
+	const timer = window.setTimeout(stop, HELP_HINT_DURATION_MS)
+	window.addEventListener("pointerdown", handlePointerDown, { capture: true })
+	window.addEventListener("keydown", stop, { capture: true })
+	return stop
 })
 </script>
 

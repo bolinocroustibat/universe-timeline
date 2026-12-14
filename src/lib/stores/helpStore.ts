@@ -6,7 +6,7 @@ import { writable } from "svelte/store"
  */
 export const helpOpen = writable(false)
 
-/** On a first visit, a halo points out the help button until the first click */
+/** On a first visit, a bubble points out the help button for a moment */
 export const helpHinted = writable(false)
 
 /** Closes the help and gives focus back to whichever help button is shown */

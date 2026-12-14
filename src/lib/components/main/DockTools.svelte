@@ -16,5 +16,5 @@ import { helpHinted, helpOpen, toggleHelp } from "#lib/stores/helpStore.js"
 	<StrataToggle />
 	<ThemeToggle compact />
 	<LocaleSelector compact />
-	<HelpButton open={$helpOpen} hinted={$helpHinted} onToggle={toggleHelp} />
+	<HelpButton open={$helpOpen} hinted={$helpHinted} hintPlacement="above" onToggle={toggleHelp} />
 </div>
