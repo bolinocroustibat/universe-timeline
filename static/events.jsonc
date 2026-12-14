@@ -3548,9 +3548,9 @@
 		"importance": 3,
 		"ink": "madder",
 		"startDate": -48000,
-		"startUncertainty": null,
+		"startUncertainty": 10000,
 		"endDate": -8000,
-		"endUncertainty": null,
+		"endUncertainty": 4000,
 		"name": {
 			"en": "Late Pleistocene megafauna extinction",
 			"fr": "Extinction de la mégafaune du Pléistocène supérieur"
@@ -3596,9 +3596,9 @@
 		"importance": 3,
 		"ink": "bistre",
 		"startDate": -333000,
-		"startUncertainty": null,
+		"startUncertainty": 20000,
 		"endDate": -234000,
-		"endUncertainty": null,
+		"endUncertainty": 20000,
 		"name": {
 			"en": "Homo naledi",
 			"fr": "Homo naledi"
@@ -3644,9 +3644,9 @@
 		"importance": 3,
 		"ink": "graphite",
 		"startDate": -7100,
-		"startUncertainty": null,
+		"startUncertainty": 200,
 		"endDate": -5950,
-		"endUncertainty": null,
+		"endUncertainty": 200,
 		"name": {
 			"en": "Çatalhöyük",
 			"fr": "Çatalhöyük"
@@ -4301,7 +4301,7 @@
 		"importance": 3,
 		"ink": "indigo",
 		"startDate": -24500,
-		"startUncertainty": null,
+		"startUncertainty": 2000,
 		"endDate": -17500,
 		"endUncertainty": 1000,
 		"name": {
@@ -4395,9 +4395,9 @@
 		"importance": 3,
 		"ink": "graphite",
 		"startDate": -3100,
-		"startUncertainty": null,
+		"startUncertainty": 200,
 		"endDate": -1600,
-		"endUncertainty": null,
+		"endUncertainty": 200,
 		"name": {
 			"en": "Construction of Stonehenge",
 			"fr": "Construction de Stonehenge"
@@ -4468,9 +4468,9 @@
 		"importance": 3,
 		"ink": "madder",
 		"startDate": -1300,
-		"startUncertainty": null,
+		"startUncertainty": 200,
 		"endDate": -900,
-		"endUncertainty": null,
+		"endUncertainty": 100,
 		"name": {
 			"en": "Lapita voyagers settle the remote Pacific",
 			"fr": "Les navigateurs lapita peuplent le Pacifique lointain"
@@ -5192,9 +5192,9 @@
 		"importance": 3,
 		"ink": "indigo",
 		"startDate": -3000,
-		"startUncertainty": null,
+		"startUncertainty": 2000,
 		"endDate": 500,
-		"endUncertainty": null,
+		"endUncertainty": 400,
 		"name": {
 			"en": "Bantu expansion",
 			"fr": "Expansion bantoue"
