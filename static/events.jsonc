@@ -5267,5 +5267,347 @@
 				"url": "https://en.wikipedia.org/wiki/Aztec_Empire"
 			}
 		]
+	},
+	{
+		"id": 235,
+		"importance": 3,
+		"ink": "indigo",
+		"date": -55000000,
+		"dateUncertainty": 90000000,
+		"name": {
+			"en": "Formation of Saturn's rings",
+			"fr": "Formation des anneaux de Saturne"
+		},
+		"description": {
+			"en": "Saturn's main rings, 99.9% water ice, stretch from 7,000 to 80,000 km above its equator but are only about 10 m to 1 km thick. Their age is debated: they were long thought as old as Saturn, but Cassini data suggest they formed within the last 100 million years, perhaps 10 to 100 million years ago, from their low measured mass, about 0.4 times that of the moon Mimas, and from how fast interplanetary dust darkens them. The main hypotheses make them the debris of one or more moons. They are losing material to Saturn and may be gone in under 100 to about 300 million years.",
+			"fr": "Les anneaux principaux de Saturne, faits à 99,9 % de glace d'eau, s'étendent de 7 000 à 80 000 km au-dessus de son équateur, mais ne sont épais que de 10 m à 1 km environ. Leur âge est débattu : on les a longtemps crus aussi vieux que Saturne, mais les données de Cassini suggèrent qu'ils se sont formés au cours des 100 derniers millions d'années, peut-être il y a 10 à 100 millions d'années, d'après leur faible masse mesurée, environ 0,4 fois celle de la lune Mimas, et la vitesse à laquelle la poussière interplanétaire les assombrit. Les principales hypothèses en font les débris d'une ou de plusieurs lunes. Ils perdent de la matière, qui tombe sur Saturne, et pourraient disparaître d'ici moins de 100 à environ 300 millions d'années."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: Rings of Saturn",
+				"url": "https://en.wikipedia.org/wiki/Rings_of_Saturn"
+			}
+		]
+	},
+	{
+		"id": 236,
+		"importance": 2,
+		"ink": "verdigris",
+		"date": -439000000,
+		"dateUncertainty": null,
+		"name": {
+			"en": "First jawed vertebrates",
+			"fr": "Premiers vertébrés à mâchoires"
+		},
+		"description": {
+			"en": "The oldest unambiguous jawed vertebrates, Qianodus and Fanjingshania, lived in the early Silurian of Guizhou, in China, about 439 million years ago; Late Ordovician scales may be older still. Jaws probably come from the bending of the first pair of gill arches. Among the first jawed fishes are the armoured placoderms, which include giant predators such as Dunkleosteus and die out 358.9 million years ago. Jawed vertebrates now make up 99% of living vertebrates, about 60,000 species, humans included.",
+			"fr": "Les plus anciens vertébrés à mâchoires incontestés, Qianodus et Fanjingshania, vivaient au début du Silurien au Guizhou, en Chine, il y a environ 439 millions d'années ; des écailles de l'Ordovicien supérieur pourraient être plus anciennes encore. Les mâchoires proviennent sans doute de la courbure de la première paire d'arcs branchiaux. Parmi les premiers poissons à mâchoires figurent les placodermes cuirassés, qui comptent des prédateurs géants comme Dunkleosteus et disparaissent il y a 358,9 millions d'années. Les vertébrés à mâchoires forment aujourd'hui 99 % des vertébrés vivants, environ 60 000 espèces, humains compris."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: Gnathostomata",
+				"url": "https://en.wikipedia.org/wiki/Gnathostomata"
+			},
+			{
+				"label": "Wikipedia: Placoderm",
+				"url": "https://en.wikipedia.org/wiki/Placoderm"
+			}
+		]
+	},
+	{
+		"id": 237,
+		"importance": 3,
+		"ink": "ochre",
+		"date": -66750000,
+		"dateUncertainty": 100000,
+		"name": {
+			"en": "Asteriornis, one of the first modern birds",
+			"fr": "Asteriornis, l'un des premiers oiseaux modernes"
+		},
+		"description": {
+			"en": "Found in a quarry of the Maastricht Formation, in Belgium, and nicknamed \"Wonderchicken\", Asteriornis lived 66.8 to 66.7 million years ago, less than a million years before the asteroid that ended the Cretaceous. It is one of the oldest birds that surely belong to the modern birds, the Neornithes, and mixes traits of chicken-like and duck-like birds, close to their last common ancestor. Small, long-legged and living by the coast, it fits the traits thought to have let modern birds survive the extinction: small size, life on the ground and a varied diet. Vegavis, from Antarctica and about 69 million years old, may be older still, but its place is debated.",
+			"fr": "Découvert dans une carrière de la formation de Maastricht, en Belgique, et surnommé « Wonderchicken », Asteriornis a vécu il y a 66,8 à 66,7 millions d'années, moins d'un million d'années avant l'astéroïde qui a mis fin au Crétacé. C'est l'un des plus anciens oiseaux appartenant à coup sûr aux oiseaux modernes, les néornithes, et il mêle des traits des oiseaux proches des poules et de ceux proches des canards, près de leur dernier ancêtre commun. Petit, haut sur pattes et vivant près des côtes, il réunit les traits qui auraient permis aux oiseaux modernes de survivre à l'extinction : petite taille, vie au sol et régime varié. Vegavis, d'Antarctique, vieux d'environ 69 millions d'années, pourrait être plus ancien, mais sa place est débattue."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: Asteriornis",
+				"url": "https://en.wikipedia.org/wiki/Asteriornis"
+			},
+			{
+				"label": "Wikipedia: Vegavis",
+				"url": "https://en.wikipedia.org/wiki/Vegavis"
+			}
+		]
+	},
+	{
+		"id": 238,
+		"importance": 3,
+		"ink": "bistre",
+		"date": -33500000,
+		"dateUncertainty": 500000,
+		"name": {
+			"en": "The Grande Coupure in Europe",
+			"fr": "La Grande Coupure en Europe"
+		},
+		"description": {
+			"en": "Around 33.5 million years ago, early in the Oligocene, Europe's mammals change abruptly: endemic forms such as Palaeotherium and Anoplotherium vanish, and newcomers from Asia arrive, among them true rhinoceroses, hamsters, beavers and hedgehogs. The Swiss palaeontologist Hans Georg Stehlin named this \"great break\" the Grande Coupure in 1910. It follows the abrupt cooling of the Eocene–Oligocene transition, when Antarctica freezes over and the seasons grow sharper.",
+			"fr": "Il y a environ 33,5 millions d'années, au début de l'Oligocène, les mammifères d'Europe changent brutalement : des formes endémiques comme Palaeotherium et Anoplotherium disparaissent, et des nouveaux venus d'Asie arrivent, dont de vrais rhinocéros, des hamsters, des castors et des hérissons. Le paléontologue suisse Hans Georg Stehlin a nommé cette rupture la Grande Coupure en 1910. Elle suit le refroidissement brutal du passage Éocène-Oligocène, quand l'Antarctique se couvre de glace et que les saisons deviennent plus marquées."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: Eocene–Oligocene extinction event",
+				"url": "https://en.wikipedia.org/wiki/Eocene%E2%80%93Oligocene_extinction_event"
+			}
+		]
+	},
+	{
+		"id": 239,
+		"importance": 2,
+		"ink": "graphite",
+		"startDate": -44950000,
+		"startUncertainty": 22100000,
+		"endDate": -5333000,
+		"endUncertainty": null,
+		"name": {
+			"en": "Formation of the Alps",
+			"fr": "Formation des Alpes"
+		},
+		"description": {
+			"en": "The Alps rise as the African plate, through its Adriatic spur, pushes north against Europe. A first collision in the Late Cretaceous is followed, once the Piemont-Liguria Ocean between them has sunk under the Adriatic plate, by the main collision in the Paleocene and Eocene, when the Adriatic crust is thrust over the European one. In the Oligocene and Miocene, the subducted slab breaks off and the thickened crust rises and erodes; folded marine rocks become peaks such as Mont Blanc, 4,808 m, and the Matterhorn. Parts of the range still rise by up to 2.5 mm a year, mainly as they rebound from the melting of their ice-age glaciers.",
+			"fr": "Les Alpes s'élèvent quand la plaque africaine, par son éperon adriatique, pousse vers le nord contre l'Europe. Une première collision à la fin du Crétacé est suivie, une fois l'océan Piémont-Ligure qui les séparait englouti sous la plaque adriatique, de la collision principale au Paléocène et à l'Éocène, quand la croûte adriatique chevauche la croûte européenne. À l'Oligocène et au Miocène, la plaque plongeante se détache et la croûte épaissie remonte et s'érode ; des roches marines plissées deviennent des sommets comme le mont Blanc, 4 808 m, et le Cervin. Certaines parties de la chaîne s'élèvent encore jusqu'à 2,5 mm par an, surtout par rebond après la fonte de leurs glaciers de l'ère glaciaire."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: Alps",
+				"url": "https://en.wikipedia.org/wiki/Alps"
+			},
+			{
+				"label": "Wikipedia: Geology of the Alps",
+				"url": "https://en.wikipedia.org/wiki/Geology_of_the_Alps"
+			}
+		]
+	},
+	{
+		"id": 240,
+		"importance": 3,
+		"ink": "vermilion",
+		"date": -5250000,
+		"dateUncertainty": 500000,
+		"name": {
+			"en": "Kauaʻi, the oldest main Hawaiian island",
+			"fr": "Kauaʻi, la plus vieille des grandes îles d'Hawaï"
+		},
+		"description": {
+			"en": "Kauaʻi rises from the ocean about 5 to 5.5 million years ago, the oldest of the main Hawaiian islands after Niʻihau. Like the others, it is built by the Hawaiʻi hotspot, a mantle plume over which the Pacific Plate slides, as John Tuzo Wilson proposed in 1963: each volcano is carried away from its source, dies out and erodes. The hotspot has been building the 6,200 km Hawaiian–Emperor chain for about 80 million years, and the chain's sharp bend, 47 million years old, is put down to a change in the motion of the plate or of the hotspot itself. The Island of Hawaiʻi, 0.7 million years old or less, sits on the hotspot today, and the next island, the Kamaʻehuakanaloa seamount, should break the surface in 10,000 to 100,000 years.",
+			"fr": "Kauaʻi émerge de l'océan il y a environ 5 à 5,5 millions d'années : c'est la plus vieille des grandes îles d'Hawaï après Niʻihau. Comme les autres, elle est bâtie par le point chaud d'Hawaï, un panache du manteau au-dessus duquel glisse la plaque pacifique, comme l'a proposé John Tuzo Wilson en 1963 : chaque volcan est emporté loin de sa source, s'éteint et s'érode. Le point chaud construit depuis environ 80 millions d'années la chaîne Hawaï-Empereur, longue de 6 200 km, dont le coude marqué, vieux de 47 millions d'années, s'expliquerait par un changement du mouvement de la plaque ou du point chaud lui-même. L'île d'Hawaï, vieille de 0,7 million d'années au plus, se trouve aujourd'hui sur le point chaud, et la prochaine île, le mont sous-marin Kamaʻehuakanaloa, devrait émerger dans 10 000 à 100 000 ans."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: Kauaʻi",
+				"url": "https://en.wikipedia.org/wiki/Kaua%CA%BBi"
+			},
+			{
+				"label": "Wikipedia: Hawaii hotspot",
+				"url": "https://en.wikipedia.org/wiki/Hawaii_hotspot"
+			},
+			{
+				"label": "Wikipedia: Hawaiian–Emperor seamount chain",
+				"url": "https://en.wikipedia.org/wiki/Hawaiian%E2%80%93Emperor_seamount_chain"
+			},
+			{
+				"label": "Wikipedia: Hawaiʻi (island)",
+				"url": "https://en.wikipedia.org/wiki/Hawai%CA%BBi_(island)"
+			}
+		]
+	},
+	{
+		"id": 241,
+		"importance": 2,
+		"ink": "ochre",
+		"startDate": -2350000,
+		"startUncertainty": 100000,
+		"endDate": -1650000,
+		"endUncertainty": null,
+		"name": {
+			"en": "Homo habilis",
+			"fr": "Homo habilis"
+		},
+		"description": {
+			"en": "Homo habilis, the \"handy man\", lives in East and South Africa from about 2.4 to 1.65 million years ago. Louis Leakey, Phillip Tobias and John Napier name it in 1964 from fossils of Olduvai Gorge, in Tanzania. With a brain of about 500 to 900 cm³, larger than that of the australopithecines, it makes Oldowan stone tools, used mainly for butchering. Its place in the genus Homo was contested from the start, and it shares its world with Homo erectus, Homo rudolfensis and Paranthropus boisei.",
+			"fr": "Homo habilis, « l'homme habile », vit en Afrique de l'Est et du Sud d'il y a environ 2,4 à 1,65 million d'années. Louis Leakey, Phillip Tobias et John Napier le nomment en 1964 d'après des fossiles des gorges d'Olduvai, en Tanzanie. Avec un cerveau d'environ 500 à 900 cm³, plus gros que celui des australopithèques, il fabrique des outils de pierre de l'Oldowayen, surtout pour découper la viande. Sa place dans le genre Homo a été contestée dès le début, et il partage son monde avec Homo erectus, Homo rudolfensis et Paranthropus boisei."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: Homo habilis",
+				"url": "https://en.wikipedia.org/wiki/Homo_habilis"
+			}
+		]
+	},
+	{
+		"id": 242,
+		"importance": 3,
+		"ink": "madder",
+		"date": -610,
+		"dateUncertainty": 30,
+		"name": {
+			"en": "First coins, in Lydia",
+			"fr": "Premières pièces de monnaie, en Lydie"
+		},
+		"description": {
+			"en": "At the end of the 7th century BCE, the kingdom of Lydia, in western Anatolia, and the Greek cities of Ionia strike the first coins, in electrum, a natural alloy of gold and silver, under kings such as Alyattes; the earliest inscribed one bears the name of a certain Phanes, at Ephesus, around 625–600 BCE. Alyattes' successor Croesus issues the first true gold coins of standard purity and, with silver ones, the first bimetallic money, around 550 BCE. Herodotus already credits the Lydians with the first gold and silver coins. In China, the workshop of Guanzhuang makes bronze spade-shaped coins from about 640 BCE.",
+			"fr": "À la fin du VIIᵉ siècle av. J.-C., le royaume de Lydie, dans l'ouest de l'Anatolie, et les cités grecques d'Ionie frappent les premières pièces, en électrum, un alliage naturel d'or et d'argent, sous des rois comme Alyattes ; la plus ancienne qui porte une inscription donne le nom d'un certain Phanès, à Éphèse, vers 625-600 av. J.-C. Le successeur d'Alyattes, Crésus, émet les premières vraies pièces d'or de pureté constante et, avec des pièces d'argent, la première monnaie bimétallique, vers 550 av. J.-C. Hérodote attribue déjà aux Lydiens les premières pièces d'or et d'argent. En Chine, l'atelier de Guanzhuang produit des pièces de bronze en forme de bêche dès 640 av. J.-C. environ."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: Coin",
+				"url": "https://en.wikipedia.org/wiki/Coin"
+			}
+		]
+	},
+	{
+		"id": 243,
+		"importance": 2,
+		"ink": "indigo",
+		"startDate": -551,
+		"startUncertainty": null,
+		"endDate": -479,
+		"endUncertainty": null,
+		"name": {
+			"en": "Life of Confucius",
+			"fr": "Vie de Confucius"
+		},
+		"description": {
+			"en": "Kong Qiu, Confucius, is born around 551 BCE at Zou, in the state of Lu, now Qufu in China. Minister of Crime of Lu from 501 to 498 BCE, he then leaves the state and travels among its neighbours from 497 to 484 BCE, comes home at 68, and dies around 479 BCE, aged 71 or 72. His disciples collect his sayings in the Analects. Under Emperor Wu of the Han, the works attributed to him become the official imperial philosophy and, from 140 BCE, required reading for the civil service examinations, until 1912.",
+			"fr": "Kong Qiu, Confucius, naît vers 551 av. J.-C. à Zou, dans l'État de Lu, l'actuelle Qufu en Chine. Ministre de la Justice de Lu de 501 à 498 av. J.-C., il quitte ensuite l'État et voyage chez ses voisins de 497 à 484 av. J.-C., rentre chez lui à 68 ans et meurt vers 479 av. J.-C., à 71 ou 72 ans. Ses disciples rassemblent ses paroles dans les Entretiens. Sous l'empereur Wu des Han, les œuvres qui lui sont attribuées deviennent la philosophie impériale officielle et, à partir de 140 av. J.-C., une lecture obligatoire pour les examens de la fonction publique, jusqu'en 1912."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: Confucius",
+				"url": "https://en.wikipedia.org/wiki/Confucius"
+			},
+			{
+				"label": "Wikipedia: Analects",
+				"url": "https://en.wikipedia.org/wiki/Analects"
+			}
+		]
+	},
+	{
+		"id": 244,
+		"importance": 2,
+		"ink": "verdigris",
+		"date": -232000000,
+		"dateUncertainty": 3000000,
+		"name": {
+			"en": "First dinosaurs",
+			"fr": "Premiers dinosaures"
+		},
+		"description": {
+			"en": "The oldest dinosaurs known from substantial remains date to the Carnian, in the Late Triassic: about 233 million years ago in Brazil's Santa Maria Formation, and 231 to 230 million years ago in Argentina's Ischigualasto Formation. Among them, Eoraptor, 1.2 to 1.3 m long and 10 kg or less, probably looks like the common ancestor of all dinosaurs, which suggests that the first dinosaurs were small bipedal predators. Herrerasaurus, from the same Argentine rocks, is much larger: about 6 m long and 350 kg.",
+			"fr": "Les plus anciens dinosaures connus par des restes substantiels datent du Carnien, au Trias supérieur : il y a environ 233 millions d'années dans la formation de Santa Maria, au Brésil, et il y a 231 à 230 millions d'années dans la formation d'Ischigualasto, en Argentine. Parmi eux, Eoraptor, long de 1,2 à 1,3 m pour 10 kg au plus, ressemble sans doute à l'ancêtre commun de tous les dinosaures, ce qui suggère que les premiers dinosaures étaient de petits prédateurs bipèdes. Herrerasaurus, des mêmes roches argentines, est bien plus grand : environ 6 m de long pour 350 kg."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: Dinosaur",
+				"url": "https://en.wikipedia.org/wiki/Dinosaur"
+			},
+			{
+				"label": "Wikipedia: Eoraptor",
+				"url": "https://en.wikipedia.org/wiki/Eoraptor"
+			},
+			{
+				"label": "Wikipedia: Herrerasaurus",
+				"url": "https://en.wikipedia.org/wiki/Herrerasaurus"
+			}
+		]
+	},
+	{
+		"id": 245,
+		"importance": 3,
+		"ink": "madder",
+		"startDate": -155000000,
+		"startUncertainty": null,
+		"endDate": -145000000,
+		"endUncertainty": null,
+		"name": {
+			"en": "Stegosaurus",
+			"fr": "Stegosaurus"
+		},
+		"description": {
+			"en": "Stegosaurus, an armoured four-legged plant-eater of the Late Jurassic, lives between 155 and 145 million years ago in what are now the western United States and Portugal. It bears upright kite-shaped plates along its back, probably mainly for display, and spikes on its tail, most likely for defence against predators. The largest reach about 9 m long and over 6.9 tonnes, yet its braincase is no larger than a dog's.",
+			"fr": "Stegosaurus, un herbivore cuirassé à quatre pattes de la fin du Jurassique, vit il y a 155 à 145 millions d'années dans ce qui est aujourd'hui l'ouest des États-Unis et le Portugal. Il porte sur le dos des plaques dressées en forme de cerf-volant, sans doute surtout pour la parade, et des pointes au bout de la queue, très probablement pour se défendre des prédateurs. Les plus grands atteignent environ 9 m de long et plus de 6,9 tonnes, mais sa boîte crânienne n'est pas plus grande que celle d'un chien."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: Stegosaurus",
+				"url": "https://en.wikipedia.org/wiki/Stegosaurus"
+			}
+		]
+	},
+	{
+		"id": 246,
+		"importance": 3,
+		"ink": "bistre",
+		"startDate": -155600000,
+		"startUncertainty": null,
+		"endDate": -145500000,
+		"endUncertainty": null,
+		"name": {
+			"en": "Brachiosaurus",
+			"fr": "Brachiosaurus"
+		},
+		"description": {
+			"en": "Brachiosaurus, a sauropod of the Late Jurassic, lives in North America about 155.6 to 145.5 million years ago, one of the rarer sauropods of the Morrison Formation. It is 18 to 22 m long, and its subadult holotype is estimated at 28.3 to 46.9 tonnes. Unlike most sauropods, its forelimbs are longer than its hindlimbs, so its trunk slopes steeply. Most popular images of Brachiosaurus actually show Giraffatitan, from Tanzania, first described in 1914 as one of its species.",
+			"fr": "Brachiosaurus, un sauropode de la fin du Jurassique, vit en Amérique du Nord il y a environ 155,6 à 145,5 millions d'années ; c'est l'un des sauropodes les plus rares de la formation de Morrison. Il mesure de 18 à 22 m de long, et son holotype, un individu pas tout à fait adulte, est estimé entre 28,3 et 46,9 tonnes. Contrairement à la plupart des sauropodes, ses pattes avant sont plus longues que ses pattes arrière, si bien que son tronc est fortement incliné. La plupart des images populaires de Brachiosaurus représentent en fait Giraffatitan, de Tanzanie, d'abord décrit en 1914 comme l'une de ses espèces."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: Brachiosaurus",
+				"url": "https://en.wikipedia.org/wiki/Brachiosaurus"
+			}
+		]
+	},
+	{
+		"id": 247,
+		"importance": 3,
+		"ink": "vermilion",
+		"date": -124790000,
+		"dateUncertainty": 1340000,
+		"name": {
+			"en": "Sinosauropteryx, the first feathered dinosaur found",
+			"fr": "Sinosauropteryx, le premier dinosaure à plumes découvert"
+		},
+		"description": {
+			"en": "Found in August 1996 by Li Yumin, a farmer and part-time fossil hunter, in the Yixian Formation of Liaoning, in north-eastern China, Sinosauropteryx is the first dinosaur outside the birds and their close relatives found with evidence of feathers: a coat of very simple filaments. It is a small Early Cretaceous predator with an unusually long tail, up to 1.07 m long and about 0.55 kg. Structures preserved in its feathers show its colour pattern: a countershaded body and a banded tail.",
+			"fr": "Découvert en août 1996 par Li Yumin, agriculteur et chasseur de fossiles à ses heures, dans la formation d'Yixian, au Liaoning, dans le nord-est de la Chine, Sinosauropteryx est le premier dinosaure hors des oiseaux et de leurs proches parents trouvé avec des traces de plumes : un pelage de filaments très simples. C'est un petit prédateur du Crétacé inférieur à la queue exceptionnellement longue, jusqu'à 1,07 m de long pour environ 0,55 kg. Des structures conservées dans ses plumes révèlent ses couleurs : un corps à contre-ombrage et une queue rayée."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: Sinosauropteryx",
+				"url": "https://en.wikipedia.org/wiki/Sinosauropteryx"
+			}
+		]
+	},
+	{
+		"id": 248,
+		"importance": 3,
+		"ink": "verdigris",
+		"startDate": -69000000,
+		"startUncertainty": 1000000,
+		"endDate": -66040000,
+		"endUncertainty": 100000,
+		"name": {
+			"en": "Triceratops",
+			"fr": "Triceratops"
+		},
+		"description": {
+			"en": "Triceratops, the best-known horned dinosaur, lives at the very end of the Cretaceous, about 69 to 66 million years ago, on Laramidia, the island continent that is now western North America. About 8 to 9 m long and up to 6 to 10 tonnes, it bears a frill and three horns on its face, long seen as defensive weapons. It shares its landscape with Tyrannosaurus rex, which most likely preyed on it, and is one of the last non-avian dinosaurs, until the Cretaceous–Paleogene extinction.",
+			"fr": "Triceratops, le plus connu des dinosaures à cornes, vit à la toute fin du Crétacé, il y a environ 69 à 66 millions d'années, sur Laramidia, le continent insulaire qui forme aujourd'hui l'ouest de l'Amérique du Nord. Long d'environ 8 à 9 m et pesant jusqu'à 6 à 10 tonnes, il porte une collerette et trois cornes sur la face, longtemps vues comme des armes de défense. Il partage son milieu avec Tyrannosaurus rex, qui en faisait très probablement sa proie, et compte parmi les derniers dinosaures non aviens, jusqu'à l'extinction Crétacé-Paléogène."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: Triceratops",
+				"url": "https://en.wikipedia.org/wiki/Triceratops"
+			}
+		]
 	}
 ]
