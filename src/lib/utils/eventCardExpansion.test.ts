@@ -11,7 +11,7 @@ import {
 	EXPANDED_CARD_MARGIN_PX,
 	getExpandedEventCardGeometry,
 } from "#lib/utils/eventCardExpansion.js"
-import { formatSourcesLine } from "#lib/utils/formatters.js"
+import { formatSourcesLine } from "#lib/utils/sourcesFormat.js"
 
 const SHORT = "Sudden appearance of most modern animal phyla."
 const LONG = Array.from(

@@ -9,8 +9,8 @@ import {
 } from "#lib/constants/index.js"
 import { currentLocale } from "#lib/stores/localeStore.js"
 import type { TimelineTick } from "#lib/types/index.js"
-import { formatDate } from "#lib/utils/formatters.js"
 import { getNeatlineSegments } from "#lib/utils/timelineNeatline.js"
+import { formatDate } from "#lib/utils/yearFormat.js"
 
 interface Props {
 	zoomLevel: number

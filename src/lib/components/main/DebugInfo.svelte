@@ -12,7 +12,7 @@ import {
 	type DebugValue,
 	roundForDebug,
 } from "#lib/utils/debugSnapshot.js"
-import { formatDate, formatLargeNumber } from "#lib/utils/formatters.js"
+import { formatDate, formatLargeNumber } from "#lib/utils/yearFormat.js"
 import { PUBLIC_ENV } from "$app/env/public"
 
 interface Props {

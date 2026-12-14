@@ -18,7 +18,6 @@ import {
 	TIMELINE_NAVIGATOR_THUMB_HEIGHT_RATIO,
 } from "#lib/constants/index.js"
 import { currentLocale } from "#lib/stores/localeStore.js"
-import { formatDate } from "#lib/utils/formatters.js"
 import { POINTER_DRAG_THRESHOLD_PX } from "#lib/utils/pointerClickOrDrag.js"
 import { screenToTimelineX } from "#lib/utils/timelineCoordinates.js"
 import {
@@ -28,6 +27,7 @@ import {
 	thumbLeftXToLeftEdgeYear,
 	trackXToYear,
 } from "#lib/utils/timelineNavigator.js"
+import { formatDate } from "#lib/utils/yearFormat.js"
 
 interface Props {
 	leftEdgeYear: number

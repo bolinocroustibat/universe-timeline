@@ -84,7 +84,7 @@ Point-tier markers use `w-px` and `snapLayoutX()` — same positioning formula a
 ## Remaining follow-ups
 
 - **Per-event colors** — optional `color` field on events (type + `getEventColor()` util)
-- **Date range formatting** — `formatDateRange()` / `formatDateWithUncertainty()` in [`formatters.ts`](../../src/lib/utils/formatters.ts)
+- **Date range formatting** — `formatDateRange()` / `formatDateWithUncertainty()` in [`yearFormat.ts`](../../src/lib/utils/yearFormat.ts)
 - **Timeline as content background** (README UX #1) — label band refactor
 - Geological period uncertainty rendering (`startUncertainty` / `endUncertainty`) — separate future task
 - Images in detail views

@@ -1,6 +1,6 @@
 <script lang="ts">
 import { currentLocale } from "#lib/stores/localeStore.js"
-import { formatDate, formatUncertaintyMargin } from "#lib/utils/formatters.js"
+import { formatDate, formatUncertaintyMargin } from "#lib/utils/yearFormat.js"
 
 /**
  * A period boundary magnified: the Cambrian–Ordovician, 486.85 Ma ± 1.5 Ma, drawn from

@@ -26,13 +26,13 @@ import {
 	sortLayoutsForPainting,
 } from "#lib/utils/eventLayout.js"
 import { getEventDateRange, isEventRangeVisible } from "#lib/utils/eventSpan.js"
-import { formatSourcesLine } from "#lib/utils/formatters.js"
 import {
 	buildGeologicalPeriodIndex,
 	buildVisibleGeologicalPeriodLayouts,
 	getGeologicalPeriodCardGeometry,
 	getGeologicalPeriodUnfoldedGeometry,
 } from "#lib/utils/geologicalPeriodLayout.js"
+import { formatSourcesLine } from "#lib/utils/sourcesFormat.js"
 import { getClampedSpanPosition } from "#lib/utils/spanPosition.js"
 import { computeTimelineStage } from "#lib/utils/timelineStage.js"
 

@@ -91,9 +91,9 @@ Refactor `performCenteredZoom`, wheel pan, arrow pan, and content pan in `Main.s
 
 ### Label row layout
 
-- **Center date**: `formatDate(centerYear, $currentLocale)` — reuse [`formatters.ts`](../../src/lib/utils/formatters.ts).
+- **Center date**: `formatDate(centerYear, $currentLocale)` — reuse [`yearFormat.ts`](../../src/lib/utils/yearFormat.ts).
 - **Position**: centered under thumb center X, with edge clamping (same pattern as `getEventCardXPosition` in [`EventCard.svelte`](../../src/lib/components/main/content/EventCard.svelte): keep text box inside track bounds).
-- **Tier label**: human-readable, localized string from `currentScale.tierId` ([`zoom.ts`](../../src/lib/constants/zoom.ts) tiers: `universe`, `hundred-million`, `ten-million`, `million`, `hundred-thousand`, `ten-thousand`, `thousand`, `century`). Add `formatZoomTierLabel(tierId, locale)` in `formatters.ts` with an `en`/`fr` map (no new store).
+- **Tier label**: human-readable, localized string from `currentScale.tierId` ([`zoom.ts`](../../src/lib/constants/zoom.ts) tiers: `universe`, `hundred-million`, `ten-million`, `million`, `hundred-thousand`, `ten-thousand`, `thousand`, `century`). Add `formatZoomTierLabel(tierId, locale)` in `scaleFormat.ts` with an `en`/`fr` map (no new store).
 
 ### Wheel handler scope
 
@@ -160,7 +160,7 @@ Use `formatLargeNumber` / `toFixed(1)` for numeric values; reuse `formatZoomTier
 1. **Add navigator constants** to [`layout.ts`](../../src/lib/constants/layout.ts) and export from [`constants/index.ts`](../../src/lib/constants/index.ts).
 2. **Create [`timelineViewport.ts`](../../src/lib/utils/timelineViewport.ts)** — `computeCenteredLeftEdgeOffset`, `clampLeftEdgeOffset`; refactor `Main.svelte` pan/zoom to use it.
 3. **Create [`timelineNavigator.ts`](../../src/lib/utils/timelineNavigator.ts)** — `yearToTrackX`, `trackXToYear`, `clampCenteredLabelX`.
-4. **Add `formatZoomTierLabel`** to [`formatters.ts`](../../src/lib/utils/formatters.ts) (en/fr).
+4. **Add `formatZoomTierLabel`** to [`scaleFormat.ts`](../../src/lib/utils/scaleFormat.ts) (en/fr).
 5. **Build [`TimelineNavigator.svelte`](../../src/lib/components/main/TimelineNavigator.svelte)** — track, thumb drag, track click, label row; report `trackWidth` to parent on resize.
 6. **Wire in [`Main.svelte`](../../src/lib/components/main/Main.svelte)** — mount navigator below `pan-container`; pass `centerYear`, `tierId`, `onNavigateToCenterYear`; move `onwheel` to `pan-container`; derive navigator debug metrics and pass to `DebugInfo`.
 7. **Extend [`DebugInfo.svelte`](../../src/lib/components/main/DebugInfo.svelte)** — add Navigator section with track width, thumb position, axis %, tier ID, label clamp status (only when `PUBLIC_DEBUG=true`).

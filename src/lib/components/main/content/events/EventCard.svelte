@@ -25,14 +25,14 @@ import {
 	type VisibleHill,
 } from "#lib/utils/eventTalon.js"
 import {
-	formatDate,
-	formatDateRange,
-	formatUncertaintyMargin,
-} from "#lib/utils/formatters.js"
-import {
 	bindDismissClick,
 	bindPointerClick,
 } from "#lib/utils/pointerClickOrDrag.js"
+import {
+	formatDate,
+	formatDateRange,
+	formatUncertaintyMargin,
+} from "#lib/utils/yearFormat.js"
 
 /**
  * Atlas "lavis" event: a card washed with the event's ink, linked to the time axis:

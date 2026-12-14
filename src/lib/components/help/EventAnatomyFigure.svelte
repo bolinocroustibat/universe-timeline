@@ -2,7 +2,7 @@
 import HelpCard from "#lib/components/help/HelpCard.svelte"
 import HelpHill from "#lib/components/help/HelpHill.svelte"
 import { currentLocale } from "#lib/stores/localeStore.js"
-import { formatDate, formatDateRange } from "#lib/utils/formatters.js"
+import { formatDate, formatDateRange } from "#lib/utils/yearFormat.js"
 
 /**
  * The Cambrian explosion dissected: its card and hill, with numbered callouts.

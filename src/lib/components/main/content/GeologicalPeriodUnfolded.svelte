@@ -3,7 +3,7 @@ import SourcesNote from "#lib/components/main/content/SourcesNote.svelte"
 import { TIME_CONSTANTS } from "#lib/constants/index.js"
 import { currentLocale } from "#lib/stores/localeStore.js"
 import { DETAIL_POPOVER_Z_INDEX } from "#lib/utils/detailPopoverLayout.js"
-import { formatGeologicalPeriodSpan } from "#lib/utils/formatters.js"
+import { formatGeologicalPeriodSpan } from "#lib/utils/geologicalAgeFormat.js"
 import type {
 	GeologicalPeriodUnfoldedGeometry,
 	GeologicalPeriodWithLayout,

@@ -1,7 +1,7 @@
 <script lang="ts">
 import { currentLocale } from "#lib/stores/localeStore.js"
 import type { Source } from "#lib/types/index.js"
-import { formatEventSourceLabel } from "#lib/utils/formatters.js"
+import { formatEventSourceLabel } from "#lib/utils/sourcesFormat.js"
 
 /**
  * The sources of an unfolded event card or period, as a footnote under its description:

@@ -13,7 +13,7 @@ import {
 	clampCardToViewport,
 	type EventLayout,
 } from "#lib/utils/eventLayout.js"
-import { formatSourcesLine } from "#lib/utils/formatters.js"
+import { formatSourcesLine } from "#lib/utils/sourcesFormat.js"
 
 /**
  * Gap kept between an unfolded card and the viewport sides / zone top (px). On the

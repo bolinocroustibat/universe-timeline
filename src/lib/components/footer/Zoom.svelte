@@ -13,7 +13,7 @@ import {
 	formatTimelineScale,
 	formatZoomTierLabel,
 	getTimelineScaleBar,
-} from "#lib/utils/formatters.js"
+} from "#lib/utils/scaleFormat.js"
 import { screenToTimelineX } from "#lib/utils/timelineCoordinates.js"
 
 let { onZoomRequest }: { onZoomRequest: (zoomLevel: number) => void } = $props()
