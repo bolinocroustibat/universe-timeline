@@ -14,6 +14,7 @@ import {
 	formatZoomTierLabel,
 	getTimelineScaleBar,
 } from "#lib/utils/formatters.js"
+import { screenToTimelineX } from "#lib/utils/timelineCoordinates.js"
 
 let { onZoomRequest }: { onZoomRequest: (zoomLevel: number) => void } = $props()
 
@@ -89,6 +90,29 @@ function increaseZoom() {
 	onZoomRequest(Math.min(MAX_ZOOM_LEVEL, $zoomLevel + 1))
 }
 
+function zoomToPointer(e: PointerEvent) {
+	const x = screenToTimelineX(
+		e.currentTarget as HTMLElement,
+		e.clientX,
+		e.clientY,
+	)
+	const level = Math.round((x / wedgeWidth) * (MAX_ZOOM_LEVEL - 1)) + 1
+	const clampedLevel = Math.min(MAX_ZOOM_LEVEL, Math.max(1, level))
+	if (clampedLevel !== $zoomLevel) onZoomRequest(clampedLevel)
+}
+
+function handleWedgePointerDown(e: PointerEvent) {
+	if (e.button !== 0) return
+	;(e.currentTarget as HTMLElement).setPointerCapture(e.pointerId)
+	zoomToPointer(e)
+}
+
+function handleWedgePointerMove(e: PointerEvent) {
+	if ((e.currentTarget as HTMLElement).hasPointerCapture(e.pointerId)) {
+		zoomToPointer(e)
+	}
+}
+
 function handleSliderInput(e: Event) {
 	const value = Number((e.currentTarget as HTMLInputElement).value)
 	onZoomRequest(value)
@@ -113,9 +137,16 @@ function handleSliderInput(e: Event) {
 	</button>
 
 	<!-- Engraved wedge with a vermilion lens, the scale bar under it; a transparent native
-	     range input on top keeps drag + keyboard support -->
+	     range input on top keeps keyboard support; the wedge takes the pointer -->
 	<div class="flex flex-col items-center gap-1.5">
-	<div class="relative h-[32px]" style:width="{wedgeWidth}px">
+	<!-- svelte-ignore a11y_no_static_element_interactions -->
+	<div
+		class="relative h-[32px] touch-none cursor-grab active:cursor-grabbing"
+		style:width="{wedgeWidth}px"
+		title="{labels.zoomLevel[$currentLocale]} {$zoomLevel} / {MAX_ZOOM_LEVEL} — {tierLabel}"
+		onpointerdown={handleWedgePointerDown}
+		onpointermove={handleWedgePointerMove}
+	>
 		<svg
 			class="absolute left-0 top-[5px] overflow-visible text-foreground"
 			width={wedgeWidth}
@@ -163,8 +194,7 @@ function handleSliderInput(e: Event) {
 			oninput={handleSliderInput}
 			aria-label={labels.zoomLevel[$currentLocale]}
 			aria-valuetext="{$zoomLevel} / {MAX_ZOOM_LEVEL} — {tierLabel}"
-			title="{labels.zoomLevel[$currentLocale]} {$zoomLevel} / {MAX_ZOOM_LEVEL} — {tierLabel}"
-			class="peer absolute inset-x-0 top-0 z-10 h-[32px] w-full cursor-grab active:cursor-grabbing opacity-0"
+			class="peer pointer-events-none absolute inset-x-0 top-0 z-10 h-[32px] w-full opacity-0"
 		/>
 		<!-- The lens: a vermilion ring with a dot, like a magnifying glass's lens -->
 		<div
