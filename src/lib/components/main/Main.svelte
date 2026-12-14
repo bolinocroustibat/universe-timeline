@@ -135,13 +135,9 @@ function updateViewportWidth() {
 	}
 }
 
-function applyPanFromScreenDelta(deltaX: number) {
-	const newLeftEdgeYearOffset =
-		panStartLeftEdgeYearOffset - deltaX * yearsPerPixel
-	leftEdgeYearOffset = clampLeftEdgeOffset(
-		newLeftEdgeYearOffset,
-		viewportYearSpan,
-	)
+/** Moves the view's left edge, kept within the timeline */
+function moveLeftEdgeTo(offset: number): void {
+	leftEdgeYearOffset = clampLeftEdgeOffset(offset, viewportYearSpan)
 }
 
 function handleDragMove(e: PointerEvent) {
@@ -155,7 +151,7 @@ function handleDragMove(e: PointerEvent) {
 		e.clientX,
 		e.clientY,
 	)
-	applyPanFromScreenDelta(deltaX)
+	moveLeftEdgeTo(panStartLeftEdgeYearOffset - deltaX * yearsPerPixel)
 }
 
 function isCardTarget(target: Element | null): boolean {
@@ -167,22 +163,26 @@ function isCardTarget(target: Element | null): boolean {
 	)
 }
 
-function stopDragging(e: PointerEvent) {
-	if (e.pointerId !== dragPointerId || !containerElement) return
-
-	const moved = Math.hypot(e.clientX - startClientX, e.clientY - startClientY)
-	const tapTarget = pointerDownTarget
-	pointerDownTarget = null
-
+/** Ends the drag under way: releases its pointer and stops following it */
+function endDrag(): void {
+	if (dragPointerId === null || !containerElement) return
+	if (containerElement.hasPointerCapture(dragPointerId)) {
+		containerElement.releasePointerCapture(dragPointerId)
+	}
 	dragPointerId = null
+	pointerDownTarget = null
 	window.removeEventListener("pointermove", handleDragMove)
 	window.removeEventListener("pointerup", stopDragging)
 	window.removeEventListener("pointercancel", stopDragging)
-
-	if (containerElement.hasPointerCapture(e.pointerId)) {
-		containerElement.releasePointerCapture(e.pointerId)
-	}
 	containerElement.style.cursor = "grab"
+}
+
+function stopDragging(e: PointerEvent) {
+	if (e.pointerId !== dragPointerId) return
+
+	const moved = Math.hypot(e.clientX - startClientX, e.clientY - startClientY)
+	const tapTarget = pointerDownTarget
+	endDrag()
 
 	// A tap, not a gesture cancelled by the browser or the system
 	if (
@@ -236,8 +236,7 @@ onMount(() => {
 		// Held key: the pan interval already runs, ignore the key's auto-repeat
 		if (event.repeat && keyboardPanKey === event.key) return
 		keyboardPanKey = event.key
-		if (event.key === "ArrowLeft") startPanEarlier()
-		else startPanLater()
+		startPan(event.key === "ArrowLeft" ? -1 : 1)
 	}
 
 	const handleKeyup = (event: KeyboardEvent) => {
@@ -440,17 +439,7 @@ function startPinch(): void {
 	const geometry = getPinchGeometry()
 	if (!geometry || !containerElement) return
 	// End the first finger's drag, without the tap it would read on release
-	if (dragPointerId !== null) {
-		if (containerElement.hasPointerCapture(dragPointerId)) {
-			containerElement.releasePointerCapture(dragPointerId)
-		}
-		dragPointerId = null
-		pointerDownTarget = null
-		window.removeEventListener("pointermove", handleDragMove)
-		window.removeEventListener("pointerup", stopDragging)
-		window.removeEventListener("pointercancel", stopDragging)
-		containerElement.style.cursor = "grab"
-	}
+	endDrag()
 	// Neither finger clicks the card it may rest on when lifted
 	cancelPointerClicks(touchPoints.keys())
 	pinch = {
@@ -505,14 +494,6 @@ function handleTouchEnd(e: PointerEvent): void {
 		window.removeEventListener("pointerup", handleTouchEnd)
 		window.removeEventListener("pointercancel", handleTouchEnd)
 	}
-}
-
-function handlePointerUp(e: PointerEvent) {
-	stopDragging(e)
-}
-
-function handlePointerCancel(e: PointerEvent) {
-	stopDragging(e)
 }
 
 /** Can this element still scroll vertically in the wheel's direction? */
@@ -576,12 +557,7 @@ function handleWheel(e: WheelEvent) {
 
 	if (Math.abs(panLayoutDelta) > Math.abs(zoomScreenDelta)) {
 		finishZoomAnimation()
-		const newLeftEdgeYearOffset =
-			leftEdgeYearOffset + panLayoutDelta * yearsPerPixel
-		leftEdgeYearOffset = clampLeftEdgeOffset(
-			newLeftEdgeYearOffset,
-			viewportYearSpan,
-		)
+		moveLeftEdgeTo(leftEdgeYearOffset + panLayoutDelta * yearsPerPixel)
 	} else if (zoomScreenDelta !== 0) {
 		// Browsers report a trackpad pinch as a wheel event with ctrlKey set
 		applyWheelZoom(
@@ -626,8 +602,7 @@ function navigateToCenterYear(targetCenterYear: number) {
 
 function navigateToLeftEdgeYear(targetLeftEdgeYear: number) {
 	finishZoomAnimation()
-	const offset = targetLeftEdgeYear - TIME_CONSTANTS.START_YEAR
-	leftEdgeYearOffset = clampLeftEdgeOffset(offset, viewportYearSpan)
+	moveLeftEdgeTo(targetLeftEdgeYear - TIME_CONSTANTS.START_YEAR)
 }
 
 /**
@@ -663,46 +638,26 @@ function performZoom(
 // Arrow panning functions
 let panInterval: ReturnType<typeof setInterval> | undefined
 
-function panEarlier() {
+type PanDirection = -1 | 1
+
+function canPan(direction: PanDirection): boolean {
+	return direction < 0 ? canPanEarlier : canPanLater
+}
+
+/** One step of a held arrow: 1% of the viewport width, earlier (-1) or later (1) */
+function panStep(direction: PanDirection): void {
 	finishZoomAnimation()
-	const panDistance = viewportWidth * 0.01 // Pan 1% of viewport width per step
-	const newLeftEdgeYearOffset = leftEdgeYearOffset - panDistance * yearsPerPixel
-	leftEdgeYearOffset = clampLeftEdgeOffset(
-		newLeftEdgeYearOffset,
-		viewportYearSpan,
+	moveLeftEdgeTo(
+		leftEdgeYearOffset + direction * viewportWidth * 0.01 * yearsPerPixel,
 	)
-	if (!canPanEarlier) {
-		stopPanning()
-	}
+	if (!canPan(direction)) stopPanning()
 }
 
-function panLater() {
-	finishZoomAnimation()
-	const panDistance = viewportWidth * 0.01 // Pan 1% of viewport width per step
-	const newLeftEdgeYearOffset = leftEdgeYearOffset + panDistance * yearsPerPixel
-	leftEdgeYearOffset = clampLeftEdgeOffset(
-		newLeftEdgeYearOffset,
-		viewportYearSpan,
-	)
-	if (!canPanLater) {
-		stopPanning()
-	}
-}
-
-function startPanEarlier() {
-	if (!canPanEarlier) return
+function startPan(direction: PanDirection): void {
+	if (!canPan(direction)) return
 	stopPanning()
-	panEarlier()
-	panInterval = setInterval(panEarlier, 16) // ~60fps for smooth movement
-	window.addEventListener("pointerup", stopPanning)
-	window.addEventListener("pointercancel", stopPanning)
-}
-
-function startPanLater() {
-	if (!canPanLater) return
-	stopPanning()
-	panLater()
-	panInterval = setInterval(panLater, 16) // ~60fps for smooth movement
+	panStep(direction)
+	panInterval = setInterval(() => panStep(direction), 16) // ~60fps
 	window.addEventListener("pointerup", stopPanning)
 	window.addEventListener("pointercancel", stopPanning)
 }
@@ -768,8 +723,8 @@ function handleNavigatorTrackWidthChange(width: number) {
 		<div
 			bind:this={containerElement}
 			onpointerdown={handlePointerDown}
-			onpointerup={handlePointerUp}
-			onpointercancel={handlePointerCancel}
+			onpointerup={stopDragging}
+			onpointercancel={stopDragging}
 			onwheel={handleWheel}
 			class="pan-container flex-1 w-full flex flex-col overflow-hidden cursor-grab select-none relative"
 		>
@@ -790,8 +745,8 @@ function handleNavigatorTrackWidthChange(width: number) {
 			/>
 
 			<!-- Navigation arrows -->
-			<LeftArrow disabled={!canPanEarlier} onPointerDown={startPanEarlier} />
-			<RightArrow disabled={!canPanLater} onPointerDown={startPanLater} />
+			<LeftArrow disabled={!canPanEarlier} onPointerDown={() => startPan(-1)} />
+			<RightArrow disabled={!canPanLater} onPointerDown={() => startPan(1)} />
 		</div>
 	</div>
 
