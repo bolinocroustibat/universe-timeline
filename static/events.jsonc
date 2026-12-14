@@ -3416,8 +3416,8 @@
 		"id": 165,
 		"importance": 3,
 		"ink": "madder",
-		"startDate": -68000000,
-		"startUncertainty": null,
+		"startDate": -69000000,
+		"startUncertainty": 1000000,
 		"endDate": -66040000,
 		"endUncertainty": 100000,
 		"name": {
@@ -3425,8 +3425,8 @@
 			"fr": "Tyrannosaurus rex"
 		},
 		"description": {
-			"en": "Tyrannosaurus rex lives in western North America, then an island continent called Laramidia, from about 68 million years ago until the Cretaceous–Paleogene extinction. The largest reach about 12 to 13 m long and nearly 9 tonnes, among the largest land predators known. It is by far the largest carnivore of its environment and one of the last non-avian dinosaurs.",
-			"fr": "Tyrannosaurus rex vit dans l'ouest de l'Amérique du Nord, alors un continent insulaire appelé Laramidia, d'il y a environ 68 millions d'années jusqu'à l'extinction Crétacé-Paléogène. Les plus grands atteignent 12 à 13 m de long et près de 9 tonnes, ce qui le place parmi les plus grands prédateurs terrestres connus. C'est de loin le plus grand carnivore de son milieu et l'un des derniers dinosaures non aviens."
+			"en": "Tyrannosaurus rex lives in western North America, then an island continent called Laramidia, from about 69 million years ago until the Cretaceous–Paleogene extinction. The largest reach about 12 to 13 m long and nearly 9 tonnes, among the largest land predators known. It is by far the largest carnivore of its environment and one of the last non-avian dinosaurs.",
+			"fr": "Tyrannosaurus rex vit dans l'ouest de l'Amérique du Nord, alors un continent insulaire appelé Laramidia, d'il y a environ 69 millions d'années jusqu'à l'extinction Crétacé-Paléogène. Les plus grands atteignent 12 à 13 m de long et près de 9 tonnes, ce qui le place parmi les plus grands prédateurs terrestres connus. C'est de loin le plus grand carnivore de son milieu et l'un des derniers dinosaures non aviens."
 		},
 		"sources": [
 			{
