@@ -10,6 +10,7 @@ let { disabled = false, onPointerDown }: Props = $props()
 <button
 	data-pan-arrow
 	{disabled}
+	tabindex="-1"
 	onpointerdown={onPointerDown}
 	class="absolute left-4 top-1/2 -translate-y-1/2 w-11 h-11 bg-background/90 border border-foreground flex items-center justify-center z-[1001] text-foreground transition-colors duration-200 disabled:invisible enabled:hover:bg-surface enabled:hover:cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
 	aria-label="Pan timeline left"
