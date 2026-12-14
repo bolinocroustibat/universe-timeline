@@ -22,6 +22,7 @@ import {
 	getHillHitZIndex,
 	getTalonHeights,
 	getVisibleHill,
+	type VisibleHill,
 } from "#lib/utils/eventTalon.js"
 import {
 	formatDate,
@@ -194,6 +195,16 @@ const talonHitBottom = $derived(
 )
 const talonHitLength = $derived(hillView ? hangHeight : talonHeight)
 
+/** Box of a talon layer (the line, or its wider hit area), centred on the date */
+function talonBoxStyle(width: number): string {
+	return `--lift: ${lift}px; left: ${markerX - width / 2}px; width: ${width}px; bottom: ${talonHitBottom}px; height: calc(${talonHitLength}px + var(--lift)); z-index: ${layers.talonZIndex};`
+}
+
+/** Box of a hill layer (the drawing, or its hit area), on the axis */
+function hillBoxStyle(hill: VisibleHill, zIndex: number): string {
+	return `left: ${hill.left}px; bottom: ${STAGE_AXIS_PX}px; width: ${hill.width}px; height: ${EVENT_HILL_HEIGHT_PX}px; z-index: ${zIndex};`
+}
+
 /** Duration of the unfold/fold animation (ms); matches the `.is-folding` transition. */
 const FOLD_ANIMATION_MS = 220
 
@@ -253,7 +264,7 @@ function handlePointerLeave(): void {
 		in:fadeIn|global={layout.event}
 		out:fadeOut|global={layout.event}
 		class="absolute pointer-events-none overflow-visible"
-		style="left: {hillView.left}px; bottom: {STAGE_AXIS_PX}px; width: {hillView.width}px; height: {EVENT_HILL_HEIGHT_PX}px; z-index: {layers.talonZIndex};"
+		style={hillBoxStyle(hillView, layers.talonZIndex)}
 		viewBox="0 0 {hillView.width} {EVENT_HILL_HEIGHT_PX}"
 		aria-hidden="true"
 	>
@@ -289,7 +300,7 @@ function handlePointerLeave(): void {
 		in:fadeIn|global={layout.event}
 		out:fadeOut|global={layout.event}
 		class="absolute pointer-events-none overflow-visible"
-		style="left: {hillView.left}px; bottom: {STAGE_AXIS_PX}px; width: {hillView.width}px; height: {EVENT_HILL_HEIGHT_PX}px; z-index: {hillHitZIndex};"
+		style={hillBoxStyle(hillView, hillHitZIndex)}
 		viewBox="0 0 {hillView.width} {EVENT_HILL_HEIGHT_PX}"
 		aria-hidden="true"
 	>
@@ -315,7 +326,7 @@ function handlePointerLeave(): void {
 		out:fadeOut|global={layout.event}
 		data-event-talon
 		class="event-talon-line absolute cursor-pointer"
-		style="--lift: {lift}px; left: {markerX - EVENT_TALON_HIT_WIDTH_PX / 2}px; width: {EVENT_TALON_HIT_WIDTH_PX}px; bottom: {talonHitBottom}px; height: calc({talonHitLength}px + var(--lift)); z-index: {layers.talonZIndex};"
+		style={talonBoxStyle(EVENT_TALON_HIT_WIDTH_PX)}
 		aria-hidden="true"
 		use:bindPointerClick={select}
 		onpointerenter={handlePointerEnter}
@@ -394,7 +405,7 @@ function handlePointerLeave(): void {
 		in:fadeIn|global={layout.event}
 		out:fadeOut|global={layout.event}
 		class="event-talon-line absolute pointer-events-none"
-		style="--lift: {lift}px; left: {markerX - EVENT_TALON_WIDTH_PX / 2}px; width: {EVENT_TALON_WIDTH_PX}px; bottom: {talonHitBottom}px; height: calc({talonHitLength}px + var(--lift)); background: {inkColor}; z-index: {layers.talonZIndex};"
+		style="{talonBoxStyle(EVENT_TALON_WIDTH_PX)} background: {inkColor};"
 		aria-hidden="true"
 	></div>
 {/if}
