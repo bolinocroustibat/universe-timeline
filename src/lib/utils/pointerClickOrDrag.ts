@@ -46,8 +46,9 @@ export function bindPointerClick(
 
 		cleanup()
 
-		// Part of a pinch: no click
-		if (cancelledPointers.has(e.pointerId)) return
+		// Cancelled by the browser (it took the gesture over to scroll), or part of a
+		// pinch: no click
+		if (e.type === "pointercancel" || cancelledPointers.has(e.pointerId)) return
 
 		if (!dragged) {
 			onClick()
