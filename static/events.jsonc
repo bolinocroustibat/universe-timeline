@@ -3063,10 +3063,10 @@
 		"id": 150,
 		"importance": 2,
 		"ink": "indigo",
-		"startDate": -497050000,
-		"startUncertainty": null,
-		"endDate": -467330000,
-		"endUncertainty": null,
+		"startDate": -497000000,
+		"startUncertainty": 4000000,
+		"endDate": -467000000,
+		"endUncertainty": 4000000,
 		"name": {
 			"en": "Great Ordovician Biodiversification Event",
 			"fr": "Grande biodiversification ordovicienne"
@@ -3301,9 +3301,9 @@
 		"importance": 2,
 		"ink": "graphite",
 		"startDate": -3700000000,
-		"startUncertainty": null,
-		"endDate": -3000000000,
-		"endUncertainty": null,
+		"startUncertainty": 200000000,
+		"endDate": -2600000000,
+		"endUncertainty": 1200000000,
 		"name": {
 			"en": "Mars dries out",
 			"fr": "Mars s'assèche"
@@ -3804,9 +3804,9 @@
 		"importance": 2,
 		"ink": "bistre",
 		"startDate": -3500000000,
-		"startUncertainty": null,
+		"startUncertainty": 200000000,
 		"endDate": -3000000000,
-		"endUncertainty": null,
+		"endUncertainty": 200000000,
 		"name": {
 			"en": "The maria, volcanic seas of the Moon",
 			"fr": "Les mers lunaires, plaines volcaniques de la Lune"
@@ -3877,9 +3877,9 @@
 		"importance": 2,
 		"ink": "graphite",
 		"startDate": -1800000000,
-		"startUncertainty": null,
+		"startUncertainty": 200000000,
 		"endDate": -800000000,
-		"endUncertainty": null,
+		"endUncertainty": 100000000,
 		"name": {
 			"en": "The Boring Billion",
 			"fr": "Le « milliard ennuyeux »"
@@ -4645,9 +4645,9 @@
 		"importance": 2,
 		"ink": "graphite",
 		"startDate": -12500000000,
-		"startUncertainty": null,
+		"startUncertainty": 1000000000,
 		"endDate": -11000000000,
-		"endUncertainty": null,
+		"endUncertainty": 1000000000,
 		"name": {
 			"en": "Formation of the Milky Way's globular clusters",
 			"fr": "Formation des amas globulaires de la Voie lactée"
@@ -5012,9 +5012,9 @@
 		"importance": 2,
 		"ink": "graphite",
 		"startDate": -850000000,
-		"startUncertainty": null,
+		"startUncertainty": 100000000,
 		"endDate": -540000000,
-		"endUncertainty": null,
+		"endUncertainty": 40000000,
 		"name": {
 			"en": "Neoproterozoic Oxygenation Event",
 			"fr": "Oxygénation néoprotérozoïque"
