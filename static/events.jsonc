@@ -5139,8 +5139,8 @@
 		"id": 230,
 		"importance": 3,
 		"ink": "vermilion",
-		"startDate": -20000000,
-		"startUncertainty": 8000000,
+		"startDate": -23000000,
+		"startUncertainty": 6000000,
 		"endDate": -3600000,
 		"endUncertainty": 200000,
 		"name": {
