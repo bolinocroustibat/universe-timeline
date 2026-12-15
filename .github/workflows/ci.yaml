@@ -109,10 +109,14 @@ jobs:
             docker compose down
             docker compose up -d
 
-            # Verify service is running
-            sleep 3  # Give the service time to start
-            if ! docker compose ps --format json | grep -q "running"; then
-              docker compose logs
+            # Verify the app responds. -L follows the redirect from / to the locale page.
+            # --retry-all-errors leaves it time to start: it also retries refused connections.
+            # || true: if the container crashed, curl fails below and the logs are printed.
+            APP_ADDRESS=$(docker compose port frontend 3000 || true)
+            if ! curl -fsSL --retry 10 --retry-all-errors --retry-delay 2 -o /dev/null "http://${APP_ADDRESS}/"; then
+              echo "App not responding, checking logs:"
+              docker compose ps -a
+              docker compose logs --tail 50
               exit 1
             fi
 
