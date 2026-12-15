@@ -6,38 +6,12 @@ on:
       - '*'
 
 jobs:
-  bump-version:
-    name: Bump version to ${{ github.ref_name }}
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout repo
-        uses: actions/checkout@v6
-
-      - name: Bump version in package.json to ${{ github.ref_name }}
-        run: sed -E -i 's/"version":[[:space:]]"[0-9]+.[0-9]+.[0-9]+"/"version":\ "${{ github.ref_name }}"/g' ./package.json
-
-      - name: Commit and push updated package.json
-        uses: stefanzweifel/git-auto-commit-action@v7
-        with:
-          branch: main
-          commit_message: "chore: bump version to ${{ github.ref_name }}"
-          commit_user_name: Adrien Carpentier
-          commit_user_email: me@adriencarpentier.com
-          commit_author: Adrien Carpentier <me@adriencarpentier.com>
-
   build:
     name: Build and push Docker image ${{ github.ref_name }}
     runs-on: ubuntu-latest
-    needs: bump-version
     steps:
       - name: Checkout repo
         uses: actions/checkout@v6
-
-      # The checkout above is the tag commit, which predates the bump commit pushed by
-      # the bump-version job. Apply the same bump here so the image (and the Sentry
-      # release name, both read from package.json) matches the tag.
-      - name: Set version in package.json to ${{ github.ref_name }}
-        run: sed -E -i 's/"version":[[:space:]]"[0-9]+.[0-9]+.[0-9]+"/"version":\ "${{ github.ref_name }}"/g' ./package.json
 
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v4
@@ -54,6 +28,8 @@ jobs:
         with:
           context: .
           push: true
+          build-args: |
+            APP_VERSION=${{ github.ref_name }}
           tags: |
             ghcr.io/${{ github.repository }}:${{ github.ref_name }}
             ghcr.io/${{ github.repository }}:latest

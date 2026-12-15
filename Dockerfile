@@ -11,6 +11,10 @@ RUN bun install --frozen-lockfile
 # Copy the remaining source code (respecting .dockerignore)
 COPY . .
 
+# Release name for Sentry and the footer, set by CI from the git tag
+ARG APP_VERSION=dev
+ENV APP_VERSION=${APP_VERSION}
+
 # Official adapter-bun needs the Bun runtime, not Vite's Node shebang
 RUN bun run build
 
