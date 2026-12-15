@@ -2,13 +2,10 @@ name: Check, and deploy to prod on tag
 
 on:
   push:
-    branches:
-      - main
-    tags:
-      - '*'
+    branches: main
+    tags: "*"
   pull_request:
-    branches:
-      - main
+    branches: main
 
 permissions:
   contents: read
