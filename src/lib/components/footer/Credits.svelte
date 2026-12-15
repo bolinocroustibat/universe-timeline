@@ -14,7 +14,7 @@ const labels = {
 		<a href="https://adriencarpentier.com" target="_blank" rel="noopener noreferrer" class="underline-offset-2 hover:underline hover:text-accent transition-colors">bolino</a>
 	</span>
 	<a href="https://github.com/bolinocroustibat/universe-timeline/releases/tag/{__APP_VERSION__}" target="_blank" rel="noopener noreferrer" class="underline-offset-2 hover:underline hover:text-accent transition-colors">
-		v{__APP_VERSION__}
+		{__APP_VERSION__}
 	</a>
 	<a href="https://github.com/bolinocroustibat/universe-timeline" target="_blank" rel="noopener noreferrer" class="underline-offset-2 hover:underline hover:text-accent transition-colors">
 		{labels.source[$currentLocale]}
