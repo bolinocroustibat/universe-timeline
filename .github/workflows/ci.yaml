@@ -71,8 +71,6 @@ jobs:
     runs-on: ubuntu-latest
     needs: build
     environment: production
-    permissions:
-      packages: read
     steps:
       - name: Execute server commands for deploy
         uses: appleboy/ssh-action@v1
