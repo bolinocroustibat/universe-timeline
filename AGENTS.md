@@ -25,7 +25,7 @@ This is a single self-contained **SvelteKit 5 + Bun** static-data web app ("The 
 ### Releases
 - Release by pushing a bare semver tag only (`git tag -a 0.3.1 -m 0.3.1 && git push origin 0.3.1`). The tag is the only source of the version: `package.json` has no `version` field, so do not add one or commit a version bump.
 - The app version (`__APP_VERSION__`, the Sentry release) comes from `APP_VERSION`, else `git describe --tags`, else `dev` (`vite.config.ts`). CI passes the tag to the Docker build as the `APP_VERSION` build arg.
-- `.github/workflows/deploy.yaml` runs on every tag. It builds the Docker image, deploys to production, and creates the GitHub and Sentry releases.
+- `.github/workflows/ci.yaml` runs the checks on every push and pull request on `main`. On a tag, once they pass, it builds the Docker image, deploys to production, and creates the GitHub and Sentry releases.
 - Pushing a tag deploys to production, so confirm the version number with the maintainer first.
 
 ## Code conventions

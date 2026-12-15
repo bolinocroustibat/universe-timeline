@@ -65,7 +65,7 @@ docker compose up --build
 
 The app is available at [http://localhost:3000](http://localhost:3000) (override with `APP_PORT` in `.env`). Timeline data files from `static/` are mounted over the production client assets so they can be updated without rebuilding.
 
-Production releases are triggered by pushing a version tag. The [deploy workflow](.github/workflows/deploy.yaml) builds and pushes the Docker image to GHCR (the tag becomes the app version), redeploys via `docker compose`, then creates a GitHub Release and a Sentry release.
+Production releases are triggered by pushing a version tag. Once the checks below pass, the [CI workflow](.github/workflows/ci.yaml) builds and pushes the Docker image to GHCR (the tag becomes the app version), redeploys via `docker compose`, then creates a GitHub Release and a Sentry release.
 
 ## 🤝 Contributing
 
@@ -75,7 +75,7 @@ Lint and format the code with [Biome](https://biomejs.dev):
 bunx biome check --write src
 ```
 
-On every push and PR to `main`, the [check-lint-and-build workflow](.github/workflows/check-lint-and-build.yaml) runs `bun run check`, `bunx biome check src`, `bun test`, and `bun run build`. The deploy workflow, run on tags, does not wait for it.
+On every push and PR to `main`, and on every tag, the [CI workflow](.github/workflows/ci.yaml) runs `bun run check`, `bunx biome check src`, `bun test`, and `bun run build`. A tag is deployed only if they pass.
 
 ## 📄 License
 
