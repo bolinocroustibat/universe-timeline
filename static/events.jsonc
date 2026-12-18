@@ -3449,7 +3449,20 @@
 				"label": "Bañados et al. 2017, Nature",
 				"url": "https://doi.org/10.1038/nature25180"
 			}
-		]
+		],
+		"image": {
+			"file": "quasar-j1504-euclid.webp",
+			"width": 600,
+			"height": 600,
+			"fit": "contain",
+			"alt": {
+				"en": "The quasar J1504+6252 seen by the Euclid space telescope: the small red dot near the centre, among nearer galaxies",
+				"fr": "Le quasar J1504+6252 vu par le télescope spatial Euclid : le petit point rouge près du centre, parmi des galaxies plus proches"
+			},
+			"author": "ESA/Euclid/Euclid Consortium/NASA, Wolf et al. 2026",
+			"licence": "CC BY-SA 3.0 IGO",
+			"url": "https://commons.wikimedia.org/wiki/File:J1504%2B6252_-_Euclid_Space_Telescope.jpg"
+		}
 	},
 	{
 		"id": 145,
