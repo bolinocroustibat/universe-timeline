@@ -158,7 +158,19 @@
 				"label": "Wikipedia: Milky Way",
 				"url": "https://en.wikipedia.org/wiki/Milky_Way"
 			}
-		]
+		],
+		"image": {
+			"file": "globular-cluster-m80.webp",
+			"width": 600,
+			"height": 629,
+			"alt": {
+				"en": "The globular cluster M80, a dense swarm of hundreds of thousands of old stars, seen by Hubble",
+				"fr": "L'amas globulaire M80, un essaim dense de centaines de milliers de vieilles étoiles, vu par Hubble"
+			},
+			"author": "NASA, The Hubble Heritage Team, STScI, AURA",
+			"licence": "public domain",
+			"url": "https://commons.wikimedia.org/wiki/File:A_Swarm_of_Ancient_Stars_-_GPN-2000-000930.jpg"
+		}
 	},
 	{
 		"id": 80,
@@ -183,7 +195,19 @@
 				"label": "Wikipedia: Milky Way",
 				"url": "https://en.wikipedia.org/wiki/Milky_Way"
 			}
-		]
+		],
+		"image": {
+			"file": "pleiades.webp",
+			"width": 600,
+			"height": 433,
+			"alt": {
+				"en": "The Pleiades, a cluster of young blue stars wrapped in reflecting dust",
+				"fr": "Les Pléiades, un amas de jeunes étoiles bleues enveloppées de poussière qui reflète leur lumière"
+			},
+			"author": "NASA, ESA, AURA/Caltech, Palomar Observatory",
+			"licence": "public domain",
+			"url": "https://commons.wikimedia.org/wiki/File:Pleiades_large.jpg"
+		}
 	},
 	{
 		"id": 81,
@@ -252,7 +276,20 @@
 				"label": "Yin et al. 2002, Nature",
 				"url": "https://doi.org/10.1038/nature00995"
 			}
-		]
+		],
+		"image": {
+			"file": "blue-marble-apollo-17.webp",
+			"width": 600,
+			"height": 600,
+			"fit": "contain",
+			"alt": {
+				"en": "The Blue Marble: the whole Earth, Africa and Antarctica under swirls of cloud, photographed by the Apollo 17 crew in 1972",
+				"fr": "La Bille bleue : la Terre entière, l'Afrique et l'Antarctique sous des volutes de nuages, photographiée par l'équipage d'Apollo 17 en 1972"
+			},
+			"author": "NASA/Apollo 17 crew",
+			"licence": "public domain",
+			"url": "https://commons.wikimedia.org/wiki/File:The_Earth_seen_from_Apollo_17.jpg"
+		}
 	},
 	{
 		"id": 4,
@@ -273,7 +310,20 @@
 				"label": "Wikipedia: Giant-impact hypothesis",
 				"url": "https://en.wikipedia.org/wiki/Giant-impact_hypothesis"
 			}
-		]
+		],
+		"image": {
+			"file": "earthrise-apollo-8.webp",
+			"width": 600,
+			"height": 600,
+			"fit": "contain",
+			"alt": {
+				"en": "Earthrise: the Earth rising above the Moon's horizon, photographed by Bill Anders from Apollo 8 in 1968",
+				"fr": "Lever de Terre : la Terre se levant au-dessus de l'horizon lunaire, photographiée par Bill Anders depuis Apollo 8 en 1968"
+			},
+			"author": "NASA/Bill Anders",
+			"licence": "public domain",
+			"url": "https://commons.wikimedia.org/wiki/File:NASA-Apollo8-Dec24-Earthrise.jpg"
+		}
 	},
 	{
 		"id": 5,
@@ -366,7 +416,19 @@
 				"label": "Burgess et al. 2014, PNAS",
 				"url": "https://doi.org/10.1073/pnas.1317692111"
 			}
-		]
+		],
+		"image": {
+			"file": "putorana-plateau.webp",
+			"width": 600,
+			"height": 400,
+			"alt": {
+				"en": "The Putorana Plateau in Siberia, stepped cliffs of basalt from the Siberian Traps eruptions",
+				"fr": "Le plateau de Putorana, en Sibérie, des falaises en gradins de basalte issu des éruptions des trapps de Sibérie"
+			},
+			"author": "Vitaly Repin",
+			"licence": "CC BY-SA 3.0",
+			"url": "https://commons.wikimedia.org/wiki/File:Putorana.jpg"
+		}
 	},
 	{
 		"id": 8,
@@ -424,7 +486,19 @@
 				"label": "Wikipedia: Neolithic Revolution",
 				"url": "https://en.wikipedia.org/wiki/Neolithic_Revolution"
 			}
-		]
+		],
+		"image": {
+			"file": "einkorn-wheat.webp",
+			"width": 600,
+			"height": 450,
+			"alt": {
+				"en": "Ears of einkorn wheat, one of the first cereals domesticated in the Fertile Crescent",
+				"fr": "Des épis d'engrain, l'une des premières céréales domestiquées dans le Croissant fertile"
+			},
+			"author": "Alupus",
+			"licence": "CC BY-SA 3.0",
+			"url": "https://commons.wikimedia.org/wiki/File:Einkorn.jpg"
+		}
 	},
 	{
 		"id": 11,
@@ -705,7 +779,19 @@
 				"label": "Renne et al. 2013, Science",
 				"url": "https://doi.org/10.1126/science.1230492"
 			}
-		]
+		],
+		"image": {
+			"file": "k-pg-boundary-trinidad-lake.webp",
+			"width": 600,
+			"height": 378,
+			"alt": {
+				"en": "The K-Pg boundary, marked by a dashed line, in a rock cut at Trinidad Lake State Park, Colorado",
+				"fr": "La limite K-Pg, soulignée d'un pointillé, dans une coupe rocheuse du parc d'État de Trinidad Lake, au Colorado"
+			},
+			"author": "Nationalparks",
+			"licence": "CC BY-SA 2.5",
+			"url": "https://commons.wikimedia.org/wiki/File:K-T_boundary_TLSP.jpg"
+		}
 	},
 	{
 		"id": 24,
@@ -753,7 +839,19 @@
 				"label": "Wikipedia: Tiktaalik",
 				"url": "https://en.wikipedia.org/wiki/Tiktaalik"
 			}
-		]
+		],
+		"image": {
+			"file": "tiktaalik.webp",
+			"width": 600,
+			"height": 283,
+			"alt": {
+				"en": "Fossil of Tiktaalik, a fish with limb-like fins, at the Field Museum in Chicago",
+				"fr": "Fossile de Tiktaalik, un poisson aux nageoires en forme de pattes, au Field Museum de Chicago"
+			},
+			"author": "Eduard Solà",
+			"licence": "CC BY-SA 3.0",
+			"url": "https://commons.wikimedia.org/wiki/File:Tiktaalik_Chicago.JPG"
+		}
 	},
 	{
 		"id": 27,
@@ -910,7 +1008,19 @@
 				"label": "Wikipedia: Australopithecus",
 				"url": "https://en.wikipedia.org/wiki/Australopithecus"
 			}
-		]
+		],
+		"image": {
+			"file": "laetoli-footprints.webp",
+			"width": 600,
+			"height": 261,
+			"alt": {
+				"en": "Cast of the Laetoli footprints, left in volcanic ash by australopithecines walking upright 3.7 million years ago",
+				"fr": "Moulage des empreintes de Laetoli, laissées dans la cendre volcanique par des australopithèques marchant debout il y a 3,7 millions d'années"
+			},
+			"author": "Momotarou2012",
+			"licence": "CC BY-SA 3.0",
+			"url": "https://commons.wikimedia.org/wiki/File:Laetoli_footprints_replica.jpg"
+		}
 	},
 	{
 		"id": 33,
@@ -935,7 +1045,20 @@
 				"label": "Plummer et al. 2023, Science",
 				"url": "https://doi.org/10.1126/science.abo7452"
 			}
-		]
+		],
+		"image": {
+			"file": "oldowan-chopper.webp",
+			"width": 600,
+			"height": 600,
+			"fit": "contain",
+			"alt": {
+				"en": "An Oldowan chopper, a pebble with a few flakes struck off to make a cutting edge",
+				"fr": "Un galet aménagé oldowayen, dont quelques éclats enlevés forment un tranchant"
+			},
+			"author": "José-Manuel Benito Álvarez",
+			"licence": "CC BY-SA 2.5",
+			"url": "https://commons.wikimedia.org/wiki/File:Oldowan_tradition_chopper.jpg"
+		}
 	},
 	{
 		"id": 34,
@@ -960,7 +1083,20 @@
 				"label": "Berna et al. 2012, PNAS",
 				"url": "https://doi.org/10.1073/pnas.1117620109"
 			}
-		]
+		],
+		"image": {
+			"file": "turkana-boy.webp",
+			"width": 600,
+			"height": 900,
+			"fit": "contain",
+			"alt": {
+				"en": "The skeleton of the Turkana Boy, a young Homo erectus, at the Nairobi National Museum",
+				"fr": "Le squelette du garçon de Turkana, un jeune Homo erectus, au musée national de Nairobi"
+			},
+			"author": "Anup Sadi",
+			"licence": "CC BY-SA 4.0",
+			"url": "https://commons.wikimedia.org/wiki/File:Turkana_Boy_at_Nairobi_National_Museum.jpg"
+		}
 	},
 	{
 		"id": 35,
@@ -2815,7 +2951,20 @@
 				"label": "Wikipedia: Accelerating expansion of the universe",
 				"url": "https://en.wikipedia.org/wiki/Accelerating_expansion_of_the_universe"
 			}
-		]
+		],
+		"image": {
+			"file": "supernova-1994d.webp",
+			"width": 600,
+			"height": 600,
+			"fit": "contain",
+			"alt": {
+				"en": "Supernova 1994D, a type Ia supernova, the bright spot at lower left of the galaxy NGC 4526, seen by Hubble",
+				"fr": "La supernova 1994D, de type Ia, le point brillant en bas à gauche de la galaxie NGC 4526, vue par Hubble"
+			},
+			"author": "NASA/ESA, The Hubble Key Project Team and The High-Z Supernova Search Team",
+			"licence": "public domain",
+			"url": "https://commons.wikimedia.org/wiki/File:SN1994D.jpg"
+		}
 	},
 	{
 		"id": 127,
