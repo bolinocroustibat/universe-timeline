@@ -45,10 +45,11 @@ export type EventInk =
 	| "graphite"
 
 /**
- * Editorial tier of an event: 1, the landmarks, is drawn at every zoom; 2 and 3 only
- * once the view is narrow enough (`EVENT_IMPORTANCE_MAX_VIEW_SPAN_YEARS`).
+ * Editorial tier of an event: 1, the landmarks, is drawn at every zoom; 2 to 4 only
+ * once the view is narrow enough (`EVENT_IMPORTANCE_MAX_VIEW_SPAN_YEARS`). 4 is the
+ * detail of human history, drawn once the screen spans a few millennia.
  */
-export type EventImportance = 1 | 2 | 3
+export type EventImportance = 1 | 2 | 3 | 4
 
 /**
  * A reference backing an event's or a period's dates and text: a Wikipedia article, a

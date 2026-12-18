@@ -29,9 +29,10 @@ describe("isEventShownAtViewSpan", () => {
 		}
 	})
 
-	test("tiers 2 and 3 are hidden in the widest view", () => {
+	test("tiers 2 to 4 are hidden in the widest view", () => {
 		expect(isEventShownAtViewSpan(event(2), widestSpan)).toBe(false)
 		expect(isEventShownAtViewSpan(event(3), widestSpan)).toBe(false)
+		expect(isEventShownAtViewSpan(event(4), widestSpan)).toBe(false)
 	})
 
 	test("a tier is shown up to its threshold, not wider", () => {

@@ -92,7 +92,7 @@ export const EVENT_INKS: readonly EventInk[] = [
 export const EVENT_INK_COUNT = EVENT_INKS.length
 
 /** The editorial tiers an event can name in events.jsonc (`importance`). */
-export const EVENT_IMPORTANCES: readonly EventImportance[] = [1, 2, 3]
+export const EVENT_IMPORTANCES: readonly EventImportance[] = [1, 2, 3, 4]
 
 /**
  * Widest view, in years across the screen, at which an event of each tier is drawn
@@ -105,6 +105,7 @@ export const EVENT_IMPORTANCE_MAX_VIEW_SPAN_YEARS: Readonly<
 	1: Number.POSITIVE_INFINITY,
 	2: 1_000_000_000,
 	3: 100_000_000,
+	4: 6_000,
 }
 
 /** How far a hovered (or selected) event card lifts; its talon stretches by the same amount. */
