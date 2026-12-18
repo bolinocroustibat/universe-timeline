@@ -5609,5 +5609,181 @@
 				"url": "https://en.wikipedia.org/wiki/Triceratops"
 			}
 		]
+	},
+	{
+		"id": 249,
+		"importance": 4,
+		"ink": "ochre",
+		"date": -240,
+		"dateUncertainty": 20,
+		"name": {
+			"en": "Eratosthenes measures the Earth",
+			"fr": "Ératosthène mesure la Terre"
+		},
+		"description": {
+			"en": "Around 240 BCE, Eratosthenes, a scholar of Alexandria who became the chief librarian of its Library, works out the size of the Earth. In Syene, a vertical rod casts no shadow and the Sun shines straight down a well, while in Alexandria the shadow makes an angle of about 7.2°, a fiftieth of a circle. With about 5,000 stadia between the two cities, he finds about 250,000 stadia. The length of his stadion is still debated: depending on it, his result is within a few percent of the true circumference, or 10 to 15% too large.",
+			"fr": "Vers 240 av. J.-C., Ératosthène, savant d'Alexandrie devenu le bibliothécaire en chef de sa Bibliothèque, calcule la taille de la Terre. À Syène, une tige verticale ne fait pas d'ombre et le Soleil éclaire le fond d'un puits, tandis qu'à Alexandrie l'ombre fait un angle d'environ 7,2°, un cinquantième de cercle. Avec environ 5 000 stades entre les deux villes, il trouve environ 250 000 stades. La longueur de son stade est encore débattue : selon elle, son résultat est à quelques pour cent de la vraie circonférence, ou trop grand de 10 à 15 %."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: Earth's circumference",
+				"url": "https://en.wikipedia.org/wiki/Earth%27s_circumference"
+			},
+			{
+				"label": "Wikipedia: Eratosthenes",
+				"url": "https://en.wikipedia.org/wiki/Eratosthenes"
+			}
+		]
+	},
+	{
+		"id": 250,
+		"importance": 4,
+		"ink": "indigo",
+		"date": 150,
+		"dateUncertainty": 20,
+		"name": {
+			"en": "Ptolemy's Almagest",
+			"fr": "L'Almageste de Ptolémée"
+		},
+		"description": {
+			"en": "Around 150, Claudius Ptolemy writes in Greek a treatise on astronomy that sets the geocentric model of the universe: the Sun, the Moon and the planets move around the Earth on epicycles. It holds a catalogue of 1,022 stars. Known by its Arabic name, the Almagest, from the Greek for \"the greatest\", it remains the reference for more than 1,200 years, until the Scientific Revolution.",
+			"fr": "Vers 150, Claude Ptolémée écrit en grec un traité d'astronomie qui fixe le modèle géocentrique de l'univers : le Soleil, la Lune et les planètes tournent autour de la Terre sur des épicycles. Il contient un catalogue de 1 022 étoiles. Connu sous son nom arabe, l'Almageste, du grec « le très grand », il fait référence pendant plus de 1 200 ans, jusqu'à la révolution scientifique."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: Almagest",
+				"url": "https://en.wikipedia.org/wiki/Almagest"
+			}
+		]
+	},
+	{
+		"id": 251,
+		"importance": 4,
+		"ink": "violet",
+		"date": 1604,
+		"dateUncertainty": null,
+		"name": {
+			"en": "Kepler's Supernova",
+			"fr": "Supernova de Kepler"
+		},
+		"description": {
+			"en": "On 9 October 1604, a new star appears in Ophiuchus and becomes brighter than any star in the night sky. Johannes Kepler, who was not its first observer, follows it from 17 October and describes it in De Stella Nova (1606). This Type Ia supernova lies at most 20,000 light-years away. It is the most recent supernova in our galaxy unquestionably seen with the naked eye.",
+			"fr": "Le 9 octobre 1604, une nouvelle étoile apparaît dans Ophiuchus et devient plus brillante que toutes les étoiles du ciel nocturne. Johannes Kepler, qui n'est pas son premier observateur, la suit à partir du 17 octobre et la décrit dans De Stella Nova (1606). Cette supernova de type Ia se trouve à 20 000 années-lumière au plus. C'est la plus récente supernova de notre galaxie vue à coup sûr à l'œil nu."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: SN 1604",
+				"url": "https://en.wikipedia.org/wiki/SN_1604"
+			}
+		]
+	},
+	{
+		"id": 252,
+		"importance": 4,
+		"ink": "verdigris",
+		"date": 1758,
+		"dateUncertainty": null,
+		"name": {
+			"en": "Halley's Comet returns as predicted",
+			"fr": "La comète de Halley revient comme prévu"
+		},
+		"description": {
+			"en": "Edmond Halley finds that the comets of 1531, 1607 and 1682 have nearly the same orbit: they are one and the same. In 1705, using Newton's new laws, he predicts its return for 1758. He dies in 1742, but on 25 December 1758 Johann Georg Palitzsch, an amateur astronomer, sees it again. It is the first comet recognised as periodic: it comes back about every 75 years.",
+			"fr": "Edmond Halley remarque que les comètes de 1531, 1607 et 1682 ont presque la même orbite : c'est une seule et même comète. En 1705, grâce aux nouvelles lois de Newton, il prédit son retour pour 1758. Il meurt en 1742, mais le 25 décembre 1758, Johann Georg Palitzsch, astronome amateur, la revoit. C'est la première comète reconnue comme périodique : elle revient environ tous les 75 ans."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: Halley's Comet",
+				"url": "https://en.wikipedia.org/wiki/Halley%27s_Comet"
+			}
+		]
+	},
+	{
+		"id": 253,
+		"importance": 4,
+		"ink": "indigo",
+		"date": 1781,
+		"dateUncertainty": null,
+		"name": {
+			"en": "Herschel discovers Uranus",
+			"fr": "Herschel découvre Uranus"
+		},
+		"description": {
+			"en": "On 13 March 1781, from the garden of his house in Bath, William Herschel spots with a homemade telescope an object he first reports as a comet. Its nearly circular orbit shows that it is a planet: Uranus, the first one discovered with the aid of a telescope. About twice as far from the Sun as Saturn, it doubles the size of the known Solar System. John Flamsteed had seen it in 1690, but catalogued it as a star.",
+			"fr": "Le 13 mars 1781, depuis le jardin de sa maison à Bath, William Herschel repère avec un télescope de sa fabrication un objet qu'il signale d'abord comme une comète. Son orbite presque circulaire montre que c'est une planète : Uranus, la première découverte à l'aide d'un télescope. Environ deux fois plus loin du Soleil que Saturne, elle double la taille du Système solaire connu. John Flamsteed l'avait vue dès 1690, mais l'avait cataloguée comme une étoile."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: Uranus",
+				"url": "https://en.wikipedia.org/wiki/Uranus"
+			}
+		]
+	},
+	{
+		"id": 254,
+		"importance": 4,
+		"ink": "verdigris",
+		"date": 1846,
+		"dateUncertainty": null,
+		"name": {
+			"en": "Discovery of Neptune, predicted by calculation",
+			"fr": "Découverte de Neptune, prédite par le calcul"
+		},
+		"description": {
+			"en": "Uranus strays from the path that Newton's law of gravitation predicts. Urbain Le Verrier, and separately John Couch Adams, compute where an unknown planet pulling it should be. Just after midnight on 24 September 1846, at the Berlin Observatory, Johann Gottfried Galle finds Neptune less than 1° from the position Le Verrier predicted. Galileo had seen it in 1612 and 1613, but took it for a fixed star.",
+			"fr": "Uranus s'écarte de la trajectoire que prévoit la loi de la gravitation de Newton. Urbain Le Verrier et, de son côté, John Couch Adams calculent où devrait se trouver une planète inconnue qui la perturbe. Peu après minuit, le 24 septembre 1846, à l'observatoire de Berlin, Johann Gottfried Galle trouve Neptune à moins de 1° de la position prédite par Le Verrier. Galilée l'avait vue en 1612 et 1613, mais l'avait prise pour une étoile fixe."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: Discovery of Neptune",
+				"url": "https://en.wikipedia.org/wiki/Discovery_of_Neptune"
+			}
+		]
+	},
+	{
+		"id": 255,
+		"importance": 4,
+		"ink": "bistre",
+		"date": -1050,
+		"dateUncertainty": 100,
+		"name": {
+			"en": "The Phoenician alphabet",
+			"fr": "L'alphabet phénicien"
+		},
+		"description": {
+			"en": "The inscriptions called Phoenician begin in the mid-11th century BCE. Their script has 22 letters, all consonants: an abjad derived from the Proto-Sinaitic script, itself born from Egyptian hieroglyphs. Its descendants include the Greek alphabet, and through it the Latin one, and Aramaic, the ancestor of the Hebrew and Arabic alphabets.",
+			"fr": "Les inscriptions dites phéniciennes commencent au milieu du XIe siècle av. J.-C. Leur écriture compte 22 lettres, toutes des consonnes : un abjad issu de l'écriture protosinaïtique, elle-même née des hiéroglyphes égyptiens. Elle a pour descendants l'alphabet grec, et à travers lui le latin, ainsi que l'araméen, ancêtre des alphabets hébreu et arabe."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: Phoenician alphabet",
+				"url": "https://en.wikipedia.org/wiki/Phoenician_alphabet"
+			}
+		]
+	},
+	{
+		"id": 256,
+		"importance": 4,
+		"ink": "madder",
+		"date": 628,
+		"dateUncertainty": null,
+		"name": {
+			"en": "Brahmagupta makes zero a number",
+			"fr": "Brahmagupta fait du zéro un nombre"
+		},
+		"description": {
+			"en": "In 628, the Indian mathematician and astronomer Brahmagupta writes the Brāhmasphuṭasiddhānta, the first book to give rules of arithmetic for zero and for negative numbers. Zero is no longer only a placeholder, as for the Babylonians, but a number in its own right. Indian numerals and their zero reach Europe through Islamic mathematicians, then Fibonacci.",
+			"fr": "En 628, le mathématicien et astronome indien Brahmagupta écrit le Brāhmasphuṭasiddhānta, le premier livre à donner des règles de calcul pour le zéro et les nombres négatifs. Le zéro n'est plus seulement une marque de position, comme chez les Babyloniens, mais un nombre à part entière. Les chiffres indiens et leur zéro gagnent l'Europe par les mathématiciens du monde islamique, puis Fibonacci."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: Brahmagupta",
+				"url": "https://en.wikipedia.org/wiki/Brahmagupta"
+			},
+			{
+				"label": "Wikipedia: 0 (number)",
+				"url": "https://en.wikipedia.org/wiki/0"
+			}
+		]
 	}
 ]
