@@ -85,6 +85,9 @@ describe("image licences", () => {
 		expect(getImageLicenceUrl("CC BY-SA 3.0 IGO")).toBe(
 			"https://creativecommons.org/licenses/by-sa/3.0/igo/",
 		)
+		expect(getImageLicenceUrl("CC BY-SA 2.0 UK")).toBe(
+			"https://creativecommons.org/licenses/by-sa/2.0/uk/",
+		)
 		expect(getImageLicenceUrl("CC0")).toBe(
 			"https://creativecommons.org/publicdomain/zero/1.0/",
 		)

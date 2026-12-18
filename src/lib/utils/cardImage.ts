@@ -76,15 +76,15 @@ export function formatImageLicence(
 	return licence === "public domain" ? PUBLIC_DOMAIN[locale] : licence
 }
 
-/** The deed of a Creative Commons licence ("CC BY-SA 3.0 IGO"); null for the public domain */
+/** The deed of a Creative Commons licence ("CC BY-SA 3.0 IGO", "CC BY-SA 2.0 UK"); null for the public domain */
 export function getImageLicenceUrl(licence: string): string | null {
 	if (licence === "CC0") {
 		return "https://creativecommons.org/publicdomain/zero/1.0/"
 	}
-	const match = licence.match(/^CC (BY(?:-SA)?) (\d\.\d)( IGO)?$/)
+	const match = licence.match(/^CC (BY(?:-SA)?) (\d\.\d)(?: (IGO|UK))?$/)
 	if (!match) return null
-	const [, kind, version, igo] = match
-	return `https://creativecommons.org/licenses/${kind.toLowerCase()}/${version}/${igo ? "igo/" : ""}`
+	const [, kind, version, port] = match
+	return `https://creativecommons.org/licenses/${kind.toLowerCase()}/${version}/${port ? `${port.toLowerCase()}/` : ""}`
 }
 
 /** Said after the licence: the card shows the image in two tones, which the licences ask to say */

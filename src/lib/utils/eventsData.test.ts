@@ -24,7 +24,7 @@ const LASTING_KEYS = [
 ]
 
 // Licences a card image may have: free to reuse, credit at most (see AGENTS.md)
-const IMAGE_LICENCE = /^(public domain|CC0|CC BY(-SA)? \d\.\d( IGO)?)$/
+const IMAGE_LICENCE = /^(public domain|CC0|CC BY(-SA)? \d\.\d( IGO| UK)?)$/
 
 const isUncertainty = (value: unknown): boolean =>
 	value === null || (typeof value === "number" && value >= 0)

@@ -79,7 +79,7 @@ export interface CardImage {
 	fit?: "contain"
 	alt: LocalizedText
 	author: string
-	/** "public domain", "CC0", or a Creative Commons licence ("CC BY 4.0", "CC BY-SA 3.0 IGO") */
+	/** "public domain", "CC0", or a Creative Commons licence ("CC BY 4.0", "CC BY-SA 3.0 IGO", "CC BY-SA 2.0 UK") */
 	licence: string
 	/** The page its author and licence were checked on, linked from the credit */
 	url: string
