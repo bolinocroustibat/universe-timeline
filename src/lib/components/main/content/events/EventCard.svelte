@@ -182,6 +182,8 @@ function handleImageKeyboardClick(e: MouseEvent): void {
 // space is left under them. Opening downwards, it keeps its top edge.
 /** Description block's vertical padding and the unfolded card's borders (px) */
 const UNFOLDED_CHROME_Y = 12 + 8 + 2 * 2
+/** Description block's horizontal padding (px) */
+const UNFOLDED_PADDING_X = 12 * 2
 let textRect: DOMRectReadOnly | undefined = $state()
 const textHeight = $derived(Math.ceil(textRect?.height ?? 0))
 let footerHeight = $state(0)
@@ -381,13 +383,20 @@ function handlePointerLeave(): void {
 	{#if expanded}
 		<div
 			data-scrollable
-			class="min-h-0 flex-1 overflow-y-auto px-3 pb-2 text-[12.5px] leading-relaxed text-foreground/90 {imageBox &&
+			class="min-h-0 flex-1 {folding
+				? 'overflow-hidden'
+				: 'overflow-y-auto'} px-3 pb-2 text-[12.5px] leading-relaxed text-foreground/90 {imageBox &&
 			!imageBox.inset
 				? 'pt-0'
 				: 'pt-3'}"
 			use:bindDismissClick={select}
 		>
-			<div bind:contentRect={textRect}>
+			<div
+				bind:contentRect={textRect}
+				style={folding
+					? `width: ${cardWidth - 2 * EVENT_CARD_BORDER_PX - UNFOLDED_PADDING_X}px`
+					: undefined}
+			>
 				{#if image && imageBox}
 					<button
 						type="button"
