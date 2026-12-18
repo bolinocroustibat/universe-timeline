@@ -555,7 +555,20 @@
 				"label": "Wikipedia: The Buddha",
 				"url": "https://en.wikipedia.org/wiki/The_Buddha"
 			}
-		]
+		],
+		"image": {
+			"file": "gandhara-buddha.webp",
+			"width": 600,
+			"height": 995,
+			"fit": "contain",
+			"alt": {
+				"en": "A standing Buddha in the Greco-Buddhist style of Gandhara, carved in the 1st or 2nd century, centuries after his life",
+				"fr": "Un Bouddha debout dans le style gréco-bouddhique du Gandhara, sculpté au Ier ou IIe siècle, des siècles après sa vie"
+			},
+			"author": "World Imaging",
+			"licence": "public domain",
+			"url": "https://commons.wikimedia.org/wiki/File:Gandhara_Buddha_(tnm).jpeg"
+		}
 	},
 	{
 		"id": 13,
@@ -605,7 +618,20 @@
 				"label": "Wikipedia: Hellenistic period",
 				"url": "https://en.wikipedia.org/wiki/Hellenistic_period"
 			}
-		]
+		],
+		"image": {
+			"file": "alexander-mosaic.webp",
+			"width": 600,
+			"height": 390,
+			"fit": "contain",
+			"alt": {
+				"en": "The Alexander Mosaic from Pompeii: Alexander on horseback charges Darius III in his chariot",
+				"fr": "La mosaïque d'Alexandre, de Pompéi : Alexandre à cheval charge Darius III sur son char"
+			},
+			"author": "Magrippa",
+			"licence": "CC BY-SA 3.0",
+			"url": "https://commons.wikimedia.org/wiki/File:Alexandermosaic.jpg"
+		}
 	},
 	{
 		"id": 14,
@@ -937,7 +963,20 @@
 				"label": "Wikipedia: Archaeopteryx",
 				"url": "https://en.wikipedia.org/wiki/Archaeopteryx"
 			}
-		]
+		],
+		"image": {
+			"file": "archaeopteryx-berlin.webp",
+			"width": 600,
+			"height": 811,
+			"fit": "contain",
+			"alt": {
+				"en": "The Berlin specimen of Archaeopteryx, a fossil with spread feathered wings, at the Museum für Naturkunde",
+				"fr": "Le spécimen de Berlin d'Archaeopteryx, un fossile aux ailes emplumées déployées, au Museum für Naturkunde"
+			},
+			"author": "H. Raab",
+			"licence": "CC BY-SA 3.0",
+			"url": "https://commons.wikimedia.org/wiki/File:Archaeopteryx_lithographica_(Berlin_specimen).jpg"
+		}
 	},
 	{
 		"id": 30,
@@ -1272,7 +1311,19 @@
 				"label": "Wikipedia: Qin Shi Huang",
 				"url": "https://en.wikipedia.org/wiki/Qin_Shi_Huang"
 			}
-		]
+		],
+		"image": {
+			"file": "terracotta-army.webp",
+			"width": 600,
+			"height": 400,
+			"alt": {
+				"en": "Rows of terracotta soldiers in pit 1 of the tomb of Qin Shi Huang, the first emperor of China",
+				"fr": "Des rangées de soldats de terre cuite dans la fosse 1 du tombeau de Qin Shi Huang, premier empereur de Chine"
+			},
+			"author": "Jmhullot",
+			"licence": "CC BY 3.0",
+			"url": "https://commons.wikimedia.org/wiki/File:Terracotta_Army,_View_of_Pit_1.jpg"
+		}
 	},
 	{
 		"id": 43,
@@ -1682,7 +1733,19 @@
 				"label": "Friedrich et al. 2006, Science",
 				"url": "https://doi.org/10.1126/science.1125087"
 			}
-		]
+		],
+		"image": {
+			"file": "santorini-caldera.webp",
+			"width": 600,
+			"height": 392,
+			"alt": {
+				"en": "The flooded caldera of Santorini at sunset, ringed by cliffs",
+				"fr": "La caldeira noyée de Santorin au coucher du soleil, cernée de falaises"
+			},
+			"author": "bongo vongo",
+			"licence": "CC BY-SA 2.0",
+			"url": "https://commons.wikimedia.org/wiki/File:Santorini_caldera_at_sundown_(2600404573).jpg"
+		}
 	},
 	{
 		"id": 63,
@@ -1703,7 +1766,19 @@
 				"label": "Wikipedia: Eruption of Mount Vesuvius in 79 AD",
 				"url": "https://en.wikipedia.org/wiki/Eruption_of_Mount_Vesuvius_in_79_AD"
 			}
-		]
+		],
+		"image": {
+			"file": "vesuvius-from-pompeii.webp",
+			"width": 600,
+			"height": 408,
+			"alt": {
+				"en": "Mount Vesuvius seen from the ruins of Pompeii",
+				"fr": "Le Vésuve vu depuis les ruines de Pompéi"
+			},
+			"author": "Morn the Gorn",
+			"licence": "CC BY-SA 3.0",
+			"url": "https://commons.wikimedia.org/wiki/File:Vesuvius_from_Pompeii_(hires_version_2_scaled).png"
+		}
 	},
 	{
 		"id": 125,
@@ -1728,7 +1803,19 @@
 				"label": "Wikipedia: Mount Tambora",
 				"url": "https://en.wikipedia.org/wiki/Mount_Tambora"
 			}
-		]
+		],
+		"image": {
+			"file": "tambora-caldera.webp",
+			"width": 600,
+			"height": 399,
+			"alt": {
+				"en": "The caldera of Tambora, 6 km wide, photographed from the International Space Station",
+				"fr": "La caldeira du Tambora, large de 6 km, photographiée depuis la Station spatiale internationale"
+			},
+			"author": "NASA Expedition 20 crew",
+			"licence": "public domain",
+			"url": "https://commons.wikimedia.org/wiki/File:Mount_Tambora_Volcano,_Sumbawa_Island,_Indonesia.jpg"
+		}
 	},
 	{
 		"id": 68,
@@ -1774,7 +1861,20 @@
 				"label": "Wikipedia: SN 1006",
 				"url": "https://en.wikipedia.org/wiki/SN_1006"
 			}
-		]
+		],
+		"image": {
+			"file": "sn-1006-remnant.webp",
+			"width": 600,
+			"height": 574,
+			"fit": "contain",
+			"alt": {
+				"en": "The remnant of supernova SN 1006, a shell of hot gas in radio and X-ray light",
+				"fr": "Le reste de la supernova SN 1006, une coquille de gaz chaud en ondes radio et en rayons X"
+			},
+			"author": "NRAO/AUI/NSF/Dyer, Maddalena & Cornwell; NASA/CXC/Rutgers/G. Cassam-Chenaï, J. Hughes et al.; NOAO/AURA/NSF/CTIO/F. Winkler",
+			"licence": "CC BY 4.0",
+			"url": "https://commons.wikimedia.org/wiki/File:SN_1006-_Liberating_Star_Stuff_(2008-sn1006c_-_1280).jpg"
+		}
 	},
 	{
 		"id": 71,
@@ -2157,7 +2257,20 @@
 				"label": "Wilde et al. 2001, Nature",
 				"url": "https://doi.org/10.1038/35051550"
 			}
-		]
+		],
+		"image": {
+			"file": "jack-hills-zircons.webp",
+			"width": 600,
+			"height": 765,
+			"fit": "contain",
+			"alt": {
+				"en": "Zircon grains from the Jack Hills, Australia, seen under an electron microscope",
+				"fr": "Des grains de zircon des Jack Hills, en Australie, vus au microscope électronique"
+			},
+			"author": "Aaron Cavosie, John Valley",
+			"licence": "public domain",
+			"url": "https://commons.wikimedia.org/wiki/File:Jack_Hills_detrital_zircons_BSE_micrographs.jpg"
+		}
 	},
 	{
 		"id": 94,
@@ -2178,7 +2291,19 @@
 				"label": "Wikipedia: Dresser Formation",
 				"url": "https://en.wikipedia.org/wiki/Dresser_Formation"
 			}
-		]
+		],
+		"image": {
+			"file": "dresser-stromatolite.webp",
+			"width": 600,
+			"height": 447,
+			"alt": {
+				"en": "A 3.48-billion-year-old stromatolite from the Dresser Formation, Australia: wavy layers left by microbial mats",
+				"fr": "Un stromatolithe de 3,48 milliards d'années de la formation de Dresser, en Australie : des couches ondulées laissées par des tapis microbiens"
+			},
+			"author": "James St. John",
+			"licence": "CC BY 2.0",
+			"url": "https://commons.wikimedia.org/wiki/File:Stromatolite_(Dresser_Formation,_Paleoarchean,_3.48_Ga;_Normay_Mine,_North_Pole_Dome,_Pilbara_Craton,_Western_Australia)_1_(32857204117).jpg"
+		}
 	},
 	{
 		"id": 95,
@@ -2775,7 +2900,19 @@
 				"label": "Wikipedia: Industrial Revolution",
 				"url": "https://en.wikipedia.org/wiki/Industrial_Revolution"
 			}
-		]
+		],
+		"image": {
+			"file": "watt-steam-engine.webp",
+			"width": 600,
+			"height": 445,
+			"alt": {
+				"en": "A Watt-type beam steam engine built in 1832, in Madrid",
+				"fr": "Une machine à vapeur à balancier de type Watt construite en 1832, à Madrid"
+			},
+			"author": "Nicolás Pérez",
+			"licence": "CC BY-SA 3.0",
+			"url": "https://commons.wikimedia.org/wiki/File:Maquina_vapor_Watt_ETSIIM.jpg"
+		}
 	},
 	{
 		"id": 118,
@@ -2834,7 +2971,19 @@
 				"label": "Hubble 1929, Proceedings of the National Academy of Sciences",
 				"url": "https://doi.org/10.1073/pnas.15.3.168"
 			}
-		]
+		],
+		"image": {
+			"file": "hooker-telescope.webp",
+			"width": 600,
+			"height": 481,
+			"alt": {
+				"en": "The dome of the 100-inch Hooker telescope at Mount Wilson, with which Hubble measured the expansion of the universe",
+				"fr": "La coupole du télescope Hooker de 2,5 m du mont Wilson, avec lequel Hubble a mesuré l'expansion de l'univers"
+			},
+			"author": "Craig Baker",
+			"licence": "CC BY-SA 4.0",
+			"url": "https://commons.wikimedia.org/wiki/File:Hooker_Telescope,_Mt_Wilson.jpg"
+		}
 	},
 	{
 		"id": 120,
@@ -3269,7 +3418,20 @@
 				"label": "Wikipedia: History of general relativity",
 				"url": "https://en.wikipedia.org/wiki/History_of_general_relativity"
 			}
-		]
+		],
+		"image": {
+			"file": "eclipse-1919-eddington.webp",
+			"width": 490,
+			"height": 533,
+			"fit": "contain",
+			"alt": {
+				"en": "Photograph of the total solar eclipse of May 1919, whose stars confirmed the bending of light predicted by Einstein",
+				"fr": "Photographie de l'éclipse totale de Soleil de mai 1919, dont les étoiles ont confirmé la déviation de la lumière prédite par Einstein"
+			},
+			"author": "Frank Watson Dyson, Arthur Eddington, Charles Rundle Davidson",
+			"licence": "public domain",
+			"url": "https://commons.wikimedia.org/wiki/File:1919_eclipse_positive.jpg"
+		}
 	},
 	{
 		"id": 138,
@@ -3397,7 +3559,19 @@
 				"label": "Wikipedia: World War I",
 				"url": "https://en.wikipedia.org/wiki/World_War_I"
 			}
-		]
+		],
+		"image": {
+			"file": "somme-trench-1916.webp",
+			"width": 600,
+			"height": 458,
+			"alt": {
+				"en": "British soldiers in a captured trench during the Battle of the Somme, July 1916",
+				"fr": "Des soldats britanniques dans une tranchée prise pendant la bataille de la Somme, en juillet 1916"
+			},
+			"author": "John Warwick Brooke",
+			"licence": "public domain",
+			"url": "https://commons.wikimedia.org/wiki/File:Cheshire_Regiment_trench_Somme_1916.jpg"
+		}
 	},
 	{
 		"id": 143,
@@ -3420,7 +3594,19 @@
 				"label": "Wikipedia: World War II",
 				"url": "https://en.wikipedia.org/wiki/World_War_II"
 			}
-		]
+		],
+		"image": {
+			"file": "omaha-beach-1944.webp",
+			"width": 600,
+			"height": 483,
+			"alt": {
+				"en": "Into the Jaws of Death: American troops wade ashore at Omaha Beach on 6 June 1944",
+				"fr": "Into the Jaws of Death : des soldats américains débarquent à Omaha Beach le 6 juin 1944"
+			},
+			"author": "Robert F. Sargent",
+			"licence": "public domain",
+			"url": "https://commons.wikimedia.org/wiki/File:Into_the_Jaws_of_Death_23-0455M_edit.jpg"
+		}
 	},
 	{
 		"id": 144,
@@ -3518,7 +3704,20 @@
 				"label": "Wikipedia: Grand tack hypothesis",
 				"url": "https://en.wikipedia.org/wiki/Grand_tack_hypothesis"
 			}
-		]
+		],
+		"image": {
+			"file": "jupiter-hubble.webp",
+			"width": 600,
+			"height": 600,
+			"fit": "contain",
+			"alt": {
+				"en": "Jupiter and its Great Red Spot, seen by Hubble in 2014",
+				"fr": "Jupiter et sa Grande Tache rouge, vues par Hubble en 2014"
+			},
+			"author": "NASA, ESA, A. Simon",
+			"licence": "public domain",
+			"url": "https://commons.wikimedia.org/wiki/File:Jupiter_and_its_shrunken_Great_Red_Spot.jpg"
+		}
 	},
 	{
 		"id": 147,
@@ -3751,7 +3950,19 @@
 				"label": "Wikipedia: Indus Valley Civilisation",
 				"url": "https://en.wikipedia.org/wiki/Indus_Valley_Civilisation"
 			}
-		]
+		],
+		"image": {
+			"file": "mohenjo-daro.webp",
+			"width": 600,
+			"height": 450,
+			"alt": {
+				"en": "The excavated brick city of Mohenjo-daro, with the Great Bath in front",
+				"fr": "La ville de brique de Mohenjo-daro, mise au jour, avec le Grand Bain au premier plan"
+			},
+			"author": "Saqib Qayyum",
+			"licence": "CC BY-SA 3.0",
+			"url": "https://commons.wikimedia.org/wiki/File:Mohenjo-daro.jpg"
+		}
 	},
 	{
 		"id": 156,
@@ -3834,7 +4045,19 @@
 				"label": "Wikipedia: Maya civilization",
 				"url": "https://en.wikipedia.org/wiki/Maya_civilization"
 			}
-		]
+		],
+		"image": {
+			"file": "tikal-temple-i.webp",
+			"width": 600,
+			"height": 400,
+			"alt": {
+				"en": "Temple I at Tikal, a steep Maya pyramid in the Guatemalan forest",
+				"fr": "Le temple I de Tikal, une pyramide maya abrupte dans la forêt du Guatemala"
+			},
+			"author": "Gary Todd",
+			"licence": "CC0",
+			"url": "https://commons.wikimedia.org/wiki/File:Tikal_Temple_I,_Funerary_Pyramid_of_Hasaw_Chan_K%27awil_(10515371473).jpg"
+		}
 	},
 	{
 		"id": 161,
@@ -3886,7 +4109,20 @@
 				"label": "Bowring & Williams 1999, Contributions to Mineralogy and Petrology",
 				"url": "https://doi.org/10.1007/s004100050465"
 			}
-		]
+		],
+		"image": {
+			"file": "acasta-gneiss.webp",
+			"width": 600,
+			"height": 450,
+			"fit": "contain",
+			"alt": {
+				"en": "A fragment of Acasta gneiss, a dark grey rock about 4 billion years old",
+				"fr": "Un fragment de gneiss d'Acasta, une roche gris sombre vieille d'environ 4 milliards d'années"
+			},
+			"author": "Emmanuel Douzery",
+			"licence": "CC BY-SA 4.0",
+			"url": "https://commons.wikimedia.org/wiki/File:Acasta_Gneiss_fragment.JPG"
+		}
 	},
 	{
 		"id": 163,
@@ -4180,7 +4416,20 @@
 				"label": "Dirks et al. 2017, eLife",
 				"url": "https://doi.org/10.7554/eLife.24231"
 			}
-		]
+		],
+		"image": {
+			"file": "homo-naledi-skull.webp",
+			"width": 600,
+			"height": 673,
+			"fit": "contain",
+			"alt": {
+				"en": "The LES1 skull of Homo naledi from four angles",
+				"fr": "Le crâne LES1 d'Homo naledi sous quatre angles"
+			},
+			"author": "John Hawks, Marina Elliott, Peter Schmid et al.",
+			"licence": "CC BY 4.0",
+			"url": "https://commons.wikimedia.org/wiki/File:Homo_naledi_LES1_cranium.jpg"
+		}
 	},
 	{
 		"id": 173,
@@ -4299,7 +4548,20 @@
 				"label": "Wikipedia: Magellan expedition",
 				"url": "https://en.wikipedia.org/wiki/Magellan_expedition"
 			}
-		]
+		],
+		"image": {
+			"file": "ortelius-maris-pacifici.webp",
+			"width": 600,
+			"height": 416,
+			"fit": "contain",
+			"alt": {
+				"en": "Ortelius's 1589 map of the Pacific, the first printed map of that ocean, with Magellan's ship Victoria",
+				"fr": "La carte du Pacifique d'Ortelius, 1589, première carte imprimée de cet océan, avec la Victoria, le navire de Magellan"
+			},
+			"author": "Abraham Ortelius",
+			"licence": "public domain",
+			"url": "https://commons.wikimedia.org/wiki/File:Ortelius_-_Maris_Pacifici_1589.jpg"
+		}
 	},
 	{
 		"id": 178,
@@ -4361,7 +4623,20 @@
 				"label": "Wikipedia: Mars",
 				"url": "https://en.wikipedia.org/wiki/Mars"
 			}
-		]
+		],
+		"image": {
+			"file": "mars-rosetta.webp",
+			"width": 600,
+			"height": 600,
+			"fit": "contain",
+			"alt": {
+				"en": "Mars in true colour, photographed by the Rosetta probe in 2007",
+				"fr": "Mars en vraies couleurs, photographiée par la sonde Rosetta en 2007"
+			},
+			"author": "ESA & MPS for OSIRIS Team",
+			"licence": "CC BY-SA 3.0 IGO",
+			"url": "https://commons.wikimedia.org/wiki/File:OSIRIS_Mars_true_color.jpg"
+		}
 	},
 	{
 		"id": 180,
@@ -4426,7 +4701,20 @@
 				"label": "Kamo et al. 1996, Earth and Planetary Science Letters",
 				"url": "https://doi.org/10.1016/S0012-821X(96)00180-X"
 			}
-		]
+		],
+		"image": {
+			"file": "vredefort-crater.webp",
+			"width": 600,
+			"height": 720,
+			"fit": "contain",
+			"alt": {
+				"en": "The Vredefort impact structure in South Africa seen by the Landsat satellite: an arc of hills around its eroded centre",
+				"fr": "La structure d'impact de Vredefort, en Afrique du Sud, vue par le satellite Landsat : un arc de collines autour de son centre érodé"
+			},
+			"author": "NASA Earth Observatory, Lauren Dauphin",
+			"licence": "public domain",
+			"url": "https://commons.wikimedia.org/wiki/File:Vredefort_Crater,_South_Africa,_OLI_satellite_image,_27_June_2018_cropped.png"
+		}
 	},
 	{
 		"id": 182,
@@ -4574,7 +4862,20 @@
 				"label": "NASA SVS: Tycho",
 				"url": "https://svs.gsfc.nasa.gov/4220"
 			}
-		]
+		],
+		"image": {
+			"file": "tycho-crater.webp",
+			"width": 600,
+			"height": 600,
+			"fit": "contain",
+			"alt": {
+				"en": "The crater Tycho on the Moon, with its central peak, photographed by Lunar Orbiter IV",
+				"fr": "Le cratère Tycho sur la Lune, avec son pic central, photographié par Lunar Orbiter IV"
+			},
+			"author": "James Stuby, after NASA",
+			"licence": "CC0",
+			"url": "https://commons.wikimedia.org/wiki/File:Tycho_crater_4119_h2.jpg"
+		}
 	},
 	{
 		"id": 188,
@@ -4688,7 +4989,20 @@
 				"label": "Walter 1994, Geology",
 				"url": "https://doi.org/10.1130/0091-7613(1994)022<0006:AOLATF>2.3.CO;2"
 			}
-		]
+		],
+		"image": {
+			"file": "lucy-skeleton.webp",
+			"width": 600,
+			"height": 1448,
+			"fit": "contain",
+			"alt": {
+				"en": "Cast of the skeleton of Lucy, an Australopithecus afarensis, about 40% complete",
+				"fr": "Moulage du squelette de Lucy, une Australopithecus afarensis, complet à environ 40 %"
+			},
+			"author": "120",
+			"licence": "CC BY 2.5",
+			"url": "https://commons.wikimedia.org/wiki/File:Lucy_blackbg.jpg"
+		}
 	},
 	{
 		"id": 192,
@@ -5218,7 +5532,19 @@
 				"label": "Wikipedia: Inca Empire",
 				"url": "https://en.wikipedia.org/wiki/Inca_Empire"
 			}
-		]
+		],
+		"image": {
+			"file": "machu-picchu.webp",
+			"width": 600,
+			"height": 450,
+			"alt": {
+				"en": "Stone buildings of the Inca city of Machu Picchu, in the Andes",
+				"fr": "Des maisons de pierre de la cité inca de Machu Picchu, dans les Andes"
+			},
+			"author": "pululante",
+			"licence": "CC BY 2.0",
+			"url": "https://commons.wikimedia.org/wiki/File:Machu_Picchu,_Peru-21Sept2013.jpg"
+		}
 	},
 	{
 		"id": 212,
@@ -5798,7 +6124,20 @@
 				"label": "Wikipedia: First Dynasty of Egypt",
 				"url": "https://en.wikipedia.org/wiki/First_Dynasty_of_Egypt"
 			}
-		]
+		],
+		"image": {
+			"file": "narmer-palette.webp",
+			"width": 600,
+			"height": 889,
+			"fit": "contain",
+			"alt": {
+				"en": "The Narmer Palette, drawn in 1898: the king, in the red crown of Lower Egypt, walks towards beheaded enemies; below, two beasts with intertwined necks",
+				"fr": "La palette de Narmer, dessinée en 1898 : le roi, coiffé de la couronne rouge de Basse-Égypte, s'avance vers des ennemis décapités ; dessous, deux fauves aux cous entrelacés"
+			},
+			"author": "James E. Quibell",
+			"licence": "public domain",
+			"url": "https://commons.wikimedia.org/wiki/File:Narmer_Palette,_verso.jpg"
+		}
 	},
 	{
 		"id": 232,
@@ -5900,7 +6239,20 @@
 				"label": "Wikipedia: Rings of Saturn",
 				"url": "https://en.wikipedia.org/wiki/Rings_of_Saturn"
 			}
-		]
+		],
+		"image": {
+			"file": "saturn-equinox-cassini.webp",
+			"width": 600,
+			"height": 290,
+			"fit": "contain",
+			"alt": {
+				"en": "Saturn and its rings at equinox, in natural colour, seen by Cassini in 2008",
+				"fr": "Saturne et ses anneaux à l'équinoxe, en couleurs naturelles, vus par Cassini en 2008"
+			},
+			"author": "NASA/JPL/Space Science Institute",
+			"licence": "public domain",
+			"url": "https://commons.wikimedia.org/wiki/File:Saturn_during_Equinox.jpg"
+		}
 	},
 	{
 		"id": 236,
@@ -6223,7 +6575,20 @@
 				"label": "Wikipedia: Sinosauropteryx",
 				"url": "https://en.wikipedia.org/wiki/Sinosauropteryx"
 			}
-		]
+		],
+		"image": {
+			"file": "sinosauropteryx.webp",
+			"width": 600,
+			"height": 1031,
+			"fit": "contain",
+			"alt": {
+				"en": "Cast of a Sinosauropteryx fossil, a small dinosaur with traces of a downy coat along its back",
+				"fr": "Moulage d'un fossile de Sinosauropteryx, un petit dinosaure aux traces de duvet le long du dos"
+			},
+			"author": "Llez",
+			"licence": "CC BY-SA 3.0",
+			"url": "https://commons.wikimedia.org/wiki/File:Sinosauropteryx_GMV_2124.jpg"
+		}
 	},
 	{
 		"id": 248,
@@ -6565,7 +6930,20 @@
 				"label": "Wikipedia: Aristotle",
 				"url": "https://en.wikipedia.org/wiki/Aristotle"
 			}
-		]
+		],
+		"image": {
+			"file": "aristotle-bust.webp",
+			"width": 600,
+			"height": 803,
+			"fit": "contain",
+			"alt": {
+				"en": "Marble bust of Aristotle, a Roman copy of a Greek bronze by Lysippos",
+				"fr": "Buste de marbre d'Aristote, copie romaine d'un bronze grec de Lysippe"
+			},
+			"author": "After Lysippos",
+			"licence": "public domain",
+			"url": "https://commons.wikimedia.org/wiki/File:Aristotle_Altemps_Inv8575.jpg"
+		}
 	},
 	{
 		"id": 259,
