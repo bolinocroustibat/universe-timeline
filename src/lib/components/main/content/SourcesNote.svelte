@@ -1,7 +1,11 @@
 <script lang="ts">
 import { currentLocale } from "#lib/stores/localeStore.js"
 import type { CardImage, Source } from "#lib/types/index.js"
-import { formatImageLicence, getImageLicenceUrl } from "#lib/utils/cardImage.js"
+import {
+	formatImageLicence,
+	getImageLicenceUrl,
+	IMAGE_MODIFIED,
+} from "#lib/utils/cardImage.js"
 import { formatEventSourceLabel } from "#lib/utils/sourcesFormat.js"
 
 /**
@@ -47,7 +51,9 @@ const licenceUrl = $derived(image ? getImageLicenceUrl(image.licence) : null)
 						target="_blank"
 						rel="noopener noreferrer"
 						class={linkClass}>{formatImageLicence(image.licence, $currentLocale)}</a
-					>{:else}{formatImageLicence(image.licence, $currentLocale)}{/if}
+					>{:else}{formatImageLicence(image.licence, $currentLocale)}{/if}{" · "}{IMAGE_MODIFIED[
+					$currentLocale
+				]}
 			</span>
 		{/if}
 	</p>

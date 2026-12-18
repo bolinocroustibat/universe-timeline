@@ -15,7 +15,11 @@ import {
 } from "#lib/constants/index.js"
 import { currentLocale } from "#lib/stores/localeStore.js"
 import type { Event } from "#lib/types/index.js"
-import { getCardImageBox, getCardImageUrls } from "#lib/utils/cardImage.js"
+import {
+	getCardImageBox,
+	getCardImageUrls,
+	getDuotoneFilterId,
+} from "#lib/utils/cardImage.js"
 import type { ExpandedEventCardGeometry } from "#lib/utils/eventCardExpansion.js"
 import { getEventCardLayers } from "#lib/utils/eventCardLayers.js"
 import type { EventLayout } from "#lib/utils/eventLayout.js"
@@ -415,7 +419,7 @@ function handlePointerLeave(): void {
 							width={image.width}
 							height={image.height}
 							class="block w-full object-cover"
-							style="height: {imageBox.height}px"
+							style="height: {imageBox.height}px; filter: url(#{getDuotoneFilterId(ink)})"
 							draggable="false"
 						/>
 					</button>

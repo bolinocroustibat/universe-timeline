@@ -87,11 +87,46 @@ export function getImageLicenceUrl(licence: string): string | null {
 	return `https://creativecommons.org/licenses/${kind.toLowerCase()}/${version}/${igo ? "igo/" : ""}`
 }
 
-/** An image's credit as the card's sources note shows it: "Image : author · licence" */
+/** Said after the licence: the card shows the image in two tones, which the licences ask to say */
+export const IMAGE_MODIFIED: Record<SupportedLocales, string> = {
+	en: "modified",
+	fr: "modifiée",
+}
+
+/** An image's credit as the card's sources note shows it: "Image : author · licence · modifiée" */
 export function formatImageCreditLine(
 	image: Pick<CardImage, "author" | "licence">,
 	locale: SupportedLocales = "en",
 ): string {
 	const label = locale === "fr" ? "Image :" : "Image:"
-	return `${label} ${image.author} · ${formatImageLicence(image.licence, locale)}`
+	return `${label} ${image.author} · ${formatImageLicence(image.licence, locale)} · ${IMAGE_MODIFIED[locale]}`
+}
+
+/** Id of the SVG filter printing card images in ink N (see CardImageDuotoneFilters) */
+export function getDuotoneFilterId(ink: number): string {
+	return `event-image-duotone-${ink}`
+}
+
+/** "#rrggbb" as its red, green and blue channels, from 0 to 1 */
+export function parseHexColor(hex: string): [number, number, number] {
+	const match = hex.trim().match(/^#([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i)
+	if (!match) throw new Error(`Not a #rrggbb color: ${hex}`)
+	return [match[1], match[2], match[3]].map(
+		(channel) => Number.parseInt(channel, 16) / 255,
+	) as [number, number, number]
+}
+
+/**
+ * Two-tone print of a card image: its luminance runs from `dark` (shadows) to
+ * `bright` (highlights). The `tableValues` of each channel's feFuncR, feFuncG, feFuncB.
+ */
+export function getDuotoneTables(
+	dark: string,
+	bright: string,
+): [string, string, string] {
+	const from = parseHexColor(dark)
+	const to = parseHexColor(bright)
+	return [0, 1, 2].map(
+		(channel) => `${from[channel].toFixed(3)} ${to[channel].toFixed(3)}`,
+	) as [string, string, string]
 }

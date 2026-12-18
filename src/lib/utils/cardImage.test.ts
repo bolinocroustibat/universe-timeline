@@ -10,7 +10,9 @@ import {
 	formatImageLicence,
 	getCardImageBox,
 	getCardImageUrls,
+	getDuotoneTables,
 	getImageLicenceUrl,
+	parseHexColor,
 } from "#lib/utils/cardImage.js"
 
 const image = (over: Partial<CardImage> = {}): CardImage => ({
@@ -91,10 +93,25 @@ describe("image licences", () => {
 
 	test("the credit line, as the sources note shows it", () => {
 		expect(formatImageCreditLine(image(), "fr")).toBe(
-			"Image : NASA, ESA · domaine public",
+			"Image : NASA, ESA · domaine public · modifiée",
 		)
 		expect(
 			formatImageCreditLine(image({ licence: "CC BY-SA 4.0" }), "en"),
-		).toBe("Image: NASA, ESA · CC BY-SA 4.0")
+		).toBe("Image: NASA, ESA · CC BY-SA 4.0 · modified")
+	})
+})
+
+describe("two-tone images", () => {
+	test("a hex color as channels from 0 to 1", () => {
+		expect(parseHexColor(" #ff0080")).toEqual([1, 0, 128 / 255])
+		expect(() => parseHexColor("red")).toThrow()
+	})
+
+	test("each channel runs from the dark color to the bright one", () => {
+		expect(getDuotoneTables("#000000", "#ff8000")).toEqual([
+			"0.000 1.000",
+			"0.000 0.502",
+			"0.000 0.000",
+		])
 	})
 })

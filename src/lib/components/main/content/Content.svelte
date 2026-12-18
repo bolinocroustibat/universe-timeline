@@ -3,6 +3,7 @@ import * as Sentry from "@sentry/sveltekit"
 import { onMount } from "svelte"
 import type { TransitionConfig } from "svelte/transition"
 import { fetchEvents, fetchGeologicalPeriods } from "#lib/api.js"
+import CardImageDuotoneFilters from "#lib/components/main/content/events/CardImageDuotoneFilters.svelte"
 import EventCard from "#lib/components/main/content/events/EventCard.svelte"
 import GeologicalPeriodCard from "#lib/components/main/content/GeologicalPeriodCard.svelte"
 import GeologicalPeriodUnfolded from "#lib/components/main/content/GeologicalPeriodUnfolded.svelte"
@@ -395,6 +396,8 @@ const messages = {
 	bind:this={contentElement}
 	class="w-full flex-1 bg-background overflow-hidden relative text-xs"
 >
+	<CardImageDuotoneFilters />
+
 	<TimelineGrid
 		{zoomLevel}
 		{viewportWidth}
