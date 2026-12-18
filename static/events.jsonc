@@ -5785,5 +5785,84 @@
 				"url": "https://en.wikipedia.org/wiki/0"
 			}
 		]
+	},
+	{
+		"id": 257,
+		"importance": 4,
+		"ink": "graphite",
+		"date": -430,
+		"dateUncertainty": 60,
+		"name": {
+			"en": "Leucippus and Democritus: matter is made of atoms",
+			"fr": "Leucippe et Démocrite : la matière est faite d'atomes"
+		},
+		"description": {
+			"en": "In the 5th century BCE, Leucippus and his pupil Democritus propose that all matter is made of tiny indivisible particles: atoms, from the Greek for \"uncuttable\". Always in motion in the void, they differ by their shape, their size and their arrangement. None of Democritus' works survives, except through second-hand reports. Their atoms only partly resemble those of 19th-century chemistry: the ideas rested on very different bases.",
+			"fr": "Au Ve siècle av. J.-C., Leucippe et son élève Démocrite proposent que toute matière est faite de minuscules particules indivisibles : les atomes, du grec « insécable ». Toujours en mouvement dans le vide, ils diffèrent par leur forme, leur taille et leur arrangement. Aucune œuvre de Démocrite ne nous est parvenue, sinon par des témoignages indirects. Leurs atomes ne ressemblent qu'en partie à ceux de la chimie du XIXe siècle : les idées reposaient sur des bases très différentes."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: Atomism",
+				"url": "https://en.wikipedia.org/wiki/Atomism"
+			},
+			{
+				"label": "Wikipedia: Democritus",
+				"url": "https://en.wikipedia.org/wiki/Democritus"
+			}
+		]
+	},
+	{
+		"id": 258,
+		"importance": 4,
+		"ink": "ochre",
+		"date": -350,
+		"dateUncertainty": 20,
+		"name": {
+			"en": "Aristotle's spherical Earth at the centre of the cosmos",
+			"fr": "Aristote : une Terre sphérique au centre du cosmos"
+		},
+		"description": {
+			"en": "Around 350 BCE, in On the Heavens, Aristotle sets out a geocentric universe: the Earth lies at the centre, and the heavens, made of imperishable aether, turn in perfect circles, unlike the perishable world below the Moon. He backs the Pythagorean idea of a spherical Earth with observations: the Earth's shadow on the Moon during a lunar eclipse is round, and stars seen in Egypt and Cyprus are not seen further north. His physics remains influential into the Renaissance, and is only replaced with classical mechanics.",
+			"fr": "Vers 350 av. J.-C., dans Du ciel, Aristote décrit un univers géocentrique : la Terre est au centre, et les cieux, faits d'éther impérissable, tournent en cercles parfaits, contrairement au monde périssable situé sous la Lune. Il appuie l'idée pythagoricienne d'une Terre sphérique par des observations : l'ombre de la Terre sur la Lune lors d'une éclipse est ronde, et des étoiles visibles en Égypte et à Chypre ne se voient pas plus au nord. Sa physique reste influente jusqu'à la Renaissance, et n'est remplacée que par la mécanique classique."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: On the Heavens",
+				"url": "https://en.wikipedia.org/wiki/On_the_Heavens"
+			},
+			{
+				"label": "Wikipedia: History of geodesy",
+				"url": "https://en.wikipedia.org/wiki/History_of_geodesy"
+			},
+			{
+				"label": "Wikipedia: Aristotle",
+				"url": "https://en.wikipedia.org/wiki/Aristotle"
+			}
+		]
+	},
+	{
+		"id": 259,
+		"importance": 4,
+		"ink": "vermilion",
+		"date": -270,
+		"dateUncertainty": 20,
+		"name": {
+			"en": "Aristarchus puts the Sun at the centre",
+			"fr": "Aristarque place le Soleil au centre"
+		},
+		"description": {
+			"en": "Around 270 BCE, Aristarchus of Samos presents the first known heliocentric model: the Earth revolves around the Sun once a year and turns on its axis once a day. In his only surviving work, he finds the Sun about seven times wider than the Earth (it is 109 times), which made it the most natural centre of the universe. His writings on the subject are lost, and known through Archimedes' The Sand Reckoner. The idea is rejected in favour of the geocentrism of Aristotle and Ptolemy, some 1,800 years before Copernicus.",
+			"fr": "Vers 270 av. J.-C., Aristarque de Samos présente le premier modèle héliocentrique connu : la Terre tourne autour du Soleil en un an et sur elle-même en un jour. Dans sa seule œuvre conservée, il trouve le Soleil environ sept fois plus large que la Terre (il l'est 109 fois), ce qui en fait le centre le plus naturel de l'univers. Ses écrits sur le sujet sont perdus, et connus par L'Arénaire d'Archimède. L'idée est rejetée au profit du géocentrisme d'Aristote et de Ptolémée, quelque 1 800 ans avant Copernic."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: Aristarchus of Samos",
+				"url": "https://en.wikipedia.org/wiki/Aristarchus_of_Samos"
+			},
+			{
+				"label": "Wikipedia: Heliocentrism",
+				"url": "https://en.wikipedia.org/wiki/Heliocentrism"
+			}
+		]
 	}
 ]
