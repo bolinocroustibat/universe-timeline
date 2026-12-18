@@ -103,14 +103,14 @@ a { color: inherit; }
 .rejected { color: var(--mu); font-size: 13px; max-width: 780px; }
 </style>
 </head>
-<body>
+<body class="duo">
 <main>
   <h1>Les images des cartes</h1>
-  <p class="lede">Les cartes dépliées telles que l'app les dessine, avec leur vrai texte, leurs sources et leur date, et l'image en tête : <b>les 88 événements qui ont une image dans l'app</b>, dans l'ordre des dates, avec les fichiers de l'app. L'image défile avec le texte ; le crédit de l'image est dans la note des sources, sur sa propre ligne (ou, au choix, sous l'image). <b>Choix retenus</b> : couleurs d'origine, bandeau de 120 px (agrandi au clic dans l'app), crédit sur sa ligne dans la note des sources, sources en 9 px. <b>À l'étude</b> : les images en deux tons, à l'encre de l'événement (« Deux tons à l'encre » ; le crédit dit alors « modifiée », comme le demandent les licences CC). Seulement des images vraies (la chose elle-même, une observation, des peintures anciennes du domaine public pour les animaux disparus) ; ni vues d'artiste ni IA.</p>
+  <p class="lede">Les cartes dépliées telles que l'app les dessine, avec leur vrai texte, leurs sources et leur date, et l'image en tête : <b>les 88 événements qui ont une image dans l'app</b>, dans l'ordre des dates, avec les fichiers de l'app. L'image défile avec le texte ; le crédit de l'image est dans la note des sources, sur sa propre ligne (ou, au choix, sous l'image). <b>Choix retenus</b> : <b>deux tons à l'encre de l'événement</b> (le crédit dit alors « modifiée », comme le demandent les licences CC ; l'image agrandie au clic reste en couleurs d'origine), bandeau de 120 px, crédit sur sa ligne dans la note des sources, sources en 9 px. Seulement des images vraies (la chose elle-même, une observation, des peintures anciennes du domaine public pour les animaux disparus) ; ni vues d'artiste ni IA.</p>
   <div class="controls">
     <div class="seg" role="group" aria-label="Rendu">
-      <button type="button" data-mode="color" aria-pressed="true">Couleurs d'origine</button>
-      <button type="button" data-mode="duo" aria-pressed="false">Deux tons à l'encre</button>
+      <button type="button" data-mode="color" aria-pressed="false">Couleurs d'origine</button>
+      <button type="button" data-mode="duo" aria-pressed="true">Deux tons à l'encre (retenu)</button>
     </div>
     <div class="seg" role="group" aria-label="Disposition">
       <button type="button" data-layout="band" aria-pressed="true">Image en bandeau</button>
@@ -173,7 +173,7 @@ const SECTIONS = [
 ]
 
 let locale = "fr"
-let duo = false
+let duo = true
 let creditMode = "sources"
 
 const el = (tag, attrs = {}, ...children) => {
