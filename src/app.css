@@ -218,4 +218,11 @@
 		width: 100%;
 		height: 100%;
 	}
+
+	/* Turned, a description's vertical is the screen's horizontal, and Chrome reads
+	   touch-action on the screen */
+	.pan-container [data-scrollable],
+	.pan-container [data-scrollable] * {
+		touch-action: pan-x;
+	}
 }
