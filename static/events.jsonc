@@ -1290,7 +1290,19 @@
 				"label": "Wikipedia: Ancient Olympic Games",
 				"url": "https://en.wikipedia.org/wiki/Ancient_Olympic_Games"
 			}
-		]
+		],
+		"image": {
+			"file": "olympia-stadium.webp",
+			"width": 600,
+			"height": 400,
+			"alt": {
+				"en": "The running track of the ancient stadium of Olympia, Greece, with its stone starting line",
+				"fr": "La piste du stade antique d'Olympie, en Grèce, avec sa ligne de départ en pierre"
+			},
+			"author": "dronepicr",
+			"licence": "CC BY 2.0",
+			"url": "https://commons.wikimedia.org/wiki/File:Ancient_Olympia_Stadium_in_Greece_(51224128585).jpg"
+		}
 	},
 	{
 		"id": 42,
@@ -1550,7 +1562,19 @@
 				"label": "Wikipedia: Monsoon",
 				"url": "https://en.wikipedia.org/wiki/Monsoon"
 			}
-		]
+		],
+		"image": {
+			"file": "himalayas-iss.webp",
+			"width": 600,
+			"height": 396,
+			"alt": {
+				"en": "The Himalayas photographed from the International Space Station, looking south from the Tibetan Plateau towards Everest and Makalu",
+				"fr": "L'Himalaya photographié depuis la Station spatiale internationale, en regardant vers le sud depuis le plateau tibétain, vers l'Everest et le Makalu"
+			},
+			"author": "NASA",
+			"licence": "public domain",
+			"url": "https://commons.wikimedia.org/wiki/File:Himalayas.jpg"
+		}
 	},
 	{
 		"id": 54,
@@ -1600,7 +1624,19 @@
 				"label": "Wikipedia: Isthmus of Panama",
 				"url": "https://en.wikipedia.org/wiki/Isthmus_of_Panama"
 			}
-		]
+		],
+		"image": {
+			"file": "isthmus-of-panama-modis.webp",
+			"width": 600,
+			"height": 255,
+			"alt": {
+				"en": "The Isthmus of Panama seen from space, a narrow green strip of land between the Caribbean Sea and the Pacific Ocean",
+				"fr": "L'isthme de Panama vu de l'espace, une étroite bande de terre verte entre la mer des Caraïbes et l'océan Pacifique"
+			},
+			"author": "Jeff Schmaltz, MODIS Rapid Response Team, NASA/GSFC",
+			"licence": "public domain",
+			"url": "https://commons.wikimedia.org/wiki/File:Satellite_image_of_Panama_in_March_2003.jpg"
+		}
 	},
 	{
 		"id": 56,
@@ -1660,7 +1696,19 @@
 				"label": "Smith et al. 2018, Nature",
 				"url": "https://doi.org/10.1038/nature25967"
 			}
-		]
+		],
+		"image": {
+			"file": "lake-toba-landsat.webp",
+			"width": 600,
+			"height": 450,
+			"alt": {
+				"en": "Lake Toba in Sumatra seen by Landsat in false colour: the dark lake filling the caldera around Samosir Island",
+				"fr": "Le lac Toba, à Sumatra, vu par Landsat en fausses couleurs : le lac sombre remplissant la caldeira autour de l'île de Samosir"
+			},
+			"author": "NASA Landsat",
+			"licence": "public domain",
+			"url": "https://commons.wikimedia.org/wiki/File:Toba_zoom.jpg"
+		}
 	},
 	{
 		"id": 58,
@@ -1685,7 +1733,19 @@
 				"label": "Hoffecker et al. 2008, Journal of Human Evolution",
 				"url": "https://doi.org/10.1016/j.jhevol.2008.08.018"
 			}
-		]
+		],
+		"image": {
+			"file": "campi-flegrei-iss.webp",
+			"width": 600,
+			"height": 397,
+			"alt": {
+				"en": "The Campi Flegrei near Naples photographed from the International Space Station: the Gulf of Pozzuoli and volcanic craters, some filled by lakes",
+				"fr": "Les champs Phlégréens, près de Naples, photographiés depuis la Station spatiale internationale : le golfe de Pouzzoles et des cratères volcaniques, certains remplis par des lacs"
+			},
+			"author": "ISS Expedition 4 crew member",
+			"licence": "public domain",
+			"url": "https://commons.wikimedia.org/wiki/File:Pozzuoli_y_Campi_Flegrei.jpg"
+		}
 	},
 	{
 		"id": 59,
@@ -1840,7 +1900,19 @@
 				"label": "Wikipedia: Vela supernova remnant",
 				"url": "https://en.wikipedia.org/wiki/Vela_supernova_remnant"
 			}
-		]
+		],
+		"image": {
+			"file": "vela-supernova-remnant.webp",
+			"width": 600,
+			"height": 602,
+			"alt": {
+				"en": "The Vela supernova remnant: a web of red, yellow and blue gas filaments spread across the sky",
+				"fr": "Le rémanent de la supernova de Vela : une toile de filaments de gaz rouges, jaunes et bleus étendue sur le ciel"
+			},
+			"author": "CTIO/NOIRLab/DOE/NSF/AURA; image processing: T.A. Rector (University of Alaska Anchorage/NSF's NOIRLab), M. Zamani & D. de Martin (NSF's NOIRLab)",
+			"licence": "CC BY 4.0",
+			"url": "https://commons.wikimedia.org/wiki/File:Vela_Supernova_Remnant_-_Noirlab2406a.jpg"
+		}
 	},
 	{
 		"id": 70,
@@ -2127,7 +2199,20 @@
 				"label": "Wikipedia: Mongol Empire",
 				"url": "https://en.wikipedia.org/wiki/Mongol_Empire"
 			}
-		]
+		],
+		"image": {
+			"file": "mongol-paiza.webp",
+			"width": 600,
+			"height": 800,
+			"fit": "contain",
+			"alt": {
+				"en": "An iron safe-conduct pass, or paiza, inlaid with silver in the Phags-pa script, at the Metropolitan Museum of Art",
+				"fr": "Un sauf-conduit en fer, ou païza, incrusté d'argent en écriture phags-pa, au Metropolitan Museum of Art"
+			},
+			"author": "The Metropolitan Museum of Art",
+			"licence": "CC0",
+			"url": "https://commons.wikimedia.org/wiki/File:%E5%85%AB%E6%80%9D%E5%B7%B4%E6%96%87%E9%90%A1%E7%89%8C-Safe_Conduct_Pass_(Paiza)_with_Inscription_in_Phakpa_Script_MET_DT7052_(cropped).jpg"
+		}
 	},
 	{
 		"id": 89,
@@ -2437,7 +2522,19 @@
 				"label": "Shu et al. 1999, Nature",
 				"url": "https://doi.org/10.1038/46965"
 			}
-		]
+		],
+		"image": {
+			"file": "myllokunmingia.webp",
+			"width": 600,
+			"height": 172,
+			"alt": {
+				"en": "Fossil of Myllokunmingia fengjiaoa, one of the oldest known vertebrates, a small fish-shaped animal from the Chengjiang beds of China",
+				"fr": "Fossile de Myllokunmingia fengjiaoa, un des plus anciens vertébrés connus, un petit animal en forme de poisson des couches de Chengjiang, en Chine"
+			},
+			"author": "Farid Saleh, Xiaoya Ma, Pauline Guenser, M. Gabriela Mángano, Luis A. Buatois, Jonathan B. Antcliffe",
+			"licence": "CC BY 4.0",
+			"url": "https://commons.wikimedia.org/wiki/File:Myllokunmingia_fengjiaoa_RCCBYU-10200a.png"
+		}
 	},
 	{
 		"id": 100,
@@ -2782,7 +2879,20 @@
 				"label": "Wikipedia: Bronocice pot",
 				"url": "https://en.wikipedia.org/wiki/Bronocice_pot"
 			}
-		]
+		],
+		"image": {
+			"file": "ljubljana-marshes-wheel.webp",
+			"width": 600,
+			"height": 460,
+			"fit": "contain",
+			"alt": {
+				"en": "The Ljubljana Marshes Wheel and its axle, a wooden wheel about 5,150 years old found near Ljubljana, Slovenia, at the City Museum of Ljubljana",
+				"fr": "La roue des marais de Ljubljana et son essieu, une roue en bois vieille d'environ 5 150 ans trouvée près de Ljubljana, en Slovénie, au musée de la Ville de Ljubljana"
+			},
+			"author": "Petar Milošević",
+			"licence": "CC BY-SA 4.0",
+			"url": "https://commons.wikimedia.org/wiki/File:Ljubljana_Marshes_Wheel_with_axle_(oldest_wooden_wheel_yet_discovered).jpg"
+		}
 	},
 	{
 		"id": 114,
@@ -2843,7 +2953,19 @@
 				"label": "Wikipedia: Black Death",
 				"url": "https://en.wikipedia.org/wiki/Black_Death"
 			}
-		]
+		],
+		"image": {
+			"file": "black-death-tournai.webp",
+			"width": 600,
+			"height": 362,
+			"alt": {
+				"en": "The people of Tournai burying victims of the plague, in a miniature from the chronicle of Gilles Li Muisis",
+				"fr": "Les habitants de Tournai enterrent les victimes de la peste, dans une miniature de la chronique de Gilles Li Muisis"
+			},
+			"author": "Pierart dou Tielt",
+			"licence": "public domain",
+			"url": "https://commons.wikimedia.org/wiki/File:Doutielt3.jpg"
+		}
 	},
 	{
 		"id": 116,
@@ -3008,7 +3130,19 @@
 				"label": "Sigurdsson et al. 2003, Science",
 				"url": "https://doi.org/10.1126/science.1086326"
 			}
-		]
+		],
+		"image": {
+			"file": "messier-4.webp",
+			"width": 600,
+			"height": 580,
+			"alt": {
+				"en": "The globular cluster Messier 4: a dense ball of ancient stars on a black sky",
+				"fr": "L'amas globulaire Messier 4 : une boule dense d'étoiles anciennes sur un ciel noir"
+			},
+			"author": "ESO. Acknowledgement: ESO Imaging Survey",
+			"licence": "CC BY 3.0",
+			"url": "https://commons.wikimedia.org/wiki/File:The_globular_star_cluster_Messier_4.jpg"
+		}
 	},
 	{
 		"id": 121,
@@ -3196,7 +3330,20 @@
 				"label": "Davies et al. 2024, Journal of the Geological Society",
 				"url": "https://doi.org/10.1144/jgs2023-204"
 			}
-		]
+		],
+		"image": {
+			"file": "gilboa-tree-stump.webp",
+			"width": 600,
+			"height": 635,
+			"fit": "contain",
+			"alt": {
+				"en": "Fossil stump of Eospermatopteris, a cladoxylopsid tree of the Devonian forest of Gilboa, New York, at the Field Museum, Chicago",
+				"fr": "Souche fossile d'Eospermatopteris, un arbre cladoxylopside de la forêt dévonienne de Gilboa, dans l'État de New York, au Field Museum de Chicago"
+			},
+			"author": "James St. John",
+			"licence": "CC BY 2.0",
+			"url": "https://commons.wikimedia.org/wiki/File:Eospermatopteris_textilis_fossil_tree_trunk_(Ithaca_Formation,_Upper_Devonian%3B_Riverside_Quarry,_Gilboa,_Schoharie_County,_New_York_State,_USA)_(15523316876).jpg"
+		}
 	},
 	{
 		"id": 130,
@@ -3217,7 +3364,20 @@
 				"label": "Wikipedia: Hylonomus",
 				"url": "https://en.wikipedia.org/wiki/Hylonomus"
 			}
-		]
+		],
+		"image": {
+			"file": "joggins-fossil-tree-stump.webp",
+			"width": 600,
+			"height": 450,
+			"fit": "contain",
+			"alt": {
+				"en": "Fossil trunk of a lycopsid tree, probably Sigillaria, still standing upright with its roots in the Joggins Fossil Cliffs, Nova Scotia, where Hylonomus was found inside such stumps",
+				"fr": "Tronc fossile d'un lycophyte arborescent, probablement Sigillaria, encore debout avec ses racines dans les falaises fossilifères de Joggins, en Nouvelle-Écosse, où Hylonomus a été trouvé dans de telles souches"
+			},
+			"author": "Michael C. Rygel",
+			"licence": "CC BY-SA 3.0",
+			"url": "https://commons.wikimedia.org/wiki/File:Lycopsid_joggins_mcr1.JPG"
+		}
 	},
 	{
 		"id": 131,
@@ -3242,7 +3402,20 @@
 				"label": "Wikipedia: Evolution of cetaceans",
 				"url": "https://en.wikipedia.org/wiki/Evolution_of_cetaceans"
 			}
-		]
+		],
+		"image": {
+			"file": "pakicetus-skull.webp",
+			"width": 600,
+			"height": 411,
+			"fit": "contain",
+			"alt": {
+				"en": "Cast of the skull of Pakicetus attocki, an early relative of whales from the Eocene of Pakistan, at the Royal Tyrrell Museum, Drumheller",
+				"fr": "Moulage du crâne de Pakicetus attocki, un des premiers parents des baleines, de l'Éocène du Pakistan, au musée royal Tyrrell de Drumheller"
+			},
+			"author": "Chris Woodrich",
+			"licence": "CC BY-SA 4.0",
+			"url": "https://commons.wikimedia.org/wiki/File:Pakicetus_attocki_(TMP_2009.003.0027,_detail),_Royal_Tyrrell_Museum,_Drumheller,_Alberta,_2025-07-13.jpg"
+		}
 	},
 	{
 		"id": 132,
@@ -3515,7 +3688,19 @@
 				"label": "Wikipedia: Athenian democracy",
 				"url": "https://en.wikipedia.org/wiki/Athenian_democracy"
 			}
-		]
+		],
+		"image": {
+			"file": "ostraka-themistocles.webp",
+			"width": 600,
+			"height": 400,
+			"alt": {
+				"en": "Two pottery shards inscribed with the name of Themistocles, cast to ostracise him, at the Ancient Agora Museum in Athens",
+				"fr": "Deux tessons de poterie portant le nom de Thémistocle, utilisés pour voter son ostracisme, au musée de l'Agora antique d'Athènes"
+			},
+			"author": "Zde",
+			"licence": "CC BY-SA 4.0",
+			"url": "https://commons.wikimedia.org/wiki/File:Ostraka_against_Themistocles,_482_BC,_Agora_Museum_Athens,_080637.jpg"
+		}
 	},
 	{
 		"id": 141,
@@ -3536,7 +3721,19 @@
 				"label": "Wikipedia: Fall of Constantinople",
 				"url": "https://en.wikipedia.org/wiki/Fall_of_Constantinople"
 			}
-		]
+		],
+		"image": {
+			"file": "theodosian-walls.webp",
+			"width": 600,
+			"height": 398,
+			"alt": {
+				"en": "Towers and battlements of the Theodosian Walls of Constantinople, Istanbul",
+				"fr": "Des tours et des créneaux des murailles théodosiennes de Constantinople, à Istanbul"
+			},
+			"author": "Carole Raddato",
+			"licence": "CC BY-SA 2.0",
+			"url": "https://commons.wikimedia.org/wiki/File:Theodosian_Walls_of_Constantinople,_Istanbul_(37874293302).jpg"
+		}
 	},
 	{
 		"id": 142,
@@ -3844,7 +4041,20 @@
 				"label": "Ezcurra et al. 2020, Nature",
 				"url": "https://doi.org/10.1038/s41586-020-3011-4"
 			}
-		]
+		],
+		"image": {
+			"file": "eudimorphodon-ranzii.webp",
+			"width": 600,
+			"height": 433,
+			"fit": "contain",
+			"alt": {
+				"en": "Holotype of Eudimorphodon ranzii, one of the oldest known pterosaurs, from the Late Triassic of the Italian Alps",
+				"fr": "Holotype d'Eudimorphodon ranzii, un des plus anciens ptérosaures connus, du Trias supérieur des Alpes italiennes"
+			},
+			"author": "Tommy from Arad",
+			"licence": "CC BY 2.0",
+			"url": "https://commons.wikimedia.org/wiki/File:Eudimorphodon.jpg"
+		}
 	},
 	{
 		"id": 152,
@@ -3927,7 +4137,20 @@
 				"label": "Sutikna et al. 2016, Nature",
 				"url": "https://doi.org/10.1038/nature17179"
 			}
-		]
+		],
+		"image": {
+			"file": "homo-floresiensis-lb1.webp",
+			"width": 600,
+			"height": 800,
+			"fit": "contain",
+			"alt": {
+				"en": "Cast of the skull of LB1, the Homo floresiensis woman found in Liang Bua cave on Flores, Indonesia, at the Senckenberg Natural History Museum in Frankfurt",
+				"fr": "Moulage du crâne de LB1, la femme Homo floresiensis trouvée dans la grotte de Liang Bua, sur l'île de Florès, en Indonésie, au muséum Senckenberg de Francfort"
+			},
+			"author": "Daderot",
+			"licence": "CC0",
+			"url": "https://commons.wikimedia.org/wiki/File:Homo_floresiensis_skull_-_Naturmuseum_Senckenberg_-_DSC02091.JPG"
+		}
 	},
 	{
 		"id": 155,
@@ -4084,7 +4307,19 @@
 				"label": "Wikipedia: Water on Mars",
 				"url": "https://en.wikipedia.org/wiki/Water_on_Mars"
 			}
-		]
+		],
+		"image": {
+			"file": "mars-kasei-valles.webp",
+			"width": 600,
+			"height": 224,
+			"alt": {
+				"en": "The mouth of Kasei Valles on Mars seen from orbit: plains scoured by ancient floods, with craters and streamlined channels",
+				"fr": "L'embouchure de Kasei Valles sur Mars vue d'orbite : des plaines creusées par d'anciennes inondations, avec des cratères et des chenaux profilés"
+			},
+			"author": "ESA/DLR/FU Berlin",
+			"licence": "CC BY-SA 3.0 IGO",
+			"url": "https://commons.wikimedia.org/wiki/File:ESA_373951_-_At_the_mouth_of_Kasei_Valles.jpg"
+		}
 	},
 	{
 		"id": 162,
@@ -4252,7 +4487,19 @@
 				"label": "Schoene et al. 2019, Science",
 				"url": "https://doi.org/10.1126/science.aau2422"
 			}
-		]
+		],
+		"image": {
+			"file": "deccan-traps.webp",
+			"width": 600,
+			"height": 268,
+			"alt": {
+				"en": "Flat-topped hills of the Deccan Traps in India, their slopes stepped by successive layers of basalt",
+				"fr": "Des collines tabulaires des trapps du Deccan, en Inde, leurs pentes en gradins formées de couches successives de basalte"
+			},
+			"author": "Shyamal L.",
+			"licence": "CC0",
+			"url": "https://commons.wikimedia.org/wiki/File:Deccan_Trap.jpg"
+		}
 	},
 	{
 		"id": 167,
@@ -4329,7 +4576,20 @@
 				"label": "Hutchinson et al. 2021, Climate of the Past",
 				"url": "https://doi.org/10.5194/cp-17-269-2021"
 			}
-		]
+		],
+		"image": {
+			"file": "antarctica-blue-marble.webp",
+			"width": 600,
+			"height": 600,
+			"fit": "contain",
+			"alt": {
+				"en": "Antarctica seen from above, the whole continent white under its ice sheet, surrounded by the dark ocean",
+				"fr": "L'Antarctique vu d'en haut, tout le continent blanc sous sa calotte glaciaire, entouré par l'océan sombre"
+			},
+			"author": "Dave Pape",
+			"licence": "public domain",
+			"url": "https://commons.wikimedia.org/wiki/File:Antarctica_6400px_from_Blue_Marble.jpg"
+		}
 	},
 	{
 		"id": 170,
@@ -4450,7 +4710,20 @@
 				"label": "Wikipedia: Geissenklösterle",
 				"url": "https://en.wikipedia.org/wiki/Geissenkl%C3%B6sterle"
 			}
-		]
+		],
+		"image": {
+			"file": "geissenklosterle-swan-bone-flute.webp",
+			"width": 600,
+			"height": 1067,
+			"fit": "contain",
+			"alt": {
+				"en": "Flute carved from a swan's wing bone, found in the Geissenklösterle cave near Blaubeuren, Germany, at the Württemberg State Museum in Stuttgart",
+				"fr": "Flûte taillée dans un os d'aile de cygne, trouvée dans la grotte de Geissenklösterle, près de Blaubeuren, en Allemagne, au musée régional du Wurtemberg à Stuttgart"
+			},
+			"author": "Thilo Parg",
+			"licence": "CC BY-SA 3.0",
+			"url": "https://commons.wikimedia.org/wiki/File:Floete_Schwanenknochen_Geissenkloesterle_Blaubeuren.jpg"
+		}
 	},
 	{
 		"id": 174,
@@ -4477,7 +4750,19 @@
 				"label": "Larsen et al. 2019, PNAS",
 				"url": "https://doi.org/10.1073/pnas.1904345116"
 			}
-		]
+		],
+		"image": {
+			"file": "catalhoyuk-excavation.webp",
+			"width": 600,
+			"height": 278,
+			"alt": {
+				"en": "Excavated mud-brick houses of the East Mound of Çatalhöyük, packed wall against wall without streets, under the shelter that covers them, near Konya, Turkey",
+				"fr": "Maisons de brique crue fouillées sur le tertre est de Çatalhöyük, serrées mur contre mur sans rues, sous l'abri qui les protège, près de Konya, en Turquie"
+			},
+			"author": "Murat Özsoy 1958",
+			"licence": "CC BY-SA 4.0",
+			"url": "https://commons.wikimedia.org/wiki/File:%C3%87atalh%C3%B6y%C3%BCk,_7400_BC,_Konya,_Turkey_-_UNESCO_World_Heritage_Site,_09.jpg"
+		}
 	},
 	{
 		"id": 175,
@@ -4779,7 +5064,20 @@
 				"label": "Wikipedia: Burgess Shale",
 				"url": "https://en.wikipedia.org/wiki/Burgess_Shale"
 			}
-		]
+		],
+		"image": {
+			"file": "marrella-burgess-shale.webp",
+			"width": 600,
+			"height": 400,
+			"fit": "contain",
+			"alt": {
+				"en": "Fossil of Marrella splendens, the most common animal of the Burgess Shale, preserved as a dark film on black shale: the lectotype USNM PAL 57674 at the Smithsonian National Museum of Natural History",
+				"fr": "Fossile de Marrella splendens, l'animal le plus courant des schistes de Burgess, conservé en film sombre sur le schiste noir : le lectotype USNM PAL 57674 du Muséum national d'histoire naturelle de la Smithsonian"
+			},
+			"author": "Jean-Bernard Caron",
+			"licence": "CC0",
+			"url": "https://commons.wikimedia.org/wiki/File:USNM_PAL_57674_Marrella_splendens_Image_01.jpg"
+		}
 	},
 	{
 		"id": 185,
@@ -4908,7 +5206,20 @@
 				"label": "Secord et al. 2012, Science",
 				"url": "https://doi.org/10.1126/science.1213859"
 			}
-		]
+		],
+		"image": {
+			"file": "eocene-horse-skeleton.webp",
+			"width": 600,
+			"height": 450,
+			"fit": "contain",
+			"alt": {
+				"en": "Skeleton of an early Eocene horse from North America, labelled Hyracotherium vasacciensis, the size of a fox, at the American Museum of Natural History, New York",
+				"fr": "Squelette d'un cheval du début de l'Éocène d'Amérique du Nord, étiqueté Hyracotherium vasacciensis, de la taille d'un renard, au Muséum américain d'histoire naturelle de New York"
+			},
+			"author": "Daderot",
+			"licence": "CC0",
+			"url": "https://commons.wikimedia.org/wiki/File:Hyracotherium_vasacciensis_-_AMNH_-_DSC06337.JPG"
+		}
 	},
 	{
 		"id": 189,
@@ -5249,7 +5560,19 @@
 				"label": "Wu et al. 2012, Science",
 				"url": "https://doi.org/10.1126/science.1218643"
 			}
-		]
+		],
+		"image": {
+			"file": "xianrendong-pottery-sherds.webp",
+			"width": 600,
+			"height": 400,
+			"alt": {
+				"en": "Three pottery sherds about 20,000 years old from Xianrendong Cave, Jiangxi, China, at the Shanghai Museum",
+				"fr": "Trois tessons de poterie vieux d'environ 20 000 ans provenant de la grotte de Xianrendong, dans le Jiangxi, en Chine, au musée de Shanghai"
+			},
+			"author": "向史公哲曰",
+			"licence": "CC BY-SA 4.0",
+			"url": "https://commons.wikimedia.org/wiki/File:%E4%B8%8A%E5%8D%9A%E8%97%8F%E4%BB%99%E4%BA%BA%E6%B4%9E%E9%81%97%E5%9D%80%E5%87%BA%E5%9C%9F%E9%99%B6%E7%89%87.jpg"
+		}
 	},
 	{
 		"id": 201,
@@ -5407,7 +5730,20 @@
 				"label": "Burley et al. 2012, PLoS ONE",
 				"url": "https://doi.org/10.1371/journal.pone.0048769"
 			}
-		]
+		],
+		"image": {
+			"file": "lapita-pottery-bourewa.webp",
+			"width": 600,
+			"height": 402,
+			"fit": "contain",
+			"alt": {
+				"en": "Rim of a Lapita pot about 3,000 years old, decorated with toothed stamps and lime-filled, found at Bourewa, Fiji",
+				"fr": "Bord d'un pot lapita vieux d'environ 3 000 ans, décoré au peigne dentelé et incrusté de chaux, trouvé à Bourewa, aux Fidji"
+			},
+			"author": "Patrick Nunn",
+			"licence": "CC BY-SA 4.0",
+			"url": "https://commons.wikimedia.org/wiki/File:Decorated_piece_of_Lapita_pottery_from_the_Bourewa_site_in_Fiji.jpg"
+		}
 	},
 	{
 		"id": 207,
@@ -5434,7 +5770,19 @@
 				"label": "Evans et al. 2007, PNAS",
 				"url": "https://doi.org/10.1073/pnas.0702525104"
 			}
-		]
+		],
+		"image": {
+			"file": "angkor-wat.webp",
+			"width": 600,
+			"height": 303,
+			"alt": {
+				"en": "Angkor Wat and its five towers reflected in a pool, Cambodia",
+				"fr": "Angkor Vat et ses cinq tours reflétés dans un bassin, au Cambodge"
+			},
+			"author": "Satdeep Gill",
+			"licence": "CC BY-SA 4.0",
+			"url": "https://commons.wikimedia.org/wiki/File:Angkor_Wat_with_its_reflection_(cropped).jpg"
+		}
 	},
 	{
 		"id": 208,
@@ -5486,7 +5834,20 @@
 				"label": "Wikipedia: Mansa Musa",
 				"url": "https://en.wikipedia.org/wiki/Mansa_Musa"
 			}
-		]
+		],
+		"image": {
+			"file": "catalan-atlas-mansa-musa.webp",
+			"width": 600,
+			"height": 428,
+			"fit": "contain",
+			"alt": {
+				"en": "Mansa Musa enthroned, holding a gold nugget, on the Catalan Atlas of 1375",
+				"fr": "Mansa Moussa sur son trône, tenant une pépite d'or, dans l'Atlas catalan de 1375"
+			},
+			"author": "Abraham Cresques",
+			"licence": "public domain",
+			"url": "https://commons.wikimedia.org/wiki/File:Catalan_Atlas_BNF_Sheet_6_Mansa_Musa.jpg"
+		}
 	},
 	{
 		"id": 210,
@@ -5509,7 +5870,19 @@
 				"label": "Wikipedia: Little Ice Age",
 				"url": "https://en.wikipedia.org/wiki/Little_Ice_Age"
 			}
-		]
+		],
+		"image": {
+			"file": "thames-frost-fair-1684.webp",
+			"width": 600,
+			"height": 359,
+			"alt": {
+				"en": "A frost fair on the frozen Thames at Temple Stairs, London, painted by Abraham Hondius in 1684",
+				"fr": "Une foire sur la Tamise gelée à Temple Stairs, à Londres, peinte par Abraham Hondius en 1684"
+			},
+			"author": "Abraham Hondius",
+			"licence": "public domain",
+			"url": "https://commons.wikimedia.org/wiki/File:A-Frost-Fair-on-the-Thames-at-Temple-Stairs-1684.jpg"
+		}
 	},
 	{
 		"id": 211,
@@ -5565,7 +5938,19 @@
 				"label": "Wikipedia: Tunguska event",
 				"url": "https://en.wikipedia.org/wiki/Tunguska_event"
 			}
-		]
+		],
+		"image": {
+			"file": "tunguska-fallen-trees.webp",
+			"width": 600,
+			"height": 408,
+			"alt": {
+				"en": "Trees felled by the Tunguska explosion, lying side by side in the Siberian forest, photographed by Leonid Kulik's expedition in 1929",
+				"fr": "Des arbres abattus par l'explosion de la Toungouska, couchés côte à côte dans la forêt sibérienne, photographiés par l'expédition de Leonid Koulik en 1929"
+			},
+			"author": "Leonid Kulik, the expedition to the Tunguska event",
+			"licence": "public domain",
+			"url": "https://commons.wikimedia.org/wiki/File:Tunguska_Ereignis-1.jpg"
+		}
 	},
 	{
 		"id": 213,
@@ -5733,7 +6118,20 @@
 				"label": "Wikipedia: Wenlock epoch",
 				"url": "https://en.wikipedia.org/wiki/Wenlock_epoch"
 			}
-		]
+		],
+		"image": {
+			"file": "cooksonia-pertoni.webp",
+			"width": 600,
+			"height": 400,
+			"fit": "contain",
+			"alt": {
+				"en": "Fossil of Cooksonia pertoni, an early land plant whose forked stems each end in a spore capsule, at Amgueddfa Cymru – Museum Wales",
+				"fr": "Fossile de Cooksonia pertoni, une des premières plantes terrestres, dont les tiges fourchues se terminent chacune par un sporange, au musée national du pays de Galles (Amgueddfa Cymru)"
+			},
+			"author": "Amgueddfa Cymru – Museum Wales",
+			"licence": "CC BY-SA 4.0",
+			"url": "https://commons.wikimedia.org/wiki/File:Amgueddfa_Cymru_-_Cooksonia_pertoni_-_211800.jpeg"
+		}
 	},
 	{
 		"id": 219,
@@ -5762,7 +6160,20 @@
 				"label": "Mark et al. 2011, Geochimica et Cosmochimica Acta",
 				"url": "https://doi.org/10.1016/j.gca.2010.10.014"
 			}
-		]
+		],
+		"image": {
+			"file": "rhynia-stem-rhynie-chert.webp",
+			"width": 600,
+			"height": 644,
+			"fit": "contain",
+			"alt": {
+				"en": "Thin section of a Rhynia gwynne-vaughanii stem in the Rhynie chert, seen under the microscope, with its individual cells preserved in silica",
+				"fr": "Lame mince d'une tige de Rhynia gwynne-vaughanii dans le chert de Rhynie, vue au microscope, où chaque cellule est conservée dans la silice"
+			},
+			"author": "Plantsurfer",
+			"licence": "CC BY-SA 2.0 UK",
+			"url": "https://commons.wikimedia.org/wiki/File:Rhynia_stem.jpg"
+		}
 	},
 	{
 		"id": 220,
@@ -5845,7 +6256,20 @@
 				"label": "Wikipedia: Ginkgo biloba",
 				"url": "https://en.wikipedia.org/wiki/Ginkgo_biloba"
 			}
-		]
+		],
+		"image": {
+			"file": "ginkgo-huttonii-jurassic.webp",
+			"width": 600,
+			"height": 656,
+			"fit": "contain",
+			"alt": {
+				"en": "Fossil leaves of Ginkgo huttonii from the Middle Jurassic of Scarborough, England, about 165 million years old, at the Paläontologisches Museum München",
+				"fr": "Feuilles fossiles de Ginkgo huttonii du Jurassique moyen de Scarborough, en Angleterre, vieilles d'environ 165 millions d'années, au Paläontologisches Museum de Munich"
+			},
+			"author": "Ghedoghedo, derivative work: Succu",
+			"licence": "CC BY-SA 3.0",
+			"url": "https://commons.wikimedia.org/wiki/File:Ginkgo_huttoni_1.jpg"
+		}
 	},
 	{
 		"id": 223,
@@ -6191,7 +6615,19 @@
 				"label": "Wikipedia: Silk Road",
 				"url": "https://en.wikipedia.org/wiki/Silk_Road"
 			}
-		]
+		],
+		"image": {
+			"file": "catalan-atlas-caravan.webp",
+			"width": 600,
+			"height": 507,
+			"alt": {
+				"en": "A caravan of camels and riders heading for Cathay, on the Catalan Atlas of 1375",
+				"fr": "Une caravane de chameaux et de cavaliers en route vers le Cathay, dans l'Atlas catalan de 1375"
+			},
+			"author": "Abraham Cresques",
+			"licence": "public domain",
+			"url": "https://commons.wikimedia.org/wiki/File:Caravane_sur_la_Route_de_la_soie_-_Atlas_catalan.jpg"
+		}
 	},
 	{
 		"id": 234,
@@ -6218,7 +6654,20 @@
 				"label": "Wikipedia: Aztec Empire",
 				"url": "https://en.wikipedia.org/wiki/Aztec_Empire"
 			}
-		]
+		],
+		"image": {
+			"file": "codex-mendoza-tenochtitlan.webp",
+			"width": 600,
+			"height": 875,
+			"fit": "contain",
+			"alt": {
+				"en": "The founding of Tenochtitlan, an eagle on a cactus amid canals, on folio 2r of the Codex Mendoza",
+				"fr": "La fondation de Tenochtitlan, un aigle sur un cactus entre des canaux, au folio 2r du Codex Mendoza"
+			},
+			"author": "Bodleian Libraries",
+			"licence": "public domain",
+			"url": "https://commons.wikimedia.org/wiki/File:CodexMendoza01.jpg"
+		}
 	},
 	{
 		"id": 235,
@@ -6350,7 +6799,19 @@
 				"label": "Wikipedia: Geology of the Alps",
 				"url": "https://en.wikipedia.org/wiki/Geology_of_the_Alps"
 			}
-		]
+		],
+		"image": {
+			"file": "matterhorn.webp",
+			"width": 600,
+			"height": 400,
+			"alt": {
+				"en": "The Matterhorn in the Swiss Alps, its snow-covered pyramid rising against a blue sky",
+				"fr": "Le Cervin, dans les Alpes suisses, sa pyramide enneigée se dressant sur un ciel bleu"
+			},
+			"author": "Photo: chil, on Camptocamp.org; derivative work: Zacharie Grossen",
+			"licence": "CC BY-SA 3.0",
+			"url": "https://commons.wikimedia.org/wiki/File:Matterhorn_from_Domh%C3%BCtte_-_2.jpg"
+		}
 	},
 	{
 		"id": 240,
@@ -6383,7 +6844,19 @@
 				"label": "Wikipedia: Hawaiʻi (island)",
 				"url": "https://en.wikipedia.org/wiki/Hawai%CA%BBi_(island)"
 			}
-		]
+		],
+		"image": {
+			"file": "na-pali-coast-kauai.webp",
+			"width": 600,
+			"height": 400,
+			"alt": {
+				"en": "The Nā Pali Coast of Kauaʻi: green ridges carved by erosion plunging into the blue Pacific",
+				"fr": "La côte de Nā Pali, à Kauaʻi : des crêtes vertes sculptées par l'érosion plongeant dans le Pacifique bleu"
+			},
+			"author": "Jeff Kubina",
+			"licence": "CC BY-SA 2.0",
+			"url": "https://commons.wikimedia.org/wiki/File:Na_Pali_Coast,_Kauai,_Hawaii.jpg"
+		}
 	},
 	{
 		"id": 241,
@@ -6406,7 +6879,20 @@
 				"label": "Wikipedia: Homo habilis",
 				"url": "https://en.wikipedia.org/wiki/Homo_habilis"
 			}
-		]
+		],
+		"image": {
+			"file": "homo-habilis-knm-er-1813.webp",
+			"width": 600,
+			"height": 643,
+			"fit": "contain",
+			"alt": {
+				"en": "Cast of the KNM-ER 1813 skull, a Homo habilis found at Koobi Fora, Kenya, and about 1.9 million years old, at the Gothenburg Natural History Museum",
+				"fr": "Moulage du crâne KNM-ER 1813, un Homo habilis trouvé à Koobi Fora, au Kenya, vieux d'environ 1,9 million d'années, au muséum d'histoire naturelle de Göteborg"
+			},
+			"author": "Gunnar Creutz",
+			"licence": "CC BY-SA 4.0",
+			"url": "https://commons.wikimedia.org/wiki/File:Homo_habilis_(KNM-ER_1813_cast)_at_G%C3%B6teborgs_Naturhistoriska_Museum_8564.jpg"
+		}
 	},
 	{
 		"id": 242,
@@ -6496,7 +6982,19 @@
 				"label": "Wikipedia: Herrerasaurus",
 				"url": "https://en.wikipedia.org/wiki/Herrerasaurus"
 			}
-		]
+		],
+		"image": {
+			"file": "eoraptor-skeleton.webp",
+			"width": 600,
+			"height": 245,
+			"alt": {
+				"en": "Cast of an Eoraptor lunensis skeleton, a small early dinosaur from Argentina, mounted at the Royal Ontario Museum",
+				"fr": "Moulage d'un squelette d'Eoraptor lunensis, un petit dinosaure primitif d'Argentine, monté au Musée royal de l'Ontario"
+			},
+			"author": "The Lord of the Allosaurs",
+			"licence": "CC BY-SA 3.0",
+			"url": "https://commons.wikimedia.org/wiki/File:Royal_Ontario_Museum_Eoraptor_white_background.JPG"
+		}
 	},
 	{
 		"id": 245,
