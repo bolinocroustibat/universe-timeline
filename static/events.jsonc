@@ -1124,17 +1124,17 @@
 			}
 		],
 		"image": {
-			"file": "turkana-boy.webp",
+			"file": "knm-er-3733-skull.webp",
 			"width": 600,
-			"height": 900,
+			"height": 535,
 			"fit": "contain",
 			"alt": {
-				"en": "The skeleton of the Turkana Boy, a young Homo erectus, at the Nairobi National Museum",
-				"fr": "Le squelette du garçon de Turkana, un jeune Homo erectus, au musée national de Nairobi"
+				"en": "Cast of the KNM-ER 3733 skull, an early Homo erectus found at Koobi Fora, Kenya, and about 1.6 million years old, at the Gothenburg Natural History Museum",
+				"fr": "Moulage du crâne KNM-ER 3733, un Homo erectus ancien trouvé à Koobi Fora, au Kenya, vieux d'environ 1,6 million d'années, au muséum d'histoire naturelle de Göteborg"
 			},
-			"author": "Anup Sadi",
+			"author": "Gunnar Creutz",
 			"licence": "CC BY-SA 4.0",
-			"url": "https://commons.wikimedia.org/wiki/File:Turkana_Boy_at_Nairobi_National_Museum.jpg"
+			"url": "https://commons.wikimedia.org/wiki/File:Homo_ergaster_(KNM-ER_3733_cast)_at_G%C3%B6teborgs_Naturhistoriska_Museum_8592.jpg"
 		}
 	},
 	{
