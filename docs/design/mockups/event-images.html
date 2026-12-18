@@ -106,7 +106,7 @@ a { color: inherit; }
 <body>
 <main>
   <h1>Les images des cartes</h1>
-  <p class="lede">Les cartes dépliées telles que l'app les dessine, avec leur vrai texte, leurs sources et leur date, et l'image proposée en tête. L'image défile avec le texte ; le crédit de l'image est dans la note des sources, sur sa propre ligne (ou, au choix, sous l'image). <b>Une seule image par carte</b>. <b>Choix retenus</b> : couleurs d'origine, bandeau de 120 px (agrandi au clic dans l'app), crédit sur sa ligne dans la note des sources, sources en 9 px. Images : la seconde image pour les premières traces de vie, l'explosion cambrienne, les premières galaxies, le mégalodon et Chauvet, la première partout ailleurs ; c'est celle que montrent les cartes. Les vignettes sous une carte rappellent les autres candidates. Seulement des images vraies (la chose elle-même, une observation, des peintures anciennes du domaine public pour les animaux disparus) ; ni vues d'artiste ni IA.</p>
+  <p class="lede">Les cartes dépliées telles que l'app les dessine, avec leur vrai texte, leurs sources et leur date, et l'image proposée en tête. L'image défile avec le texte ; le crédit de l'image est dans la note des sources, sur sa propre ligne (ou, au choix, sous l'image). <b>Une seule image par carte</b>. <b>Choix retenus</b> : couleurs d'origine, bandeau de 120 px (agrandi au clic dans l'app), crédit sur sa ligne dans la note des sources, sources en 9 px. Images : la seconde image pour les premières traces de vie, l'explosion cambrienne, les premières galaxies et le mégalodon, la première partout ailleurs. Le rhinocéros de Chauvet, d'abord choisi, est écarté : photo mise en ligne en 2006 comme travail personnel, alors que la grotte est fermée au public, provenance douteuse. Lascaux reste sans image tant qu'on ne sait pas si la photo montre la grotte originale ; c'est celle que montrent les cartes. Les vignettes sous une carte rappellent les autres candidates. Seulement des images vraies (la chose elle-même, une observation, des peintures anciennes du domaine public pour les animaux disparus) ; ni vues d'artiste ni IA.</p>
   <div class="controls">
     <div class="seg" role="group" aria-label="Rendu">
       <button type="button" data-mode="color" aria-pressed="true">Couleurs d'origine</button>
@@ -341,7 +341,7 @@ const SECTIONS = [
       alts: [["Rhinocéros_grotte_Chauvet.jpg", "Inocybe", "PD", null, "Provenance de la photo floue"]] },
     { t: "Peintures de la grotte de Lascaux", d: "17 550 av. J.-C.", ink: "verdigris",
       img: ["Prehistoric_Sites_and_Decorated_Caves_of_the_Vézère_Valley-108433.jpg", "Francesco Bandarin, UNESCO", "CC BY-SA 3.0 IGO"],
-      warn: "Rien ne garantit qu'elle montre la grotte originale et non une réplique" },
+      warn: "Écartée : rien ne garantit qu'elle montre la grotte originale et non une réplique" },
     { t: "Göbekli Tepe", d: "9 500 – 8 000 av. J.-C.", ink: "violet",
       img: ["Göbekli_Tepe,_Urfa.jpg", "Teomancimit", "CC BY-SA 3.0"] },
     { t: "Invention de l'écriture en Mésopotamie", d: "3 300 av. J.-C.", ink: "bistre",
@@ -464,7 +464,7 @@ function buildMini(n, x, bottom) {
 const ALL = SECTIONS.flatMap(([, events]) => events)
 
 // Chosen: the second image for these, the first for every other event
-const SECOND_CHOICE = ["Premières traces de vie", "Explosion cambrienne", "Formation des premières galaxies", "Mégalodon", "Peintures de la grotte Chauvet"]
+const SECOND_CHOICE = ["Premières traces de vie", "Explosion cambrienne", "Formation des premières galaxies", "Mégalodon"]
 for (const ev of ALL) if (SECOND_CHOICE.includes(ev.t)) chosen.set(ev.t, ev.alts[0])
 
 // ── In situation ──

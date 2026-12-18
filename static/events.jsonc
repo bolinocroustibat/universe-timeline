@@ -94,7 +94,19 @@
 				"label": "Wikipedia: Galaxy formation and evolution",
 				"url": "https://en.wikipedia.org/wiki/Galaxy_formation_and_evolution"
 			}
-		]
+		],
+		"image": {
+			"file": "hubble-ultra-deep-field.webp",
+			"width": 600,
+			"height": 548,
+			"alt": {
+				"en": "The Hubble Ultra Deep Field: thousands of distant galaxies on a black sky",
+				"fr": "Le champ ultra-profond de Hubble : des milliers de galaxies lointaines sur un ciel noir"
+			},
+			"author": "NASA, ESA, H. Teplitz, M. Rafelski, A. Koekemoer, R. Windhorst, Z. Levay",
+			"licence": "public domain",
+			"url": "https://commons.wikimedia.org/wiki/File:NASA-HS201427a-HubbleUltraDeepField2014-20140603.jpg"
+		}
 	},
 	{
 		"id": 78,
@@ -192,7 +204,20 @@
 				"label": "Wikipedia: Formation and evolution of the Solar System",
 				"url": "https://en.wikipedia.org/wiki/Formation_and_evolution_of_the_Solar_System"
 			}
-		]
+		],
+		"image": {
+			"file": "hl-tauri-disk.webp",
+			"width": 600,
+			"height": 600,
+			"fit": "contain",
+			"alt": {
+				"en": "The disc of dust around the young star HL Tauri, seen by ALMA: bright rings separated by dark gaps",
+				"fr": "Le disque de poussière autour de la jeune étoile HL Tauri, vu par ALMA : des anneaux brillants séparés de sillons sombres"
+			},
+			"author": "ALMA (ESO/NAOJ/NRAO)",
+			"licence": "CC BY 4.0",
+			"url": "https://commons.wikimedia.org/wiki/File:HL_Tau_protoplanetary_disk.jpg"
+		}
 	},
 	{
 		"id": 3,
@@ -269,7 +294,19 @@
 				"label": "Wikipedia: Earliest known life forms",
 				"url": "https://en.wikipedia.org/wiki/Earliest_known_life_forms"
 			}
-		]
+		],
+		"image": {
+			"file": "shark-bay-stromatolites.webp",
+			"width": 600,
+			"height": 447,
+			"alt": {
+				"en": "Living stromatolites, rounded mounds built by microbes, in the shallow water of Shark Bay, Australia",
+				"fr": "Des stromatolithes vivants, dômes bâtis par des microbes, dans les eaux peu profondes de Shark Bay, en Australie"
+			},
+			"author": "Paul Harrison",
+			"licence": "CC BY-SA 3.0",
+			"url": "https://commons.wikimedia.org/wiki/File:Stromatolites_in_Sharkbay.jpg"
+		}
 	},
 	{
 		"id": 6,
@@ -292,7 +329,19 @@
 				"label": "Wikipedia: Cambrian explosion",
 				"url": "https://en.wikipedia.org/wiki/Cambrian_explosion"
 			}
-		]
+		],
+		"image": {
+			"file": "opabinia.webp",
+			"width": 600,
+			"height": 328,
+			"alt": {
+				"en": "Fossil of Opabinia from the Burgess Shale, a Cambrian animal with five eyes and a long frontal claw",
+				"fr": "Fossile d'Opabinia des schistes de Burgess, un animal du Cambrien à cinq yeux et à longue trompe munie d'une pince"
+			},
+			"author": "Jstuby",
+			"licence": "public domain",
+			"url": "https://commons.wikimedia.org/wiki/File:Opabinia_smithsonian.JPG"
+		}
 	},
 	{
 		"id": 7,
@@ -340,7 +389,19 @@
 				"label": "Wikipedia: Dinosaur",
 				"url": "https://en.wikipedia.org/wiki/Dinosaur"
 			}
-		]
+		],
+		"image": {
+			"file": "laelaps-knight.webp",
+			"width": 600,
+			"height": 407,
+			"alt": {
+				"en": "Two leaping theropod dinosaurs (Laelaps, now Dryptosaurus), painted by Charles R. Knight in 1897",
+				"fr": "Deux dinosaures théropodes en plein bond (Laelaps, aujourd'hui Dryptosaurus), peints par Charles R. Knight en 1897"
+			},
+			"author": "Charles R. Knight",
+			"licence": "public domain",
+			"url": "https://commons.wikimedia.org/wiki/File:Laelaps-Charles_Knight-1897.jpg"
+		}
 	},
 	{
 		"id": 9,
@@ -384,7 +445,20 @@
 				"label": "Wikipedia: Cuneiform",
 				"url": "https://en.wikipedia.org/wiki/Cuneiform"
 			}
-		]
+		],
+		"image": {
+			"file": "cuneiform-tablet.webp",
+			"width": 600,
+			"height": 450,
+			"fit": "contain",
+			"alt": {
+				"en": "A clay tablet with an early account of barley rations and a cylinder seal impression, from Mesopotamia",
+				"fr": "Une tablette d'argile portant un compte de rations d'orge et l'empreinte d'un sceau-cylindre, de Mésopotamie"
+			},
+			"author": "The Metropolitan Museum of Art",
+			"licence": "CC0",
+			"url": "https://commons.wikimedia.org/wiki/File:Cuneiform_tablet-_administrative_account_of_barley_distribution_with_cylinder_seal_impression_of_a_male_figure,_hunting_dogs,_and_boars_MET_DP297597.jpg"
+		}
 	},
 	{
 		"id": 12,
@@ -557,7 +631,19 @@
 				"label": "Wikipedia: Chronology of the universe",
 				"url": "https://en.wikipedia.org/wiki/Chronology_of_the_universe"
 			}
-		]
+		],
+		"image": {
+			"file": "milky-way.webp",
+			"width": 600,
+			"height": 300,
+			"alt": {
+				"en": "Panorama of the Milky Way across the night sky, its band of stars crossed by dark dust lanes",
+				"fr": "Panorama de la Voie lactée dans le ciel nocturne, sa bande d'étoiles traversée de nuages de poussière sombres"
+			},
+			"author": "ESO/S. Brunier",
+			"licence": "CC BY 4.0",
+			"url": "https://commons.wikimedia.org/wiki/File:ESO_-_Milky_Way.jpg"
+		}
 	},
 	{
 		"id": 22,
@@ -582,7 +668,19 @@
 				"label": "D'Souza & Bell 2018, Nature Astronomy",
 				"url": "https://doi.org/10.1038/s41550-018-0533-x"
 			}
-		]
+		],
+		"image": {
+			"file": "andromeda-galaxy.webp",
+			"width": 600,
+			"height": 405,
+			"alt": {
+				"en": "The Andromeda galaxy, a large spiral seen at a slant, with two small companion galaxies",
+				"fr": "La galaxie d'Andromède, une grande spirale vue de biais, avec deux petites galaxies compagnes"
+			},
+			"author": "David (Deddy) Dayag",
+			"licence": "CC BY-SA 4.0",
+			"url": "https://commons.wikimedia.org/wiki/File:Andromeda_Galaxy_560mm_FL.jpg"
+		}
 	},
 	{
 		"id": 23,
@@ -678,7 +776,20 @@
 				"label": "Wikipedia: Pangaea",
 				"url": "https://en.wikipedia.org/wiki/Pangaea"
 			}
-		]
+		],
+		"image": {
+			"file": "pangaea.webp",
+			"width": 600,
+			"height": 300,
+			"fit": "contain",
+			"alt": {
+				"en": "Map of the supercontinent Pangaea about 200 million years ago, with today's continents outlined",
+				"fr": "Carte du supercontinent Pangée il y a environ 200 millions d'années, avec les contours des continents actuels"
+			},
+			"author": "Fama Clamosa",
+			"licence": "CC BY-SA 4.0",
+			"url": "https://commons.wikimedia.org/wiki/File:Pangaea_200Ma.jpg"
+		}
 	},
 	{
 		"id": 28,
@@ -874,7 +985,20 @@
 				"label": "Hublin et al. 2017, Nature",
 				"url": "https://doi.org/10.1038/nature22336"
 			}
-		]
+		],
+		"image": {
+			"file": "jebel-irhoud-skull.webp",
+			"width": 600,
+			"height": 638,
+			"fit": "contain",
+			"alt": {
+				"en": "Cast of the Jebel Irhoud 1 skull, one of the oldest known Homo sapiens, at the Smithsonian",
+				"fr": "Moulage du crâne de Jebel Irhoud 1, l'un des plus anciens Homo sapiens connus, au Smithsonian"
+			},
+			"author": "Jonathan Chen",
+			"licence": "CC BY-SA 4.0",
+			"url": "https://commons.wikimedia.org/wiki/File:Jebel_Irhoud-1_NMNH.jpg"
+		}
 	},
 	{
 		"id": 36,
@@ -899,7 +1023,20 @@
 				"label": "Wikipedia: Cave painting",
 				"url": "https://en.wikipedia.org/wiki/Cave_painting"
 			}
-		]
+		],
+		"image": {
+			"file": "chauvet-megaloceros.webp",
+			"width": 600,
+			"height": 842,
+			"fit": "contain",
+			"alt": {
+				"en": "A giant deer (Megaloceros) drawn on a wall of the Chauvet cave; a green dot marks a dated sample",
+				"fr": "Un mégacéros (cerf géant) dessiné sur une paroi de la grotte Chauvet ; un point vert marque un échantillon daté"
+			},
+			"author": "Dominique Genty",
+			"licence": "CC BY-SA 4.0",
+			"url": "https://commons.wikimedia.org/wiki/File:Irish_elk_at_Chauvet-Pont_d%E2%80%99Arc_Cave.png"
+		}
 	},
 	{
 		"id": 37,
@@ -945,7 +1082,19 @@
 				"label": "Wikipedia: Giza pyramid complex",
 				"url": "https://en.wikipedia.org/wiki/Giza_pyramid_complex"
 			}
-		]
+		],
+		"image": {
+			"file": "giza-pyramids.webp",
+			"width": 600,
+			"height": 399,
+			"alt": {
+				"en": "The pyramids of Giza in the desert, with smaller queens' pyramids in front",
+				"fr": "Les pyramides de Gizeh dans le désert, avec les petites pyramides des reines au premier plan"
+			},
+			"author": "Ricardo Liberato",
+			"licence": "CC BY-SA 2.0",
+			"url": "https://commons.wikimedia.org/wiki/File:All_Gizah_Pyramids.jpg"
+		}
 	},
 	{
 		"id": 40,
@@ -1039,7 +1188,20 @@
 				"label": "Wikipedia: Gutenberg Bible",
 				"url": "https://en.wikipedia.org/wiki/Gutenberg_Bible"
 			}
-		]
+		],
+		"image": {
+			"file": "gutenberg-bible.webp",
+			"width": 600,
+			"height": 859,
+			"fit": "contain",
+			"alt": {
+				"en": "A page of the Gutenberg Bible, printed in two columns of Gothic type with coloured initials",
+				"fr": "Une page de la Bible de Gutenberg, imprimée sur deux colonnes en caractères gothiques, avec des lettrines en couleur"
+			},
+			"author": "Harry Ransom Center",
+			"licence": "public domain",
+			"url": "https://commons.wikimedia.org/wiki/File:Gutenberg_bible_Old_Testament_Epistle_of_St_Jerome.jpg"
+		}
 	},
 	{
 		"id": 47,
@@ -1060,7 +1222,19 @@
 				"label": "Wikipedia: Apollo 11",
 				"url": "https://en.wikipedia.org/wiki/Apollo_11"
 			}
-		]
+		],
+		"image": {
+			"file": "aldrin-apollo-11.webp",
+			"width": 600,
+			"height": 604,
+			"alt": {
+				"en": "Buzz Aldrin on the Moon in July 1969, photographed by Neil Armstrong, reflected in his visor",
+				"fr": "Buzz Aldrin sur la Lune en juillet 1969, photographié par Neil Armstrong, qui se reflète dans sa visière"
+			},
+			"author": "Neil Armstrong",
+			"licence": "public domain",
+			"url": "https://commons.wikimedia.org/wiki/File:Aldrin_Apollo_11_original.jpg"
+		}
 	},
 	{
 		"id": 48,
@@ -1262,7 +1436,19 @@
 				"label": "Wikipedia: Grand Canyon",
 				"url": "https://en.wikipedia.org/wiki/Grand_Canyon"
 			}
-		]
+		],
+		"image": {
+			"file": "grand-canyon.webp",
+			"width": 600,
+			"height": 398,
+			"alt": {
+				"en": "The Grand Canyon in the evening light, seen from Hopi Point: layered red cliffs above the Colorado",
+				"fr": "Le Grand Canyon dans la lumière du soir, vu de Hopi Point : des falaises rouges en strates au-dessus du Colorado"
+			},
+			"author": "Tuxyso",
+			"licence": "CC BY-SA 3.0",
+			"url": "https://commons.wikimedia.org/wiki/File:Grand_Canyon_Hopi_Point_Evening_Light_2013.jpg"
+		}
 	},
 	{
 		"id": 57,
@@ -1477,7 +1663,19 @@
 				"label": "Wikipedia: Crab Pulsar",
 				"url": "https://en.wikipedia.org/wiki/Crab_Pulsar"
 			}
-		]
+		],
+		"image": {
+			"file": "crab-nebula.webp",
+			"width": 600,
+			"height": 600,
+			"alt": {
+				"en": "The Crab Nebula, the remnant of the 1054 supernova, a cloud of orange filaments, seen by Hubble",
+				"fr": "La nébuleuse du Crabe, reste de la supernova de 1054, un nuage de filaments orangés, vue par Hubble"
+			},
+			"author": "NASA, ESA, J. Hester, A. Loll",
+			"licence": "public domain",
+			"url": "https://commons.wikimedia.org/wiki/File:Crab_Nebula.jpg"
+		}
 	},
 	{
 		"id": 73,
@@ -1502,7 +1700,20 @@
 				"label": "Wikipedia: Nova",
 				"url": "https://en.wikipedia.org/wiki/Nova"
 			}
-		]
+		],
+		"image": {
+			"file": "tycho-supernova-remnant.webp",
+			"width": 600,
+			"height": 600,
+			"fit": "contain",
+			"alt": {
+				"en": "The remnant of Tycho's supernova in X-rays, seen by Chandra: a round shell of hot gas",
+				"fr": "Le reste de la supernova de Tycho en rayons X, vu par Chandra : une coquille ronde de gaz chaud"
+			},
+			"author": "NASA/CXC/Rutgers/J. Warren & J. Hughes et al.",
+			"licence": "public domain",
+			"url": "https://commons.wikimedia.org/wiki/File:Tycho-supernova-xray.jpg"
+		}
 	},
 	{
 		"id": 75,
@@ -1527,7 +1738,20 @@
 				"label": "Hirata et al. 1987, Physical Review Letters",
 				"url": "https://doi.org/10.1103/PhysRevLett.58.1490"
 			}
-		]
+		],
+		"image": {
+			"file": "sn-1987a.webp",
+			"width": 600,
+			"height": 585,
+			"fit": "contain",
+			"alt": {
+				"en": "Supernova 1987A seen by the James Webb Space Telescope: a ring of glowing gas around the debris of the explosion",
+				"fr": "La supernova 1987A vue par le télescope spatial James Webb : un anneau de gaz lumineux autour des débris de l'explosion"
+			},
+			"author": "NASA, ESA, CSA, M. Matsuura, R. Arendt et al.",
+			"licence": "CC BY 4.0",
+			"url": "https://commons.wikimedia.org/wiki/File:SN_1987A_(NIRCam_image)_(SN1987a-1).jpg"
+		}
 	},
 	{
 		"id": 82,
@@ -1550,7 +1774,20 @@
 				"label": "Wikipedia: Late Heavy Bombardment",
 				"url": "https://en.wikipedia.org/wiki/Late_Heavy_Bombardment"
 			}
-		]
+		],
+		"image": {
+			"file": "moon-far-side.webp",
+			"width": 600,
+			"height": 600,
+			"fit": "contain",
+			"alt": {
+				"en": "The far side of the Moon, covered in craters, photographed by the Lunar Reconnaissance Orbiter",
+				"fr": "La face cachée de la Lune, criblée de cratères, photographiée par la sonde Lunar Reconnaissance Orbiter"
+			},
+			"author": "NASA/GSFC/Arizona State University",
+			"licence": "public domain",
+			"url": "https://commons.wikimedia.org/wiki/File:Moon_Farside_LRO.jpg"
+		}
 	},
 	{
 		"id": 83,
@@ -1573,7 +1810,19 @@
 				"label": "Wikipedia: Great Oxidation Event",
 				"url": "https://en.wikipedia.org/wiki/Great_Oxidation_Event"
 			}
-		]
+		],
+		"image": {
+			"file": "banded-iron-formation.webp",
+			"width": 600,
+			"height": 398,
+			"alt": {
+				"en": "A banded iron formation in Dales Gorge, Australia: thin red and grey layers of iron-rich rock",
+				"fr": "Une formation de fer rubané à Dales Gorge, en Australie : de fines couches rouges et grises de roche riche en fer"
+			},
+			"author": "Graeme Churchard",
+			"licence": "CC BY 2.0",
+			"url": "https://commons.wikimedia.org/wiki/File:Banded_iron_formation_Dales_Gorge.jpg"
+		}
 	},
 	{
 		"id": 84,
@@ -1686,7 +1935,20 @@
 				"label": "Wikipedia: Cosmic microwave background",
 				"url": "https://en.wikipedia.org/wiki/Cosmic_microwave_background"
 			}
-		]
+		],
+		"image": {
+			"file": "cmb-planck.webp",
+			"width": 600,
+			"height": 300,
+			"fit": "contain",
+			"alt": {
+				"en": "Map of the whole sky in the cosmic microwave background, seen by the Planck satellite: tiny temperature differences in blue and orange",
+				"fr": "Carte du ciel entier dans le fond diffus cosmologique, vu par le satellite Planck : d'infimes écarts de température en bleu et orange"
+			},
+			"author": "ESA and the Planck Collaboration",
+			"licence": "CC BY 4.0",
+			"url": "https://commons.wikimedia.org/wiki/File:Cosmic_Microwave_Background_(Planck-CMB-SMICA).jpg"
+		}
 	},
 	{
 		"id": 91,
@@ -1876,7 +2138,20 @@
 				"label": "Wikipedia: Ediacaran biota",
 				"url": "https://en.wikipedia.org/wiki/Ediacaran_biota"
 			}
-		]
+		],
+		"image": {
+			"file": "dickinsonia.webp",
+			"width": 600,
+			"height": 488,
+			"fit": "contain",
+			"alt": {
+				"en": "Fossil of Dickinsonia costata, a flat, oval Ediacaran animal with ribbed segments",
+				"fr": "Fossile de Dickinsonia costata, un animal plat et ovale de l'Édiacarien, aux segments côtelés"
+			},
+			"author": "Ghedoghedo",
+			"licence": "CC BY-SA 3.0",
+			"url": "https://commons.wikimedia.org/wiki/File:Dickinsonia_costata.jpg"
+		}
 	},
 	{
 		"id": 99,
@@ -2085,7 +2360,20 @@
 				"label": "Arsuaga et al. 2014, Science",
 				"url": "https://doi.org/10.1126/science.1253958"
 			}
-		]
+		],
+		"image": {
+			"file": "la-chapelle-aux-saints-skull.webp",
+			"width": 600,
+			"height": 450,
+			"fit": "contain",
+			"alt": {
+				"en": "The Neanderthal skull of La Chapelle-aux-Saints, seen from the side",
+				"fr": "Le crâne néandertalien de La Chapelle-aux-Saints, vu de profil"
+			},
+			"author": "PLoS",
+			"licence": "CC BY 2.5",
+			"url": "https://commons.wikimedia.org/wiki/File:Neandertal_skull_from_la_chapelle_aux_saints.jpg"
+		}
 	},
 	{
 		"id": 108,
@@ -2196,7 +2484,19 @@
 				"label": "Wikipedia: Göbekli Tepe",
 				"url": "https://en.wikipedia.org/wiki/G%C3%B6bekli_Tepe"
 			}
-		]
+		],
+		"image": {
+			"file": "gobekli-tepe.webp",
+			"width": 600,
+			"height": 398,
+			"alt": {
+				"en": "The carved stone pillars of Göbekli Tepe, set in round enclosures, in Turkey",
+				"fr": "Les piliers de pierre sculptés de Göbekli Tepe, dressés en enceintes rondes, en Turquie"
+			},
+			"author": "Teomancimit",
+			"licence": "CC BY-SA 3.0",
+			"url": "https://commons.wikimedia.org/wiki/File:G%C3%B6bekli_Tepe,_Urfa.jpg"
+		}
 	},
 	{
 		"id": 113,
@@ -2246,7 +2546,20 @@
 				"label": "Wikipedia: Hammurabi",
 				"url": "https://en.wikipedia.org/wiki/Hammurabi"
 			}
-		]
+		],
+		"image": {
+			"file": "code-of-hammurabi.webp",
+			"width": 600,
+			"height": 988,
+			"fit": "contain",
+			"alt": {
+				"en": "The basalt stele of the Code of Hammurabi at the Louvre: the king before the god Shamash, above the carved laws",
+				"fr": "La stèle de basalte du code de Hammurabi au Louvre : le roi devant le dieu Shamash, au-dessus des lois gravées"
+			},
+			"author": "Mbzt",
+			"licence": "CC BY 3.0",
+			"url": "https://commons.wikimedia.org/wiki/File:P1050763_Louvre_code_Hammurabi_face_rwk.JPG"
+		}
 	},
 	{
 		"id": 115,
@@ -2290,7 +2603,20 @@
 				"label": "Wikipedia: De revolutionibus orbium coelestium",
 				"url": "https://en.wikipedia.org/wiki/De_revolutionibus_orbium_coelestium"
 			}
-		]
+		],
+		"image": {
+			"file": "de-revolutionibus-manuscript.webp",
+			"width": 600,
+			"height": 876,
+			"fit": "contain",
+			"alt": {
+				"en": "Copernicus's own manuscript of De revolutionibus: the Sun at the centre of the planets' circles",
+				"fr": "Le manuscrit de Copernic du De revolutionibus : le Soleil au centre des cercles des planètes"
+			},
+			"author": "Nicolaus Copernicus",
+			"licence": "public domain",
+			"url": "https://commons.wikimedia.org/wiki/File:De_Revolutionibus_manuscript_p9.jpg"
+		}
 	},
 	{
 		"id": 117,
@@ -2334,7 +2660,20 @@
 				"label": "Wikipedia: On the Origin of Species",
 				"url": "https://en.wikipedia.org/wiki/On_the_Origin_of_Species"
 			}
-		]
+		],
+		"image": {
+			"file": "darwin-tree-of-life.webp",
+			"width": 600,
+			"height": 978,
+			"fit": "contain",
+			"alt": {
+				"en": "Darwin's first sketch of a tree of life, headed \"I think\", in his 1837 notebook",
+				"fr": "La première esquisse d'arbre du vivant de Darwin, sous les mots « I think », dans son carnet de 1837"
+			},
+			"author": "Charles Darwin",
+			"licence": "public domain",
+			"url": "https://commons.wikimedia.org/wiki/File:Darwin_Tree_1837.png"
+		}
 	},
 	{
 		"id": 119,
@@ -2713,7 +3052,20 @@
 				"label": "Wikipedia: Galileo Galilei",
 				"url": "https://en.wikipedia.org/wiki/Galileo_Galilei"
 			}
-		]
+		],
+		"image": {
+			"file": "galileo-moon-drawings.webp",
+			"width": 600,
+			"height": 832,
+			"fit": "contain",
+			"alt": {
+				"en": "Galileo's drawings of the Moon as he saw it through his telescope",
+				"fr": "Les dessins de la Lune faits par Galilée, telle qu'il la voyait à la lunette"
+			},
+			"author": "Galileo Galilei",
+			"licence": "public domain",
+			"url": "https://commons.wikimedia.org/wiki/File:Galileo%27s_sketches_of_the_moon.png"
+		}
 	},
 	{
 		"id": 136,
@@ -2734,7 +3086,20 @@
 				"label": "Wikipedia: Philosophiæ Naturalis Principia Mathematica",
 				"url": "https://en.wikipedia.org/wiki/Philosophi%C3%A6_Naturalis_Principia_Mathematica"
 			}
-		]
+		],
+		"image": {
+			"file": "principia-title-page.webp",
+			"width": 600,
+			"height": 831,
+			"fit": "contain",
+			"alt": {
+				"en": "Title page of Newton's Philosophiæ Naturalis Principia Mathematica, 1687",
+				"fr": "Page de titre des Philosophiæ Naturalis Principia Mathematica de Newton, 1687"
+			},
+			"author": "Isaac Newton",
+			"licence": "public domain",
+			"url": "https://commons.wikimedia.org/wiki/File:Newton%27s_Principia_title_page.png"
+		}
 	},
 	{
 		"id": 137,
@@ -2776,7 +3141,20 @@
 				"label": "Wikipedia: Sputnik 1",
 				"url": "https://en.wikipedia.org/wiki/Sputnik_1"
 			}
-		]
+		],
+		"image": {
+			"file": "sputnik-1.webp",
+			"width": 600,
+			"height": 491,
+			"fit": "contain",
+			"alt": {
+				"en": "A replica of Sputnik 1, a metal sphere with four long antennas",
+				"fr": "Une réplique de Spoutnik 1, une sphère de métal à quatre longues antennes"
+			},
+			"author": "NSSDC, NASA",
+			"licence": "public domain",
+			"url": "https://commons.wikimedia.org/wiki/File:Sputnik_asm.jpg"
+		}
 	},
 	{
 		"id": 139,
@@ -3433,7 +3811,19 @@
 				"label": "Wikipedia: Tyrannosaurus",
 				"url": "https://en.wikipedia.org/wiki/Tyrannosaurus"
 			}
-		]
+		],
+		"image": {
+			"file": "tyrannosaurus-triceratops-knight.webp",
+			"width": 600,
+			"height": 206,
+			"alt": {
+				"en": "A Tyrannosaurus facing a Triceratops, a mural painted by Charles R. Knight",
+				"fr": "Un tyrannosaure face à un tricératops, une fresque peinte par Charles R. Knight"
+			},
+			"author": "Charles R. Knight",
+			"licence": "public domain",
+			"url": "https://commons.wikimedia.org/wiki/File:Triceratops_and_Tyrannosaurus_by_Knight.jpg"
+		}
 	},
 	{
 		"id": 166,
@@ -3564,7 +3954,19 @@
 				"label": "Wikipedia: Late Pleistocene extinctions",
 				"url": "https://en.wikipedia.org/wiki/Late_Pleistocene_extinctions"
 			}
-		]
+		],
+		"image": {
+			"file": "woolly-mammoths-knight.webp",
+			"width": 600,
+			"height": 435,
+			"alt": {
+				"en": "Woolly mammoths walking in the snow, painted by Charles R. Knight",
+				"fr": "Des mammouths laineux marchant dans la neige, peints par Charles R. Knight"
+			},
+			"author": "Charles R. Knight",
+			"licence": "public domain",
+			"url": "https://commons.wikimedia.org/wiki/File:Woolly_mammoths.jpg"
+		}
 	},
 	{
 		"id": 171,
@@ -3824,7 +4226,20 @@
 				"label": "Li et al. 2021, Nature",
 				"url": "https://doi.org/10.1038/s41586-021-04100-2"
 			}
-		]
+		],
+		"image": {
+			"file": "full-moon.webp",
+			"width": 600,
+			"height": 570,
+			"fit": "contain",
+			"alt": {
+				"en": "The full Moon, its dark maria contrasting with the brighter highlands",
+				"fr": "La pleine Lune, ses mers sombres tranchant sur les hautes terres plus claires"
+			},
+			"author": "Gregory H. Revera",
+			"licence": "CC BY-SA 3.0",
+			"url": "https://commons.wikimedia.org/wiki/File:FullMoon2010.jpg"
+		}
 	},
 	{
 		"id": 181,
@@ -4294,7 +4709,19 @@
 				"label": "Phillips et al. 1991, Geochimica et Cosmochimica Acta",
 				"url": "https://doi.org/10.1016/0016-7037(91)90387-k"
 			}
-		]
+		],
+		"image": {
+			"file": "meteor-crater.webp",
+			"width": 600,
+			"height": 364,
+			"alt": {
+				"en": "Meteor Crater in Arizona from the air, a round crater about 1.2 km across in the desert",
+				"fr": "Meteor Crater, en Arizona, vu du ciel : un cratère rond d'environ 1,2 km de diamètre dans le désert"
+			},
+			"author": "D. Roddy, USGS",
+			"licence": "public domain",
+			"url": "https://commons.wikimedia.org/wiki/File:Barringer_Meteor_Crater,_Arizona.jpg"
+		}
 	},
 	{
 		"id": 199,
@@ -4411,7 +4838,19 @@
 				"label": "Wikipedia: Stonehenge",
 				"url": "https://en.wikipedia.org/wiki/Stonehenge"
 			}
-		]
+		],
+		"image": {
+			"file": "stonehenge.webp",
+			"width": 600,
+			"height": 450,
+			"alt": {
+				"en": "The standing stones and lintels of Stonehenge on Salisbury Plain",
+				"fr": "Les pierres dressées et les linteaux de Stonehenge, dans la plaine de Salisbury"
+			},
+			"author": "garethwiscombe",
+			"licence": "CC BY 2.0",
+			"url": "https://commons.wikimedia.org/wiki/File:Stonehenge2007_07_30.jpg"
+		}
 	},
 	{
 		"id": 204,
@@ -5160,7 +5599,19 @@
 				"label": "Boessenecker et al. 2019, PeerJ",
 				"url": "https://doi.org/10.7717/peerj.6088"
 			}
-		]
+		],
+		"image": {
+			"file": "megalodon-tooth.webp",
+			"width": 600,
+			"height": 397,
+			"alt": {
+				"en": "A fossil megalodon tooth next to great white shark teeth, far smaller",
+				"fr": "Une dent fossile de mégalodon à côté de dents de grand requin blanc, bien plus petites"
+			},
+			"author": "Brocken Inaglory, Kalan, Parzi",
+			"licence": "CC BY-SA 3.0",
+			"url": "https://commons.wikimedia.org/wiki/File:Megalodon_tooth_with_great_white_sharks_teeth-3-2.jpg"
+		}
 	},
 	{
 		"id": 231,
@@ -5462,7 +5913,20 @@
 				"label": "Wikipedia: Coin",
 				"url": "https://en.wikipedia.org/wiki/Coin"
 			}
-		]
+		],
+		"image": {
+			"file": "lydian-electrum-coin.webp",
+			"width": 600,
+			"height": 260,
+			"fit": "contain",
+			"alt": {
+				"en": "An electrum coin of King Alyattes of Lydia, stamped with a lion's head",
+				"fr": "Une pièce en électrum du roi Alyatte de Lydie, frappée d'une tête de lion"
+			},
+			"author": "Classical Numismatic Group",
+			"licence": "CC BY-SA 3.0",
+			"url": "https://commons.wikimedia.org/wiki/File:Electrum_trite,_Alyattes,_Lydia,_620-563_BC.jpg"
+		}
 	},
 	{
 		"id": 243,
@@ -5541,7 +6005,19 @@
 				"label": "Wikipedia: Stegosaurus",
 				"url": "https://en.wikipedia.org/wiki/Stegosaurus"
 			}
-		]
+		],
+		"image": {
+			"file": "stegosaurus-knight.webp",
+			"width": 600,
+			"height": 403,
+			"alt": {
+				"en": "A Stegosaurus with its back plates and spiked tail, painted by Charles R. Knight",
+				"fr": "Un stégosaure, avec ses plaques dorsales et sa queue à pointes, peint par Charles R. Knight"
+			},
+			"author": "Charles R. Knight",
+			"licence": "public domain",
+			"url": "https://commons.wikimedia.org/wiki/File:Stego.jpg"
+		}
 	},
 	{
 		"id": 246,
@@ -5608,7 +6084,19 @@
 				"label": "Wikipedia: Triceratops",
 				"url": "https://en.wikipedia.org/wiki/Triceratops"
 			}
-		]
+		],
+		"image": {
+			"file": "triceratops-knight.webp",
+			"width": 600,
+			"height": 387,
+			"alt": {
+				"en": "A Triceratops with its three horns and bony frill, painted by Charles R. Knight",
+				"fr": "Un tricératops, avec ses trois cornes et sa collerette osseuse, peint par Charles R. Knight"
+			},
+			"author": "Charles R. Knight",
+			"licence": "public domain",
+			"url": "https://commons.wikimedia.org/wiki/File:Triceratops_-_1904.jpg"
+		}
 	},
 	{
 		"id": 249,
@@ -5654,7 +6142,20 @@
 				"label": "Wikipedia: Almagest",
 				"url": "https://en.wikipedia.org/wiki/Almagest"
 			}
-		]
+		],
+		"image": {
+			"file": "almagest-manuscript.webp",
+			"width": 600,
+			"height": 842,
+			"fit": "contain",
+			"alt": {
+				"en": "First page of a medieval Latin manuscript of Ptolemy's Almagest, with an illuminated initial",
+				"fr": "Première page d'un manuscrit latin médiéval de l'Almageste de Ptolémée, avec une lettrine enluminée"
+			},
+			"author": "Bibliothèque nationale de France",
+			"licence": "public domain",
+			"url": "https://commons.wikimedia.org/wiki/File:Almageste_de_Ptol%C3%A9m%C3%A9e_-_BNF_Lat16200_f1.jpg"
+		}
 	},
 	{
 		"id": 251,
@@ -5675,7 +6176,20 @@
 				"label": "Wikipedia: SN 1604",
 				"url": "https://en.wikipedia.org/wiki/SN_1604"
 			}
-		]
+		],
+		"image": {
+			"file": "kepler-supernova-remnant.webp",
+			"width": 600,
+			"height": 600,
+			"fit": "contain",
+			"alt": {
+				"en": "The remnant of Kepler's supernova, an expanding bubble of gas, in a composite of Hubble, Spitzer and Chandra images",
+				"fr": "Le reste de la supernova de Kepler, une bulle de gaz en expansion, dans une image composite de Hubble, Spitzer et Chandra"
+			},
+			"author": "NASA/ESA/JHU/R. Sankrit & W. Blair",
+			"licence": "public domain",
+			"url": "https://commons.wikimedia.org/wiki/File:Keplers_supernova.jpg"
+		}
 	},
 	{
 		"id": 252,
@@ -5696,7 +6210,20 @@
 				"label": "Wikipedia: Halley's Comet",
 				"url": "https://en.wikipedia.org/wiki/Halley%27s_Comet"
 			}
-		]
+		],
+		"image": {
+			"file": "halley-nucleus-giotto.webp",
+			"width": 600,
+			"height": 600,
+			"fit": "contain",
+			"alt": {
+				"en": "The nucleus of Halley's comet, a dark potato-shaped body venting jets of gas, photographed by the Giotto probe in 1986",
+				"fr": "Le noyau de la comète de Halley, un corps sombre en forme de pomme de terre crachant des jets de gaz, photographié par la sonde Giotto en 1986"
+			},
+			"author": "ESA/MPS",
+			"licence": "CC BY-SA 3.0 IGO",
+			"url": "https://commons.wikimedia.org/wiki/File:Comet_Halley_close_up-cropped.jpg"
+		}
 	},
 	{
 		"id": 253,
@@ -5717,7 +6244,20 @@
 				"label": "Wikipedia: Uranus",
 				"url": "https://en.wikipedia.org/wiki/Uranus"
 			}
-		]
+		],
+		"image": {
+			"file": "uranus-voyager-2.webp",
+			"width": 600,
+			"height": 600,
+			"fit": "contain",
+			"alt": {
+				"en": "Uranus, a pale blue-green disc, photographed by Voyager 2 in 1986",
+				"fr": "Uranus, un disque bleu-vert pâle, photographiée par Voyager 2 en 1986"
+			},
+			"author": "NASA",
+			"licence": "public domain",
+			"url": "https://commons.wikimedia.org/wiki/File:Uranus_as_seen_by_NASA%27s_Voyager_2_(remastered)_-_JPEG_converted.jpg"
+		}
 	},
 	{
 		"id": 254,
@@ -5738,7 +6278,20 @@
 				"label": "Wikipedia: Discovery of Neptune",
 				"url": "https://en.wikipedia.org/wiki/Discovery_of_Neptune"
 			}
-		]
+		],
+		"image": {
+			"file": "neptune-voyager-2.webp",
+			"width": 600,
+			"height": 600,
+			"fit": "contain",
+			"alt": {
+				"en": "Neptune, deep blue with its Great Dark Spot, photographed by Voyager 2 in 1989",
+				"fr": "Neptune, d'un bleu profond, avec sa Grande Tache sombre, photographiée par Voyager 2 en 1989"
+			},
+			"author": "NASA",
+			"licence": "public domain",
+			"url": "https://commons.wikimedia.org/wiki/File:Neptune_Full.jpg"
+		}
 	},
 	{
 		"id": 255,
@@ -5759,7 +6312,19 @@
 				"label": "Wikipedia: Phoenician alphabet",
 				"url": "https://en.wikipedia.org/wiki/Phoenician_alphabet"
 			}
-		]
+		],
+		"image": {
+			"file": "ahiram-inscription.webp",
+			"width": 600,
+			"height": 450,
+			"alt": {
+				"en": "Phoenician letters carved on the lid of King Ahiram's sarcophagus, National Museum of Beirut",
+				"fr": "Des lettres phéniciennes gravées sur le couvercle du sarcophage du roi Ahiram, au musée national de Beyrouth"
+			},
+			"author": "Onceinawhile",
+			"licence": "CC BY-SA 4.0",
+			"url": "https://commons.wikimedia.org/wiki/File:National_Museum_of_Beirut_%E2%80%93_Ahiram_sarcophagus_inscription_1.jpg"
+		}
 	},
 	{
 		"id": 256,
