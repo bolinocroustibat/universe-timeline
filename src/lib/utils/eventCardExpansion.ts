@@ -1,4 +1,5 @@
 import {
+	EVENT_CARD_BORDER_PX,
 	EVENT_CARD_EXPANDED_WIDTH,
 	EVENT_CARD_HEIGHT,
 	EVENT_CARD_HOVER_LIFT_PX,
@@ -6,7 +7,8 @@ import {
 	EVENT_LANE_PEEK_GAP_PX,
 	STAGE_AXIS_PX,
 } from "#lib/constants/index.js"
-import type { SupportedLocales } from "#lib/types/index.js"
+import type { CardImage, SupportedLocales } from "#lib/types/index.js"
+import { formatImageCreditLine, getCardImageBox } from "#lib/utils/cardImage.js"
 import { estimateLineCount } from "#lib/utils/detailContentFit.js"
 import { makeRoomForUnfoldedCard } from "#lib/utils/eventLanes.js"
 import {
@@ -35,7 +37,7 @@ const DESCRIPTION_LINE_PX = 20.5
  * character width, which overestimates them: the card then shrinks to its content.
  */
 const SOURCES_SPACING_Y = 17
-const SOURCES_LINE_PX = 15
+const SOURCES_LINE_PX = 13.5
 /**
  * Added to the estimated text height, which can fall a few px short of the real one;
  * too much is harmless, as the rendered card shrinks to its content (EventCard)
@@ -83,6 +85,10 @@ type ExpandedEventCardParams = {
 	description: string
 	/** The sources footnote as it reads ("Sources: Wikipedia (…) · …"); empty when none */
 	sources?: string
+	/** The image at the top of the description, if any */
+	image?: CardImage
+	/** Its credit, on its own line of the sources footnote (formatImageCreditLine) */
+	imageCredit?: string
 }
 
 /**
@@ -113,6 +119,8 @@ export function getExpandedEventCardGeometry(
 		title,
 		description,
 		sources = "",
+		image,
+		imageCredit = "",
 	} = params
 
 	const maxWidth = Math.max(
@@ -145,11 +153,19 @@ export function getExpandedEventCardGeometry(
 			TEXT_ESTIMATE_SLACK_PX +
 			estimateLineCount(description, width) * DESCRIPTION_LINE_PX
 		: 0
+	const sourcesLines =
+		(sources ? estimateLineCount(sources, width) : 0) +
+		(image && imageCredit ? estimateLineCount(imageCredit, width) : 0)
 	const sourcesHeight =
-		description && sources
-			? SOURCES_SPACING_Y + estimateLineCount(sources, width) * SOURCES_LINE_PX
+		description && sourcesLines > 0
+			? SOURCES_SPACING_Y + sourcesLines * SOURCES_LINE_PX
 			: 0
-	const fullHeight = footerHeight + descriptionHeight + sourcesHeight
+	const imageHeight =
+		description && image
+			? getCardImageBox(image, width - 2 * EVENT_CARD_BORDER_PX).blockHeight
+			: 0
+	const fullHeight =
+		footerHeight + imageHeight + descriptionHeight + sourcesHeight
 
 	// Room to grow upwards (up to the top of the stage) and downwards (from the folded
 	// card's top edge down to a margin above the hill, or the axis)
@@ -256,6 +272,10 @@ export function unfoldEventCard(
 		title: layout.event.name[locale],
 		description,
 		sources: formatSourcesLine(layout.event.sources ?? [], locale),
+		image: layout.event.image,
+		imageCredit: layout.event.image
+			? formatImageCreditLine(layout.event.image, locale)
+			: "",
 	})
 	// Opening downwards or scrolling, the card already has all the room there is
 	if (expanded.direction === "down" || expanded.scrolls) {

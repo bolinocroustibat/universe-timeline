@@ -3,10 +3,12 @@ import {
 	EVENT_CARD_BORDER_PX,
 	EVENT_CARD_EXPANDED_WIDTH,
 	EVENT_CARD_HEIGHT,
+	EVENT_CARD_IMAGE_BAND_PX,
 	EVENT_HILL_HEIGHT_PX,
 	EVENT_TALON_WIDTH_PX,
 	STAGE_AXIS_PX,
 } from "#lib/constants/index.js"
+import { formatImageCreditLine } from "#lib/utils/cardImage.js"
 import {
 	EXPANDED_CARD_MARGIN_PX,
 	getExpandedEventCardGeometry,
@@ -126,6 +128,27 @@ describe("getExpandedEventCardGeometry", () => {
 		})
 		expect(withSources.scrolls).toBe(false)
 		expect(withSources.height).toBeGreaterThan(without.height)
+	})
+
+	test("grows to hold its image and the image's credit", () => {
+		const without = getExpandedEventCardGeometry(base)
+		const image = {
+			file: "opabinia.webp",
+			width: 600,
+			height: 330,
+			alt: { en: "Opabinia", fr: "Opabinia" },
+			author: "Jstuby",
+			licence: "public domain",
+			url: "https://commons.wikimedia.org/wiki/File:Opabinia_smithsonian.JPG",
+		}
+		const withImage = getExpandedEventCardGeometry({
+			...base,
+			image,
+			imageCredit: formatImageCreditLine(image, "fr"),
+		})
+		expect(withImage.height - without.height).toBeGreaterThanOrEqual(
+			EVENT_CARD_IMAGE_BAND_PX,
+		)
 	})
 
 	test("caps the height to the room above the card; the description then scrolls", () => {

@@ -60,6 +60,31 @@ export interface Source {
 	url: string
 }
 
+/**
+ * A real image at the top of an unfolded event card (never on a folded one), credited
+ * in its sources note. Its files are in static/images/events: `file`, 600 px wide (less
+ * when the original is smaller), in the card, and the same name ending in `-large`, at
+ * most 1600 px, shown whole when the image is clicked.
+ */
+export interface CardImage {
+	/** WebP file name, in static/images/events */
+	file: string
+	/** Size of `file` (px), so its box is known before it loads */
+	width: number
+	height: number
+	/**
+	 * Show it whole (a manuscript, a map, a portrait-shaped photo) instead of cropped to
+	 * the card's image band
+	 */
+	fit?: "contain"
+	alt: LocalizedText
+	author: string
+	/** "public domain", "CC0", or a Creative Commons licence ("CC BY 4.0", "CC BY-SA 3.0 IGO") */
+	licence: string
+	/** The page its author and licence were checked on, linked from the credit */
+	url: string
+}
+
 interface EventBase {
 	id: number
 	importance: EventImportance
@@ -72,6 +97,8 @@ interface EventBase {
 	description: LocalizedText
 	/** Optional references, shown as a footnote under the unfolded card's description. */
 	sources?: Source[]
+	/** Optional image at the top of the unfolded card */
+	image?: CardImage
 }
 
 /**

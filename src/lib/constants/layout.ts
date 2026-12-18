@@ -114,6 +114,15 @@ export const EVENT_CARD_HOVER_LIFT_PX = 6
 /** Minimum width of an event card unfolded to show its description (px). */
 export const EVENT_CARD_EXPANDED_WIDTH = 300
 
+/** Height of the image band at the top of an unfolded event card; a whole image is at most this tall (px). */
+export const EVENT_CARD_IMAGE_BAND_PX = 120
+
+/** Margin on each side of an image shown whole in an unfolded card (px). */
+export const EVENT_CARD_IMAGE_INSET_X_PX = 12
+
+/** Gap between an unfolded card's image and its text (px). */
+export const EVENT_CARD_IMAGE_GAP_PX = 8
+
 /** Height of the hill drawn on the axis under an event's date margin (px). */
 export const EVENT_HILL_HEIGHT_PX = 36
 

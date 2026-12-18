@@ -1,9 +1,12 @@
 <script lang="ts">
 import type { TransitionConfig } from "svelte/transition"
+import CardImageViewer from "#lib/components/main/content/events/CardImageViewer.svelte"
 import SourcesNote from "#lib/components/main/content/SourcesNote.svelte"
 import {
+	EVENT_CARD_BORDER_PX,
 	EVENT_CARD_HEIGHT,
 	EVENT_CARD_HOVER_LIFT_PX,
+	EVENT_CARD_IMAGE_GAP_PX,
 	EVENT_HATCH_ANGLES_DEG,
 	EVENT_HILL_HEIGHT_PX,
 	EVENT_TALON_HIT_WIDTH_PX,
@@ -12,6 +15,7 @@ import {
 } from "#lib/constants/index.js"
 import { currentLocale } from "#lib/stores/localeStore.js"
 import type { Event } from "#lib/types/index.js"
+import { getCardImageBox, getCardImageUrls } from "#lib/utils/cardImage.js"
 import type { ExpandedEventCardGeometry } from "#lib/utils/eventCardExpansion.js"
 import { getEventCardLayers } from "#lib/utils/eventCardLayers.js"
 import type { EventLayout } from "#lib/utils/eventLayout.js"
@@ -90,6 +94,7 @@ let {
 const label = $derived(layout.event.name[$currentLocale])
 const description = $derived(layout.event.description[$currentLocale])
 const sources = $derived(layout.event.sources ?? [])
+const image = $derived(layout.event.image)
 // While another event is open, this one fades back: its ink is mixed with the paper,
 // and the faded ink is used everywhere (card, date, talon, hill), so they still match
 const inkColor = $derived(
@@ -152,6 +157,25 @@ const cardX = $derived(expandedGeometry?.x ?? layout.card.x)
 const cardWidth = $derived(expandedGeometry?.width ?? layout.card.width)
 
 const opensDown = $derived(expandedGeometry?.direction === "down")
+
+// The image at the top of the description, across the card inside its borders
+const imageBox = $derived(
+	image ? getCardImageBox(image, cardWidth - 2 * EVENT_CARD_BORDER_PX) : null,
+)
+let viewingImage = $state(false)
+$effect(() => {
+	if (!expanded) viewingImage = false
+})
+
+function openImage(): void {
+	viewingImage = true
+}
+
+// Pointer clicks go through bindPointerClick (ignores drags); this only handles
+// keyboard activation, whose synthetic click has detail === 0.
+function handleImageKeyboardClick(e: MouseEvent): void {
+	if (e.detail === 0) openImage()
+}
 
 // The unfolded height is estimated from the text's length (unfoldEventCard); once
 // rendered, the card shrinks to what its text and sources really take, so no blank
@@ -357,12 +381,38 @@ function handlePointerLeave(): void {
 	{#if expanded}
 		<div
 			data-scrollable
-			class="min-h-0 flex-1 overflow-y-auto px-3 pt-3 pb-2 text-[12.5px] leading-relaxed text-foreground/90"
+			class="min-h-0 flex-1 overflow-y-auto px-3 pb-2 text-[12.5px] leading-relaxed text-foreground/90 {imageBox &&
+			!imageBox.inset
+				? 'pt-0'
+				: 'pt-3'}"
 			use:bindDismissClick={select}
 		>
 			<div bind:contentRect={textRect}>
+				{#if image && imageBox}
+					<button
+						type="button"
+						data-card-image
+						class="block cursor-zoom-in focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-foreground {imageBox.inset
+							? 'mx-auto'
+							: '-mx-3 border-b border-[color-mix(in_srgb,var(--ink)_45%,transparent)]'}"
+						style="width: {imageBox.width}px; margin-bottom: {EVENT_CARD_IMAGE_GAP_PX}px"
+						aria-label={image.alt[$currentLocale]}
+						use:bindPointerClick={openImage}
+						onclick={handleImageKeyboardClick}
+					>
+						<img
+							src={getCardImageUrls(image).src}
+							alt={image.alt[$currentLocale]}
+							width={image.width}
+							height={image.height}
+							class="block w-full object-cover"
+							style="height: {imageBox.height}px"
+							draggable="false"
+						/>
+					</button>
+				{/if}
 				{description}
-				<SourcesNote {sources} />
+				<SourcesNote {sources} {image} />
 			</div>
 		</div>
 	{/if}
@@ -408,6 +458,10 @@ function handlePointerLeave(): void {
 		style="{talonBoxStyle(EVENT_TALON_WIDTH_PX)} background: {inkColor};"
 		aria-hidden="true"
 	></div>
+{/if}
+
+{#if viewingImage && image}
+	<CardImageViewer {image} onClose={() => (viewingImage = false)} />
 {/if}
 
 <style>

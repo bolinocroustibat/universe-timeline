@@ -96,7 +96,7 @@ const UNFOLDED_DESCRIPTION_GAP_PX = 8
 const UNFOLDED_DESCRIPTION_LINE_PX = 20.5
 /** Sources footnote: top margin, rule and padding, and line height (px). Matches SourcesNote. */
 const UNFOLDED_SOURCES_SPACING_Y = 17
-const UNFOLDED_SOURCES_LINE_PX = 15
+const UNFOLDED_SOURCES_LINE_PX = 13.5
 /** Added to the estimated text height, which can fall a few px short; too much is harmless */
 const UNFOLDED_TEXT_SLACK_PX = 4
 

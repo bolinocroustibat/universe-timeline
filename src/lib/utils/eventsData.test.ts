@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test"
-import { readFileSync } from "node:fs"
+import { existsSync, readFileSync } from "node:fs"
 import { EVENT_IMPORTANCES, EVENT_INKS } from "#lib/constants/index.js"
 import type { EventImportance, EventInk } from "#lib/types/index.js"
 import { parseJsonc } from "#lib/utils/jsonc.js"
@@ -22,6 +22,9 @@ const LASTING_KEYS = [
 	"endDate",
 	"endUncertainty",
 ]
+
+// Licences a card image may have: free to reuse, credit at most (see AGENTS.md)
+const IMAGE_LICENCE = /^(public domain|CC0|CC BY(-SA)? \d\.\d( IGO)?)$/
 
 const isUncertainty = (value: unknown): boolean =>
 	value === null || (typeof value === "number" && value >= 0)
@@ -90,6 +93,49 @@ describe("static/events.jsonc", () => {
 				).toBe(true)
 				expect(new URL(source.url as string).protocol).toBe("https:")
 			}
+		})
+
+		test(`${label} has a well-formed image, if any, with its two files`, () => {
+			if (!("image" in event)) return
+			const image = event.image as Record<string, unknown>
+			const keys = [
+				"alt",
+				"author",
+				"file",
+				"height",
+				"licence",
+				"url",
+				"width",
+			]
+			expect(Object.keys(image).sort()).toEqual(
+				"fit" in image ? [...keys, "fit"].sort() : keys,
+			)
+			if ("fit" in image) expect(image.fit).toBe("contain")
+			expect(image.file).toMatch(/^[a-z0-9-]+\.webp$/)
+			for (const file of [
+				image.file as string,
+				(image.file as string).replace(/\.webp$/, "-large.webp"),
+			]) {
+				expect(
+					existsSync(
+						new URL(`../../../static/images/events/${file}`, import.meta.url),
+					),
+				).toBe(true)
+			}
+			expect(Number.isInteger(image.width) && (image.width as number) > 0).toBe(
+				true,
+			)
+			expect(
+				Number.isInteger(image.height) && (image.height as number) > 0,
+			).toBe(true)
+			const alt = image.alt as Record<string, unknown>
+			expect(typeof alt?.en === "string" && alt.en.trim() !== "").toBe(true)
+			expect(typeof alt?.fr === "string" && alt.fr.trim() !== "").toBe(true)
+			expect(
+				typeof image.author === "string" && image.author.trim() !== "",
+			).toBe(true)
+			expect(image.licence).toMatch(IMAGE_LICENCE)
+			expect(new URL(image.url as string).protocol).toBe("https:")
 		})
 
 		test(`${label} has a known importance`, () => {
