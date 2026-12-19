@@ -7615,43 +7615,6 @@
 		}
 	},
 	{
-		"id": 264,
-		"importance": 3,
-		"ink": "graphite",
-		"date": -4200000000,
-		"dateUncertainty": null,
-		"name": {
-			"en": "Earth's magnetic field, perhaps already 4.2 billion years ago",
-			"fr": "Champ magnétique terrestre, peut-être dès 4,2 milliards d'années"
-		},
-		"description": {
-			"en": "Zircons from the Jack Hills of Western Australia hold tiny magnetic inclusions. For John Tarduno's team, grains 4.2 to 3.3 billion years old recorded Earth's magnetic field, 0.12 to 1 times as strong as today's: the core was already generating a field, which shielded the atmosphere from erosion by the solar wind. Another team concluded in 2020 that most of these grains record poorly and that their magnetisation is younger than they are: whether a field existed before 3.5 billion years ago remains unknown. The oldest records in whole rocks, in Australia, South Africa and Greenland, go back 3.45 to 3.7 billion years.",
-			"fr": "Des zircons des Jack Hills, en Australie-Occidentale, renferment de minuscules inclusions magnétiques. Pour l'équipe de John Tarduno, des grains de 4,2 à 3,3 milliards d'années ont enregistré le champ magnétique terrestre, de 0,12 à 1 fois l'intensité actuelle : le noyau produisait déjà un champ, qui protégeait l'atmosphère de l'érosion par le vent solaire. Une autre équipe conclut en 2020 que la plupart de ces grains enregistrent mal et que leur aimantation est plus récente qu'eux : l'existence d'un champ avant 3,5 milliards d'années reste inconnue. Les plus anciennes traces dans des roches entières, en Australie, en Afrique du Sud et au Groenland, remontent à 3,45 à 3,7 milliards d'années."
-		},
-		"sources": [
-			{
-				"label": "Tarduno et al. 2015, Science",
-				"url": "https://doi.org/10.1126/science.aaa9114"
-			},
-			{
-				"label": "Borlina et al. 2020, Science Advances",
-				"url": "https://doi.org/10.1126/sciadv.aav9634"
-			},
-			{
-				"label": "Tarduno et al. 2020, PNAS",
-				"url": "https://doi.org/10.1073/pnas.1916553117"
-			},
-			{
-				"label": "Wikipedia: Earth's magnetic field",
-				"url": "https://en.wikipedia.org/wiki/Earth%27s_magnetic_field"
-			},
-			{
-				"label": "Nichols et al. 2024, JGR Solid Earth",
-				"url": "https://doi.org/10.1029/2023JB027706"
-			}
-		]
-	},
-	{
 		"id": 265,
 		"importance": 3,
 		"ink": "ochre",
