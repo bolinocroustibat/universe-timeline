@@ -7111,22 +7111,26 @@
 		"id": 246,
 		"importance": 3,
 		"ink": "bistre",
-		"startDate": -155600000,
-		"startUncertainty": null,
-		"endDate": -145500000,
-		"endUncertainty": null,
+		"startDate": -156300000,
+		"startUncertainty": 4000000,
+		"endDate": -146800000,
+		"endUncertainty": 2000000,
 		"name": {
 			"en": "Brachiosaurus",
 			"fr": "Brachiosaurus"
 		},
 		"description": {
-			"en": "Brachiosaurus, a sauropod of the Late Jurassic, lives in North America about 155.6 to 145.5 million years ago, one of the rarer sauropods of the Morrison Formation. It is 18 to 22 m long, and its subadult holotype is estimated at 28.3 to 46.9 tonnes. Unlike most sauropods, its forelimbs are longer than its hindlimbs, so its trunk slopes steeply. Most popular images of Brachiosaurus actually show Giraffatitan, from Tanzania, first described in 1914 as one of its species.",
-			"fr": "Brachiosaurus, un sauropode de la fin du Jurassique, vit en Amérique du Nord il y a environ 155,6 à 145,5 millions d'années ; c'est l'un des sauropodes les plus rares de la formation de Morrison. Il mesure de 18 à 22 m de long, et son holotype, un individu pas tout à fait adulte, est estimé entre 28,3 et 46,9 tonnes. Contrairement à la plupart des sauropodes, ses pattes avant sont plus longues que ses pattes arrière, si bien que son tronc est fortement incliné. La plupart des images populaires de Brachiosaurus représentent en fait Giraffatitan, de Tanzanie, d'abord décrit en 1914 comme l'une de ses espèces."
+			"en": "Brachiosaurus, a sauropod of the Late Jurassic, lives in North America about 156 to 147 million years ago, one of the rarer sauropods of the Morrison Formation. It is 18 to 22 m long, and its subadult holotype is estimated at 28.3 to 46.9 tonnes. Unlike most sauropods, its forelimbs are longer than its hindlimbs, so its trunk slopes steeply. Most popular images of Brachiosaurus actually show Giraffatitan, from Tanzania, first described in 1914 as one of its species.",
+			"fr": "Brachiosaurus, un sauropode de la fin du Jurassique, vit en Amérique du Nord il y a environ 156 à 147 millions d'années ; c'est l'un des sauropodes les plus rares de la formation de Morrison. Il mesure de 18 à 22 m de long, et son holotype, un individu pas tout à fait adulte, est estimé entre 28,3 et 46,9 tonnes. Contrairement à la plupart des sauropodes, ses pattes avant sont plus longues que ses pattes arrière, si bien que son tronc est fortement incliné. La plupart des images populaires de Brachiosaurus représentent en fait Giraffatitan, de Tanzanie, d'abord décrit en 1914 comme l'une de ses espèces."
 		},
 		"sources": [
 			{
 				"label": "Wikipedia: Brachiosaurus",
 				"url": "https://en.wikipedia.org/wiki/Brachiosaurus"
+			},
+			{
+				"label": "Wikipedia: Morrison Formation",
+				"url": "https://en.wikipedia.org/wiki/Morrison_Formation"
 			}
 		]
 	},
