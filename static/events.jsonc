@@ -7069,21 +7069,29 @@
 		"importance": 3,
 		"ink": "madder",
 		"startDate": -155000000,
-		"startUncertainty": null,
-		"endDate": -145000000,
-		"endUncertainty": null,
+		"startUncertainty": 2000000,
+		"endDate": -146800000,
+		"endUncertainty": 2000000,
 		"name": {
 			"en": "Stegosaurus",
 			"fr": "Stegosaurus"
 		},
 		"description": {
-			"en": "Stegosaurus, an armoured four-legged plant-eater of the Late Jurassic, lives between 155 and 145 million years ago in what are now the western United States and Portugal. It bears upright kite-shaped plates along its back, probably mainly for display, and spikes on its tail, most likely for defence against predators. The largest reach about 9 m long and over 6.9 tonnes, yet its braincase is no larger than a dog's.",
-			"fr": "Stegosaurus, un herbivore cuirassé à quatre pattes de la fin du Jurassique, vit il y a 155 à 145 millions d'années dans ce qui est aujourd'hui l'ouest des États-Unis et le Portugal. Il porte sur le dos des plaques dressées en forme de cerf-volant, sans doute surtout pour la parade, et des pointes au bout de la queue, très probablement pour se défendre des prédateurs. Les plus grands atteignent environ 9 m de long et plus de 6,9 tonnes, mais sa boîte crânienne n'est pas plus grande que celle d'un chien."
+			"en": "Stegosaurus, an armoured four-legged plant-eater of the Late Jurassic, lives between about 155 and 147 million years ago in what are now the western United States and Portugal. It bears upright kite-shaped plates along its back, probably mainly for display, and spikes on its tail, most likely for defence against predators. The largest reach about 9 m long and over 6.9 tonnes, yet its braincase is no larger than a dog's.",
+			"fr": "Stegosaurus, un herbivore cuirassé à quatre pattes de la fin du Jurassique, vit il y a environ 155 à 147 millions d'années dans ce qui est aujourd'hui l'ouest des États-Unis et le Portugal. Il porte sur le dos des plaques dressées en forme de cerf-volant, sans doute surtout pour la parade, et des pointes au bout de la queue, très probablement pour se défendre des prédateurs. Les plus grands atteignent environ 9 m de long et plus de 6,9 tonnes, mais sa boîte crânienne n'est pas plus grande que celle d'un chien."
 		},
 		"sources": [
 			{
 				"label": "Wikipedia: Stegosaurus",
 				"url": "https://en.wikipedia.org/wiki/Stegosaurus"
+			},
+			{
+				"label": "Wikipedia: Morrison Formation",
+				"url": "https://en.wikipedia.org/wiki/Morrison_Formation"
+			},
+			{
+				"label": "ICS International Chronostratigraphic Chart v2026/06",
+				"url": "https://stratigraphy.org/ICSchart/ChronostratChart2026-06.pdf"
 			}
 		],
 		"image": {
