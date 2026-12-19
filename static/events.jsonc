@@ -5284,15 +5284,15 @@
 		"id": 190,
 		"importance": 3,
 		"ink": "madder",
-		"date": -3660000,
-		"dateUncertainty": null,
+		"date": -3740000,
+		"dateUncertainty": 220000,
 		"name": {
 			"en": "Laetoli footprints",
 			"fr": "Empreintes de Laetoli"
 		},
 		"description": {
-			"en": "At Laetoli, in Tanzania, three hominins walk upright across fresh volcanic ash, which rain then hardens into rock. Found by Mary Leakey's team in the late 1970s and usually attributed to Australopithecus afarensis, their tracks are the oldest known hominin footprints. Prints of two more individuals were found nearby in 2015.",
-			"fr": "À Laetoli, en Tanzanie, trois hominines marchent debout sur une cendre volcanique fraîche, que la pluie durcit ensuite en roche. Découvertes par l'équipe de Mary Leakey à la fin des années 1970 et le plus souvent attribuées à Australopithecus afarensis, leurs traces sont les plus anciennes empreintes de pas d'hominines connues. Celles de deux autres individus ont été mises au jour non loin en 2015."
+			"en": "At Laetoli, in Tanzania, three hominins walk upright across fresh volcanic ash, which rain then hardens into rock. This ash, Tuff 7, lies in beds dated 3.85 to 3.63 million years ago, and its age is interpolated at 3.66 million years. Found by Mary Leakey's team in the late 1970s and usually attributed to Australopithecus afarensis, their tracks are the oldest known hominin footprints. Prints of two more individuals were found nearby in 2015.",
+			"fr": "À Laetoli, en Tanzanie, trois hominines marchent debout sur une cendre volcanique fraîche, que la pluie durcit ensuite en roche. Cette cendre, le tuf 7, se trouve dans des couches datées de 3,85 à 3,63 millions d'années, et son âge est estimé par interpolation à 3,66 millions d'années. Découvertes par l'équipe de Mary Leakey à la fin des années 1970 et le plus souvent attribuées à Australopithecus afarensis, leurs traces sont les plus anciennes empreintes de pas d'hominines connues. Celles de deux autres individus ont été mises au jour non loin en 2015."
 		},
 		"sources": [
 			{
@@ -5302,6 +5302,10 @@
 			{
 				"label": "Masao et al. 2016, eLife",
 				"url": "https://doi.org/10.7554/eLife.19568"
+			},
+			{
+				"label": "Zaitsev et al. 2019, Journal of African Earth Sciences",
+				"url": "https://doi.org/10.1016/j.jafrearsci.2019.103561"
 			}
 		]
 	},
