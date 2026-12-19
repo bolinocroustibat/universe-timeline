@@ -7467,5 +7467,212 @@
 				"url": "https://en.wikipedia.org/wiki/Heliocentrism"
 			}
 		]
+	},
+	{
+		"id": 260,
+		"importance": 3,
+		"ink": "indigo",
+		"date": -4567300000,
+		"dateUncertainty": 320000,
+		"name": {
+			"en": "First solids of the Solar System",
+			"fr": "Premiers solides du système solaire"
+		},
+		"description": {
+			"en": "Light-coloured inclusions rich in calcium and aluminium (CAIs), found in some meteorites, are the oldest solids formed in the Solar System, apart from grains inherited from older stars. Lead–lead dating gives them an age of 4.5673 billion years, ± 160,000 years: this \"time zero\" is used as the age of the Solar System. Chondrules, the other grains of these meteorites, melted by brief heating events, start forming at the same time and go on for about 3 million years.",
+			"fr": "Des inclusions claires riches en calcium et en aluminium (CAI), trouvées dans certaines météorites, sont les plus anciens solides formés dans le système solaire, hormis des grains hérités d'étoiles plus anciennes. La datation plomb-plomb leur donne 4,5673 milliards d'années, à ± 160 000 ans près : cet « instant zéro » sert d'âge au système solaire. Les chondres, les autres grains de ces météorites, fondus par de brefs échauffements, commencent à se former au même moment, pendant environ 3 millions d'années."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: Calcium–aluminium-rich inclusion",
+				"url": "https://en.wikipedia.org/wiki/Calcium%E2%80%93aluminium-rich_inclusion"
+			},
+			{
+				"label": "Connelly et al. 2012, Science",
+				"url": "https://doi.org/10.1126/science.1226919"
+			}
+		]
+	},
+	{
+		"id": 261,
+		"importance": 2,
+		"ink": "violet",
+		"date": -4487000000,
+		"dateUncertainty": 40000000,
+		"name": {
+			"en": "Giant planet instability (Nice model)",
+			"fr": "Instabilité des planètes géantes (modèle de Nice)"
+		},
+		"description": {
+			"en": "Jupiter, Saturn, Uranus and Neptune form on tighter orbits, then become unstable: an ice giant passing close by pushes Saturn outwards and brings Jupiter slightly closer to the Sun, Uranus and Neptune are thrown outwards and scatter the disk of icy bodies beyond them, whose remains form the Kuiper belt, and Jupiter captures its Trojan asteroids. The Nice model first placed this instability about 600 million years after the Solar System formed, to explain the Late Heavy Bombardment. Enstatite meteorites now date it 60 to 100 million years after that formation, perhaps at the time of the giant impact that formed the Moon; other models place it only a few million years after, when the gas of the disk disperses.",
+			"fr": "Jupiter, Saturne, Uranus et Neptune se forment sur des orbites plus serrées, puis deviennent instables : une géante de glace qui les frôle repousse Saturne vers l'extérieur et rapproche un peu Jupiter du Soleil, Uranus et Neptune sont projetées vers l'extérieur et dispersent le disque de corps glacés situé au-delà, dont les restes forment la ceinture de Kuiper, et Jupiter capture ses astéroïdes troyens. Le modèle de Nice plaçait d'abord cette instabilité environ 600 millions d'années après la formation du système solaire, pour expliquer le grand bombardement tardif. Les météorites à enstatite la datent aujourd'hui de 60 à 100 millions d'années après cette formation, peut-être au moment de l'impact géant qui a formé la Lune ; d'autres modèles la placent quelques millions d'années seulement après, quand le gaz du disque se dissipe."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: Nice model",
+				"url": "https://en.wikipedia.org/wiki/Nice_model"
+			},
+			{
+				"label": "Avdellidou et al. 2024, Science",
+				"url": "https://doi.org/10.1126/science.adg8092"
+			},
+			{
+				"label": "Liu et al. 2022, Nature",
+				"url": "https://doi.org/10.1038/s41586-022-04535-1"
+			}
+		]
+	},
+	{
+		"id": 262,
+		"importance": 3,
+		"ink": "verdigris",
+		"date": -4476300000,
+		"dateUncertainty": 1800000,
+		"name": {
+			"en": "Black Beauty, the oldest zircons from Mars",
+			"fr": "Black Beauty, plus vieux zircons de Mars"
+		},
+		"description": {
+			"en": "Found in the Sahara in 2011, the Martian meteorite NWA 7034, nicknamed Black Beauty, is a breccia of soil from the southern highlands of Mars. Its zircons, dated from 4.4763 billion years, ± 0.9 million years, to 4.430 billion years, are the oldest material directly dated from Mars. Their hafnium shows that a first crust already existed 4.547 billion years ago: less than 20 million years after the Solar System formed, Mars had finished accreting, forming its core and crystallising its magma ocean.",
+			"fr": "Trouvée au Sahara en 2011, la météorite martienne NWA 7034, surnommée Black Beauty, est une brèche de sol venue des hauts plateaux du sud de Mars. Ses zircons, datés de 4,4763 milliards d'années, à ± 0,9 million d'années près, à 4,430 milliards d'années, sont le plus vieux matériau daté directement venu de Mars. Leur hafnium montre qu'une première croûte existait dès 4,547 milliards d'années : moins de 20 millions d'années après la formation du système solaire, Mars avait fini de s'assembler, de former son noyau et de cristalliser son océan de magma."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: Northwest Africa 7034",
+				"url": "https://en.wikipedia.org/wiki/Northwest_Africa_7034"
+			},
+			{
+				"label": "Bouvier et al. 2018, Nature",
+				"url": "https://doi.org/10.1038/s41586-018-0222-z"
+			}
+		]
+	},
+	{
+		"id": 263,
+		"importance": 3,
+		"ink": "graphite",
+		"date": -4360000000,
+		"dateUncertainty": 6000000,
+		"name": {
+			"en": "Anorthosites, the first crust of the Moon",
+			"fr": "Anorthosites, première croûte de la Lune"
+		},
+		"description": {
+			"en": "As the Moon's magma ocean crystallises, plagioclase floats to the surface and forms anorthosite, the rock of its primordial crust. Sample 60025, brought back by an Apollo mission, is dated 4.360 billion years, ± 3 million years, younger than expected: either the Moon solidified late, or this crust does not all come from the magma ocean. Zircons brought back by Apollo 14 show, however, that the lunar crust had already differentiated 4.51 billion years ago.",
+			"fr": "En cristallisant, l'océan de magma de la Lune donne du plagioclase qui flotte à la surface et forme l'anorthosite, la roche de sa croûte primitive. L'échantillon 60025, rapporté par une mission Apollo, est daté de 4,360 milliards d'années, à ± 3 millions d'années près, plus jeune qu'attendu : soit la Lune s'est solidifiée tard, soit cette croûte ne vient pas entièrement de l'océan de magma. Des zircons rapportés par Apollo 14 montrent pourtant que la croûte lunaire s'était déjà différenciée il y a 4,51 milliards d'années."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: Lunar magma ocean",
+				"url": "https://en.wikipedia.org/wiki/Lunar_magma_ocean"
+			},
+			{
+				"label": "Borg et al. 2011, Nature",
+				"url": "https://doi.org/10.1038/nature10328"
+			},
+			{
+				"label": "Barboni et al. 2017, Science Advances",
+				"url": "https://doi.org/10.1126/sciadv.1602365"
+			}
+		]
+	},
+	{
+		"id": 264,
+		"importance": 3,
+		"ink": "graphite",
+		"date": -4200000000,
+		"dateUncertainty": null,
+		"name": {
+			"en": "Earth's magnetic field, perhaps already 4.2 billion years ago",
+			"fr": "Champ magnétique terrestre, peut-être dès 4,2 milliards d'années"
+		},
+		"description": {
+			"en": "Zircons from the Jack Hills of Western Australia hold tiny magnetic inclusions. For John Tarduno's team, grains 4.2 to 3.3 billion years old recorded Earth's magnetic field, 0.12 to 1 times as strong as today's: the core was already generating a field, which shielded the atmosphere from erosion by the solar wind. Another team concluded in 2020 that most of these grains record poorly and that their magnetisation is younger than they are: whether a field existed before 3.5 billion years ago remains unknown. The oldest records in whole rocks, in Australia, South Africa and Greenland, go back 3.45 to 3.7 billion years.",
+			"fr": "Des zircons des Jack Hills, en Australie-Occidentale, renferment de minuscules inclusions magnétiques. Pour l'équipe de John Tarduno, des grains de 4,2 à 3,3 milliards d'années ont enregistré le champ magnétique terrestre, de 0,12 à 1 fois l'intensité actuelle : le noyau produisait déjà un champ, qui protégeait l'atmosphère de l'érosion par le vent solaire. Une autre équipe conclut en 2020 que la plupart de ces grains enregistrent mal et que leur aimantation est plus récente qu'eux : l'existence d'un champ avant 3,5 milliards d'années reste inconnue. Les plus anciennes traces dans des roches entières, en Australie, en Afrique du Sud et au Groenland, remontent à 3,45 à 3,7 milliards d'années."
+		},
+		"sources": [
+			{
+				"label": "Tarduno et al. 2015, Science",
+				"url": "https://doi.org/10.1126/science.aaa9114"
+			},
+			{
+				"label": "Borlina et al. 2020, Science Advances",
+				"url": "https://doi.org/10.1126/sciadv.aav9634"
+			},
+			{
+				"label": "Tarduno et al. 2020, PNAS",
+				"url": "https://doi.org/10.1073/pnas.1916553117"
+			},
+			{
+				"label": "Wikipedia: Earth's magnetic field",
+				"url": "https://en.wikipedia.org/wiki/Earth%27s_magnetic_field"
+			},
+			{
+				"label": "Nichols et al. 2024, JGR Solid Earth",
+				"url": "https://doi.org/10.1029/2023JB027706"
+			}
+		]
+	},
+	{
+		"id": 265,
+		"importance": 3,
+		"ink": "ochre",
+		"date": -4100000000,
+		"dateUncertainty": 20000000,
+		"name": {
+			"en": "Possibly biological carbon in a Jack Hills zircon",
+			"fr": "Carbone peut-être biologique dans un zircon des Jack Hills"
+		},
+		"description": {
+			"en": "In a zircon from the Jack Hills of Western Australia, dated 4.10 billion years, ± 10 million years, two specks of graphite lie sealed in a crystal without cracks, out of reach of later contamination. Their carbon is rich in the light isotope (δ¹³C of −24 ± 5 ‰), like the carbon made by living things. It may be the trace of a biosphere 300 million years older than previously thought, but the authors cannot rule out a non-biological origin, and the find rests on a single grain.",
+			"fr": "Dans un zircon des Jack Hills, en Australie-Occidentale, daté de 4,10 milliards d'années à ± 10 millions d'années près, deux grains de graphite sont enfermés dans un cristal sans fissure, à l'abri d'une contamination ultérieure. Leur carbone est riche en isotope léger (δ¹³C de −24 ± 5 ‰), comme celui que produisent les êtres vivants. Ce pourrait être la trace d'une biosphère 300 millions d'années plus ancienne qu'on ne le pensait, mais les auteurs ne peuvent exclure une origine non biologique, et la découverte repose sur un seul grain."
+		},
+		"sources": [
+			{
+				"label": "Bell et al. 2015, PNAS",
+				"url": "https://doi.org/10.1073/pnas.1517557112"
+			},
+			{
+				"label": "Wikipedia: Earliest known life forms",
+				"url": "https://en.wikipedia.org/wiki/Earliest_known_life_forms"
+			}
+		]
+	},
+	{
+		"id": 266,
+		"importance": 3,
+		"ink": "madder",
+		"date": -4025000000,
+		"dateUncertainty": 550000000,
+		"name": {
+			"en": "Nuvvuagittuq belt, perhaps the oldest rocks",
+			"fr": "Ceinture de Nuvvuagittuq, peut-être les plus vieilles roches"
+		},
+		"description": {
+			"en": "On the eastern shore of Hudson Bay, in Quebec, the Nuvvuagittuq greenstone belt may be the only known remnant of Hadean crust, but its age is debated, from 3.75 to 4.3 billion years. Zircons from its sediments are at most 3.78 billion years old, while the samarium and neodymium of its volcanic rocks give 4.28 billion years, and those of intrusions dated in 2025 about 4.16 to 4.20 billion years; for their critics, these ages are inherited from an older crust melted to form the belt. It also holds haematite tubes and filaments, at least 3.77 billion years old, that look like the microbes of submarine hydrothermal vents, but similar shapes have since been made without life.",
+			"fr": "Sur la rive est de la baie d'Hudson, au Québec, la ceinture de roches vertes de Nuvvuagittuq pourrait être le seul reste connu de croûte hadéenne, mais son âge est débattu, de 3,75 à 4,3 milliards d'années. Les zircons de ses sédiments n'ont pas plus de 3,78 milliards d'années, alors que le samarium et le néodyme de ses roches volcaniques donnent 4,28 milliards d'années, et ceux d'intrusions datées en 2025 environ 4,16 à 4,20 milliards d'années ; pour leurs critiques, ces âges sont hérités d'une croûte plus ancienne, fondue pour former la ceinture. Elle renferme aussi des tubes et des filaments d'hématite, vieux d'au moins 3,77 milliards d'années, qui ressemblent aux microbes des sources hydrothermales sous-marines, mais des formes semblables ont depuis été obtenues sans vie."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: Nuvvuagittuq Greenstone Belt",
+				"url": "https://en.wikipedia.org/wiki/Nuvvuagittuq_Greenstone_Belt"
+			},
+			{
+				"label": "O'Neil et al. 2008, Science",
+				"url": "https://doi.org/10.1126/science.1161925"
+			},
+			{
+				"label": "Sole et al. 2025, Science",
+				"url": "https://doi.org/10.1126/science.ads8461"
+			},
+			{
+				"label": "Dodd et al. 2017, Nature",
+				"url": "https://doi.org/10.1038/nature21377"
+			},
+			{
+				"label": "McMahon 2019, Proceedings of the Royal Society B",
+				"url": "https://doi.org/10.1098/rspb.2019.2410"
+			}
+		]
 	}
 ]
