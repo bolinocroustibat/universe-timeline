@@ -5376,20 +5376,24 @@
 		"id": 193,
 		"importance": 3,
 		"ink": "graphite",
-		"date": -2700000,
-		"dateUncertainty": null,
+		"date": -2550000,
+		"dateUncertainty": 300000,
 		"name": {
 			"en": "Great American Biotic Interchange",
 			"fr": "Grand échange interaméricain"
 		},
 		"description": {
-			"en": "About 2.7 million years ago, as the Isthmus of Panama joins the two Americas, land animals start crossing between them on a large scale. Camelids, deer, horses, cats, dogs and bears head south; armadillos, opossums, porcupines, ground sloths, glyptodonts and terror birds head north. In the long run, the northern species fare far better than the southern ones.",
-			"fr": "Il y a environ 2,7 millions d'années, alors que l'isthme de Panama relie les deux Amériques, les animaux terrestres commencent à passer en masse de l'une à l'autre. Camélidés, cerfs, chevaux, félins, chiens et ours descendent vers le sud ; tatous, opossums, porcs-épics, paresseux terrestres, glyptodontes et oiseaux-terreurs montent vers le nord. À long terme, les espèces venues du nord s'en sortent bien mieux que celles du sud."
+			"en": "Between about 2.7 and 2.4 million years ago, as the Isthmus of Panama joins the two Americas, land animals start crossing between them on a large scale. Camelids, deer, horses, cats, dogs and bears head south; armadillos, opossums, porcupines, ground sloths, glyptodonts and terror birds head north. In the long run, the northern species fare far better than the southern ones.",
+			"fr": "Il y a environ 2,7 à 2,4 millions d'années, alors que l'isthme de Panama relie les deux Amériques, les animaux terrestres commencent à passer en masse de l'une à l'autre. Camélidés, cerfs, chevaux, félins, chiens et ours descendent vers le sud ; tatous, opossums, porcs-épics, paresseux terrestres, glyptodontes et oiseaux-terreurs montent vers le nord. À long terme, les espèces venues du nord s'en sortent bien mieux que celles du sud."
 		},
 		"sources": [
 			{
 				"label": "Wikipedia: Great American Interchange",
 				"url": "https://en.wikipedia.org/wiki/Great_American_Interchange"
+			},
+			{
+				"label": "Woodburne 2010, Journal of Mammalian Evolution",
+				"url": "https://doi.org/10.1007/s10914-010-9144-8"
 			}
 		]
 	},
