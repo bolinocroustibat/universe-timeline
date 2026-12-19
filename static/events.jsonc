@@ -6081,15 +6081,15 @@
 		"id": 216,
 		"importance": 2,
 		"ink": "bistre",
-		"date": -1600000000,
-		"dateUncertainty": null,
+		"date": -1850000000,
+		"dateUncertainty": 500000000,
 		"name": {
 			"en": "Origin of the chloroplast",
 			"fr": "Origine du chloroplaste"
 		},
 		"description": {
-			"en": "A eukaryotic cell engulfs a cyanobacterium that lives on inside it and becomes the chloroplast, where photosynthesis takes place. The glaucophytes, the red algae, the green algae and the land plants all descend from this cell. The date is uncertain: a molecular clock places this endosymbiosis before 1.56 billion years ago, and probable red algae about 1.6 billion years old, found in India, suggest it had already happened by then.",
-			"fr": "Une cellule eucaryote englobe une cyanobactérie qui continue de vivre en elle et devient le chloroplaste, siège de la photosynthèse. Les glaucophytes, les algues rouges, les algues vertes et les plantes terrestres descendent toutes de cette cellule. La date reste incertaine : une horloge moléculaire place cette endosymbiose avant 1,56 milliard d'années, et des algues rouges probables d'environ 1,6 milliard d'années, découvertes en Inde, suggèrent qu'elle avait déjà eu lieu."
+			"en": "A eukaryotic cell engulfs a cyanobacterium that lives on inside it and becomes the chloroplast, where photosynthesis takes place. The glaucophytes, the red algae, the green algae and the land plants all descend from this cell. The date is uncertain: one molecular clock places it between about 2.1 billion years ago, when the chloroplast lineage splits from its closest cyanobacterial relative, and 1.9 billion years ago, another before 1.56 billion years ago, and probable red algae about 1.6 billion years old, found in India, suggest it had already happened by then.",
+			"fr": "Une cellule eucaryote englobe une cyanobactérie qui continue de vivre en elle et devient le chloroplaste, siège de la photosynthèse. Les glaucophytes, les algues rouges, les algues vertes et les plantes terrestres descendent toutes de cette cellule. La date reste incertaine : une horloge moléculaire la place entre il y a environ 2,1 milliards d'années, quand la lignée du chloroplaste se sépare de sa plus proche parente parmi les cyanobactéries, et 1,9 milliard d'années, une autre avant 1,56 milliard d'années, et des algues rouges probables d'environ 1,6 milliard d'années, découvertes en Inde, suggèrent qu'elle avait déjà eu lieu."
 		},
 		"sources": [
 			{
@@ -6103,6 +6103,10 @@
 			{
 				"label": "Bengtson et al. 2017, PLoS Biology",
 				"url": "https://doi.org/10.1371/journal.pbio.2000735"
+			},
+			{
+				"label": "Sánchez-Baracaldo et al. 2017, PNAS",
+				"url": "https://doi.org/10.1073/pnas.1620089114"
 			}
 		]
 	},
