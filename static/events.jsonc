@@ -3422,7 +3422,7 @@
 		"importance": 2,
 		"ink": "indigo",
 		"date": -2580000,
-		"dateUncertainty": null,
+		"dateUncertainty": 10000,
 		"name": {
 			"en": "Start of the Quaternary glaciations",
 			"fr": "Début des glaciations du Quaternaire"
@@ -3439,6 +3439,10 @@
 			{
 				"label": "Gibbard et al. 2010, Journal of Quaternary Science",
 				"url": "https://doi.org/10.1002/jqs.1338"
+			},
+			{
+				"label": "Wikipedia: Pleistocene",
+				"url": "https://en.wikipedia.org/wiki/Pleistocene"
 			}
 		]
 	},
@@ -4364,7 +4368,7 @@
 		"importance": 3,
 		"ink": "graphite",
 		"date": -439000000,
-		"dateUncertainty": null,
+		"dateUncertainty": 3000000,
 		"name": {
 			"en": "First cartilaginous fishes",
 			"fr": "Premiers poissons cartilagineux"
@@ -4385,6 +4389,10 @@
 			{
 				"label": "Andreev et al. 2022, Nature",
 				"url": "https://doi.org/10.1038/s41586-022-05233-8"
+			},
+			{
+				"label": "Wikipedia: Aeronian",
+				"url": "https://en.wikipedia.org/wiki/Aeronian"
 			}
 		]
 	},
@@ -4532,8 +4540,8 @@
 		"id": 168,
 		"importance": 3,
 		"ink": "graphite",
-		"date": -14000000,
-		"dateUncertainty": null,
+		"date": -14400000,
+		"dateUncertainty": 1600000,
 		"name": {
 			"en": "Formation of the Local Bubble",
 			"fr": "Formation de la Bulle locale"
@@ -5005,8 +5013,8 @@
 		"id": 182,
 		"importance": 2,
 		"ink": "madder",
-		"date": -1849000000,
-		"dateUncertainty": null,
+		"date": -1849500000,
+		"dateUncertainty": 1000000,
 		"name": {
 			"en": "Sudbury impact",
 			"fr": "Impact de Sudbury"
@@ -5019,6 +5027,10 @@
 			{
 				"label": "Wikipedia: Sudbury Basin",
 				"url": "https://en.wikipedia.org/wiki/Sudbury_Basin"
+			},
+			{
+				"label": "Davis 2008, Geology",
+				"url": "https://doi.org/10.1130/G24502A.1"
 			}
 		]
 	},
@@ -5113,7 +5125,7 @@
 		"importance": 3,
 		"ink": "verdigris",
 		"date": -365000000,
-		"dateUncertainty": null,
+		"dateUncertainty": 14000000,
 		"name": {
 			"en": "First seed plants",
 			"fr": "Premières plantes à graines"
@@ -5130,6 +5142,10 @@
 			{
 				"label": "Wikipedia: Evolutionary history of plants",
 				"url": "https://en.wikipedia.org/wiki/Evolutionary_history_of_plants"
+			},
+			{
+				"label": "Wikipedia: Famennian",
+				"url": "https://en.wikipedia.org/wiki/Famennian"
 			}
 		]
 	},
@@ -5138,7 +5154,7 @@
 		"importance": 3,
 		"ink": "verdigris",
 		"date": -108000000,
-		"dateUncertainty": null,
+		"dateUncertainty": 10000000,
 		"name": {
 			"en": "Tycho crater on the Moon",
 			"fr": "Cratère Tycho sur la Lune"
@@ -5159,6 +5175,10 @@
 			{
 				"label": "NASA SVS: Tycho",
 				"url": "https://svs.gsfc.nasa.gov/4220"
+			},
+			{
+				"label": "Drozd et al. 1977, Lunar Science Conference",
+				"url": "https://ntrs.nasa.gov/citations/19780057817"
 			}
 		],
 		"image": {
@@ -5180,7 +5200,7 @@
 		"importance": 3,
 		"ink": "verdigris",
 		"date": -56000000,
-		"dateUncertainty": null,
+		"dateUncertainty": 120000,
 		"name": {
 			"en": "First horses",
 			"fr": "Premiers chevaux"
@@ -5205,6 +5225,10 @@
 			{
 				"label": "Secord et al. 2012, Science",
 				"url": "https://doi.org/10.1126/science.1213859"
+			},
+			{
+				"label": "Zeebe & Lourens 2019, Science",
+				"url": "https://doi.org/10.1126/science.aax0612"
 			}
 		],
 		"image": {
@@ -5227,8 +5251,8 @@
 		"ink": "bistre",
 		"startDate": -5960000,
 		"startUncertainty": 40000,
-		"endDate": -5330000,
-		"endUncertainty": null,
+		"endDate": -5332000,
+		"endUncertainty": 10000,
 		"name": {
 			"en": "Messinian salinity crisis",
 			"fr": "Crise de salinité messinienne"
@@ -5249,6 +5273,10 @@
 			{
 				"label": "Garcia-Castellanos et al. 2009, Nature",
 				"url": "https://doi.org/10.1038/nature08555"
+			},
+			{
+				"label": "Wikipedia: Zanclean",
+				"url": "https://en.wikipedia.org/wiki/Zanclean"
 			}
 		]
 	},
@@ -5452,8 +5480,8 @@
 		"id": 197,
 		"importance": 3,
 		"ink": "violet",
-		"date": -49200,
-		"dateUncertainty": null,
+		"date": -51500,
+		"dateUncertainty": 4600,
 		"name": {
 			"en": "Leang Karampuang cave painting",
 			"fr": "Peinture de la grotte de Leang Karampuang"
@@ -5983,8 +6011,8 @@
 		"id": 214,
 		"importance": 2,
 		"ink": "bistre",
-		"date": -4568200000,
-		"dateUncertainty": null,
+		"date": -4567700000,
+		"dateUncertainty": 1000000,
 		"name": {
 			"en": "Radioactive isotopes seed the Sun's birth cloud",
 			"fr": "Des isotopes radioactifs ensemencent le nuage natal du Soleil"
@@ -6009,6 +6037,10 @@
 			{
 				"label": "Dwarkadas et al. 2017, ApJ",
 				"url": "https://doi.org/10.3847/1538-4357/aa992e"
+			},
+			{
+				"label": "Connelly et al. 2012, Science",
+				"url": "https://doi.org/10.1126/science.1226919"
 			}
 		]
 	},
@@ -6209,7 +6241,7 @@
 		"importance": 3,
 		"ink": "indigo",
 		"date": -305000000,
-		"dateUncertainty": null,
+		"dateUncertainty": 4000000,
 		"name": {
 			"en": "Carboniferous rainforest collapse",
 			"fr": "Effondrement des forêts tropicales du Carbonifère"
@@ -6427,7 +6459,7 @@
 		"importance": 2,
 		"ink": "indigo",
 		"startDate": -66000000,
-		"startUncertainty": null,
+		"startUncertainty": 600000,
 		"endDate": -48000000,
 		"endUncertainty": 4000000,
 		"name": {
@@ -6466,7 +6498,7 @@
 		"importance": 3,
 		"ink": "bistre",
 		"date": -25000000,
-		"dateUncertainty": null,
+		"dateUncertainty": 2000000,
 		"name": {
 			"en": "Opening of the East African Rift",
 			"fr": "Ouverture du rift est-africain"
@@ -6708,7 +6740,7 @@
 		"importance": 2,
 		"ink": "verdigris",
 		"date": -439000000,
-		"dateUncertainty": null,
+		"dateUncertainty": 3000000,
 		"name": {
 			"en": "First jawed vertebrates",
 			"fr": "Premiers vertébrés à mâchoires"
@@ -6725,6 +6757,14 @@
 			{
 				"label": "Wikipedia: Placoderm",
 				"url": "https://en.wikipedia.org/wiki/Placoderm"
+			},
+			{
+				"label": "Andreev et al. 2022, Nature",
+				"url": "https://doi.org/10.1038/s41586-022-05166-2"
+			},
+			{
+				"label": "Wikipedia: Aeronian",
+				"url": "https://en.wikipedia.org/wiki/Aeronian"
 			}
 		]
 	},
@@ -6781,7 +6821,7 @@
 		"startDate": -44950000,
 		"startUncertainty": 22100000,
 		"endDate": -5333000,
-		"endUncertainty": null,
+		"endUncertainty": 10000,
 		"name": {
 			"en": "Formation of the Alps",
 			"fr": "Formation des Alpes"
@@ -6798,6 +6838,10 @@
 			{
 				"label": "Wikipedia: Geology of the Alps",
 				"url": "https://en.wikipedia.org/wiki/Geology_of_the_Alps"
+			},
+			{
+				"label": "Wikipedia: Messinian",
+				"url": "https://en.wikipedia.org/wiki/Messinian"
 			}
 		],
 		"image": {
