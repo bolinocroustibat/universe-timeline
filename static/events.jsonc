@@ -7839,7 +7839,19 @@
 				"label": "Häberle et al. 2024, Nature",
 				"url": "https://doi.org/10.1038/s41586-024-07511-z"
 			}
-		]
+		],
+		"image": {
+			"file": "omega-centauri.webp",
+			"width": 600,
+			"height": 565,
+			"alt": {
+				"en": "The globular cluster Omega Centauri, millions of stars photographed from ESO's La Silla Observatory",
+				"fr": "L'amas globulaire Oméga du Centaure, des millions d'étoiles photographiées depuis l'observatoire de La Silla de l'ESO"
+			},
+			"author": "ESO",
+			"licence": "CC BY 4.0",
+			"url": "https://commons.wikimedia.org/wiki/File:Omega_Centauri_by_ESO.jpg"
+		}
 	},
 	{
 		"id": 271,
@@ -7918,7 +7930,20 @@
 				"label": "Wikipedia: 4 Vesta",
 				"url": "https://en.wikipedia.org/wiki/4_Vesta"
 			}
-		]
+		],
+		"image": {
+			"file": "vesta-dawn.webp",
+			"width": 600,
+			"height": 515,
+			"fit": "contain",
+			"alt": {
+				"en": "The asteroid Vesta seen by the Dawn spacecraft, with the mountain of its south pole at the bottom",
+				"fr": "L'astéroïde Vesta vu par la sonde Dawn, avec la montagne de son pôle Sud en bas"
+			},
+			"author": "NASA/JPL-Caltech/UCAL/MPS/DLR/IDA",
+			"licence": "public domain",
+			"url": "https://commons.wikimedia.org/wiki/File:Vesta_full_mosaic.jpg"
+		}
 	},
 	{
 		"id": 274,
@@ -7943,7 +7968,19 @@
 				"label": "Wikipedia: Allan Hills 84001",
 				"url": "https://en.wikipedia.org/wiki/Allan_Hills_84001"
 			}
-		]
+		],
+		"image": {
+			"file": "alh84001.webp",
+			"width": 600,
+			"height": 392,
+			"alt": {
+				"en": "The Martian meteorite ALH84001 next to a one-centimetre cube",
+				"fr": "La météorite martienne ALH84001 à côté d'un cube d'un centimètre"
+			},
+			"author": "NASA",
+			"licence": "public domain",
+			"url": "https://commons.wikimedia.org/wiki/File:ALH84001.jpg"
+		}
 	},
 	{
 		"id": 275,
