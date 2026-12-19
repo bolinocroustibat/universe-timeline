@@ -7712,5 +7712,144 @@
 				"url": "https://doi.org/10.1098/rspb.2019.2410"
 			}
 		]
+	},
+	{
+		"id": 267,
+		"importance": 2,
+		"ink": "vermilion",
+		"startDate": -13000000000,
+		"startUncertainty": 2000000000,
+		"endDate": -8000000000,
+		"endUncertainty": 1200000000,
+		"name": {
+			"en": "The Milky Way's thick disc, then its thin disc",
+			"fr": "Disque épais, puis disque mince de la Voie lactée"
+		},
+		"description": {
+			"en": "Most of the Milky Way's stars lie in a disc. Its oldest part, the thick disc, starts forming about 13 billion years ago, only 0.8 billion years after the Big Bang, from gas that keeps getting richer in heavy elements; most of its stars are born about 11 billion years ago, when Gaia-Enceladus merges with the galaxy. About 8 billion years ago, the ages of stars show a sharp break: a calmer phase begins, that of the thin disc, three to four times thinner and richer in heavy elements, which now holds about 85% of the stars in the galactic plane.",
+			"fr": "La plupart des étoiles de la Voie lactée se trouvent dans un disque. Sa partie la plus ancienne, le disque épais, commence à se former il y a environ 13 milliards d'années, 0,8 milliard d'années seulement après le Big Bang, à partir d'un gaz de plus en plus riche en éléments lourds ; la plupart de ses étoiles naissent il y a environ 11 milliards d'années, quand Gaia-Enceladus fusionne avec la galaxie. Vers 8 milliards d'années, l'âge des étoiles marque une rupture nette : commence une phase plus calme, celle du disque mince, trois à quatre fois moins épais et plus riche en éléments lourds, qui rassemble aujourd'hui environ 85 % des étoiles du plan galactique."
+		},
+		"sources": [
+			{
+				"label": "Xiang & Rix 2022, Nature",
+				"url": "https://doi.org/10.1038/s41586-022-04496-5"
+			},
+			{
+				"label": "Wikipedia: Thick disk",
+				"url": "https://en.wikipedia.org/wiki/Thick_disk"
+			},
+			{
+				"label": "Wikipedia: Thin disk",
+				"url": "https://en.wikipedia.org/wiki/Thin_disk"
+			}
+		]
+	},
+	{
+		"id": 268,
+		"importance": 3,
+		"ink": "madder",
+		"date": -10750000000,
+		"dateUncertainty": 1100000000,
+		"name": {
+			"en": "Kraken, the oldest known merger of the Milky Way",
+			"fr": "Kraken, la plus ancienne fusion connue de la Voie lactée"
+		},
+		"description": {
+			"en": "Globular clusters on low-energy orbits, deep inside the Milky Way, share ages, chemistry and orbits that point to a common origin: a dwarf galaxy swallowed early, named Kraken. Comparing them with simulations, a 2020 study dates its accretion to between 10.2 and 11.3 billion years ago, the earliest known, and finds that it was probably the largest merger the Milky Way ever underwent. Its existence is inferred only from these clusters and from simulations.",
+			"fr": "Des amas globulaires aux orbites de basse énergie, au cœur de la Voie lactée, partagent des âges, une chimie et des orbites qui trahissent une origine commune : une galaxie naine avalée tôt, baptisée Kraken. En les comparant à des simulations, une étude de 2020 date son absorption d'entre 10,2 et 11,3 milliards d'années, la plus ancienne connue, et en fait probablement la plus grande fusion qu'ait connue la Voie lactée. Son existence n'est déduite que de ces amas et de simulations."
+		},
+		"sources": [
+			{
+				"label": "Kruijssen et al. 2020, MNRAS",
+				"url": "https://doi.org/10.1093/mnras/staa2452"
+			},
+			{
+				"label": "Wikipedia: Milky Way",
+				"url": "https://en.wikipedia.org/wiki/Milky_Way"
+			}
+		]
+	},
+	{
+		"id": 269,
+		"importance": 3,
+		"ink": "violet",
+		"date": -9500000000,
+		"dateUncertainty": 3000000000,
+		"name": {
+			"en": "Omega Centauri, the heart of a swallowed galaxy",
+			"fr": "Oméga du Centaure, cœur d'une galaxie avalée"
+		},
+		"description": {
+			"en": "Omega Centauri, the largest and most massive globular cluster of the Milky Way, visible to the naked eye, mixes stars of different ages and metallicities, unlike ordinary globular clusters: it is probably the core of a dwarf galaxy torn apart by the Milky Way. Its best candidate host is Gaia-Enceladus, swallowed between 8 and 11 billion years ago. In 2024, seven stars at its centre, moving too fast for the cluster alone to hold them, pointed to an intermediate-mass black hole of at least 8,200 solar masses, a result since questioned.",
+			"fr": "Oméga du Centaure, le plus grand et le plus massif des amas globulaires de la Voie lactée, visible à l'œil nu, mêle des étoiles d'âges et de compositions différents, contrairement aux amas globulaires ordinaires : c'est probablement le cœur d'une galaxie naine déchirée par la Voie lactée. Son meilleur candidat est Gaia-Enceladus, avalée il y a 8 à 11 milliards d'années. En 2024, sept étoiles de son centre, trop rapides pour que l'amas seul les retienne, ont révélé un trou noir de masse intermédiaire d'au moins 8 200 masses solaires, un résultat depuis contesté."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: Omega Centauri",
+				"url": "https://en.wikipedia.org/wiki/Omega_Centauri"
+			},
+			{
+				"label": "Limberg et al. 2022, ApJ",
+				"url": "https://doi.org/10.3847/1538-4357/ac8159"
+			},
+			{
+				"label": "Häberle et al. 2024, Nature",
+				"url": "https://doi.org/10.1038/s41586-024-07511-z"
+			}
+		]
+	},
+	{
+		"id": 271,
+		"importance": 3,
+		"ink": "vermilion",
+		"date": -3500000,
+		"dateUncertainty": 2000000,
+		"name": {
+			"en": "A flare of Sagittarius A* and the Fermi bubbles",
+			"fr": "Sursaut de Sagittarius A* et bulles de Fermi"
+		},
+		"description": {
+			"en": "About 3.5 million years ago, ± 1 million years, Sagittarius A*, the black hole at the centre of the Milky Way, flares up like the nucleus of an active galaxy. Its radiation still lights up clouds of the Magellanic Stream, more than 240,000 light-years away, in two cones above and below the galactic plane. The Fermi bubbles, two giant lobes of plasma glowing in gamma and X-rays, reaching about 25,000 light-years above and below the centre and discovered in 2010, may date from the same outburst: models of them give 2 to 8 million years.",
+			"fr": "Il y a environ 3,5 millions d'années, à ± 1 million d'années près, Sagittarius A*, le trou noir du centre de la Voie lactée, s'embrase comme le noyau d'une galaxie active. Son rayonnement ionise encore des nuages du Courant magellanique, à plus de 240 000 années-lumière, dans deux cônes au-dessus et au-dessous du plan galactique. Les bulles de Fermi, deux lobes géants de plasma qui brillent en rayons gamma et X, s'étendent à environ 25 000 années-lumière de part et d'autre du centre et ont été découvertes en 2010 ; elles pourraient dater du même sursaut : leurs modèles donnent 2 à 8 millions d'années."
+		},
+		"sources": [
+			{
+				"label": "Bland-Hawthorn et al. 2019, ApJ",
+				"url": "https://doi.org/10.3847/1538-4357/ab44c8"
+			},
+			{
+				"label": "Wikipedia: Galactic Center",
+				"url": "https://en.wikipedia.org/wiki/Galactic_Center"
+			}
+		]
+	},
+	{
+		"id": 272,
+		"importance": 3,
+		"ink": "violet",
+		"date": -13600000,
+		"dateUncertainty": 2400000,
+		"name": {
+			"en": "The Solar System crosses the Radcliffe wave",
+			"fr": "Le système solaire traverse l'onde de Radcliffe"
+		},
+		"description": {
+			"en": "The Radcliffe wave, a chain of gas clouds and stellar nurseries about 8,800 light-years long, undulating above and below the galactic plane and holding the Orion clouds, was discovered in 2020. Tracing back the motion of its young star clusters, a 2025 study finds that the Solar System crossed it in the Orion region, between 18.2 and 11.5 million years ago, and was closest to it between 14.8 and 12.4 million years ago. This coincides with the Middle Miocene climate transition on Earth, a link the authors raise without proving it.",
+			"fr": "L'onde de Radcliffe, une chaîne de nuages de gaz et de pouponnières d'étoiles longue d'environ 8 800 années-lumière, qui ondule au-dessus et au-dessous du plan galactique et contient les nuages d'Orion, a été découverte en 2020. En remontant le mouvement de ses jeunes amas d'étoiles, une étude de 2025 trouve que le système solaire l'a traversée dans la région d'Orion, entre 18,2 et 11,5 millions d'années, et en a été le plus près entre 14,8 et 12,4 millions d'années. Cela coïncide avec la transition climatique du Miocène moyen sur Terre, un lien que les auteurs évoquent sans le démontrer."
+		},
+		"sources": [
+			{
+				"label": "Maconi et al. 2025, Astronomy & Astrophysics",
+				"url": "https://doi.org/10.1051/0004-6361/202452061"
+			},
+			{
+				"label": "Wikipedia: Radcliffe wave",
+				"url": "https://en.wikipedia.org/wiki/Radcliffe_wave"
+			},
+			{
+				"label": "Alves et al. 2020, Nature",
+				"url": "https://doi.org/10.1038/s41586-019-1874-z"
+			}
+		]
 	}
 ]
