@@ -7491,7 +7491,19 @@
 				"label": "Connelly et al. 2012, Science",
 				"url": "https://doi.org/10.1126/science.1226919"
 			}
-		]
+		],
+		"image": {
+			"file": "allende-meteorite-cais.webp",
+			"width": 600,
+			"height": 568,
+			"alt": {
+				"en": "A slice of the Allende meteorite: the irregular white patches are CAIs, the small round grains chondrules",
+				"fr": "Une tranche de la météorite d'Allende : les taches blanches irrégulières sont des CAI, les petits grains ronds des chondres"
+			},
+			"author": "Shiny Things",
+			"licence": "CC BY 2.0",
+			"url": "https://commons.wikimedia.org/wiki/File:Allende_meteorite.jpg"
+		}
 	},
 	{
 		"id": 261,
@@ -7545,7 +7557,20 @@
 				"label": "Bouvier et al. 2018, Nature",
 				"url": "https://doi.org/10.1038/s41586-018-0222-z"
 			}
-		]
+		],
+		"image": {
+			"file": "black-beauty-nwa-7034.webp",
+			"width": 600,
+			"height": 800,
+			"fit": "contain",
+			"alt": {
+				"en": "The Martian meteorite NWA 7034, Black Beauty, held next to a one-centimetre cube",
+				"fr": "La météorite martienne NWA 7034, Black Beauty, tenue à côté d'un cube d'un centimètre"
+			},
+			"author": "NASA",
+			"licence": "public domain",
+			"url": "https://commons.wikimedia.org/wiki/File:MarsMeteorite-NWA7034-716969main_black_beauty_full.jpg"
+		}
 	},
 	{
 		"id": 263,
@@ -7574,7 +7599,20 @@
 				"label": "Barboni et al. 2017, Science Advances",
 				"url": "https://doi.org/10.1126/sciadv.1602365"
 			}
-		]
+		],
+		"image": {
+			"file": "lunar-anorthosite-60025.webp",
+			"width": 600,
+			"height": 744,
+			"fit": "contain",
+			"alt": {
+				"en": "Lunar anorthosite 60025, a pale rock brought back by Apollo 16, on display in a museum",
+				"fr": "L'anorthosite lunaire 60025, une roche claire rapportée par Apollo 16, exposée dans un musée"
+			},
+			"author": "Claire H.",
+			"licence": "CC BY-SA 2.0",
+			"url": "https://commons.wikimedia.org/wiki/File:Lunar_Ferroan_Anorthosite_(60025).jpg"
+		}
 	},
 	{
 		"id": 264,
