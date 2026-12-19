@@ -248,7 +248,7 @@
 		"importance": 1,
 		"ink": "verdigris",
 		"startDate": -4568000000,
-		"startUncertainty": 0,
+		"startUncertainty": 2000000,
 		"endDate": -4548000000,
 		"endUncertainty": 20000000,
 		"name": {
