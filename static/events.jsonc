@@ -6437,15 +6437,15 @@
 		"id": 227,
 		"importance": 3,
 		"ink": "madder",
-		"date": -113000000,
-		"dateUncertainty": null,
+		"date": -117450000,
+		"dateUncertainty": 9100000,
 		"name": {
 			"en": "First ants",
 			"fr": "Premières fourmis"
 		},
 		"description": {
-			"en": "The oldest undisputed ant, Vulcanidris, a 'hell ant' preserved as an impression in the limestone of the Crato Formation in Brazil, is about 113 million years old; the next oldest, in amber from Myanmar and France, are some 13 million years younger. Molecular clocks place the origin of modern ants earlier, about 139 to 158 million years ago. Ants become ecologically dominant only around 60 million years ago, after the Cretaceous; more than 13,800 species are described today.",
-			"fr": "La plus ancienne fourmi incontestée, Vulcanidris, une « fourmi de l'enfer » conservée en empreinte dans le calcaire de la formation de Crato, au Brésil, a environ 113 millions d'années ; les suivantes, prises dans l'ambre de Birmanie et de France, sont plus jeunes d'environ 13 millions d'années. Les horloges moléculaires placent l'origine des fourmis modernes plus tôt, il y a environ 139 à 158 millions d'années. Les fourmis ne deviennent écologiquement dominantes qu'il y a environ 60 millions d'années, après le Crétacé ; plus de 13 800 espèces sont décrites aujourd'hui."
+			"en": "The oldest undisputed ant, Vulcanidris, a 'hell ant' preserved as an impression in the limestone of the Crato Formation in Brazil, dates from the Aptian age, between about 121 and 113 million years ago, most likely near its end, about 113 million years ago; the next oldest, in amber from Myanmar and France, are some 13 million years younger. Molecular clocks place the origin of modern ants earlier, about 139 to 158 million years ago. Ants become ecologically dominant only around 60 million years ago, after the Cretaceous; more than 13,800 species are described today.",
+			"fr": "La plus ancienne fourmi incontestée, Vulcanidris, une « fourmi de l'enfer » conservée en empreinte dans le calcaire de la formation de Crato, au Brésil, date de l'Aptien, il y a entre 121 et 113 millions d'années environ, plus probablement vers sa fin, il y a environ 113 millions d'années ; les suivantes, prises dans l'ambre de Birmanie et de France, sont plus jeunes d'environ 13 millions d'années. Les horloges moléculaires placent l'origine des fourmis modernes plus tôt, il y a environ 139 à 158 millions d'années. Les fourmis ne deviennent écologiquement dominantes qu'il y a environ 60 millions d'années, après le Crétacé ; plus de 13 800 espèces sont décrites aujourd'hui."
 		},
 		"sources": [
 			{
@@ -6463,6 +6463,14 @@
 			{
 				"label": "Moreau & Bell 2013, Evolution",
 				"url": "https://doi.org/10.1111/evo.12105"
+			},
+			{
+				"label": "Wikipedia: Crato Formation",
+				"url": "https://en.wikipedia.org/wiki/Crato_Formation"
+			},
+			{
+				"label": "Wikipedia: Aptian",
+				"url": "https://en.wikipedia.org/wiki/Aptian"
 			}
 		]
 	},
