@@ -7894,5 +7894,163 @@
 				"url": "https://doi.org/10.1038/s41586-019-1874-z"
 			}
 		]
+	},
+	{
+		"id": 273,
+		"importance": 3,
+		"ink": "graphite",
+		"date": -4564200000,
+		"dateUncertainty": 2000000,
+		"name": {
+			"en": "Vesta forms its basalt crust",
+			"fr": "Vesta se couvre d'une croûte de basalte"
+		},
+		"description": {
+			"en": "The asteroid Vesta, 523 km across, melts inside from the heat of aluminium-26 and separates into layers, like a small planet, with a magma ocean. Dating of eucrites, basaltic meteorites that come from it, shows that its upper crust crystallised about 2.7 million years after the first solids of the Solar System, with a margin of 0.6 to 1.4 million years. Fragments of this crust, blasted off by later impacts, still fall on Earth as howardite–eucrite–diogenite (HED) meteorites.",
+			"fr": "L'astéroïde Vesta, 523 km de diamètre, fond de l'intérieur sous la chaleur de l'aluminium 26 et se sépare en couches, comme une petite planète, avec un océan de magma. La datation des eucrites, des météorites de basalte qui en viennent, montre que sa croûte supérieure a cristallisé environ 2,7 millions d'années après les premiers solides du système solaire, à 0,6 à 1,4 million d'années près. Des fragments de cette croûte, arrachés par des impacts plus tardifs, tombent encore sur Terre : ce sont les météorites HED, howardites, eucrites et diogénites."
+		},
+		"sources": [
+			{
+				"label": "Hublet et al. 2017, Geochimica et Cosmochimica Acta",
+				"url": "https://doi.org/10.1016/j.gca.2017.09.005"
+			},
+			{
+				"label": "Wikipedia: 4 Vesta",
+				"url": "https://en.wikipedia.org/wiki/4_Vesta"
+			}
+		]
+	},
+	{
+		"id": 274,
+		"importance": 3,
+		"ink": "verdigris",
+		"date": -4091000000,
+		"dateUncertainty": 60000000,
+		"name": {
+			"en": "ALH84001, a Martian rock 4.09 billion years old",
+			"fr": "ALH84001, une roche martienne de 4,09 milliards d'années"
+		},
+		"description": {
+			"en": "The Martian meteorite ALH84001, found in Antarctica in 1984, crystallised from magma 4.091 billion years ago, ± 30 million years, at a time of heavy bombardment, when the magnetic field of Mars was dying out. Its carbonates were later deposited by water at about 18 °C, probably in a shallow aquifer. In 1996, NASA scientists announced structures in it resembling fossil bacteria; a 2022 study instead traced its organic molecules to reactions between rock and hot water on early Mars, without life.",
+			"fr": "La météorite martienne ALH84001, trouvée en Antarctique en 1984, a cristallisé à partir d'un magma il y a 4,091 milliards d'années, à ± 30 millions d'années près, en pleine période de bombardement, quand le champ magnétique de Mars s'éteignait. Ses carbonates ont ensuite été déposés par de l'eau à environ 18 °C, sans doute dans une nappe peu profonde. En 1996, des scientifiques de la NASA y annoncent des structures semblables à des bactéries fossiles ; une étude de 2022 attribue plutôt ses molécules organiques à des réactions entre la roche et de l'eau chaude sur la jeune Mars, sans vie."
+		},
+		"sources": [
+			{
+				"label": "Lapen et al. 2010, Science",
+				"url": "https://doi.org/10.1126/science.1185395"
+			},
+			{
+				"label": "Wikipedia: Allan Hills 84001",
+				"url": "https://en.wikipedia.org/wiki/Allan_Hills_84001"
+			}
+		]
+	},
+	{
+		"id": 275,
+		"importance": 3,
+		"ink": "graphite",
+		"date": -3925000000,
+		"dateUncertainty": 30000000,
+		"name": {
+			"en": "Imbrium impact on the Moon",
+			"fr": "Impact d'Imbrium sur la Lune"
+		},
+		"description": {
+			"en": "An impactor about 250 km across strikes the Moon and digs the Imbrium basin, whose outer ring of mountains is 1,300 km wide and whose ejecta cover large areas of the near side; lava later fills it to form Mare Imbrium, about 1,145 km across. Uranium–lead dating gives the impact 3.922 billion years, ± 12 million years; phosphates in Apollo 14 breccias give 3.938 billion, ± 4 million years, suggesting several large impacts within 20 to 30 million years around 3.9 billion years ago.",
+			"fr": "Un impacteur d'environ 250 km de diamètre frappe la Lune et creuse le bassin d'Imbrium, dont l'anneau extérieur de montagnes mesure 1 300 km et dont les éjectas couvrent de vastes régions de la face visible ; la lave le remplit ensuite pour former la mer des Pluies, d'environ 1 145 km. La datation uranium-plomb donne à l'impact 3,922 milliards d'années, à ± 12 millions d'années près ; des phosphates de brèches d'Apollo 14 donnent 3,938 milliards, à ± 4 millions d'années près, ce qui suggère plusieurs grands impacts en 20 à 30 millions d'années autour de 3,9 milliards d'années."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: Mare Imbrium",
+				"url": "https://en.wikipedia.org/wiki/Mare_Imbrium"
+			},
+			{
+				"label": "Merle et al. 2014, Meteoritics & Planetary Science",
+				"url": "https://doi.org/10.1111/maps.12395"
+			}
+		]
+	},
+	{
+		"id": 276,
+		"importance": 3,
+		"ink": "violet",
+		"date": -2030000000,
+		"dateUncertainty": 8000000,
+		"name": {
+			"en": "The Moon's youngest lavas, brought back by Chang'e 5",
+			"fr": "Les plus jeunes laves de la Lune, rapportées par Chang'e 5"
+		},
+		"description": {
+			"en": "Basalt brought back in December 2020 by the Chinese Chang'e 5 mission, from Oceanus Procellarum, crystallised 2.030 billion years ago, ± 4 million years. Most lunar volcanism had stopped by about 2.9 to 2.8 billion years ago: these lavas extend it by 800 to 900 million years, and give crater-counting chronologies a calibration point. Volcanic glass beads from the same samples, dated to about 120 million years ago, suggest that small eruptions went on much later still.",
+			"fr": "Du basalte rapporté en décembre 2020 par la mission chinoise Chang'e 5, depuis l'océan des Tempêtes, a cristallisé il y a 2,030 milliards d'années, à ± 4 millions d'années près. L'essentiel du volcanisme lunaire avait cessé vers 2,9 à 2,8 milliards d'années : ces laves le prolongent de 800 à 900 millions d'années et donnent un point d'étalonnage aux chronologies fondées sur le comptage des cratères. Des billes de verre volcanique des mêmes échantillons, datées d'environ 120 millions d'années, suggèrent que de petites éruptions ont eu lieu bien plus tard encore."
+		},
+		"sources": [
+			{
+				"label": "Li et al. 2021, Nature",
+				"url": "https://doi.org/10.1038/s41586-021-04100-2"
+			},
+			{
+				"label": "Amelin & Yin 2024, Science",
+				"url": "https://doi.org/10.1126/science.adr9336"
+			},
+			{
+				"label": "Wikipedia: Chang'e 5",
+				"url": "https://en.wikipedia.org/wiki/Chang%27e_5"
+			}
+		]
+	},
+	{
+		"id": 277,
+		"importance": 2,
+		"ink": "ochre",
+		"date": -450000000,
+		"dateUncertainty": 300000000,
+		"name": {
+			"en": "Venus renews its surface",
+			"fr": "Vénus renouvelle sa surface"
+		},
+		"description": {
+			"en": "Venus has few impact craters, nearly all intact and scattered at random: its whole surface is only 300 to 600 million years old. For one hypothesis, a planet-wide outpouring of lava renewed it in a short time, after which volcanism and tectonics declined sharply; for another, it has been renewed continuously, patch by patch. Either way, the older surface of Venus has been erased.",
+			"fr": "Vénus compte peu de cratères d'impact, presque tous intacts et répartis au hasard : toute sa surface n'a que 300 à 600 millions d'années. Selon une hypothèse, un épanchement de lave à l'échelle de la planète l'a renouvelée en peu de temps, après quoi volcanisme et tectonique ont fortement décliné ; selon une autre, elle se renouvelle en continu, par morceaux. Dans les deux cas, la surface plus ancienne de Vénus a été effacée."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: Venus",
+				"url": "https://en.wikipedia.org/wiki/Venus"
+			},
+			{
+				"label": "Wikipedia: Geology of Venus",
+				"url": "https://en.wikipedia.org/wiki/Geology_of_Venus"
+			},
+			{
+				"label": "Strom et al. 1994, Journal of Geophysical Research",
+				"url": "https://doi.org/10.1029/94je00388"
+			}
+		]
+	},
+	{
+		"id": 278,
+		"importance": 3,
+		"ink": "madder",
+		"date": -129500,
+		"dateUncertainty": 157000,
+		"name": {
+			"en": "Mars's most recent known eruption, at Cerberus Fossae",
+			"fr": "Dernière éruption connue de Mars, à Cerberus Fossae"
+		},
+		"description": {
+			"en": "Around a fissure of Cerberus Fossae, in Elysium Planitia, a dark deposit tens of centimetres thick, like volcanic ash on Earth, may be the youngest volcanic deposit known on Mars. Crater counts date it to between 53,000 and 210,000 years ago. If it is volcanic, Mars may still be active today, in line with the marsquakes recorded in this region by the InSight lander.",
+			"fr": "Autour d'une fissure de Cerberus Fossae, dans Elysium Planitia, un dépôt sombre de quelques dizaines de centimètres d'épaisseur, semblable aux cendres volcaniques terrestres, pourrait être le plus jeune dépôt volcanique connu sur Mars. Le comptage des cratères le date d'il y a 53 000 à 210 000 ans. S'il est bien volcanique, Mars pourrait être encore active aujourd'hui, ce qui concorde avec les séismes enregistrés dans cette région par l'atterrisseur InSight."
+		},
+		"sources": [
+			{
+				"label": "Horvath et al. 2021, Icarus",
+				"url": "https://doi.org/10.1016/j.icarus.2021.114499"
+			},
+			{
+				"label": "Wikipedia: Cerberus Fossae",
+				"url": "https://en.wikipedia.org/wiki/Cerberus_Fossae"
+			}
+		]
 	}
 ]
