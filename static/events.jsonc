@@ -6928,20 +6928,24 @@
 		"ink": "ochre",
 		"startDate": -2350000,
 		"startUncertainty": 100000,
-		"endDate": -1650000,
-		"endUncertainty": null,
+		"endDate": -1560000,
+		"endUncertainty": 240000,
 		"name": {
 			"en": "Homo habilis",
 			"fr": "Homo habilis"
 		},
 		"description": {
-			"en": "Homo habilis, the \"handy man\", lives in East and South Africa from about 2.4 to 1.65 million years ago. Louis Leakey, Phillip Tobias and John Napier name it in 1964 from fossils of Olduvai Gorge, in Tanzania. With a brain of about 500 to 900 cm³, larger than that of the australopithecines, it makes Oldowan stone tools, used mainly for butchering. Its place in the genus Homo was contested from the start, and it shares its world with Homo erectus, Homo rudolfensis and Paranthropus boisei.",
-			"fr": "Homo habilis, « l'homme habile », vit en Afrique de l'Est et du Sud d'il y a environ 2,4 à 1,65 million d'années. Louis Leakey, Phillip Tobias et John Napier le nomment en 1964 d'après des fossiles des gorges d'Olduvai, en Tanzanie. Avec un cerveau d'environ 500 à 900 cm³, plus gros que celui des australopithèques, il fabrique des outils de pierre de l'Oldowayen, surtout pour découper la viande. Sa place dans le genre Homo a été contestée dès le début, et il partage son monde avec Homo erectus, Homo rudolfensis et Paranthropus boisei."
+			"en": "Homo habilis, the \"handy man\", lives in East and South Africa from about 2.4 to 1.65 million years ago, or even 1.44 million years ago if a fossil from Kenya belongs to it. Louis Leakey, Phillip Tobias and John Napier name it in 1964 from fossils of Olduvai Gorge, in Tanzania. With a brain of about 500 to 900 cm³, larger than that of the australopithecines, it makes Oldowan stone tools, used mainly for butchering. Its place in the genus Homo was contested from the start, and it shares its world with Homo erectus, Homo rudolfensis and Paranthropus boisei.",
+			"fr": "Homo habilis, « l'homme habile », vit en Afrique de l'Est et du Sud d'il y a environ 2,4 à 1,65 million d'années, voire 1,44 million d'années si un fossile du Kenya lui appartient. Louis Leakey, Phillip Tobias et John Napier le nomment en 1964 d'après des fossiles des gorges d'Olduvai, en Tanzanie. Avec un cerveau d'environ 500 à 900 cm³, plus gros que celui des australopithèques, il fabrique des outils de pierre de l'Oldowayen, surtout pour découper la viande. Sa place dans le genre Homo a été contestée dès le début, et il partage son monde avec Homo erectus, Homo rudolfensis et Paranthropus boisei."
 		},
 		"sources": [
 			{
 				"label": "Wikipedia: Homo habilis",
 				"url": "https://en.wikipedia.org/wiki/Homo_habilis"
+			},
+			{
+				"label": "Baab et al. 2025, Nature Communications",
+				"url": "https://doi.org/10.1038/s41467-025-66381-9"
 			}
 		],
 		"image": {
