@@ -5314,7 +5314,7 @@
 		"importance": 2,
 		"ink": "violet",
 		"date": -3180000,
-		"dateUncertainty": null,
+		"dateUncertainty": 40000,
 		"name": {
 			"en": "Lucy (Australopithecus afarensis)",
 			"fr": "Lucy (Australopithecus afarensis)"
