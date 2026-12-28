@@ -1103,15 +1103,17 @@
 		"id": 34,
 		"importance": 1,
 		"ink": "vermilion",
-		"date": -2000000,
-		"dateUncertainty": 200000,
+		"startDate": -1993000,
+		"startUncertainty": 90000,
+		"endDate": -110500,
+		"endUncertainty": 9000,
 		"name": {
-			"en": "Appearance of Homo erectus",
-			"fr": "Apparition d'Homo erectus"
+			"en": "Homo erectus",
+			"fr": "Homo erectus"
 		},
 		"description": {
-			"en": "Homo erectus, with a body close to ours, appears in Africa about 2 million years ago. It is the first hominin known outside Africa, at Dmanisi in Georgia 1.8 million years ago, then as far as China and Java. It makes Acheulean hand axes, and some of its sites show the earliest likely use of fire, about a million years ago.",
-			"fr": "Homo erectus, au corps proche du nôtre, apparaît en Afrique il y a environ 2 millions d'années. C'est le premier hominine connu hors d'Afrique, à Dmanissi en Géorgie il y a 1,8 million d'années, puis jusqu'en Chine et à Java. Il taille des bifaces acheuléens, et certains de ses sites montrent le plus ancien usage probable du feu, il y a environ un million d'années."
+			"en": "Homo erectus, with a body close to ours, appears in Africa about 2 million years ago: a child's skull from Drimolen, in South Africa, 2.04 to 1.95 million years old, is its earliest known fossil. It is the first hominin known outside Africa, at Dmanisi in Georgia 1.8 million years ago, then as far as China and Java. It makes Acheulean hand axes, and some of its sites show the earliest likely use of fire, about a million years ago. Its last known fossils, skull caps from Ngandong in Java, are 117,000 to 108,000 years old: this long-lived species was still there long after Neanderthals and Homo sapiens had appeared.",
+			"fr": "Homo erectus, au corps proche du nôtre, apparaît en Afrique il y a environ 2 millions d'années : le crâne d'un enfant trouvé à Drimolen, en Afrique du Sud, vieux de 1,95 à 2,04 millions d'années, est son plus ancien fossile connu. C'est le premier hominine connu hors d'Afrique, à Dmanissi en Géorgie il y a 1,8 million d'années, puis jusqu'en Chine et à Java. Il taille des bifaces acheuléens, et certains de ses sites montrent le plus ancien usage probable du feu, il y a environ un million d'années. Ses derniers fossiles connus, des calottes crâniennes de Ngandong à Java, ont entre 117 000 et 108 000 ans : cette espèce si durable vivait encore bien après l'apparition des Néandertaliens et d'Homo sapiens."
 		},
 		"sources": [
 			{
@@ -1121,6 +1123,14 @@
 			{
 				"label": "Berna et al. 2012, PNAS",
 				"url": "https://doi.org/10.1073/pnas.1117620109"
+			},
+			{
+				"label": "Herries et al. 2020, Science",
+				"url": "https://doi.org/10.1126/science.aaw7293"
+			},
+			{
+				"label": "Rizal et al. 2020, Nature",
+				"url": "https://doi.org/10.1038/s41586-019-1863-2"
 			}
 		],
 		"image": {
