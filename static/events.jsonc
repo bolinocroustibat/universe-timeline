@@ -197,16 +197,16 @@
 			}
 		],
 		"image": {
-			"file": "pleiades.webp",
+			"file": "m101.webp",
 			"width": 600,
-			"height": 433,
+			"height": 470,
 			"alt": {
-				"en": "The Pleiades, a cluster of young blue stars wrapped in reflecting dust",
-				"fr": "Les Pléiades, un amas de jeunes étoiles bleues enveloppées de poussière qui reflète leur lumière"
+				"en": "The Pinwheel Galaxy (M101) seen by Hubble: spiral arms strewn with young stars and dust",
+				"fr": "La galaxie du Moulinet (M101) vue par Hubble : des bras spiraux semés d'étoiles jeunes et de poussière"
 			},
-			"author": "NASA, ESA, AURA/Caltech, Palomar Observatory",
-			"licence": "public domain",
-			"url": "https://commons.wikimedia.org/wiki/File:Pleiades_large.jpg"
+			"author": "European Space Agency & NASA",
+			"licence": "CC BY 4.0",
+			"url": "https://commons.wikimedia.org/wiki/File:M101_hires_STScI-PRC2006-10a.jpg"
 		}
 	},
 	{

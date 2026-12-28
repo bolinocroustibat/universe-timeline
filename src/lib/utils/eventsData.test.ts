@@ -35,6 +35,16 @@ describe("static/events.jsonc", () => {
 		expect(new Set(ids).size).toBe(ids.length)
 	})
 
+	test("each image file and each image page belongs to one event", () => {
+		const images = events.flatMap((event) =>
+			"image" in event ? [event.image as Record<string, unknown>] : [],
+		)
+		for (const key of ["file", "url"]) {
+			const values = images.map((image) => image[key])
+			expect(new Set(values).size).toBe(values.length)
+		}
+	})
+
 	for (const event of events) {
 		const label = `event ${event.id}`
 
