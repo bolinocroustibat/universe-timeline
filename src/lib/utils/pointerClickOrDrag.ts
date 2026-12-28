@@ -22,67 +22,63 @@ export function forgetPointerClick(pointerId: number): void {
 export function bindPointerClick(
 	onClick: () => void,
 ): Attachment<HTMLElement | SVGElement> {
-	return (node) => attachPointerClick(node, onClick)
-}
+	return (node) => {
+		let startX = 0
+		let startY = 0
+		let pointerId = -1
+		let dragged = false
 
-function attachPointerClick(
-	node: HTMLElement | SVGElement,
-	onClick: () => void,
-): () => void {
-	let startX = 0
-	let startY = 0
-	let pointerId = -1
-	let dragged = false
-
-	function cleanup() {
-		window.removeEventListener("pointermove", handlePointerMove)
-		window.removeEventListener("pointerup", handlePointerUp)
-		window.removeEventListener("pointercancel", handlePointerUp)
-	}
-
-	function handlePointerMove(e: PointerEvent) {
-		if (e.pointerId !== pointerId) return
-
-		const distance = Math.hypot(e.clientX - startX, e.clientY - startY)
-		if (distance > POINTER_DRAG_THRESHOLD_PX) {
-			dragged = true
+		function cleanup() {
+			window.removeEventListener("pointermove", handlePointerMove)
+			window.removeEventListener("pointerup", handlePointerUp)
+			window.removeEventListener("pointercancel", handlePointerUp)
 		}
-	}
 
-	function handlePointerUp(e: PointerEvent) {
-		if (e.pointerId !== pointerId) return
+		function handlePointerMove(e: PointerEvent) {
+			if (e.pointerId !== pointerId) return
 
-		cleanup()
-
-		// Cancelled by the browser (it took the gesture over to scroll), or part of a
-		// pinch: no click
-		if (e.type === "pointercancel" || cancelledPointers.has(e.pointerId)) return
-
-		if (!dragged) {
-			onClick()
+			const distance = Math.hypot(e.clientX - startX, e.clientY - startY)
+			if (distance > POINTER_DRAG_THRESHOLD_PX) {
+				dragged = true
+			}
 		}
-	}
 
-	function handlePointerDown(e: Event) {
-		if (!(e instanceof PointerEvent) || e.button !== 0) return
+		function handlePointerUp(e: PointerEvent) {
+			if (e.pointerId !== pointerId) return
 
-		startX = e.clientX
-		startY = e.clientY
-		pointerId = e.pointerId
-		dragged = false
+			cleanup()
 
-		window.addEventListener("pointermove", handlePointerMove)
-		window.addEventListener("pointerup", handlePointerUp)
-		window.addEventListener("pointercancel", handlePointerUp)
-	}
+			// Cancelled by the browser (it took the gesture over to scroll), or part of a
+			// pinch: no click
+			if (e.type === "pointercancel" || cancelledPointers.has(e.pointerId))
+				return
 
-	const pointerDownListener = handlePointerDown as EventListener
+			if (!dragged) {
+				onClick()
+			}
+		}
 
-	node.addEventListener("pointerdown", pointerDownListener)
+		function handlePointerDown(e: Event) {
+			if (!(e instanceof PointerEvent) || e.button !== 0) return
 
-	return () => {
-		cleanup()
-		node.removeEventListener("pointerdown", pointerDownListener)
+			startX = e.clientX
+			startY = e.clientY
+			pointerId = e.pointerId
+			dragged = false
+
+			window.addEventListener("pointermove", handlePointerMove)
+			window.addEventListener("pointerup", handlePointerUp)
+			window.addEventListener("pointercancel", handlePointerUp)
+		}
+
+		const pointerDownListener = handlePointerDown as EventListener
+
+		node.addEventListener("pointerdown", pointerDownListener)
+
+		return () => {
+			cleanup()
+			node.removeEventListener("pointerdown", pointerDownListener)
+		}
 	}
 }
 
@@ -96,31 +92,26 @@ function attachPointerClick(
 export function bindDismissClick(
 	onDismiss: () => void,
 ): Attachment<HTMLElement> {
-	return (node) => attachDismissClick(node, onDismiss)
-}
+	return (node) => {
+		let ignored = false
 
-function attachDismissClick(
-	node: HTMLElement,
-	onDismiss: () => void,
-): () => void {
-	let ignored = false
+		function handlePointerDown(e: PointerEvent) {
+			const target = e.target instanceof Element ? e.target : null
+			const scroller = target?.closest("[data-scrollable]")
+			const onScrollbar =
+				scroller instanceof HTMLElement &&
+				e.clientX > scroller.getBoundingClientRect().left + scroller.clientWidth
+			ignored = onScrollbar || target?.closest("a, [data-card-image]") != null
+		}
 
-	function handlePointerDown(e: PointerEvent) {
-		const target = e.target instanceof Element ? e.target : null
-		const scroller = target?.closest("[data-scrollable]")
-		const onScrollbar =
-			scroller instanceof HTMLElement &&
-			e.clientX > scroller.getBoundingClientRect().left + scroller.clientWidth
-		ignored = onScrollbar || target?.closest("a, [data-card-image]") != null
-	}
+		node.addEventListener("pointerdown", handlePointerDown, true)
+		const detachClick = bindPointerClick(() => {
+			if (!ignored) onDismiss()
+		})(node)
 
-	node.addEventListener("pointerdown", handlePointerDown, true)
-	const detachClick = attachPointerClick(node, () => {
-		if (!ignored) onDismiss()
-	})
-
-	return () => {
-		detachClick()
-		node.removeEventListener("pointerdown", handlePointerDown, true)
+		return () => {
+			detachClick?.()
+			node.removeEventListener("pointerdown", handlePointerDown, true)
+		}
 	}
 }
