@@ -8539,5 +8539,402 @@
 				"url": "https://doi.org/10.18814/epiiugs/2000/v23i3/005"
 			}
 		]
+	},
+	{
+		"id": 292,
+		"importance": 2,
+		"ink": "violet",
+		"date": -1150000000,
+		"dateUncertainty": 900000000,
+		"name": {
+			"en": "Two black holes merge, and their waves reach us",
+			"fr": "Deux trous noirs fusionnent, et leurs ondes nous parviennent"
+		},
+		"description": {
+			"en": "Two black holes of 36 and 29 solar masses spiral into each other and merge into one of 62. Three solar masses turn into gravitational waves, which travel across space until LIGO's two detectors pick them up on 14 September 2015: GW150914, the first gravitational waves ever detected. The date is worked out from the distance measured from the signal, between 0.7 and 1.6 billion years ago.",
+			"fr": "Deux trous noirs de 36 et 29 masses solaires spiralent l'un vers l'autre et fusionnent en un seul de 62. Trois masses solaires se changent en ondes gravitationnelles, qui traversent l'espace jusqu'aux deux détecteurs de LIGO le 14 septembre 2015 : GW150914, les premières ondes gravitationnelles jamais détectées. La date est déduite de la distance mesurée sur le signal, entre 0,7 et 1,6 milliard d'années."
+		},
+		"sources": [
+			{
+				"label": "Abbott et al. 2016, Physical Review Letters",
+				"url": "https://doi.org/10.1103/PhysRevLett.116.061102"
+			},
+			{
+				"label": "Wikipedia: GW150914",
+				"url": "https://en.wikipedia.org/wiki/GW150914"
+			}
+		]
+	},
+	{
+		"id": 293,
+		"importance": 3,
+		"ink": "ochre",
+		"date": -134000000,
+		"dateUncertainty": 20000000,
+		"name": {
+			"en": "Two neutron stars collide and forge gold",
+			"fr": "Deux étoiles à neutrons se percutent et forgent de l'or"
+		},
+		"description": {
+			"en": "In the galaxy NGC 4993, two neutron stars merge. On 17 August 2017, their gravitational waves reach LIGO and Virgo, and a gamma-ray burst follows 1.7 seconds later: GW170817 is the first event seen both in gravitational waves and in light. The glow of the explosion, a kilonova, shows the forging of heavy elements such as gold and platinum. The date comes from the distance of the galaxy.",
+			"fr": "Dans la galaxie NGC 4993, deux étoiles à neutrons fusionnent. Le 17 août 2017, leurs ondes gravitationnelles atteignent LIGO et Virgo, et un sursaut gamma suit 1,7 seconde plus tard : GW170817 est le premier événement vu à la fois en ondes gravitationnelles et en lumière. La lueur de l'explosion, une kilonova, montre la fabrication d'éléments lourds comme l'or et le platine. La date vient de la distance de la galaxie."
+		},
+		"sources": [
+			{
+				"label": "Abbott et al. 2017, Physical Review Letters",
+				"url": "https://doi.org/10.1103/PhysRevLett.119.161101"
+			},
+			{
+				"label": "Hjorth et al. 2017, The Astrophysical Journal Letters",
+				"url": "https://doi.org/10.3847/2041-8213/aa9110"
+			},
+			{
+				"label": "Wikipedia: GW170817",
+				"url": "https://en.wikipedia.org/wiki/GW170817"
+			}
+		]
+	},
+	{
+		"id": 294,
+		"importance": 3,
+		"ink": "indigo",
+		"date": -112000000,
+		"dateUncertainty": 10000000,
+		"name": {
+			"en": "Birth of the Pleiades",
+			"fr": "Naissance des Pléiades"
+		},
+		"description": {
+			"en": "The Pleiades, the Seven Sisters, form while dinosaurs walk the Earth. More than a thousand stars, about 444 light-years away, born from the same cloud; the brightest six or seven are visible to the naked eye, and many peoples have named them. This age comes from the brown dwarfs of the cluster, which have not yet burnt their lithium; other methods give 100 to 125 million years.",
+			"fr": "Les Pléiades se forment alors que les dinosaures peuplent la Terre. Plus d'un millier d'étoiles, à environ 444 années-lumière, nées du même nuage ; les six ou sept plus brillantes se voient à l'œil nu, et de nombreux peuples les ont nommées. Cet âge vient des naines brunes de l'amas, qui n'ont pas encore brûlé leur lithium ; d'autres méthodes donnent 100 à 125 millions d'années."
+		},
+		"sources": [
+			{
+				"label": "Dahm 2015, The Astrophysical Journal",
+				"url": "https://doi.org/10.1088/0004-637X/813/2/108"
+			},
+			{
+				"label": "Wikipedia: Pleiades",
+				"url": "https://en.wikipedia.org/wiki/Pleiades"
+			}
+		],
+		"image": {
+			"file": "pleiades.webp",
+			"width": 600,
+			"height": 433,
+			"alt": {
+				"en": "The Pleiades photographed from Palomar Observatory, bright stars wrapped in a haze of dust",
+				"fr": "Les Pléiades photographiées depuis l'observatoire du Mont Palomar, des étoiles brillantes enveloppées d'un voile de poussière"
+			},
+			"author": "NASA, ESA, AURA/Caltech, Palomar Observatory",
+			"licence": "public domain",
+			"url": "https://commons.wikimedia.org/wiki/File:Pleiades_large.jpg"
+		}
+	},
+	{
+		"id": 295,
+		"importance": 3,
+		"ink": "madder",
+		"date": -70500,
+		"dateUncertainty": 25000,
+		"name": {
+			"en": "Scholz's star grazes the Solar System",
+			"fr": "L'étoile de Scholz frôle le Système solaire"
+		},
+		"description": {
+			"en": "A pair made of a small red dwarf and a brown dwarf passes about 0.8 light-years from the Sun, through the outer Oort cloud: the closest known flyby of a star. It was never visible to the naked eye; today it is 22 light-years away. Its passage is dated about 70,000 years ago, between 60,000 and 85,000.",
+			"fr": "Un couple formé d'une petite naine rouge et d'une naine brune passe à environ 0,8 année-lumière du Soleil, à travers le nuage d'Oort extérieur : le passage d'étoile le plus proche connu. Elle n'a jamais été visible à l'œil nu ; elle est aujourd'hui à 22 années-lumière. Son passage est daté d'environ 70 000 ans, entre 60 000 et 85 000."
+		},
+		"sources": [
+			{
+				"label": "Mamajek, Barenfeld & Ivanov 2015, The Astrophysical Journal Letters",
+				"url": "https://doi.org/10.1088/2041-8205/800/1/L17"
+			},
+			{
+				"label": "Wikipedia: Scholz's Star",
+				"url": "https://en.wikipedia.org/wiki/Scholz%27s_Star"
+			}
+		]
+	},
+	{
+		"id": 296,
+		"importance": 3,
+		"ink": "ochre",
+		"startDate": -100500000,
+		"startUncertainty": 200000,
+		"endDate": -93900000,
+		"endUncertainty": 400000,
+		"name": {
+			"en": "Spinosaurus, the fishing dinosaur with a sail",
+			"fr": "Spinosaure, le dinosaure pêcheur à voile"
+		},
+		"description": {
+			"en": "Up to 14 metres long, Spinosaurus is among the largest meat-eating dinosaurs. A sail of spines over 1.6 m tall rises on its back, and its long, narrow skull resembles a crocodile's: it hunts fish in the rivers of North Africa. How aquatic it was is debated, from a swimmer pushed by its tail to a wader waiting in shallow water. Its first fossils were destroyed in Munich in 1944. Its dates are those of the geological stage it lived in.",
+			"fr": "Long de 14 mètres au plus, le spinosaure est l'un des plus grands dinosaures carnivores. Une voile d'épines de plus de 1,6 m se dresse sur son dos, et son crâne long et étroit rappelle celui d'un crocodile : il chasse le poisson dans les fleuves d'Afrique du Nord. On débat de sa vie aquatique, du nageur poussé par sa queue à l'échassier guettant en eau peu profonde. Ses premiers fossiles ont été détruits à Munich en 1944. Ses dates sont celles de l'étage géologique où il a vécu."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: Spinosaurus",
+				"url": "https://en.wikipedia.org/wiki/Spinosaurus"
+			},
+			{
+				"label": "Wikipedia: Cenomanian",
+				"url": "https://en.wikipedia.org/wiki/Cenomanian"
+			},
+			{
+				"label": "Ibrahim et al. 2020, Nature",
+				"url": "https://doi.org/10.1038/s41586-020-2190-3"
+			},
+			{
+				"label": "Sereno et al. 2022, eLife",
+				"url": "https://doi.org/10.7554/eLife.80092"
+			}
+		],
+		"image": {
+			"file": "spinosaurus-holotype.webp",
+			"width": 600,
+			"height": 404,
+			"fit": "contain",
+			"alt": {
+				"en": "Ernst Stromer's plate of the first Spinosaurus fossils, destroyed in 1944: spines of the sail, jaws and teeth",
+				"fr": "La planche d'Ernst Stromer des premiers fossiles de spinosaure, détruits en 1944 : épines de la voile, mâchoires et dents"
+			},
+			"author": "Ernst Stromer",
+			"licence": "public domain",
+			"url": "https://commons.wikimedia.org/wiki/File:Spinosaurus_holotype.jpg"
+		}
+	},
+	{
+		"id": 297,
+		"importance": 3,
+		"ink": "graphite",
+		"date": -365500000,
+		"dateUncertainty": 13300000,
+		"name": {
+			"en": "Dunkleosteus, an armoured fish",
+			"fr": "Dunkleosteus, un poisson cuirassé"
+		},
+		"description": {
+			"en": "In the seas of the late Devonian, Dunkleosteus is one of the first great vertebrate predators. This placoderm wears plates of bone over its head and the front of its body. Long credited with 6 to 10 metres, it is now estimated at about 3.4 metres, 4 for the largest. Its date is that of the geological stage it was found in.",
+			"fr": "Dans les mers de la fin du Dévonien, Dunkleosteus est l'un des premiers grands prédateurs vertébrés. Ce placoderme porte des plaques d'os sur la tête et l'avant du corps. Longtemps crédité de 6 à 10 mètres, il est aujourd'hui estimé à environ 3,4 mètres, 4 pour les plus grands. Sa date est celle de l'étage géologique où il a été trouvé."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: Dunkleosteus",
+				"url": "https://en.wikipedia.org/wiki/Dunkleosteus"
+			},
+			{
+				"label": "Wikipedia: Famennian",
+				"url": "https://en.wikipedia.org/wiki/Famennian"
+			},
+			{
+				"label": "Engelman 2023, Diversity",
+				"url": "https://doi.org/10.3390/d15030318"
+			}
+		],
+		"image": {
+			"file": "dunkleosteus.webp",
+			"width": 600,
+			"height": 401,
+			"alt": {
+				"en": "Skull and armour of Dunkleosteus terrelli at the Cleveland Museum of Natural History",
+				"fr": "Crâne et cuirasse de Dunkleosteus terrelli au Muséum d'histoire naturelle de Cleveland"
+			},
+			"author": "Tim Evanson from Cleveland Heights, Ohio, USA",
+			"licence": "CC BY-SA 2.0",
+			"url": "https://commons.wikimedia.org/wiki/File:Dunkleosteus_terrelli_-_Cleveland_Museum_of_Natural_History_-_2014-12-26_(21137540331).jpg"
+		}
+	},
+	{
+		"id": 298,
+		"importance": 3,
+		"ink": "verdigris",
+		"startDate": -252240000,
+		"startUncertainty": 220000,
+		"endDate": -248000000,
+		"endUncertainty": 3200000,
+		"name": {
+			"en": "Lystrosaurus, survivor of the Great Dying",
+			"fr": "Lystrosaurus, survivant de la Grande Extinction"
+		},
+		"description": {
+			"en": "A plant-eater with two tusks, from the line that leads to mammals, Lystrosaurus crosses the Permian-Triassic extinction and then rules the land: for a time, 95% of land vertebrates in parts of South Africa are Lystrosaurus. Found in Antarctica, India, China, Russia and South Africa, it is one of the fossils showing that these lands once formed Pangaea. Its end is dated by the geological stage.",
+			"fr": "Herbivore à deux défenses, de la lignée qui mène aux mammifères, Lystrosaurus traverse l'extinction Permien-Trias puis domine la terre ferme : un temps, 95 % des vertébrés terrestres de certaines régions d'Afrique du Sud sont des Lystrosaurus. Trouvé en Antarctique, en Inde, en Chine, en Russie et en Afrique du Sud, il est l'un des fossiles qui montrent que ces terres formaient la Pangée. Sa fin est datée par l'étage géologique."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: Lystrosaurus",
+				"url": "https://en.wikipedia.org/wiki/Lystrosaurus"
+			},
+			{
+				"label": "Gastaldo et al. 2020, Nature Communications",
+				"url": "https://doi.org/10.1038/s41467-020-15243-7"
+			},
+			{
+				"label": "Wikipedia: Olenekian",
+				"url": "https://en.wikipedia.org/wiki/Olenekian"
+			}
+		],
+		"image": {
+			"file": "lystrosaurus.webp",
+			"width": 600,
+			"height": 307,
+			"alt": {
+				"en": "Skeleton of Lystrosaurus, drawn by Watson, with its two tusks",
+				"fr": "Squelette de Lystrosaurus dessiné par Watson, avec ses deux défenses"
+			},
+			"author": "Watson.",
+			"licence": "public domain",
+			"url": "https://commons.wikimedia.org/wiki/File:Lystrosaurus_skeleton.jpg"
+		}
+	},
+	{
+		"id": 299,
+		"importance": 3,
+		"ink": "madder",
+		"startDate": -296200000,
+		"startUncertainty": 5400000,
+		"endDate": -270600000,
+		"endUncertainty": 7500000,
+		"name": {
+			"en": "Dimetrodon, which is not a dinosaur",
+			"fr": "Dimétrodon, qui n'est pas un dinosaure"
+		},
+		"description": {
+			"en": "With its large sail on its back, Dimetrodon is often taken for a dinosaur, but it died out some 40 million years before the first ones. It is a synapsid, much closer to mammals than to reptiles. Most species are 1.7 to 4.6 metres long, and it is mostly found in Texas and Oklahoma. Its dates are those of the geological stages it was found in.",
+			"fr": "Avec sa grande voile sur le dos, le dimétrodon est souvent pris pour un dinosaure, mais il a disparu quelque 40 millions d'années avant les premiers. C'est un synapside, bien plus proche des mammifères que des reptiles. La plupart des espèces mesurent de 1,7 à 4,6 mètres, et on le trouve surtout au Texas et en Oklahoma. Ses dates sont celles des étages géologiques où il a été trouvé."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: Dimetrodon",
+				"url": "https://en.wikipedia.org/wiki/Dimetrodon"
+			},
+			{
+				"label": "Wikipedia: Asselian",
+				"url": "https://en.wikipedia.org/wiki/Asselian"
+			},
+			{
+				"label": "Wikipedia: Roadian",
+				"url": "https://en.wikipedia.org/wiki/Roadian"
+			}
+		],
+		"image": {
+			"file": "dimetrodon-knight.webp",
+			"width": 600,
+			"height": 390,
+			"alt": {
+				"en": "Dimetrodon painted by Charles R. Knight, with Edaphosaurus in the background",
+				"fr": "Dimétrodon peint par Charles R. Knight, avec un édaphosaure à l'arrière-plan"
+			},
+			"author": "Charles Robert Knight",
+			"licence": "public domain",
+			"url": "https://commons.wikimedia.org/wiki/File:DimetrodonKnight.jpg"
+		}
+	},
+	{
+		"id": 300,
+		"importance": 3,
+		"ink": "bistre",
+		"startDate": -33900000,
+		"startUncertainty": 200000,
+		"endDate": -23040000,
+		"endUncertainty": 100000,
+		"name": {
+			"en": "Paraceratherium, the largest land mammal",
+			"fr": "Paraceratherium, le plus grand mammifère terrestre"
+		},
+		"description": {
+			"en": "A hornless relative of the rhinoceros, Paraceratherium is among the largest land mammals that ever lived: about 4.8 metres at the shoulder and 15 to 20 tonnes. Its fossils are found across Eurasia, from China to the Balkans. Its dates are those of the Oligocene, the epoch it lived in.",
+			"fr": "Parent sans corne du rhinocéros, Paraceratherium est l'un des plus grands mammifères terrestres ayant jamais vécu : environ 4,8 mètres au garrot et 15 à 20 tonnes. Ses fossiles se trouvent à travers l'Eurasie, de la Chine aux Balkans. Ses dates sont celles de l'Oligocène, l'époque où il a vécu."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: Paraceratherium",
+				"url": "https://en.wikipedia.org/wiki/Paraceratherium"
+			},
+			{
+				"label": "Wikipedia: Oligocene",
+				"url": "https://en.wikipedia.org/wiki/Oligocene"
+			},
+			{
+				"label": "Deng et al. 2021, Communications Biology",
+				"url": "https://doi.org/10.1038/s42003-021-02170-6"
+			}
+		],
+		"image": {
+			"file": "paraceratherium.webp",
+			"width": 600,
+			"height": 499,
+			"fit": "contain",
+			"alt": {
+				"en": "Skull of Paraceratherium at the American Museum of Natural History, New York",
+				"fr": "Crâne de Paraceratherium à l'American Museum of Natural History de New York"
+			},
+			"author": "Jonathan Chen",
+			"licence": "CC BY-SA 4.0",
+			"url": "https://commons.wikimedia.org/wiki/File:Paraceratherium_AMNH.jpg"
+		}
+	},
+	{
+		"id": 301,
+		"importance": 3,
+		"ink": "vermilion",
+		"startDate": -127000,
+		"startUncertainty": 2000,
+		"endDate": -114000,
+		"endUncertainty": 1600,
+		"name": {
+			"en": "The last interglacial, hippos in England",
+			"fr": "Le dernier interglaciaire, des hippopotames en Angleterre"
+		},
+		"description": {
+			"en": "Between two ice ages, the Eemian is a little warmer than today. North Greenland is about 8 °C warmer than in the past millennium, the sea stands 6 to 9 metres higher, forests reach North Cape in Norway, and hippos live as far north as England. It is studied as a natural analogue of a slightly warmer world.",
+			"fr": "Entre deux âges glaciaires, l'Éémien est un peu plus chaud qu'aujourd'hui. Le nord du Groenland a environ 8 °C de plus qu'au dernier millénaire, la mer est de 6 à 9 mètres plus haute, les forêts atteignent le cap Nord en Norvège, et des hippopotames vivent jusqu'en Angleterre. On l'étudie comme un analogue naturel d'un monde un peu plus chaud."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: Eemian",
+				"url": "https://en.wikipedia.org/wiki/Eemian"
+			},
+			{
+				"label": "Govin et al. 2015, Quaternary Science Reviews",
+				"url": "https://doi.org/10.1016/j.quascirev.2015.09.018"
+			},
+			{
+				"label": "NEEM community members 2013, Nature",
+				"url": "https://doi.org/10.1038/nature11789"
+			}
+		]
+	},
+	{
+		"id": 302,
+		"importance": 3,
+		"ink": "indigo",
+		"startDate": -6300,
+		"startUncertainty": 94,
+		"endDate": -6140,
+		"endUncertainty": 94,
+		"name": {
+			"en": "The 8,200-year cold snap",
+			"fr": "Le coup de froid d'il y a 8 200 ans"
+		},
+		"description": {
+			"en": "As the last North American ice sheet collapses, glacial lakes Agassiz and Ojibway empty into the North Atlantic. Fresh water slows the ocean currents, and Greenland cools by about 3 °C in less than twenty years, for some 160 years. The drainage was probably not the only cause. The start of this cold snap marks the start of the middle Holocene.",
+			"fr": "Alors que la dernière calotte d'Amérique du Nord s'effondre, les lacs glaciaires Agassiz et Ojibway se vident dans l'Atlantique Nord. L'eau douce ralentit les courants océaniques, et le Groenland se refroidit d'environ 3 °C en moins de vingt ans, pour quelque 160 ans. La vidange n'est sans doute pas la seule cause. Le début de ce coup de froid marque celui de l'Holocène moyen."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: 8.2-kiloyear event",
+				"url": "https://en.wikipedia.org/wiki/8.2-kiloyear_event"
+			},
+			{
+				"label": "Rasmussen et al. 2007, Quaternary Science Reviews",
+				"url": "https://doi.org/10.1016/j.quascirev.2007.06.015"
+			},
+			{
+				"label": "Walker et al. 2018, Episodes",
+				"url": "https://doi.org/10.18814/epiiugs/2018/018016"
+			}
+		]
 	}
 ]
