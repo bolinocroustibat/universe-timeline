@@ -1014,7 +1014,19 @@
 				"label": "Wikipedia: Evolution of primates",
 				"url": "https://en.wikipedia.org/wiki/Evolution_of_primates"
 			}
-		]
+		],
+		"image": {
+			"file": "teilhardina.webp",
+			"width": 600,
+			"height": 450,
+			"alt": {
+				"en": "The tiny jaw of Teilhardina, one of the oldest known primates",
+				"fr": "La minuscule mâchoire de Teilhardina, l'un des plus anciens primates connus"
+			},
+			"author": "Ghedoghedo",
+			"licence": "CC BY-SA 3.0",
+			"url": "https://commons.wikimedia.org/wiki/File:Teilhardina_belgica.jpg"
+		}
 	},
 	{
 		"id": 31,
@@ -1510,7 +1522,19 @@
 				"label": "Blackburn et al. 2013, Science",
 				"url": "https://doi.org/10.1126/science.1234204"
 			}
-		]
+		],
+		"image": {
+			"file": "palisades.webp",
+			"width": 600,
+			"height": 224,
+			"alt": {
+				"en": "The Palisades on the Hudson River, cliffs of columns of rock from the magma of the Central Atlantic Magmatic Province",
+				"fr": "Les Palisades sur l'Hudson, des falaises en colonnes nées du magma de la province magmatique centre-atlantique"
+			},
+			"author": "Beyond My Ken",
+			"licence": "CC BY-SA 4.0",
+			"url": "https://commons.wikimedia.org/wiki/File:Hudson_River_Palisades_seen_from_187th_Street_crop.jpg"
+		}
 	},
 	{
 		"id": 51,
@@ -4739,7 +4763,19 @@
 				"label": "Wikipedia: Doggerland",
 				"url": "https://en.wikipedia.org/wiki/Doggerland"
 			}
-		]
+		],
+		"image": {
+			"file": "storegga-deposits.webp",
+			"width": 600,
+			"height": 293,
+			"alt": {
+				"en": "A pale layer of sand left by the Storegga tsunami between layers of peat, at Montrose, Scotland",
+				"fr": "Une couche claire de sable laissée par le tsunami de Storegga entre deux couches de tourbe, à Montrose, en Écosse"
+			},
+			"author": "Stozy10",
+			"licence": "CC BY-SA 3.0",
+			"url": "https://commons.wikimedia.org/wiki/File:Storegga_tsunami_deposits,_Montrose_basin_(Maryton).jpg"
+		}
 	},
 	{
 		"id": 172,
@@ -5739,7 +5775,19 @@
 				"label": "Wikipedia: African humid period",
 				"url": "https://en.wikipedia.org/wiki/African_humid_period"
 			}
-		]
+		],
+		"image": {
+			"file": "bubalus-engraving.webp",
+			"width": 600,
+			"height": 402,
+			"alt": {
+				"en": "Engraving of a giant extinct buffalo, Bubalus antiquus, on a rock of the Tassili n'Ajjer, Algeria",
+				"fr": "Gravure d'un buffle géant disparu, Bubalus antiquus, sur une roche du Tassili n'Ajjer, en Algérie"
+			},
+			"author": "Linus Wolf",
+			"licence": "CC BY-SA 3.0",
+			"url": "https://commons.wikimedia.org/wiki/File:Bubalus_Tin_Taghirt.jpg"
+		}
 	},
 	{
 		"id": 202,
@@ -6546,7 +6594,19 @@
 				"label": "Gymnosperm Database: Pinus longaeva",
 				"url": "https://www.conifers.org/pi/Pinus_longaeva.php"
 			}
-		]
+		],
+		"image": {
+			"file": "bristlecone-pine.webp",
+			"width": 600,
+			"height": 450,
+			"alt": {
+				"en": "A Great Basin bristlecone pine in the White Mountains of California",
+				"fr": "Un pin Bristlecone dans les White Mountains, en Californie"
+			},
+			"author": "Wilson44691",
+			"licence": "public domain",
+			"url": "https://commons.wikimedia.org/wiki/File:Bristlecone_CA.JPG"
+		}
 	},
 	{
 		"id": 226,
@@ -6682,7 +6742,19 @@
 				"label": "Roberts et al. 2012, Nature Geoscience",
 				"url": "https://doi.org/10.1038/ngeo1432"
 			}
-		]
+		],
+		"image": {
+			"file": "great-rift-valley.webp",
+			"width": 600,
+			"height": 378,
+			"alt": {
+				"en": "The escarpment of the Great Rift Valley in Kenya at sunrise",
+				"fr": "L'escarpement du Grand Rift au Kenya au lever du soleil"
+			},
+			"author": "Ninara",
+			"licence": "CC BY 2.0",
+			"url": "https://commons.wikimedia.org/wiki/File:Great_Rift_Valley,_Kenya_-_51951584842.jpg"
+		}
 	},
 	{
 		"id": 230,
@@ -6978,7 +7050,19 @@
 				"label": "Wikipedia: Eocene–Oligocene extinction event",
 				"url": "https://en.wikipedia.org/wiki/Eocene%E2%80%93Oligocene_extinction_event"
 			}
-		]
+		],
+		"image": {
+			"file": "anoplotherium-cuvier.webp",
+			"width": 600,
+			"height": 344,
+			"alt": {
+				"en": "Skeleton of Anoplotherium, a mammal found only in Europe, reconstructed by Georges Cuvier in 1812",
+				"fr": "Squelette d'Anoplotherium, un mammifère propre à l'Europe, reconstitué par Georges Cuvier en 1812"
+			},
+			"author": "Georges Cuvier",
+			"licence": "public domain",
+			"url": "https://commons.wikimedia.org/wiki/File:Anoplotherium_1812_Skeleton_Reconstruction.png"
+		}
 	},
 	{
 		"id": 239,
@@ -7278,7 +7362,20 @@
 				"label": "Wikipedia: Morrison Formation",
 				"url": "https://en.wikipedia.org/wiki/Morrison_Formation"
 			}
-		]
+		],
+		"image": {
+			"file": "brachiosaurus-humerus.webp",
+			"width": 600,
+			"height": 840,
+			"fit": "contain",
+			"alt": {
+				"en": "A man lying next to the upper arm bone of the first Brachiosaurus, in the quarry in Colorado, 1900",
+				"fr": "Un homme allongé à côté de l'humérus du premier Brachiosaurus, dans la carrière du Colorado, en 1900"
+			},
+			"author": "The Field Museum in Chicago",
+			"licence": "public domain",
+			"url": "https://commons.wikimedia.org/wiki/File:Brach_humerus.jpg"
+		}
 	},
 	{
 		"id": 247,
@@ -8581,7 +8678,19 @@
 				"label": "Motani et al. 2014, Nature",
 				"url": "https://doi.org/10.1038/nature13866"
 			}
-		]
+		],
+		"image": {
+			"file": "utatsusaurus.webp",
+			"width": 600,
+			"height": 318,
+			"alt": {
+				"en": "Fossil of Utatsusaurus, one of the earliest ichthyosaurs, from Japan",
+				"fr": "Fossile d'Utatsusaurus, l'un des premiers ichtyosaures, venu du Japon"
+			},
+			"author": "Ghedoghedo",
+			"licence": "CC BY-SA 3.0",
+			"url": "https://commons.wikimedia.org/wiki/File:Utatsusaurus_hataii.JPG"
+		}
 	},
 	{
 		"id": 288,
@@ -8731,7 +8840,19 @@
 				"label": "Van Couvering et al. 2000, Episodes",
 				"url": "https://doi.org/10.18814/epiiugs/2000/v23i3/005"
 			}
-		]
+		],
+		"image": {
+			"file": "strait-of-gibraltar.webp",
+			"width": 600,
+			"height": 595,
+			"alt": {
+				"en": "The Strait of Gibraltar and the western Mediterranean photographed from the Space Shuttle",
+				"fr": "Le détroit de Gibraltar et la Méditerranée occidentale photographiés depuis la navette spatiale"
+			},
+			"author": "NASA",
+			"licence": "public domain",
+			"url": "https://commons.wikimedia.org/wiki/File:STS059-238-074_Strait_of_Gibraltar.jpg"
+		}
 	},
 	{
 		"id": 292,
