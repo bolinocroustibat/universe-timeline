@@ -68,7 +68,7 @@ const span = $derived(
 	role="dialog"
 	aria-label={label}
 	class="period-unfolded absolute flex flex-col border-2 border-accent pointer-events-auto"
-	use:bindDismissClick={onClose}
+	{@attach bindDismissClick(onClose)}
 	style="--tint: {tint}; left: {geometry.x}px; top: {geometry.top}px; width: {geometry.width}px; height: {height}px; z-index: {DETAIL_POPOVER_Z_INDEX};"
 >
 	<div class="shrink-0 px-4 pt-4" bind:contentRect={titleRect}>

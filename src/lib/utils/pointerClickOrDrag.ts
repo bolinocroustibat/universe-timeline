@@ -1,3 +1,5 @@
+import type { Attachment } from "svelte/attachments"
+
 export const POINTER_DRAG_THRESHOLD_PX = 5
 
 /** Pointers that took part in another gesture (a pinch): lifting them is no click */
@@ -18,9 +20,15 @@ export function forgetPointerClick(pointerId: number): void {
 }
 
 export function bindPointerClick(
+	onClick: () => void,
+): Attachment<HTMLElement | SVGElement> {
+	return (node) => attachPointerClick(node, onClick)
+}
+
+function attachPointerClick(
 	node: HTMLElement | SVGElement,
 	onClick: () => void,
-) {
+): () => void {
 	let startX = 0
 	let startY = 0
 	let pointerId = -1
@@ -72,11 +80,9 @@ export function bindPointerClick(
 
 	node.addEventListener("pointerdown", pointerDownListener)
 
-	return {
-		destroy() {
-			cleanup()
-			node.removeEventListener("pointerdown", pointerDownListener)
-		},
+	return () => {
+		cleanup()
+		node.removeEventListener("pointerdown", pointerDownListener)
 	}
 }
 
@@ -88,9 +94,15 @@ export function bindPointerClick(
  * image (`[data-card-image]`), which shows it whole.
  */
 export function bindDismissClick(
+	onDismiss: () => void,
+): Attachment<HTMLElement> {
+	return (node) => attachDismissClick(node, onDismiss)
+}
+
+function attachDismissClick(
 	node: HTMLElement,
 	onDismiss: () => void,
-): { destroy: () => void } {
+): () => void {
 	let ignored = false
 
 	function handlePointerDown(e: PointerEvent) {
@@ -103,14 +115,12 @@ export function bindDismissClick(
 	}
 
 	node.addEventListener("pointerdown", handlePointerDown, true)
-	const click = bindPointerClick(node, () => {
+	const detachClick = attachPointerClick(node, () => {
 		if (!ignored) onDismiss()
 	})
 
-	return {
-		destroy() {
-			click.destroy()
-			node.removeEventListener("pointerdown", handlePointerDown, true)
-		},
+	return () => {
+		detachClick()
+		node.removeEventListener("pointerdown", handlePointerDown, true)
 	}
 }

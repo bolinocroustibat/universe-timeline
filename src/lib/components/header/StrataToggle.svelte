@@ -55,8 +55,10 @@ function toggle(): void {
 
 <button
 	type="button"
-	class="strata-toggle grid h-[26px] w-8 place-items-center border border-border cursor-pointer transition-colors duration-200 focus:outline-none focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-accent"
-	class:is-active={$displaySettings.showGeologicalPeriods}
+	class={[
+		"strata-toggle grid h-[26px] w-8 place-items-center border border-border cursor-pointer transition-colors duration-200 focus:outline-none focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-accent",
+		{ "is-active": $displaySettings.showGeologicalPeriods },
+	]}
 	aria-pressed={$displaySettings.showGeologicalPeriods}
 	aria-label={label[$currentLocale]}
 	title={label[$currentLocale]}

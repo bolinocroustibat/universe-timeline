@@ -342,7 +342,7 @@ function handlePointerLeave(): void {
 			transform="translate({hillView.offsetX} 0)"
 			d={hillView.path}
 			style="fill: transparent; stroke: transparent; stroke-width: 4px; pointer-events: visible"
-			use:bindPointerClick={select}
+			{@attach bindPointerClick(select)}
 			onpointerenter={handlePointerEnter}
 			onpointerleave={handlePointerLeave}
 		></path>
@@ -358,7 +358,7 @@ function handlePointerLeave(): void {
 		class="event-talon-line absolute cursor-pointer"
 		style={talonBoxStyle(EVENT_TALON_HIT_WIDTH_PX)}
 		aria-hidden="true"
-		use:bindPointerClick={select}
+		{@attach bindPointerClick(select)}
 		onpointerenter={handlePointerEnter}
 		onpointerleave={handlePointerLeave}
 	></div>
@@ -371,15 +371,18 @@ function handlePointerLeave(): void {
 	data-event-card
 	role="group"
 	aria-label={label}
-	class="event-card absolute flex justify-end overflow-hidden {opensDown
-		? 'flex-col-reverse'
-		: 'flex-col'}"
-	class:is-lifted={lift > 0}
-	class:is-selected={isSelected}
-	class:is-receded={isDimmed}
-	class:is-folding={folding}
-	class:border-l-dashed={shape === "interval" && clipped.left && !expanded}
-	class:border-r-dashed={shape === "interval" && clipped.right && !expanded}
+	class={[
+		"event-card absolute flex justify-end overflow-hidden",
+		opensDown ? "flex-col-reverse" : "flex-col",
+		{
+			"is-lifted": lift > 0,
+			"is-selected": isSelected,
+			"is-receded": isDimmed,
+			"is-folding": folding,
+			"border-l-dashed": shape === "interval" && clipped.left && !expanded,
+			"border-r-dashed": shape === "interval" && clipped.right && !expanded,
+		},
+	]}
 	style="--ink: {inkColor}; --lift: {lift}px; left: {cardX}px; width: {cardWidth}px; bottom: {cardBottom}px; height: {cardHeight}px; z-index: {layers.cardZIndex}; filter: {layers.cardFilter};"
 	onpointerenter={handlePointerEnter}
 	onpointerleave={handlePointerLeave}
@@ -393,7 +396,7 @@ function handlePointerLeave(): void {
 			!imageBox.inset
 				? 'pt-0'
 				: 'pt-3'}"
-			use:bindDismissClick={select}
+			{@attach bindDismissClick(select)}
 		>
 			<div
 				bind:contentRect={textRect}
@@ -410,7 +413,7 @@ function handlePointerLeave(): void {
 							: '-mx-3 border-b border-[color-mix(in_srgb,var(--ink)_45%,transparent)]'}"
 						style="width: {imageBox.width}px; margin-bottom: {EVENT_CARD_IMAGE_GAP_PX}px"
 						aria-label={image.alt[$currentLocale]}
-						use:bindPointerClick={openImage}
+						{@attach bindPointerClick(openImage)}
 						onclick={handleImageKeyboardClick}
 					>
 						<img
@@ -433,11 +436,16 @@ function handlePointerLeave(): void {
 	<button
 		bind:offsetHeight={footerHeight}
 		type="button"
-		class="event-card-footer w-full shrink-0 pl-3 pr-2.5 py-1.5 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-foreground {cardAlign}"
-		class:is-folded-open={expanded && !opensDown}
-		class:is-folded-open-down={expanded && opensDown}
+		class={[
+			"event-card-footer w-full shrink-0 pl-3 pr-2.5 py-1.5 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-foreground",
+			cardAlign,
+			{
+				"is-folded-open": expanded && !opensDown,
+				"is-folded-open-down": expanded && opensDown,
+			},
+		]}
 		aria-expanded={isSelected}
-		use:bindPointerClick={select}
+		{@attach bindPointerClick(select)}
 		onclick={handleKeyboardClick}
 	>
 		<span

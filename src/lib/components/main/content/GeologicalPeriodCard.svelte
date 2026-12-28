@@ -106,7 +106,7 @@ function handleKeydown(e: KeyboardEvent) {
 		aria-label={label}
 		aria-pressed={isSelected}
 		tabindex="0"
-		use:bindPointerClick={() => onCardClick(layout.id)}
+		{@attach bindPointerClick(() => onCardClick(layout.id))}
 		onkeydown={handleKeydown}
 	>
 		<!-- -1px offsets let neighbouring borders overlap into a single ink line. The

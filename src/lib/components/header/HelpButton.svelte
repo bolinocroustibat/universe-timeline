@@ -31,9 +31,10 @@ const hint = {
 <span class="relative">
 	<button
 		type="button"
-		class="help-button grid h-[26px] w-8 place-items-center border border-border cursor-pointer font-serif text-[15px] font-semibold leading-none transition-colors duration-200 focus:outline-none focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-accent"
-		class:is-active={open}
-		class:is-hinted={hinted && !open}
+		class={[
+			"help-button grid h-[26px] w-8 place-items-center border border-border cursor-pointer font-serif text-[15px] font-semibold leading-none transition-colors duration-200 focus:outline-none focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-accent",
+			{ "is-active": open, "is-hinted": hinted && !open },
+		]}
 		aria-expanded={open}
 		aria-controls="help-drawer"
 		aria-label={label[$currentLocale]}
@@ -48,9 +49,10 @@ const hint = {
 			type="button"
 			data-help-hint
 			tabindex="-1"
-			class="help-hint absolute right-0 z-[9999] cursor-pointer whitespace-nowrap border border-accent bg-surface-raised px-3 py-[7px] text-left font-sans text-[13px] text-foreground"
-			class:is-below={hintPlacement === "below"}
-			class:is-above={hintPlacement === "above"}
+			class={[
+				"help-hint absolute right-0 z-[9999] cursor-pointer whitespace-nowrap border border-accent bg-surface-raised px-3 py-[7px] text-left font-sans text-[13px] text-foreground",
+				hintPlacement === "below" ? "is-below" : "is-above",
+			]}
 			aria-controls="help-drawer"
 			onclick={onToggle}
 		>

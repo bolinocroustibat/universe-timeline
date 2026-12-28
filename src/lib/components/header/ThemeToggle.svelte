@@ -31,6 +31,10 @@ const labels = {
 
 const modes: ColorScheme[] = ["light", "dark"]
 
+const nextScheme: ColorScheme = $derived(
+	$colorScheme === "dark" ? "light" : "dark",
+)
+
 /** Sun rays, every 30°, long and short in turn (in a 24×24 box) */
 const SUN_RAYS = Array.from({ length: 12 }, (_, i) => ({
 	angle: i * 30,
@@ -80,13 +84,12 @@ const SUN_RAYS = Array.from({ length: 12 }, (_, i) => ({
 	{/snippet}
 
 	{#if compact}
-		{@const next = $colorScheme === "dark" ? "light" : "dark"}
 		<button
 			type="button"
 			class="theme-toggle-half is-current grid h-[26px] w-8 place-items-center border border-border cursor-pointer transition-colors duration-200 focus:outline-none focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-accent"
-			aria-label={labels.switchTo[next][$currentLocale]}
-			title={labels.switchTo[next][$currentLocale]}
-			onclick={() => setColorScheme(next)}
+			aria-label={labels.switchTo[nextScheme][$currentLocale]}
+			title={labels.switchTo[nextScheme][$currentLocale]}
+			onclick={() => setColorScheme(nextScheme)}
 		>
 			{@render icon($colorScheme)}
 		</button>
@@ -99,11 +102,13 @@ const SUN_RAYS = Array.from({ length: 12 }, (_, i) => ({
 		{#each modes as mode, index (mode)}
 			<button
 				type="button"
-				class="theme-toggle-half grid h-[26px] w-8 place-items-center cursor-pointer transition-colors duration-200 focus:outline-none focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-accent {index >
-				0
-					? 'border-l border-border'
-					: ''}"
-				class:is-active={$colorScheme === mode}
+				class={[
+					"theme-toggle-half grid h-[26px] w-8 place-items-center cursor-pointer transition-colors duration-200 focus:outline-none focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-accent",
+					{
+						"border-l border-border": index > 0,
+						"is-active": $colorScheme === mode,
+					},
+				]}
 				aria-pressed={$colorScheme === mode}
 				aria-label={labels[mode][$currentLocale]}
 				title={labels[mode][$currentLocale]}

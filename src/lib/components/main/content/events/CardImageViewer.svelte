@@ -27,10 +27,10 @@ const text = {
 
 const urls = $derived(getCardImageUrls(image))
 
-function toRoot(node: HTMLElement): { destroy: () => void } {
+function toRoot(node: HTMLElement): () => void {
 	const root = document.querySelector(".landscape-required") ?? document.body
 	root.appendChild(node)
-	return { destroy: () => node.remove() }
+	return () => node.remove()
 }
 
 let closeButton: HTMLButtonElement | undefined = $state()
@@ -50,7 +50,7 @@ function handleKeydown(event: KeyboardEvent): void {
 <svelte:window onkeydowncapture={handleKeydown} />
 
 <div
-	use:toRoot
+	{@attach toRoot}
 	role="dialog"
 	aria-modal="true"
 	aria-label={image.alt[$currentLocale]}
