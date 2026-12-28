@@ -5264,12 +5264,12 @@
 		"endDate": -5332000,
 		"endUncertainty": 10000,
 		"name": {
-			"en": "Messinian salinity crisis",
-			"fr": "Crise de salinité messinienne"
+			"en": "The Mediterranean dries out",
+			"fr": "Assèchement de la Méditerranée"
 		},
 		"description": {
-			"en": "Cut off from the Atlantic, the Mediterranean dries out partly or nearly completely, in several cycles, leaving thick deposits of salt and gypsum on its floor, up to 3 to 5 km below sea level. The crisis ends 5.33 million years ago with the Zanclean flood: the Atlantic breaks through at Gibraltar and refills most of the basin within a few months to two years. Whether the sea ever dried out completely is still debated.",
-			"fr": "Coupée de l'Atlantique, la Méditerranée s'assèche en partie ou presque entièrement, en plusieurs cycles, et laisse d'épais dépôts de sel et de gypse sur son fond, jusqu'à 3 à 5 km sous le niveau de la mer. La crise s'achève il y a 5,33 millions d'années avec l'inondation zancléenne : l'Atlantique s'engouffre par Gibraltar et remplit l'essentiel du bassin en quelques mois à deux ans. La question de savoir si la mer s'est jamais entièrement asséchée reste débattue."
+			"en": "During the Messinian salinity crisis, the Mediterranean, cut off from the Atlantic, dries out partly or nearly completely, in several cycles, leaving thick deposits of salt and gypsum on its floor, up to 3 to 5 km below sea level. Whether the sea ever dried out completely is still debated. The crisis ends 5.33 million years ago, when the Atlantic refills it; the ± 5,000 years on that date come from Wikipedia alone, with no reference.",
+			"fr": "Pendant la crise de salinité messinienne, la Méditerranée, coupée de l'Atlantique, s'assèche en partie ou presque entièrement, en plusieurs cycles, et laisse d'épais dépôts de sel et de gypse sur son fond, jusqu'à 3 à 5 km sous le niveau de la mer. La question de savoir si la mer s'est jamais entièrement asséchée reste débattue. La crise s'achève il y a 5,33 millions d'années, quand l'Atlantique la remplit ; les ± 5 000 ans de cette date viennent de Wikipédia seule, sans référence."
 		},
 		"sources": [
 			{
@@ -5281,6 +5281,10 @@
 				"url": "https://en.wikipedia.org/wiki/Zanclean_flood"
 			},
 			{
+				"label": "Krijgsman et al. 1999, Nature",
+				"url": "https://doi.org/10.1038/23231"
+			},
+			{
 				"label": "Garcia-Castellanos et al. 2009, Nature",
 				"url": "https://doi.org/10.1038/nature08555"
 			},
@@ -5288,7 +5292,19 @@
 				"label": "Wikipedia: Zanclean",
 				"url": "https://en.wikipedia.org/wiki/Zanclean"
 			}
-		]
+		],
+		"image": {
+			"file": "messinian-gypsum.webp",
+			"width": 600,
+			"height": 450,
+			"alt": {
+				"en": "A cliff of Messinian gypsum about 100 m high in the Sorbas basin, Spain",
+				"fr": "Une falaise de gypse messinien d'environ 100 m de haut dans le bassin de Sorbas, en Espagne"
+			},
+			"author": "Verisimilus",
+			"licence": "CC BY 3.0",
+			"url": "https://commons.wikimedia.org/wiki/File:Yesares_gypsum.jpg"
+		}
 	},
 	{
 		"id": 190,
@@ -8097,6 +8113,430 @@
 			{
 				"label": "Wikipedia: Cerberus Fossae",
 				"url": "https://en.wikipedia.org/wiki/Cerberus_Fossae"
+			}
+		]
+	},
+	{
+		"id": 279,
+		"importance": 2,
+		"ink": "violet",
+		"date": -13337000000,
+		"dateUncertainty": 100000000,
+		"name": {
+			"en": "Oldest black holes observed",
+			"fr": "Plus anciens trous noirs observés"
+		},
+		"description": {
+			"en": "The James Webb Space Telescope finds supermassive black holes already in place 400 to 500 million years after the Big Bang. GN-z11's weighs about 1.6 million Suns; UHZ1's, also detected in X-rays by the Chandra telescope behind the galaxy cluster Abell 2744, some 10 to 100 million. Growing so heavy so early implies heavy seeds, or growth faster than the usual limit. For UHZ1, the active nucleus has since been disputed.",
+			"fr": "Le télescope spatial James Webb trouve des trous noirs supermassifs déjà en place 400 à 500 millions d'années après le big-bang. Celui de GN-z11 pèse environ 1,6 million de Soleils ; celui d'UHZ1, détecté aussi en rayons X par le télescope Chandra derrière l'amas de galaxies Abell 2744, de 10 à 100 millions. Devenir aussi massifs aussi tôt suppose des germes déjà lourds, ou une croissance plus rapide que la limite habituelle. Pour UHZ1, le noyau actif a depuis été contesté."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: UHZ1",
+				"url": "https://en.wikipedia.org/wiki/UHZ1"
+			},
+			{
+				"label": "Wikipedia: GN-z11",
+				"url": "https://en.wikipedia.org/wiki/GN-z11"
+			},
+			{
+				"label": "Bogdán et al. 2023, Nature Astronomy (arXiv)",
+				"url": "https://arxiv.org/abs/2305.15458"
+			},
+			{
+				"label": "Maiolino et al. 2024, Nature (arXiv)",
+				"url": "https://arxiv.org/abs/2305.12492"
+			}
+		]
+	},
+	{
+		"id": 280,
+		"importance": 3,
+		"ink": "ochre",
+		"date": -13000000000,
+		"dateUncertainty": 2000000000,
+		"name": {
+			"en": "HD 140283, the Methuselah star",
+			"fr": "HD 140283, l'étoile Mathusalem"
+		},
+		"description": {
+			"en": "HD 140283, a star about 200 light-years away, holds about 250 times less iron than the Sun: it formed from gas barely enriched by earlier stars, which makes it one of the oldest stars known. It was nicknamed Methuselah when a 2013 estimate, 14.5 billion years, seemed older than the universe. Its age is still debated: depending on the method and the chemical abundances used, studies find between 12 and 14 billion years.",
+			"fr": "HD 140283, une étoile située à environ 200 années-lumière, contient environ 250 fois moins de fer que le Soleil : elle s'est formée dans un gaz à peine enrichi par les étoiles précédentes, ce qui en fait l'une des plus vieilles étoiles connues. Elle a été surnommée Mathusalem quand une estimation de 2013, 14,5 milliards d'années, la faisait paraître plus vieille que l'univers. Son âge reste débattu : selon la méthode et les abondances chimiques retenues, les études trouvent entre 12 et 14 milliards d'années."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: HD 140283",
+				"url": "https://en.wikipedia.org/wiki/HD_140283"
+			},
+			{
+				"label": "Bond et al. 2013, The Astrophysical Journal Letters",
+				"url": "https://doi.org/10.1088/2041-8205/765/1/L12"
+			},
+			{
+				"label": "Tang & Joyce 2021, Research Notes of the AAS",
+				"url": "https://doi.org/10.3847/2515-5172/ac01ca"
+			},
+			{
+				"label": "Lundkvist et al. 2025, Astronomy & Astrophysics (arXiv)",
+				"url": "https://arxiv.org/abs/2510.11532"
+			}
+		]
+	},
+	{
+		"id": 281,
+		"importance": 2,
+		"ink": "indigo",
+		"date": -2443000000,
+		"dateUncertainty": 34000000,
+		"name": {
+			"en": "Snowball Earth, for the first time",
+			"fr": "La Terre en boule de neige, pour la première fois"
+		},
+		"description": {
+			"en": "The oldest glaciation thought to have covered the whole Earth begins between 2.46 and 2.43 billion years ago. Its glacial deposits are found from Canada, north of Lake Huron, to South Africa; in Canada, they record three glacial episodes. They broadly coincide with the Great Oxidation Event: oxygen rising in the air may have destroyed methane, a powerful greenhouse gas. Whether the ice really reached the equator is debated.",
+			"fr": "La plus ancienne glaciation que l'on pense avoir couvert toute la Terre commence il y a 2,46 à 2,43 milliards d'années. On retrouve ses dépôts glaciaires du Canada, au nord du lac Huron, jusqu'en Afrique du Sud ; au Canada, ils enregistrent trois épisodes glaciaires. Elles coïncident à peu près avec la Grande Oxydation : l'oxygène qui monte dans l'air aurait détruit le méthane, un puissant gaz à effet de serre. La question de savoir si la glace a vraiment atteint l'équateur reste débattue."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: Huronian glaciation",
+				"url": "https://en.wikipedia.org/wiki/Huronian_glaciation"
+			},
+			{
+				"label": "Gumsley et al. 2017, PNAS",
+				"url": "https://doi.org/10.1073/pnas.1608824114"
+			}
+		],
+		"image": {
+			"file": "gowganda-tillite.webp",
+			"width": 600,
+			"height": 450,
+			"alt": {
+				"en": "Huronian glacial deposit of the Gowganda Formation, Ontario: pebbles of all sizes in a grey matrix",
+				"fr": "Dépôt glaciaire huronien de la formation de Gowganda, en Ontario : des cailloux de toutes tailles dans une matrice grise"
+			},
+			"author": "James St. John",
+			"licence": "CC BY 2.0",
+			"url": "https://commons.wikimedia.org/wiki/File:Clast-rich_mixtite_(Coleman_Member,_Gowganda_Formation,_Paleoproterozoic,_~2.3_Ga;_Percival_Lake_roadcut,_Ontario,_Canada)_10_(46810547545).jpg"
+		}
+	},
+	{
+		"id": 282,
+		"importance": 2,
+		"ink": "verdigris",
+		"date": -950000000,
+		"dateUncertainty": 120000000,
+		"name": {
+			"en": "Ourasphaira, the oldest probable fungus",
+			"fr": "Ourasphaira, le plus ancien champignon probable"
+		},
+		"description": {
+			"en": "Microscopic fossils from the shales of Arctic Canada, between 1.01 billion and 890 million years old, have the shape, the walls and the chemistry of fungi. If they are fungi, the group is more than half a billion years older than its earliest undisputed fossils, in line with molecular clocks, and may have lived on land long before plants. Older filaments, 2.4 billion years old, remain far more doubtful.",
+			"fr": "Des fossiles microscopiques des schistes de l'Arctique canadien, vieux de 1,01 milliard à 890 millions d'années, ont la forme, les parois et la chimie des champignons. S'il s'agit bien de champignons, le groupe est plus d'un demi-milliard d'années plus ancien que ses premiers fossiles incontestés, comme le prévoient les horloges moléculaires, et il a pu vivre sur la terre ferme bien avant les plantes. Des filaments plus anciens, de 2,4 milliards d'années, restent bien plus douteux."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: Ourasphaira",
+				"url": "https://en.wikipedia.org/wiki/Ourasphaira"
+			},
+			{
+				"label": "Loron et al. 2019, Nature",
+				"url": "https://doi.org/10.1038/s41586-019-1217-0"
+			},
+			{
+				"label": "Wikipedia: Evolution of fungi",
+				"url": "https://en.wikipedia.org/wiki/Evolution_of_fungi"
+			}
+		]
+	},
+	{
+		"id": 283,
+		"importance": 3,
+		"ink": "graphite",
+		"date": -521000000,
+		"dateUncertainty": 2000000,
+		"name": {
+			"en": "First trilobites",
+			"fr": "Premiers trilobites"
+		},
+		"description": {
+			"en": "The oldest trilobite fossils appear about 521 million years ago in Siberia, and about a million years later in Morocco. Even these first trilobites have compound eyes with lenses made of calcite, a mineral. The group itself is probably older, without leaving fossils, and its first appearance differs from one continent to another.",
+			"fr": "Les plus anciens fossiles de trilobites apparaissent il y a environ 521 millions d'années en Sibérie, et environ un million d'années plus tard au Maroc. Ces premiers trilobites ont déjà des yeux composés, aux lentilles faites de calcite, un minéral. Le groupe lui-même est sans doute plus ancien, sans avoir laissé de fossiles, et son apparition diffère d'un continent à l'autre."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: Trilobite",
+				"url": "https://en.wikipedia.org/wiki/Trilobite"
+			},
+			{
+				"label": "Wikipedia: Cambrian Stage 3",
+				"url": "https://en.wikipedia.org/wiki/Cambrian_Stage_3"
+			},
+			{
+				"label": "Landing et al. 2021, Geological Magazine",
+				"url": "https://doi.org/10.1017/S0016756820000369"
+			}
+		],
+		"image": {
+			"file": "eoredlichia.webp",
+			"width": 600,
+			"height": 678,
+			"fit": "contain",
+			"alt": {
+				"en": "Eoredlichia intermedia, an early Cambrian trilobite from Chengjiang, China, with its crescent-shaped eyes",
+				"fr": "Eoredlichia intermedia, un trilobite du Cambrien inférieur de Chengjiang, en Chine, avec ses yeux en croissant"
+			},
+			"author": "Dwergenpaartje",
+			"licence": "CC BY-SA 3.0",
+			"url": "https://commons.wikimedia.org/wiki/File:Eoredlichia_intermedia_Chengjiang.jpg"
+		}
+	},
+	{
+		"id": 284,
+		"importance": 3,
+		"ink": "vermilion",
+		"date": -430000000,
+		"dateUncertainty": 2600000,
+		"name": {
+			"en": "First wildfires",
+			"fr": "Premiers incendies"
+		},
+		"description": {
+			"en": "Fossil charcoal from Rumney, in Wales, records the oldest known wildfires, about 430 million years ago. What burned were mostly nematophytes, strange organisms related to Prototaxites, perhaps fungi or lichens, rather than true plants. A fire cannot last with less than about 16% oxygen in the air: from then on, fire was part of life on land. The margin on the date comes from the start of the geological stage of the charcoal.",
+			"fr": "Du charbon de bois fossile de Rumney, au pays de Galles, témoigne des plus anciens incendies connus, il y a environ 430 millions d'années. Ce qui a brûlé, ce sont surtout des nématophytes, d'étranges organismes apparentés à Prototaxites, peut-être des champignons ou des lichens, plutôt que de vraies plantes. Un feu ne peut durer avec moins de 16 % environ d'oxygène dans l'air : dès lors, le feu fait partie de la vie sur la terre ferme. La marge de la date vient du début de l'étage géologique du charbon."
+		},
+		"sources": [
+			{
+				"label": "Glasspool & Gastaldo 2022, Geology",
+				"url": "https://doi.org/10.1130/G50193.1"
+			},
+			{
+				"label": "Wikipedia: Homerian",
+				"url": "https://en.wikipedia.org/wiki/Homerian"
+			}
+		]
+	},
+	{
+		"id": 286,
+		"importance": 3,
+		"ink": "madder",
+		"date": -301300000,
+		"dateUncertainty": 4800000,
+		"name": {
+			"en": "Meganeura, a giant insect",
+			"fr": "Meganeura, un insecte géant"
+		},
+		"description": {
+			"en": "Found in the coal measures of Commentry, in France, Meganeura is a griffinfly, a relative of dragonflies, with a wingspan of 65 to 75 cm: among the largest insects ever. Air richer in oxygen than today probably allowed such sizes, until predators, birds especially, came to limit them. The idea is debated: giants of the same size still lived in the Permian. Its date is that of the geological stage it was found in.",
+			"fr": "Découverte dans le bassin houiller de Commentry, en France, Meganeura est une méganisoptère, une parente des libellules, de 65 à 75 cm d'envergure : l'un des plus grands insectes de tous les temps. Un air plus riche en oxygène qu'aujourd'hui a sans doute permis de telles tailles, jusqu'à ce que les prédateurs, les oiseaux surtout, viennent les limiter. L'idée est débattue : des géants de même taille vivaient encore au Permien. Sa date est celle de l'étage géologique où elle a été trouvée."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: Meganeura",
+				"url": "https://en.wikipedia.org/wiki/Meganeura"
+			},
+			{
+				"label": "Wikipedia: Gzhelian",
+				"url": "https://en.wikipedia.org/wiki/Gzhelian"
+			},
+			{
+				"label": "Clapham & Karr 2012, PNAS",
+				"url": "https://doi.org/10.1073/pnas.1204026109"
+			}
+		],
+		"image": {
+			"file": "meganeura.webp",
+			"width": 600,
+			"height": 400,
+			"fit": "contain",
+			"alt": {
+				"en": "The lectotype of Meganeura monyi, a fossil with its veined wings, at the Muséum national d'Histoire naturelle in Paris",
+				"fr": "Le lectotype de Meganeura monyi, un fossile aux ailes nervurées, au Muséum national d'Histoire naturelle à Paris"
+			},
+			"author": "Gaëlle Doitteau & Sandra DAILLIE",
+			"licence": "CC BY 4.0",
+			"url": "https://commons.wikimedia.org/wiki/File:Meganeura_monyi_MNHN_R51142_2.jpg"
+		}
+	},
+	{
+		"id": 287,
+		"importance": 3,
+		"ink": "indigo",
+		"date": -249800000,
+		"dateUncertainty": 400000,
+		"name": {
+			"en": "First ichthyosaurs",
+			"fr": "Premiers ichthyosaures"
+		},
+		"description": {
+			"en": "Ichthyosaur bones found in Spitsbergen, about 250 million years old, show reptiles already large and living in the open sea, barely 2 million years after the end-Permian extinction. Whether ichthyosaurs arose before the extinction and survived it, or only after it, is debated. In China, the slightly younger Cartorhynchus, about 40 cm long, had flippers that may still have let it move on land.",
+			"fr": "Des os d'ichthyosaures trouvés au Spitzberg, vieux d'environ 250 millions d'années, montrent des reptiles déjà grands et vivant en haute mer, à peine 2 millions d'années après l'extinction de la fin du Permien. La question de savoir si les ichthyosaures sont apparus avant l'extinction et y ont survécu, ou seulement après, reste débattue. En Chine, Cartorhynchus, un peu plus jeune et long d'environ 40 cm, avait des nageoires qui lui permettaient peut-être encore de se déplacer sur la terre ferme."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: Ichthyosauromorpha",
+				"url": "https://en.wikipedia.org/wiki/Ichthyosauromorpha"
+			},
+			{
+				"label": "Kear et al. 2023, Current Biology",
+				"url": "https://doi.org/10.1016/j.cub.2022.12.053"
+			},
+			{
+				"label": "Motani et al. 2017, Proceedings of the Royal Society B",
+				"url": "https://doi.org/10.1098/rspb.2017.0241"
+			},
+			{
+				"label": "Motani et al. 2014, Nature",
+				"url": "https://doi.org/10.1038/nature13866"
+			}
+		]
+	},
+	{
+		"id": 288,
+		"importance": 3,
+		"ink": "ochre",
+		"date": -25225000,
+		"dateUncertainty": 24000,
+		"name": {
+			"en": "First apes and Old World monkeys",
+			"fr": "Premiers grands singes et singes de l'Ancien Monde"
+		},
+		"description": {
+			"en": "In the Rukwa Rift, in Tanzania, a jaw of Rukwapithecus, the oldest known fossil ape, and a tooth of Nsungwepithecus, the oldest known relative of Old World monkeys, lie between two volcanic ash layers dated 25.24 and 25.21 million years. The two lineages had thus already split, as molecular clocks suggested. The evidence is thin: a single jaw and a single tooth.",
+			"fr": "Dans le rift de Rukwa, en Tanzanie, une mâchoire de Rukwapithecus, le plus ancien grand singe fossile connu, et une dent de Nsungwepithecus, le plus ancien parent connu des singes de l'Ancien Monde, reposent entre deux couches de cendres volcaniques datées de 25,24 et 25,21 millions d'années. Les deux lignées s'étaient donc déjà séparées, comme le suggéraient les horloges moléculaires. Les indices sont minces : une seule mâchoire et une seule dent."
+		},
+		"sources": [
+			{
+				"label": "Stevens et al. 2013, Nature",
+				"url": "https://doi.org/10.1038/nature12161"
+			},
+			{
+				"label": "Wikipedia: Rukwapithecus",
+				"url": "https://en.wikipedia.org/wiki/Rukwapithecus"
+			},
+			{
+				"label": "Wikipedia: Nsungwe Formation",
+				"url": "https://en.wikipedia.org/wiki/Nsungwe_Formation"
+			}
+		]
+	},
+	{
+		"id": 289,
+		"importance": 3,
+		"ink": "bistre",
+		"date": -2077000,
+		"dateUncertainty": 6000,
+		"name": {
+			"en": "Yellowstone super-eruption (Huckleberry Ridge)",
+			"fr": "Super-éruption de Yellowstone (Huckleberry Ridge)"
+		},
+		"description": {
+			"en": "The first and largest of Yellowstone's three great eruptions throws out about 2,450 km³ of material and leaves a caldera 100 by 50 km. Its ash still covers most of the western half of the United States. It came in three phases, separated by weeks to decades.",
+			"fr": "La première et la plus grande des trois grandes éruptions de Yellowstone projette environ 2 450 km³ de matériaux et laisse une caldeira de 100 km sur 50. Ses cendres recouvrent encore l'essentiel de la moitié ouest des États-Unis. Elle s'est déroulée en trois phases, séparées de quelques semaines à quelques décennies."
+		},
+		"sources": [
+			{
+				"label": "Singer et al. 2014, Earth and Planetary Science Letters",
+				"url": "https://doi.org/10.1016/j.epsl.2014.08.011"
+			},
+			{
+				"label": "Rivera et al. 2014, Geology",
+				"url": "https://doi.org/10.1130/G35808.1"
+			},
+			{
+				"label": "Wikipedia: Huckleberry Ridge Tuff",
+				"url": "https://en.wikipedia.org/wiki/Huckleberry_Ridge_Tuff"
+			},
+			{
+				"label": "USGS Yellowstone Volcano Observatory",
+				"url": "https://www.usgs.gov/observatories/yvo/news/how-long-does-big-yellowstone-explosive-eruption-last"
+			}
+		],
+		"image": {
+			"file": "huckleberry-ridge-tuff.webp",
+			"width": 600,
+			"height": 450,
+			"alt": {
+				"en": "Rustic Falls, in Yellowstone, falling over beds of Huckleberry Ridge Tuff, the hardened ash of the eruption",
+				"fr": "Rustic Falls, à Yellowstone, qui tombe sur des couches de tuf de Huckleberry Ridge, les cendres durcies de l'éruption"
+			},
+			"author": "James St. John",
+			"licence": "CC BY 2.0",
+			"url": "https://commons.wikimedia.org/wiki/File:Rustic_Falls_(Yellowstone_National_Park,_northwestern_Wyoming,_USA)_(15945314870).jpg"
+		}
+	},
+	{
+		"id": 290,
+		"importance": 3,
+		"ink": "indigo",
+		"startDate": -16200,
+		"startUncertainty": 3000,
+		"endDate": -12700,
+		"endUncertainty": 2400,
+		"name": {
+			"en": "Missoula floods",
+			"fr": "Crues du lac Missoula"
+		},
+		"description": {
+			"en": "Again and again, glacial Lake Missoula, in Montana, breaks its ice dam and empties across Washington State towards the Pacific, some 40 times or more. These megafloods strip the land down to the rock and carve the Channeled Scablands, a landscape of dry canyons and giant ripples. The geologist J Harlen Bretz proposed them in the 1920s, and was long disbelieved.",
+			"fr": "Encore et encore, le lac glaciaire Missoula, dans le Montana, rompt son barrage de glace et se vide à travers l'État de Washington vers le Pacifique, une quarantaine de fois ou plus. Ces mégacrues arrachent le sol jusqu'à la roche et creusent les Channeled Scablands, un paysage de canyons secs et de rides géantes. Le géologue J Harlen Bretz les a proposées dans les années 1920, sans être cru pendant longtemps."
+		},
+		"sources": [
+			{
+				"label": "Balbas et al. 2017, Geology",
+				"url": "https://doi.org/10.1130/G38956.1"
+			},
+			{
+				"label": "Lehnigk et al. 2024, Geology",
+				"url": "https://doi.org/10.1130/G52505.1"
+			},
+			{
+				"label": "Wikipedia: Missoula floods",
+				"url": "https://en.wikipedia.org/wiki/Missoula_floods"
+			}
+		],
+		"image": {
+			"file": "dry-falls.webp",
+			"width": 600,
+			"height": 450,
+			"alt": {
+				"en": "Dry Falls, in Washington State: the cliff of a giant waterfall of the Missoula floods, above its plunge lakes",
+				"fr": "Dry Falls, dans l'État de Washington : la falaise d'une cascade géante des crues de Missoula, au-dessus de ses lacs"
+			},
+			"author": "PJ Blalock",
+			"licence": "public domain",
+			"url": "https://commons.wikimedia.org/wiki/File:Dry_Falls1.JPG"
+		}
+	},
+	{
+		"id": 291,
+		"importance": 3,
+		"ink": "indigo",
+		"date": -5332000,
+		"dateUncertainty": 10000,
+		"name": {
+			"en": "The Atlantic refills the Mediterranean",
+			"fr": "L'Atlantique remplit la Méditerranée"
+		},
+		"description": {
+			"en": "In the Zanclean flood, the Atlantic breaks through at Gibraltar into the dried-out Mediterranean. After a slow start that may have lasted thousands of years, 90% of the water pours in within a few months to two years, at a thousand times the flow of the Amazon, and the sea rises by more than ten metres a day. Whether the refilling was this sudden is debated. The ± 5,000 years on its date come from Wikipedia alone, with no reference.",
+			"fr": "Lors de l'inondation zancléenne, l'Atlantique s'engouffre par Gibraltar dans la Méditerranée asséchée. Après un début lent qui a pu durer des milliers d'années, 90 % de l'eau entre en quelques mois à deux ans, avec un débit mille fois supérieur à celui de l'Amazone, et la mer monte de plus de dix mètres par jour. La question de savoir si le remplissage a été aussi brutal reste débattue. Les ± 5 000 ans de sa date viennent de Wikipédia seule, sans référence."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: Zanclean flood",
+				"url": "https://en.wikipedia.org/wiki/Zanclean_flood"
+			},
+			{
+				"label": "Garcia-Castellanos et al. 2009, Nature",
+				"url": "https://doi.org/10.1038/nature08555"
+			},
+			{
+				"label": "Wikipedia: Zanclean",
+				"url": "https://en.wikipedia.org/wiki/Zanclean"
+			},
+			{
+				"label": "Van Couvering et al. 2000, Episodes",
+				"url": "https://doi.org/10.18814/epiiugs/2000/v23i3/005"
 			}
 		]
 	}
