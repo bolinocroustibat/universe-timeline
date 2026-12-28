@@ -54,6 +54,22 @@ This is a single self-contained **SvelteKit 5 + Bun** static-data web app ("The 
 ### Choice of events
 - This is a timeline of the universe, not of human history. Human history gets few events on purpose, so that it does not outweigh the history of the cosmos and of the Earth: do not add events to fill its sparse stretches (the modern era especially) or flag them as gaps in reviews. Look for new events in cosmology, geology and the evolution of life.
 
+### Events left out
+Examined with the maintainer and left out; do not propose them again unless the reason below no longer holds.
+- *Eophis* (first snake) and *Melittosphex* (first bee): reclassified, they are no longer considered a snake and a bee.
+- Nucleation of the inner core: estimates range from 0.5 to 2 billion years ago.
+- Earth's magnetic field in the Isua rocks (3.7 Ga): no sourced margin; the older Jack Hills claims are discredited.
+- *Argentinosaurus* and the Ontong Java plateau: redated by papers of 2026 and 2023 that could not be read; Ontong Java is also a series of eruptions over millions of years, and its link with the anoxic event of 120 Ma is now disputed.
+- Mid-Pleistocene Transition: no source gives a margin, only differing round figures (1.25 or 1.2 Ma to 0.7 or 0.8 Ma).
+- Francevillian biota (2.1 Ga): its biological nature is too contested.
+- Popigai and Chesapeake Bay impacts (35 Ma): little known to the public.
+- Occator crater on Ceres: its 20 to 24.5 Ma age could not be checked in the paper, and estimates range from about 6 to 200 Ma.
+- A card of its own for Tiktaalik: the card "First terrestrial vertebrates" already tells it and shows it.
+- Copernicus crater: its age is unsettled (about 800 or 660 Ma). Rheasilvia on Vesta: only an upper bound. Betelgeuse's birth, the Oort cloud, Pluto and Charon, Arrokoth, Titan's atmosphere: no sourced margin.
+- Overlapping a card already there: the Sun reaching the main sequence (the Solar System), the origin of the Chicxulub impactor (the K–Pg extinction), the passage through cold clouds 2 to 3 Ma ago (the Local Bubble and the supernova ashes), the Chengjiang biota (the first vertebrates), *Arthropleura* (*Meganeura*), *Smilodon* (the megafauna extinction, and no margin for its end), the start of the Holocene (the end of the Younger Dryas).
+- First turtles: no margin on "220 million years", and *Pappochelys* and *Eunotosaurus* blur what counts as the first.
+- Not rejected, kept in reserve: *Quetzalcoatlus* (sourced, but 69 to 66 Ma is already crowded); mosasaurs, *Basilosaurus*, *Gastornis*, *Megatherium*, the birth of Iceland and the Great Barrier Reef were not researched yet.
+
 ### Sources of events and geological periods
 - `sources` in `events.jsonc` (and in `geologicalPeriods.jsonc`) record where the scientific information comes from: pick the most complete and reliable source, whatever its language. That is often the English Wikipedia article, plus the paper (a `https://doi.org/...` URL) when a date rests on one. A source does not need to match the card's language, so English sources serve the French texts too: do not add French articles for that or flag it in reviews.
 - Every event or geological period you add must come with its sources. When you change the dates, uncertainties or text of one, check again that its sources back the new version, and update them if not.
