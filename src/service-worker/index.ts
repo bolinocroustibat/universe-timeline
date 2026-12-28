@@ -16,7 +16,9 @@ const FONT_HOSTS = new Set(["fonts.googleapis.com", "fonts.gstatic.com"])
 const IMMUTABLE = new Set(immutable.map(({ path }) => `/${path}`))
 const PRECACHE = [
 	...IMMUTABLE,
-	...assets.map(({ path }) => `/${path}`).filter((path) => !/\/\./.test(path)),
+	...assets
+		.map(({ path }) => `/${path}`)
+		.filter((path) => !/\/\./.test(path) && !path.startsWith("/images/")),
 	...SUPPORTED_LOCALES.map((locale) => `/${locale}`),
 ]
 
