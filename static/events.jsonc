@@ -591,7 +591,20 @@
 				"label": "Wikipedia: Jesus",
 				"url": "https://en.wikipedia.org/wiki/Jesus"
 			}
-		]
+		],
+		"image": {
+			"file": "papyrus-52.webp",
+			"width": 600,
+			"height": 801,
+			"fit": "contain",
+			"alt": {
+				"en": "Papyrus 52, the oldest known fragment of the New Testament, with lines of the Gospel of John",
+				"fr": "Le papyrus 52, le plus ancien fragment connu du Nouveau Testament, avec des lignes de l'Évangile de Jean"
+			},
+			"author": "Unknown author",
+			"licence": "public domain",
+			"url": "https://commons.wikimedia.org/wiki/File:Manchester,_John_Rylands_Library_Ms_Greek_P_457_(Papyrus_52)_recto_John_18,_31-33.jpg"
+		}
 	},
 	{
 		"id": 126,
@@ -658,7 +671,20 @@
 				"label": "Wikipedia: Middle Ages",
 				"url": "https://en.wikipedia.org/wiki/Middle_Ages"
 			}
-		]
+		],
+		"image": {
+			"file": "augustus-prima-porta.webp",
+			"width": 600,
+			"height": 900,
+			"fit": "contain",
+			"alt": {
+				"en": "The Augustus of Prima Porta, a marble statue of the first Roman emperor",
+				"fr": "L'Auguste de Prima Porta, statue de marbre du premier empereur romain"
+			},
+			"author": "Till Niermann",
+			"licence": "public domain",
+			"url": "https://commons.wikimedia.org/wiki/File:Statue-Augustus.jpg"
+		}
 	},
 	{
 		"id": 15,
@@ -681,7 +707,19 @@
 				"label": "Wikipedia: Muhammad",
 				"url": "https://en.wikipedia.org/wiki/Muhammad"
 			}
-		]
+		],
+		"image": {
+			"file": "birmingham-quran.webp",
+			"width": 600,
+			"height": 390,
+			"alt": {
+				"en": "Two leaves of the Birmingham Quran, one of the oldest known, its parchment dated 568–645",
+				"fr": "Deux feuillets du Coran de Birmingham, l'un des plus anciens connus, son parchemin daté de 568 à 645"
+			},
+			"author": "Anonymous",
+			"licence": "public domain",
+			"url": "https://commons.wikimedia.org/wiki/File:Birmingham_Quran_manuscript_full.jpg"
+		}
 	},
 	{
 		"id": 17,
@@ -706,7 +744,19 @@
 				"label": "Wikipedia: Settlement of the Americas",
 				"url": "https://en.wikipedia.org/wiki/Settlement_of_the_Americas"
 			}
-		]
+		],
+		"image": {
+			"file": "columbus-de-bry.webp",
+			"width": 600,
+			"height": 510,
+			"alt": {
+				"en": "Columbus landing on Hispaniola, an engraving by Theodor de Bry from 1594",
+				"fr": "Colomb débarquant à Hispaniola, une gravure de Théodore de Bry de 1594"
+			},
+			"author": "Theodor de Bry",
+			"licence": "public domain",
+			"url": "https://commons.wikimedia.org/wiki/File:Columbus_landing_on_Hispaniola_adj.jpg"
+		}
 	},
 	{
 		"id": 21,
@@ -1051,7 +1101,19 @@
 				"label": "Wikipedia: Sahelanthropus",
 				"url": "https://en.wikipedia.org/wiki/Sahelanthropus"
 			}
-		]
+		],
+		"image": {
+			"file": "toumai.webp",
+			"width": 600,
+			"height": 506,
+			"alt": {
+				"en": "Cast of the skull of Toumaï, Sahelanthropus tchadensis",
+				"fr": "Moulage du crâne de Toumaï, Sahelanthropus tchadensis"
+			},
+			"author": "Didier Descouens",
+			"licence": "CC BY-SA 4.0",
+			"url": "https://commons.wikimedia.org/wiki/File:Sahelanthropus_tchadensis_-_TM_266-01-060-1.jpg"
+		}
 	},
 	{
 		"id": 32,
@@ -2857,7 +2919,19 @@
 				"label": "Ducasse & Langlais 2019, Paléo",
 				"url": "https://doi.org/10.4000/paleo.4558"
 			}
-		]
+		],
+		"image": {
+			"file": "lascaux-ii.webp",
+			"width": 600,
+			"height": 399,
+			"alt": {
+				"en": "Horses of Lascaux reproduced in the replica cave Lascaux II",
+				"fr": "Chevaux de Lascaux reproduits dans la grotte réplique de Lascaux II"
+			},
+			"author": "Jack Versloot",
+			"licence": "CC BY 2.0",
+			"url": "https://commons.wikimedia.org/wiki/File:Lascaux_II.jpg"
+		}
 	},
 	{
 		"id": 111,
@@ -2878,7 +2952,19 @@
 				"label": "Wikipedia: Settlement of the Americas",
 				"url": "https://en.wikipedia.org/wiki/Settlement_of_the_Americas"
 			}
-		]
+		],
+		"image": {
+			"file": "white-sands-footprints.webp",
+			"width": 600,
+			"height": 450,
+			"alt": {
+				"en": "Human footprints about 23,000 years old at White Sands, New Mexico",
+				"fr": "Des empreintes de pas humains d'environ 23 000 ans à White Sands, au Nouveau-Mexique"
+			},
+			"author": "US Geological Service",
+			"licence": "public domain",
+			"url": "https://commons.wikimedia.org/wiki/File:Human_fossil_tracks_at_White_Sands_New_Mexico.jpg"
+		}
 	},
 	{
 		"id": 112,
@@ -3560,7 +3646,19 @@
 				"label": "Wikipedia: Uruk",
 				"url": "https://en.wikipedia.org/wiki/Uruk"
 			}
-		]
+		],
+		"image": {
+			"file": "warka-vase.webp",
+			"width": 600,
+			"height": 586,
+			"alt": {
+				"en": "Top of the Warka Vase from Uruk, about 3000 BCE: offerings brought to the goddess Inanna",
+				"fr": "Le haut du vase de Warka, d'Uruk, vers 3000 av. J.-C. : des offrandes apportées à la déesse Inanna"
+			},
+			"author": "Osama Shukir Muhammed Amin FRCP(Glasg)",
+			"licence": "CC BY-SA 4.0",
+			"url": "https://commons.wikimedia.org/wiki/File:Warka_Vase,_Top_Register.jpg"
+		}
 	},
 	{
 		"id": 135,
@@ -4220,7 +4318,20 @@
 				"label": "Xia et al. 2024, Nature",
 				"url": "https://doi.org/10.1038/s41586-024-07612-9"
 			}
-		]
+		],
+		"image": {
+			"file": "harbin-cranium.webp",
+			"width": 600,
+			"height": 652,
+			"fit": "contain",
+			"alt": {
+				"en": "The Harbin cranium, from China, linked to the Denisovans in 2025",
+				"fr": "Le crâne de Harbin, en Chine, rattaché aux Dénisoviens en 2025"
+			},
+			"author": "Fu et al. (2025)",
+			"licence": "CC BY 4.0",
+			"url": "https://commons.wikimedia.org/wiki/File:Homo_longi_holotype.jpg"
+		}
 	},
 	{
 		"id": 154,
@@ -4355,7 +4466,19 @@
 				"label": "Piperno et al. 2009, PNAS",
 				"url": "https://doi.org/10.1073/pnas.0812525106"
 			}
-		]
+		],
+		"image": {
+			"file": "maize-teosinte.webp",
+			"width": 600,
+			"height": 373,
+			"alt": {
+				"en": "An ear of teosinte, a hybrid and an ear of maize side by side",
+				"fr": "Un épi de téosinte, un hybride et un épi de maïs côte à côte"
+			},
+			"author": "John Doebley",
+			"licence": "CC BY 3.0",
+			"url": "https://commons.wikimedia.org/wiki/File:Maize-teosinte.jpg"
+		}
 	},
 	{
 		"id": 158,
@@ -5516,7 +5639,20 @@
 				"label": "Villmoare et al. 2015, Science",
 				"url": "https://doi.org/10.1126/science.aaa1343"
 			}
-		]
+		],
+		"image": {
+			"file": "ledi-geraru-jaw.webp",
+			"width": 600,
+			"height": 677,
+			"fit": "contain",
+			"alt": {
+				"en": "The Ledi-Geraru jaw, the oldest known fossil of the genus Homo, seen from the side and from above",
+				"fr": "La mâchoire de Ledi-Geraru, le plus ancien fossile connu du genre Homo, vue de côté et de dessus"
+			},
+			"author": "Brian Villmoare",
+			"licence": "CC BY 4.0",
+			"url": "https://commons.wikimedia.org/wiki/File:LD_350-1_mandible.jpg"
+		}
 	},
 	{
 		"id": 193,
@@ -5570,7 +5706,19 @@
 				"label": "Wikipedia: Homo naledi",
 				"url": "https://en.wikipedia.org/wiki/Homo_naledi"
 			}
-		]
+		],
+		"image": {
+			"file": "qafzeh-burial.webp",
+			"width": 600,
+			"height": 489,
+			"alt": {
+				"en": "Cast of the burial of a child at Qafzeh, Israel, one of the oldest of Homo sapiens",
+				"fr": "Moulage de la sépulture d'un enfant à Qafzeh, en Israël, l'une des plus anciennes d'Homo sapiens"
+			},
+			"author": "Zde",
+			"licence": "CC BY-SA 4.0",
+			"url": "https://commons.wikimedia.org/wiki/File:Middle_Paleolithic,_Cast_of_funeral_of_child_from_Cave_of_Qafzeh_Anthropos,_Brno,_187947.jpg"
+		}
 	},
 	{
 		"id": 195,
