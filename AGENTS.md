@@ -53,6 +53,10 @@ This is a single self-contained **SvelteKit 5 + Bun** static-data web app ("The 
 
 ### Choice of events
 - This is a timeline of the universe, not of human history. Human history gets few events on purpose, so that it does not outweigh the history of the cosmos and of the Earth: do not add events to fill its sparse stretches (the modern era especially) or flag them as gaps in reviews. Look for new events in cosmology, geology and the evolution of life.
+- Every event needs a sourced uncertainty: without one its edges look sharp and suggest a date known exactly. When no source gives a margin, leave the event out.
+- No curiosities: an event must say something about how the universe, the Earth or life evolves.
+- No card that lasts until today: it would cover the navigation everywhere. No future events: the timeline stops at the current year.
+- Eras too short for the linear scale (Planck era, inflation, quark and lepton eras, nucleosynthesis) are told in the Big Bang card, not in cards of their own.
 
 ### Events left out
 Examined with the maintainer and left out; do not propose them again unless the reason below no longer holds.
@@ -68,6 +72,17 @@ Examined with the maintainer and left out; do not propose them again unless the 
 - Copernicus crater: its age is unsettled (about 800 or 660 Ma). Rheasilvia on Vesta: only an upper bound. Betelgeuse's birth, the Oort cloud, Pluto and Charon, Arrokoth, Titan's atmosphere: no sourced margin.
 - Overlapping a card already there: the Sun reaching the main sequence (the Solar System), the origin of the Chicxulub impactor (the K–Pg extinction), the passage through cold clouds 2 to 3 Ma ago (the Local Bubble and the supernova ashes), the Chengjiang biota (the first vertebrates), *Arthropleura* (*Meganeura*), *Smilodon* (the megafauna extinction, and no margin for its end), the start of the Holocene (the end of the Younger Dryas).
 - First turtles: no margin on "220 million years", and *Pappochelys* and *Eunotosaurus* blur what counts as the first.
+- Hadean magnetic field (4.2 Ga, Jack Hills zircons): added, then removed: no margin, and its very existence is disputed.
+- Close pass of the Large Magellanic Cloud (about 50 Ma): added, then removed: no source gives a margin. The encounter of the two Magellanic Clouds (147 ± 33 Ma, Zivick et al. 2018) could replace it once that paper is read.
+- Jezero crater lake and delta on Mars: no source dates them.
+- Krakatoa: replaced by Tambora, stronger, and the cause of the year without a summer. Hekla 5, Mount St Helens and SN 1181: too modest at this scale.
+- First powered flight: the first man on the Moon stands for flight and space.
+- Oldest microfossils (Strelley Pool, Apex Chert, Nuvvuagittuq): the stromatolites and the earliest evidence of life are enough.
+- Ozone layer: no reliable date for when it became protective.
+- GW190521, GRB 080319B, the El Gordo cluster collision: curiosities. The decline of star formation: it lasts until today and repeats the golden age of star births.
+- Recent science and technology: penicillin, the DNA double helix, the Hubble Space Telescope, Voyager 1 leaving the heliosphere, ʻOumuamua, Mendeleev's periodic table, the Trinity test, the eradication of smallpox, the human genome, the Higgs boson, the birth of the Web.
+- Politics: the French Revolution (refused four times), the fall of the Western Roman Empire (the Roman Empire card covers it).
+- Left out on the assistant's advice, never discussed further, so open to reconsideration: the late veneer (too abstract), the South Pole–Aitken basin (date too uncertain), Olympus Mons (built over too long a time), Homo rudolfensis, ergaster, georgicus and heidelbergensis (disputed taxonomy), Socrates and Plato (morals and politics, off topic), Thales' eclipse (disputed by historians), the Antikythera mechanism (anecdotal).
 - Not rejected, kept in reserve: *Quetzalcoatlus* (sourced, but 69 to 66 Ma is already crowded); mosasaurs, *Basilosaurus*, *Gastornis*, *Megatherium*, the birth of Iceland and the Great Barrier Reef were not researched yet.
 
 ### Sources of events and geological periods
