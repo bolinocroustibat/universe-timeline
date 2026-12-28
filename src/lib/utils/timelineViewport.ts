@@ -1,8 +1,10 @@
 import {
+	FLIGHT_FIT_RATIO,
 	TIME_CONSTANTS,
 	TIMELINE_EDGE_PADDING_RATIO,
 	ZOOM_SCALES,
 } from "#lib/constants/index.js"
+import type { EventDateRange } from "#lib/utils/eventSpan.js"
 
 /**
  * The zoom level whose span is closest to `viewportYearSpan`, on a log scale: while a
@@ -127,4 +129,19 @@ export function getCenteredLeftEdgeOffset(
 	viewportYearSpan: number,
 ): number {
 	return getAnchoredLeftEdgeOffset(centerYear, 0.5, viewportYearSpan)
+}
+
+/**
+ * The deepest zoom level at which an event's dates, margins included, take at most
+ * FLIGHT_FIT_RATIO of the screen: where a flight to it lands. A level rather than a
+ * free span, so the view lands on graduations the zoom buttons know.
+ */
+export function getFitZoomLevel(range: EventDateRange): number {
+	const extent = Math.max(0, range.end - range.start)
+	let level = ZOOM_SCALES[0].level
+	for (const scale of ZOOM_SCALES) {
+		if (scale.viewportYearSpan * FLIGHT_FIT_RATIO < extent) break
+		level = scale.level
+	}
+	return level
 }

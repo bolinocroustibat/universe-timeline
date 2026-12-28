@@ -208,3 +208,16 @@ export const EVENT_HATCH_ANGLES_DEG = [
  * screen, so only its visible part (plus this margin) is drawn.
  */
 export const EVENT_HILL_VIEW_MARGIN_PX = 40
+
+/**
+ * Flight to an event (timelineFlight.ts): how far out it zooms on its way (ρ of van Wijk
+ * and Nuij's path, √2 as in Google Earth and d3), and how long it takes: in step with
+ * the path's length (ms per unit, a zoom by e^ρ), within bounds (ms).
+ */
+export const FLIGHT_RHO = Math.SQRT2
+export const FLIGHT_MS_PER_PATH_UNIT = 200
+export const FLIGHT_MIN_MS = 700
+export const FLIGHT_MAX_MS = 2_400
+
+/** Share of the screen's width an event's dates (margins included) take when flown to. */
+export const FLIGHT_FIT_RATIO = 0.6

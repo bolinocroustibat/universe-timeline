@@ -1,0 +1,90 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bouton « Surprends-moi »</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: icon review for the app's maintainer
+   IDEA candidate dice for the Surprise me button, drawn in the same hand as the sun, the moon and the ammonite
+   PICTURE each icon large, then at true size in a real header, day and night, on and off
+   COLOUR the app's Atlas palette, both themes shown side by side
+   TYPE Fraunces + Inter, as in the app
+   LAYOUT grid of icon plates, 3 columns on laptop, 2 at 720px, 1 on phone */
+:root{color-scheme:light dark;--bg:light-dark(#f4efe6,#15181f);--surface:light-dark(#ebe4d7,#1b1f27);--border:light-dark(#d6ccba,#3c4150);--muted:light-dark(#5c5349,#a8a092);--ink:light-dark(#1f1b16,#ebe4d6);--accent:light-dark(#b4361c,#e8775a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(24px,3.5vw,44px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+h1{font:600 clamp(28px,4vw,42px)/1.05 Fraunces,Georgia,serif;letter-spacing:-.02em;margin:0 0 12px}
+h2{font:600 20px/1.15 Fraunces,Georgia,serif;margin:0}
+p{margin:0 0 10px;max-width:68ch}
+.bar{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;margin-top:14px;font-size:15px}
+.bar label{display:flex;gap:8px;align-items:center;cursor:pointer}
+.bar input{width:18px;height:18px;accent-color:var(--accent)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.plate{border:1px solid var(--ink);background:var(--surface);display:flex;flex-direction:column}
+.big{display:grid;place-items:center;height:150px;border-bottom:1px solid var(--border);color:var(--ink);background:var(--bg)}
+.big svg{width:104px;height:104px}
+.body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.body p{font-size:14px;margin:0;color:var(--muted)}
+.num{font-weight:600;color:var(--accent);margin-right:6px}
+.real{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);margin-top:auto;border:1px solid var(--border)}
+.side{padding:10px;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.side small{font-size:12px}
+.light{--bg:#f4efe6;--border:#d6ccba;--muted:#5c5349;--ink:#1f1b16;--accent:#b4361c;background:#f4efe6;color:#1f1b16}
+.dark{--bg:#15181f;--border:#3c4150;--muted:#a8a092;--ink:#ebe4d6;--accent:#e8775a;background:#15181f;color:#ebe4d6}
+.row{display:flex;gap:8px;align-items:center}
+.btn{width:32px;height:26px;display:grid;place-items:center;border:1px solid var(--border);background:none;padding:0;cursor:pointer;color:var(--muted);opacity:.55}
+.btn:hover{color:var(--ink);opacity:1}
+.btn[aria-pressed=true]{color:var(--ink);opacity:1;background:color-mix(in srgb,var(--accent) 16%,transparent);box-shadow:inset 0 -2px 0 var(--accent)}
+.btn svg{width:18px;height:18px;overflow:visible}
+.theme{display:inline-flex;border:1px solid var(--border)}
+.theme .btn{border:0}
+.theme .btn+.btn{border-left:1px solid var(--border)}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.grid{grid-template-columns:minmax(0,1fr)}}
+</style>
+
+<section class="band"><div class="wrap">
+<h1>Dés pour le bouton « Surprends-moi »</h1>
+<p>Le bouton tire un événement au hasard, y vole et déplie sa carte (TODO 37). Comme le soleil, la lune et l'ammonite : trait de 1,3, hachures à 45°, boîte de 24 px rendue à 18. Chaque planche montre le dé en grand, puis à taille réelle dans l'en-tête, de jour et de nuit, à côté de l'ammonite et du sélecteur de thème. Ce n'est pas un interrupteur : il reste estompé jusqu'au survol.</p>
+<p><b>Choix (28 décembre 2026) : la face aux gros points (5)</b>, dans <code>SurpriseButton.svelte</code>. Le dé en perspective (2), essayé d’abord, ne se lisait pas comme un dé à taille réelle : points trop petits, cube pris pour une boîte.</p>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap grid" id="grid"></div></section>
+
+<script>
+{
+let uid=0;
+const S='stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"';
+const hatch=id=>`<pattern id="${id}" width="2.6" height="2.6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="0.9" height="2.6" fill="currentColor"/></pattern>`;
+const pip=(x,y,r=1.35)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="currentColor"/>`;
+const DICE=[
+{n:"Face cinq",d:"Une face vue de dessus, cinq points. La plus simple, mais à 18 px elle se lit autant comme une grille de points que comme un dé.",
+ f:h=>`<rect x="4.5" y="4.5" width="15" height="15" rx="2.6" fill="none" ${S}/>${[[8.6,8.6],[15.4,8.6],[12,12],[8.6,15.4],[15.4,15.4]].map(([x,y])=>pip(x,y)).join("")}`},
+{n:"Dé en perspective",d:"Un cube vu de son coin, le dessus hachuré comme le soleil, deux et trois points sur les côtés. Essayé d’abord : à taille réelle, les points ne se voient pas et le cube passe pour une boîte.",
+ f:h=>`<path d="M12 2.8L20 7.2L12 11.6L4 7.2Z" fill="url(#${h})" ${S}/><path d="M4 7.2L12 11.6V21.2L4 16.8ZM12 11.6L20 7.2V16.8L12 21.2Z" fill="none" ${S}/>${[[6.6,11.6],[9.4,16.6],[14.2,12.9],[16,14.2],[17.8,15.5]].map(([x,y])=>pip(x,y,1.05)).join("")}`},
+{n:"Dé lancé",d:"Une face penchée, trois points en diagonale : le dé en train de rouler. Plus vivant, mais penché il détonne à côté des autres boutons, tous droits.",
+ f:h=>`<g transform="rotate(-14 12 12)"><rect x="5" y="5" width="14" height="14" rx="2.6" fill="none" ${S}/>${pip(8.8,8.8)}${pip(12,12)}${pip(15.2,15.2)}</g>`},
+{n:"Cube aux points en perspective",d:"Le cube sans hachures, un point sur le dessus, deux et trois sur les côtés, en ellipses posées sur chaque face. Plus lisible que le 2, encore chargé à 18 px.",
+ f:h=>{const f=(ox,oy,ux,uy,vx,vy,a,b,rx,ry,rot)=>{const x=ox+a*ux+b*vx,y=oy+a*uy+b*vy;return `<ellipse cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" rx="${rx}" ry="${ry}" transform="rotate(${rot} ${x.toFixed(2)} ${y.toFixed(2)})" fill="currentColor"/>`};
+  const t=(a,b)=>f(3.5,7.2,8.5,-4.7,8.5,4.7,a,b,1.9,1.1,0),l=(a,b)=>f(3.5,7.2,8.5,4.7,0,9.6,a,b,1.05,1.6,29),r=(a,b)=>f(12,11.9,8.5,-4.7,0,9.6,a,b,1.05,1.6,-29);
+  return `<path d="M12 2.5L20.5 7.2L12 11.9L3.5 7.2Z" fill="none" ${S}/><path d="M3.5 7.2L12 11.9V21.5L3.5 16.8ZM12 11.9L20.5 7.2V16.8L12 21.5Z" fill="none" ${S}/>${t(.5,.5)}${l(.28,.28)}${l(.72,.72)}${r(.25,.75)}${r(.5,.5)}${r(.75,.25)}`}},
+{n:"Face aux gros points",d:"La face cinq, plus grande et aux points plus gros : à 18 px, elle se lit tout de suite comme un dé.",
+ f:h=>`<rect x="3.5" y="3.5" width="17" height="17" rx="3" fill="none" ${S}/>${[[8,8],[16,8],[12,12],[8,16],[16,16]].map(([x,y])=>pip(x,y,1.75)).join("")}`},
+{n:"Deux dés",d:"Deux dés lancés, l’un sur l’autre : l’icône classique du hasard. Les points deviennent minuscules à 18 px.",
+ f:h=>`<g transform="rotate(-12 8 14)"><rect x="2.5" y="8.5" width="11" height="11" rx="2.2" fill="none" ${S}/>${pip(5.6,11.6,1.2)}${pip(8,14,1.2)}${pip(10.4,16.4,1.2)}</g><g transform="rotate(14 16 9)"><rect x="11" y="3.5" width="10.5" height="10.5" rx="2.2" fill="var(--bg)" ${S}/>${pip(13.6,6.1,1.2)}${pip(18.9,11.4,1.2)}</g>`},
+];
+const b=8.6/(2.3*2*Math.PI),r=t=>1.1+b*t,T=2.3*2*Math.PI;let sp="";for(let t=0;t<=T;t+=.15){sp+=(sp?"L":"M")+(12+r(t)*Math.cos(t)).toFixed(2)+" "+(12+r(t)*Math.sin(t)).toFixed(2);}
+const ammonite=()=>`<svg viewBox="0 0 24 24"><path d="${sp}" fill="none" ${S}/></svg>`;
+const SUN=Array.from({length:12},(_,i)=>`<line x1="12" y1="${i%2?3.4:1.8}" x2="12" y2="5.2" transform="rotate(${i*30} 12 12)"/>`).join("");
+const sun=()=>{const id="s"+uid++;return `<svg viewBox="0 0 24 24"><defs>${hatch(id)}</defs><circle cx="12" cy="12" r="4.6" fill="url(#${id})" stroke="currentColor" stroke-width="1.3"/><g stroke="currentColor" stroke-width="1.3" stroke-linecap="round">${SUN}</g></svg>`};
+const moon=()=>{const id="m"+uid++;return `<svg viewBox="0 0 24 24"><defs>${hatch(id)}</defs><path d="M15.8 3.6a8.6 8.6 0 1 0 4.6 12.1A7 7 0 0 1 15.8 3.6Z" fill="url(#${id})" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>`};
+const icon=i=>{const h="h"+uid++;return `<svg viewBox="0 0 24 24" aria-hidden="true"><defs>${hatch(h)}</defs>${DICE[i].f(h)}</svg>`};
+const side=(i,cls,label)=>`<div class="side ${cls}"><div class="row"><button class="btn" aria-label="Surprends-moi">${icon(i)}</button><span class="btn" aria-pressed="true">${ammonite()}</span><span class="theme"><span class="btn" aria-pressed="${cls==="light"}">${sun()}</span><span class="btn" aria-pressed="${cls==="dark"}">${moon()}</span></span></div><small>${label}</small></div>`;
+document.getElementById("grid").innerHTML=DICE.map((d,i)=>`<article class="plate"><div class="big">${icon(i)}</div><div class="body"><h2><span class="num">${i+1}</span>${d.n}${i===4?" · retenu":""}</h2><p>${d.d}</p><div class="real">${side(i,"light","Jour")}${side(i,"dark","Nuit")}</div></div></article>`).join("");
+}
+</script>

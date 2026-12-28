@@ -1,6 +1,6 @@
 <script lang="ts">
 import { onMount } from "svelte"
-import { cubicOut } from "svelte/easing"
+import { cubicInOut, cubicOut } from "svelte/easing"
 import { Tween } from "svelte/motion"
 import { MediaQuery } from "svelte/reactivity"
 import Zoom from "#lib/components/footer/Zoom.svelte"
@@ -21,6 +21,7 @@ import {
 import { debugEnabled } from "#lib/stores/debugStore.js"
 import { yearsPerPixel as yearsPerPixelStore } from "#lib/stores/viewportStore.js"
 import { zoomLevel } from "#lib/stores/zoomStore.js"
+import type { EventDateRange } from "#lib/utils/eventSpan.js"
 import {
 	cancelPointerClicks,
 	forgetPointerClick,
@@ -32,6 +33,7 @@ import {
 	wheelDeltaToTimelinePanDelta,
 	wheelDeltaToZoomDelta,
 } from "#lib/utils/timelineCoordinates.js"
+import { createFlight, getFlightDurationMs } from "#lib/utils/timelineFlight.js"
 import {
 	computeNavigatorThumb,
 	getTimelineTotalSpan,
@@ -47,6 +49,7 @@ import {
 	clampLeftEdgeOffset,
 	getAnchoredLeftEdgeOffset,
 	getCenteredLeftEdgeOffset,
+	getFitZoomLevel,
 	getMinLeftEdgeOffset,
 	getNearestZoomLevel,
 	interpolateYearSpan,
@@ -119,10 +122,16 @@ function handleSelectionChange(next: {
 	selection = next
 }
 
-// A link that opens a card without a position (e.g. ?event=3): centre on its date
-function centerOn(year: number): void {
+// A link that opens a card without a position (e.g. ?event=3): centre on its date. An
+// event linked without a zoom is also fitted on screen, at once: there is no view yet
+// to fly from
+function centerOn(year: number, fit?: EventDateRange): void {
 	if (initialUrlState.centerYear !== undefined) return
 	finishZoomAnimation()
+	if (fit && initialUrlState.zoomLevel === undefined) {
+		$zoomLevel = getFitZoomLevel(fit)
+		yearSpanTween.set(currentScale.viewportYearSpan, { duration: 0 })
+	}
 	leftEdgeYearOffset = getCenteredLeftEdgeOffset(year, viewportYearSpan)
 }
 // Wheel zoom pacing; not reactive, only read by the wheel handler
@@ -219,6 +228,7 @@ onMount(() => {
 	// like the on-screen arrows held down: from keydown until the key is released.
 	const handleKeydown = (event: KeyboardEvent) => {
 		if (event.key === "Escape") {
+			cancelFlight()
 			contentInstance?.deselectCards()
 			return
 		}
@@ -264,6 +274,7 @@ onMount(() => {
 		window.removeEventListener("keyup", handleKeyup)
 		window.removeEventListener("blur", stopKeyboardPan)
 		stopPanning()
+		stopFlight()
 	}
 })
 
@@ -301,8 +312,80 @@ $effect(() => {
  * anything else moves it (a drag, the arrows, the navigator…).
  */
 function finishZoomAnimation(): void {
+	cancelFlight()
 	zoomAnchor = null
 	yearSpanTween.set(currentScale.viewportYearSpan, { duration: 0 })
+}
+
+// The flight to an event under way (its animation frame), if any
+let flightFrame: number | null = null
+
+/** Stops the flight under way where it is; true if there was one */
+function stopFlight(): boolean {
+	if (flightFrame === null) return false
+	cancelAnimationFrame(flightFrame)
+	flightFrame = null
+	return true
+}
+
+/**
+ * Cancels the flight under way, without landing: the view settles on the zoom level
+ * nearest to where it is, around the same centre year.
+ */
+function cancelFlight(): void {
+	if (!stopFlight()) return
+	const year = centerYear
+	yearSpanTween.set(currentScale.viewportYearSpan, { duration: 0 })
+	leftEdgeYearOffset = getCenteredLeftEdgeOffset(year, viewportYearSpan)
+}
+
+/**
+ * Flies to an event: zooms out, pans and zooms back in (timelineFlight.ts), landing on
+ * the deepest level that fits its dates, centred on it, then calls `onLanded`. Any
+ * gesture cancels the flight on the way, and `onLanded` is not called.
+ */
+function flyToEvent(range: EventDateRange, onLanded: () => void): void {
+	stopFlight()
+	zoomAnchor = null
+	const level = getFitZoomLevel(range)
+	const toSpan = getZoomScale(level).viewportYearSpan
+	const toLeftEdgeOffset = getCenteredLeftEdgeOffset(range.center, toSpan)
+
+	const land = (): void => {
+		flightFrame = null
+		$zoomLevel = level
+		yearSpanTween.set(toSpan, { duration: 0 })
+		leftEdgeYearOffset = toLeftEdgeOffset
+		onLanded()
+	}
+	if (reducedMotion.current || viewportWidth <= 0) {
+		land()
+		return
+	}
+
+	const flight = createFlight(
+		{ center: centerYear, span: viewportYearSpan },
+		{
+			center: TIME_CONSTANTS.START_YEAR + toLeftEdgeOffset + toSpan / 2,
+			span: toSpan,
+		},
+	)
+	const duration = getFlightDurationMs(flight.length)
+	const startTime = performance.now()
+	const step = (now: number): void => {
+		const t = (now - startTime) / duration
+		if (t >= 1) {
+			land()
+			return
+		}
+		const view = flight.at(cubicInOut(Math.max(0, t)))
+		// The zoom indicator follows the flight
+		$zoomLevel = getNearestZoomLevel(view.span)
+		yearSpanTween.set(view.span, { duration: 0 })
+		leftEdgeYearOffset = getCenteredLeftEdgeOffset(view.center, view.span)
+		flightFrame = requestAnimationFrame(step)
+	}
+	flightFrame = requestAnimationFrame(step)
 }
 let yearsPerPixel: number = $derived(
 	viewportWidth > 0 ? viewportYearSpan / viewportWidth : 0,
@@ -616,6 +699,7 @@ function performZoom(
 	anchorYear: number = centerYear,
 	screenFraction: number = 0.5,
 ) {
+	cancelFlight()
 	$zoomLevel = newZoomLevel
 	const newViewportYearSpan = getZoomScale(newZoomLevel).viewportYearSpan
 
@@ -744,6 +828,7 @@ function handleNavigatorTrackWidthChange(width: number) {
 				}}
 				onSelectionChange={handleSelectionChange}
 				onCenterOn={centerOn}
+				onFlyToEvent={flyToEvent}
 			/>
 
 			<!-- Navigation arrows -->

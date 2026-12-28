@@ -1,5 +1,8 @@
 import { describe, expect, test } from "bun:test"
 import {
+	FLIGHT_FIT_RATIO,
+	getZoomScale,
+	MAX_ZOOM_LEVEL,
 	TIME_CONSTANTS,
 	TIMELINE_EDGE_PADDING_RATIO,
 	ZOOM_SCALES,
@@ -11,6 +14,7 @@ import {
 	getAnchoredLeftEdgeOffset,
 	getCenteredLeftEdgeOffset,
 	getEdgePaddingYears,
+	getFitZoomLevel,
 	getNearestZoomLevel,
 	interpolateYearSpan,
 } from "#lib/utils/timelineViewport.js"
@@ -113,5 +117,35 @@ describe("interpolateYearSpan", () => {
 
 	test("halfway is the geometric middle, not the arithmetic one", () => {
 		expect(interpolateYearSpan(1000, 10, 0.5)).toBeCloseTo(100)
+	})
+})
+
+describe("getFitZoomLevel", () => {
+	const range = (start: number, end: number) => ({
+		start,
+		end,
+		center: (start + end) / 2,
+	})
+
+	test("lands a one-year event on the deepest level", () => {
+		expect(getFitZoomLevel(range(1969, 1969))).toBe(MAX_ZOOM_LEVEL)
+	})
+
+	test("takes the deepest level that holds the event's dates", () => {
+		const extent = 40_000_000
+		const level = getFitZoomLevel(range(-100_000_000, -100_000_000 + extent))
+		const span = getZoomScale(level).viewportYearSpan
+		expect(span * FLIGHT_FIT_RATIO).toBeGreaterThanOrEqual(extent)
+		if (level < MAX_ZOOM_LEVEL) {
+			expect(
+				getZoomScale(level + 1).viewportYearSpan * FLIGHT_FIT_RATIO,
+			).toBeLessThan(extent)
+		}
+	})
+
+	test("keeps the widest level for an event wider than the screen", () => {
+		expect(getFitZoomLevel(range(-13_800_000_000, 0))).toBe(
+			ZOOM_SCALES[0].level,
+		)
 	})
 })

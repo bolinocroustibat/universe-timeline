@@ -1,6 +1,7 @@
 <script lang="ts">
 import * as Sentry from "@sentry/sveltekit"
-import { onMount } from "svelte"
+import { onMount, untrack } from "svelte"
+import { get } from "svelte/store"
 import type { TransitionConfig } from "svelte/transition"
 import { fetchEvents, fetchGeologicalPeriods } from "#lib/api.js"
 import CardImageDuotoneFilters from "#lib/components/main/content/events/CardImageDuotoneFilters.svelte"
@@ -12,6 +13,7 @@ import { STAGE_GAP_PX } from "#lib/constants/index.js"
 import { contentDebug, debugEnabled } from "#lib/stores/debugStore.js"
 import { displaySettings } from "#lib/stores/displayStore.js"
 import { currentLocale } from "#lib/stores/localeStore.js"
+import { surpriseRequests } from "#lib/stores/surpriseStore.js"
 import type { Event, GeologicalPeriod } from "#lib/types/index.js"
 import {
 	type DebugSection,
@@ -26,7 +28,11 @@ import {
 	buildEventLayouts,
 	sortLayoutsForPainting,
 } from "#lib/utils/eventLayout.js"
-import { getEventDateRange, isEventRangeVisible } from "#lib/utils/eventSpan.js"
+import {
+	type EventDateRange,
+	getEventDateRange,
+	isEventRangeVisible,
+} from "#lib/utils/eventSpan.js"
 import {
 	buildGeologicalPeriodIndex,
 	buildVisibleGeologicalPeriodLayouts,
@@ -35,6 +41,7 @@ import {
 } from "#lib/utils/geologicalPeriodLayout.js"
 import { formatSourcesLine } from "#lib/utils/sourcesFormat.js"
 import { getClampedSpanPosition } from "#lib/utils/spanPosition.js"
+import { pickSurpriseEvent } from "#lib/utils/surpriseEvent.js"
 import { computeTimelineStage } from "#lib/utils/timelineStage.js"
 
 interface Props {
@@ -51,8 +58,13 @@ interface Props {
 		eventId: number | null
 		periodId: number | null
 	}) => void
-	/** Asks to centre the view on a year (the date of the card opened from a link) */
-	onCenterOn?: (year: number) => void
+	/**
+	 * Asks to centre the view on a year (the date of the card opened from a link), and
+	 * for an event, to fit its dates on screen (`fit`) when the link gives no zoom
+	 */
+	onCenterOn?: (year: number, fit?: EventDateRange) => void
+	/** Asks to fly to an event's dates, then calls `onLanded` once there */
+	onFlyToEvent?: (range: EventDateRange, onLanded: () => void) => void
 }
 
 let {
@@ -65,6 +77,7 @@ let {
 	initialSelection,
 	onSelectionChange,
 	onCenterOn,
+	onFlyToEvent,
 }: Props = $props()
 
 let contentElement: HTMLDivElement | undefined = $state()
@@ -324,8 +337,9 @@ function openInitialSelection(): void {
 	const { eventId, periodId } = initialSelection ?? {}
 	const event = events.find((candidate) => candidate.id === eventId)
 	if (event) {
+		const range = getEventDateRange(event)
 		selection = { kind: "event", id: event.id }
-		onCenterOn?.(getEventDateRange(event).center)
+		onCenterOn?.(range.center, range)
 		return
 	}
 	const period = geologicalPeriods.find(
@@ -356,6 +370,29 @@ $effect(() => {
 		periodId: selectedGeologicalPeriodId,
 	})
 })
+
+// Surprise me: each new press on the die (one made while loading waits for the data)
+// closes the open card, draws an event not drawn yet and flies to it, where its card
+// unfolds
+let handledSurpriseRequest = get(surpriseRequests)
+let drawnSurpriseIds: ReadonlySet<number> = new Set()
+$effect(() => {
+	const request = $surpriseRequests
+	if (request === handledSurpriseRequest || isLoading) return
+	handledSurpriseRequest = request
+	untrack(flyToSurpriseEvent)
+})
+
+function flyToSurpriseEvent(): void {
+	const picked = pickSurpriseEvent(events, drawnSurpriseIds, selectedEventId)
+	if (!picked) return
+	drawnSurpriseIds = picked.drawnIds
+	const { event } = picked
+	deselectCards()
+	onFlyToEvent?.(getEventDateRange(event), () => {
+		selection = { kind: "event", id: event.id }
+	})
+}
 
 // Clicking the selected card again puts it back in the pile
 function handleEventClick(eventId: number) {
