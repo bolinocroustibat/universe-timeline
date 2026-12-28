@@ -2327,7 +2327,19 @@
 				"label": "Helmi et al. 2018, Nature",
 				"url": "https://doi.org/10.1038/s41586-018-0625-x"
 			}
-		]
+		],
+		"image": {
+			"file": "gaia-enceladus-debris.webp",
+			"width": 600,
+			"height": 542,
+			"alt": {
+				"en": "Artist's view based on a simulation: the stars left by Gaia-Enceladus, on long orbits around the disc of the Milky Way",
+				"fr": "Vue d'artiste d'après une simulation : les étoiles laissées par Gaia-Encelade, sur de longues orbites autour du disque de la Voie lactée"
+			},
+			"author": "ESA (artist’s impression and composition); Koppelman, Villalobos and Helmi (simulation)",
+			"licence": "CC BY-SA 3.0 IGO",
+			"url": "https://commons.wikimedia.org/wiki/File:Simulated_Gaia-Enceladus_debris.jpg"
+		}
 	},
 	{
 		"id": 93,
@@ -3677,7 +3689,19 @@
 				"label": "Mayor & Queloz 1995, Nature",
 				"url": "https://doi.org/10.1038/378355a0"
 			}
-		]
+		],
+		"image": {
+			"file": "ohp-193-telescope.webp",
+			"width": 600,
+			"height": 580,
+			"alt": {
+				"en": "The 1.93 m telescope of the Haute-Provence Observatory, with which 51 Pegasi b was discovered",
+				"fr": "Le télescope de 1,93 m de l'Observatoire de Haute-Provence, avec lequel 51 Pegasi b a été découverte"
+			},
+			"author": "José Rodrigues",
+			"licence": "CC BY-SA 4.0",
+			"url": "https://commons.wikimedia.org/wiki/File:OHP_T193_Pano.jpg"
+		}
 	},
 	{
 		"id": 140,
@@ -4897,7 +4921,19 @@
 				"label": "Nepal et al. 2024, Astronomy & Astrophysics",
 				"url": "https://doi.org/10.1051/0004-6361/202348365"
 			}
-		]
+		],
+		"image": {
+			"file": "milky-way-bar.webp",
+			"width": 600,
+			"height": 600,
+			"alt": {
+				"en": "Artist's view of the Milky Way seen from outside, with its central bar and spiral arms",
+				"fr": "Vue d'artiste de la Voie lactée vue de l'extérieur, avec sa barre centrale et ses bras spiraux"
+			},
+			"author": "NASA/JPL-Caltech/ESO/R. Hurt",
+			"licence": "public domain",
+			"url": "https://commons.wikimedia.org/wiki/File:Artist%E2%80%99s_impression_of_the_Milky_Way.jpg"
+		}
 	},
 	{
 		"id": 179,
@@ -7638,7 +7674,20 @@
 				"label": "Liu et al. 2022, Nature",
 				"url": "https://doi.org/10.1038/s41586-022-04535-1"
 			}
-		]
+		],
+		"image": {
+			"file": "nice-model.webp",
+			"width": 600,
+			"height": 201,
+			"fit": "contain",
+			"alt": {
+				"en": "Simulation of the Nice model in three steps: the giant planets, then the disc of small bodies scattered when their orbits change",
+				"fr": "Simulation du modèle de Nice en trois temps : les planètes géantes, puis le disque de petits corps dispersé quand leurs orbites changent"
+			},
+			"author": "AstroMark",
+			"licence": "CC BY-SA 3.0",
+			"url": "https://commons.wikimedia.org/wiki/File:Lhborbits.png"
+		}
 	},
 	{
 		"id": 262,
@@ -7902,7 +7951,19 @@
 				"label": "Wikipedia: Galactic Center",
 				"url": "https://en.wikipedia.org/wiki/Galactic_Center"
 			}
-		]
+		],
+		"image": {
+			"file": "fermi-bubbles.webp",
+			"width": 600,
+			"height": 338,
+			"alt": {
+				"en": "Artist's view of the Fermi bubbles, two lobes of gas rising above and below the plane of the Milky Way",
+				"fr": "Vue d'artiste des bulles de Fermi, deux lobes de gaz qui s'élèvent au-dessus et au-dessous du plan de la Voie lactée"
+			},
+			"author": "NASA Goddard Space Flight Center from Greenbelt, MD, USA",
+			"licence": "public domain",
+			"url": "https://commons.wikimedia.org/wiki/File:Fermi_Bubble_Graphic_(5161800891).jpg"
+		}
 	},
 	{
 		"id": 272,
@@ -8031,7 +8092,19 @@
 				"label": "Merle et al. 2014, Meteoritics & Planetary Science",
 				"url": "https://doi.org/10.1111/maps.12395"
 			}
-		]
+		],
+		"image": {
+			"file": "mare-imbrium.webp",
+			"width": 600,
+			"height": 600,
+			"alt": {
+				"en": "The Imbrium basin on the Moon seen by the Lunar Reconnaissance Orbiter: a plain of dark lava ringed by mountains",
+				"fr": "Le bassin d'Imbrium sur la Lune vu par la sonde Lunar Reconnaissance Orbiter : une plaine de lave sombre cerclée de montagnes"
+			},
+			"author": "NASA (image by Lunar Reconnaissance Orbiter)",
+			"licence": "public domain",
+			"url": "https://commons.wikimedia.org/wiki/File:Mare_Imbrium_(LRO).png"
+		}
 	},
 	{
 		"id": 276,
@@ -8060,7 +8133,19 @@
 				"label": "Wikipedia: Chang'e 5",
 				"url": "https://en.wikipedia.org/wiki/Chang%27e_5"
 			}
-		]
+		],
+		"image": {
+			"file": "change-5-soil.webp",
+			"width": 600,
+			"height": 368,
+			"alt": {
+				"en": "Two vials of lunar soil brought back by Chang'e 5, next to a 1 cm cube",
+				"fr": "Deux fioles de sol lunaire rapporté par Chang'e 5, à côté d'un cube de 1 cm"
+			},
+			"author": "Hui Ren",
+			"licence": "CC BY 4.0",
+			"url": "https://commons.wikimedia.org/wiki/File:Chang%27e-5_soil_samples.png"
+		}
 	},
 	{
 		"id": 277,
@@ -8089,7 +8174,19 @@
 				"label": "Strom et al. 1994, Journal of Geophysical Research",
 				"url": "https://doi.org/10.1029/94je00388"
 			}
-		]
+		],
+		"image": {
+			"file": "venus-magellan.webp",
+			"width": 600,
+			"height": 600,
+			"alt": {
+				"en": "Venus mapped by the radar of the Magellan probe: lava plains, ridges and fractures, and almost no craters",
+				"fr": "Vénus cartographiée par le radar de la sonde Magellan : plaines de lave, rides et fractures, et presque aucun cratère"
+			},
+			"author": "NASA/JPL",
+			"licence": "public domain",
+			"url": "https://commons.wikimedia.org/wiki/File:Venus_globe.jpg"
+		}
 	},
 	{
 		"id": 278,
@@ -8114,7 +8211,19 @@
 				"label": "Wikipedia: Cerberus Fossae",
 				"url": "https://en.wikipedia.org/wiki/Cerberus_Fossae"
 			}
-		]
+		],
+		"image": {
+			"file": "cerberus-fossae.webp",
+			"width": 600,
+			"height": 375,
+			"alt": {
+				"en": "A fissure of Cerberus Fossae on Mars seen by the HiRISE camera, with dark material and lava flows around it",
+				"fr": "Une fissure de Cerberus Fossae sur Mars vue par la caméra HiRISE, entourée de matériaux sombres et de coulées de lave"
+			},
+			"author": "Jim Secosky / WolfmanSF modified NASA / JPL/ University of Arizona image.",
+			"licence": "public domain",
+			"url": "https://commons.wikimedia.org/wiki/File:Cerberus_Fossae_dark_emission.JPG"
+		}
 	},
 	{
 		"id": 279,
@@ -8563,7 +8672,19 @@
 				"label": "Wikipedia: GW150914",
 				"url": "https://en.wikipedia.org/wiki/GW150914"
 			}
-		]
+		],
+		"image": {
+			"file": "ligo-hanford.webp",
+			"width": 600,
+			"height": 400,
+			"alt": {
+				"en": "The LIGO detector at Hanford, Washington, from the air: one of its two 4 km arms runs across the desert",
+				"fr": "Le détecteur LIGO de Hanford, dans l'État de Washington, vu d'avion : l'un de ses deux bras de 4 km traverse le désert"
+			},
+			"author": "LIGO Laboratory",
+			"licence": "public domain",
+			"url": "https://commons.wikimedia.org/wiki/File:LIGO_Hanford_aerial_05.jpg"
+		}
 	},
 	{
 		"id": 293,
@@ -8592,7 +8713,20 @@
 				"label": "Wikipedia: GW170817",
 				"url": "https://en.wikipedia.org/wiki/GW170817"
 			}
-		]
+		],
+		"image": {
+			"file": "kilonova-ngc-4993.webp",
+			"width": 600,
+			"height": 641,
+			"fit": "contain",
+			"alt": {
+				"en": "The galaxy NGC 4993 seen by Hubble, and the kilonova fading from 22 to 28 August 2017",
+				"fr": "La galaxie NGC 4993 vue par Hubble, et la kilonova qui pâlit du 22 au 28 août 2017"
+			},
+			"author": "NASA and ESA, A.J. Levan, N.R. Tanvir, A. Fruchter and O. Fox",
+			"licence": "CC BY 4.0",
+			"url": "https://commons.wikimedia.org/wiki/File:Hubble_observes_first_kilonova.jpg"
+		}
 	},
 	{
 		"id": 294,
