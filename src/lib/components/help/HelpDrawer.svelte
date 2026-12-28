@@ -3,7 +3,9 @@ import { fade, fly } from "svelte/transition"
 import Credits from "#lib/components/footer/Credits.svelte"
 import InstallButton from "#lib/components/header/InstallButton.svelte"
 import StrataToggle from "#lib/components/header/StrataToggle.svelte"
+import SurpriseButton from "#lib/components/header/SurpriseButton.svelte"
 import EventAnatomyFigure from "#lib/components/help/EventAnatomyFigure.svelte"
+import HelpZoomFigure from "#lib/components/help/HelpZoomFigure.svelte"
 import LegendGlyph, {
 	type LegendGlyphKind,
 } from "#lib/components/help/LegendGlyph.svelte"
@@ -13,8 +15,9 @@ import { currentLocale } from "#lib/stores/localeStore.js"
 import type { LocalizedText } from "#lib/types/index.js"
 
 /**
- * The help drawer, under the header on the right: how to read the timeline (an event
- * dissected, the legend, zooming), Earth's history and the sources.
+ * The help drawer, under the header on the right: zooming as its introduction, then how
+ * to read an event (one dissected, the legend), drawing a random one (the die), showing
+ * Earth's history and the sources. Written as a user's guide, not in the imperative.
  */
 
 interface Props {
@@ -27,11 +30,20 @@ const ISSUES_URL =
 	"https://github.com/bolinocroustibat/universe-timeline/issues"
 
 const text = {
-	title: { en: "How to read the timeline", fr: "Comment lire la frise" },
+	title: { en: "How to use the timeline", fr: "Comment utiliser la frise" },
+	zoom: {
+		en: "As on a map, the closer you zoom, the more you see: from afar, only the major events show, and the others appear as you zoom in. Zooming works with the mouse wheel, by pinching the screen or with the controls at the bottom of the screen:",
+		fr: "Comme sur une carte, plus on zoome, plus on voit de détails : de loin, seuls les grands événements s'affichent, les autres apparaissent en zoomant. On zoome à la molette, en pinçant l'écran ou avec les commandes en bas de l'écran :",
+	},
+	scale: {
+		en: "Durations are to scale, so that all of human history fits in a thin sliver at the far right, visible only when zooming far in.",
+		fr: "Les durées sont à l'échelle, si bien que toute l'histoire humaine tient dans un mince trait tout à droite, visible seulement en zoomant fortement.",
+	},
+	events: { en: "Reading an event", fr: "Lire un événement" },
 	close: { en: "Close help", fr: "Fermer l'aide" },
 	example: {
-		en: "Each event stands above the time axis, and the shape drawn beneath it shows how certain its dates are. Take the Cambrian explosion, whose start is dated far more precisely than its end:",
-		fr: "Chaque événement se tient au-dessus de l'axe du temps, et la forme dessinée sous lui montre à quel point ses dates sont sûres. Prenons l'explosion cambrienne, dont le début est bien mieux daté que la fin :",
+		en: "Each event stands above the time axis, and the shape drawn beneath it shows how certain its dates are. For example, the Cambrian explosion, whose start is dated far more precisely than its end:",
+		fr: "Chaque événement se tient au-dessus de l'axe du temps, et la forme dessinée sous lui montre à quel point ses dates sont sûres. Par exemple, l'explosion cambrienne, dont le début est bien mieux daté que la fin :",
 	},
 	shapes: {
 		en: "Depending on what is known of its dates, the shape changes:",
@@ -41,35 +53,37 @@ const text = {
 		en: "Colours and hatch directions carry no meaning: they only tell neighbouring events apart.",
 		fr: "Les couleurs et le sens des hachures ne codent rien : ils servent seulement à distinguer les événements voisins.",
 	},
-	earth: { en: "Earth's history", fr: "L'histoire de la Terre" },
-	strataTitle: {
-		en: "Show Earth's history.",
-		fr: "Affichez l'histoire de la Terre.",
+	earth: {
+		en: "Showing Earth's history",
+		fr: "Afficher l'histoire de la Terre",
 	},
 	strata: {
 		en: "This button shows its geological ages at the top of the timeline, from its formation 4.57 billion years ago to today.",
-		fr: "Ce bouton montre ses âges géologiques en haut de la frise, de sa formation il y a 4,57 milliards d'années à aujourd'hui.",
+		fr: "Ce bouton affiche ses âges géologiques en haut de la frise, de sa formation il y a 4,57 milliards d'années à aujourd'hui.",
 	},
 	chart: {
-		en: "Its divisions, their dates and colours follow geologists' international chart (International Commission on Stratigraphy).",
-		fr: "Ses grandes divisions, leurs dates et leurs couleurs suivent la charte internationale des géologues (Commission internationale de stratigraphie).",
+		en: "Its divisions, their dates and colours follow geologists' international chart.",
+		fr: "Ses grandes divisions, leurs dates et leurs couleurs suivent la charte internationale des géologues.",
 	},
 	fade: {
 		en: "The fade between two periods shows the uncertainty on the date of their boundary: the wider it is, the less precisely it is known. It spans ± 1.5 million years between the Cambrian and the Ordovician, but only ± 24,000 years between the Permian and the Triassic, so thin it only shows when you zoom far in.",
 		fr: "Le fondu entre deux périodes représente l'incertitude sur la date de leur limite : plus il est large, moins on la connaît précisément. Il s'étend sur ± 1,5 million d'années entre le Cambrien et l'Ordovicien, mais ± 24 000 ans seulement entre le Permien et le Trias, si fin qu'il n'apparaît qu'en zoomant fortement.",
 	},
-	zoomTitle: { en: "Zoom in to see more.", fr: "Zoomez pour en voir plus." },
-	zoomText: {
-		en: "From afar, only the major events show; others appear as you zoom in. The scale is linear: human history only shows when you zoom far in.",
-		fr: "De loin, seuls les grands événements s'affichent ; d'autres apparaissent à mesure que vous zoomez. L'échelle est linéaire : l'histoire humaine n'apparaît qu'en zoomant fortement.",
+	surpriseTitle: {
+		en: "Drawing a random event",
+		fr: "Tirer un événement au hasard",
+	},
+	surprise: {
+		en: "This button flies to an event drawn at random and opens its card.",
+		fr: "Ce bouton emmène vers un événement tiré au hasard et ouvre sa carte.",
 	},
 	sources: { en: "Sources", fr: "Sources" },
 	sourcesText: {
 		en: "Each event and each of Earth's periods rests on the most complete and reliable sources, most often the English Wikipedia article and the paper its dates depend on.",
 		fr: "Chaque événement et chaque période de la Terre s'appuient sur les sources les plus complètes et fiables, le plus souvent l'article Wikipédia en anglais et l'article scientifique dont dépendent ses dates.",
 	},
-	mistake: { en: "Found a mistake?", fr: "Une erreur ?" },
-	report: { en: "Report it on GitHub", fr: "Signalez-la sur GitHub" },
+	mistake: { en: "Found a mistake? It can be", fr: "Une erreur ?" },
+	report: { en: "reported on GitHub", fr: "La signaler sur GitHub" },
 } satisfies Record<string, LocalizedText>
 
 const anatomy: { label: string; term: LocalizedText; text: LocalizedText }[] = [
@@ -77,8 +91,8 @@ const anatomy: { label: string; term: LocalizedText; text: LocalizedText }[] = [
 		label: "1",
 		term: { en: "The event", fr: "L'événement" },
 		text: {
-			en: ": its name and dates. Click or tap it to read its description.",
-			fr: " : son nom et ses dates. Cliquez ou touchez-le pour lire sa description.",
+			en: ": its name and dates. Clicking or tapping it opens its description.",
+			fr: " : son nom et ses dates. Un clic ou un toucher ouvre sa description.",
 		},
 	},
 	{
@@ -116,8 +130,8 @@ const shapes: {
 		kind: "point",
 		term: { en: "Precise date", fr: "Date précise" },
 		text: {
-			en: "Or an uncertainty too small to see at this zoom: zoom in to see it.",
-			fr: "Ou incertitude trop petite pour être visible à ce zoom : zoomez pour la voir.",
+			en: "Or an uncertainty too small to see at this zoom: it shows when zooming in.",
+			fr: "Ou incertitude trop petite pour être visible à ce zoom : elle apparaît en zoomant.",
 		},
 	},
 	{
@@ -190,66 +204,74 @@ function handleKeydown(event: KeyboardEvent): void {
 			×
 		</button>
 	</div>
-	<p class="mt-0.5 mb-3 text-xs text-muted">{text.example[$currentLocale]}</p>
-
-	<EventAnatomyFigure />
-	<ol class="mt-2 grid gap-1.5 text-[12.5px]">
-		{#each anatomy as item (item.label)}
-			<li class="flex items-start gap-1.5">
-				<span class="callout">{item.label}</span>
-				<span><b class="font-semibold">{item.term[$currentLocale]}</b>{item.text[$currentLocale]}</span>
-			</li>
-		{/each}
-	</ol>
-
-	<p class="mt-4 text-[12.5px]">{text.shapes[$currentLocale]}</p>
-	<dl class="mt-1 grid gap-1 text-[12.5px]">
-		{#each shapes as shape (shape.kind)}
-			<div class="flex items-center gap-3">
-				<dt><LegendGlyph kind={shape.kind} /></dt>
-				<dd class="leading-snug">
-					<b class="block text-[13px] font-semibold">{shape.term[$currentLocale]}</b>
-					{shape.text[$currentLocale]}
-				</dd>
-			</div>
-		{/each}
-	</dl>
-	<p class="mt-1 text-xs text-muted">{text.inks[$currentLocale]}</p>
-
-	<p class="mt-4 border-l-2 border-accent bg-accent/10 px-3 py-2 text-[12.5px]">
-		<b class="font-semibold">{text.zoomTitle[$currentLocale]}</b>
-		{text.zoomText[$currentLocale]}
-	</p>
-
-	<div class="mt-4">
-		<section>
-			<h3>{text.earth[$currentLocale]}</h3>
-			<div class="grid gap-2 pt-2 text-[12.5px]">
-				<div class="flex items-start gap-3 border-l-2 border-accent bg-accent/10 px-3 py-2">
-					<div class="shrink-0"><StrataToggle /></div>
-					<p>
-						<b class="font-semibold">{text.strataTitle[$currentLocale]}</b>
-						{text.strata[$currentLocale]}
-					</p>
-				</div>
-				<p>{text.chart[$currentLocale]}</p>
-				<PeriodBoundaryFigure />
-				<p>{text.fade[$currentLocale]}</p>
-			</div>
-		</section>
-
-		<section>
-			<h3>{text.sources[$currentLocale]}</h3>
-			<div class="grid gap-2 pt-2 text-[12.5px]">
-				<p>{text.sourcesText[$currentLocale]}</p>
-				<p>
-					{text.mistake[$currentLocale]}
-					<a href={ISSUES_URL} target="_blank" rel="noopener noreferrer" class="text-accent underline-offset-2 hover:underline">
-						{text.report[$currentLocale]}</a>.
-				</p>
-			</div>
-		</section>
+	<div class="mt-2 mb-4 grid gap-2.5 text-[12.5px]">
+		<p>{text.zoom[$currentLocale]}</p>
+		<HelpZoomFigure />
+		<p>{text.scale[$currentLocale]}</p>
 	</div>
+
+	<section>
+		<h3>{text.events[$currentLocale]}</h3>
+		<p class="mt-1 mb-3 text-xs text-muted">{text.example[$currentLocale]}</p>
+
+		<EventAnatomyFigure />
+		<ol class="mt-2 grid gap-1.5 text-[12.5px]">
+			{#each anatomy as item (item.label)}
+				<li class="flex items-start gap-1.5">
+					<span class="callout">{item.label}</span>
+					<span><b class="font-semibold">{item.term[$currentLocale]}</b>{item.text[$currentLocale]}</span>
+				</li>
+			{/each}
+		</ol>
+
+		<p class="mt-4 text-[12.5px]">{text.shapes[$currentLocale]}</p>
+		<dl class="mt-1 grid gap-1 text-[12.5px]">
+			{#each shapes as shape (shape.kind)}
+				<div class="flex items-center gap-3">
+					<dt><LegendGlyph kind={shape.kind} /></dt>
+					<dd class="leading-snug">
+						<b class="block text-[13px] font-semibold">{shape.term[$currentLocale]}</b>
+						{shape.text[$currentLocale]}
+					</dd>
+				</div>
+			{/each}
+		</dl>
+		<p class="mt-1 text-xs text-muted">{text.inks[$currentLocale]}</p>
+	</section>
+
+	<!-- The buttons in the titles work: the die closes the help, which would hide the flight -->
+	<section>
+		<div class="flex items-center gap-2.5">
+			<SurpriseButton onRequest={onClose} />
+			<h3>{text.surpriseTitle[$currentLocale]}</h3>
+		</div>
+		<p class="pt-2 text-[12.5px]">{text.surprise[$currentLocale]}</p>
+	</section>
+
+	<section>
+		<div class="flex items-center gap-2.5">
+			<StrataToggle />
+			<h3>{text.earth[$currentLocale]}</h3>
+		</div>
+		<div class="grid gap-2 pt-2 text-[12.5px]">
+			<p>{text.strata[$currentLocale]}</p>
+			<p>{text.chart[$currentLocale]}</p>
+			<PeriodBoundaryFigure />
+			<p>{text.fade[$currentLocale]}</p>
+		</div>
+	</section>
+
+	<section>
+		<h3>{text.sources[$currentLocale]}</h3>
+		<div class="grid gap-2 pt-2 text-[12.5px]">
+			<p>{text.sourcesText[$currentLocale]}</p>
+			<p>
+				{text.mistake[$currentLocale]}
+				<a href={ISSUES_URL} target="_blank" rel="noopener noreferrer" class="text-accent underline-offset-2 hover:underline">
+					{text.report[$currentLocale]}</a>.
+			</p>
+		</div>
+	</section>
 
 	<!-- Small screens: what the header and the credits line hold there, as they are hidden -->
 	<div class="mt-4 flex items-center justify-between gap-3 large:hidden">
