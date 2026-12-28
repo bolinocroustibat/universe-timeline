@@ -840,7 +840,20 @@
 				"label": "Wikipedia: Gondwana",
 				"url": "https://en.wikipedia.org/wiki/Gondwana"
 			}
-		]
+		],
+		"image": {
+			"file": "glossopteris.webp",
+			"width": 600,
+			"height": 1775,
+			"fit": "contain",
+			"alt": {
+				"en": "A fossil leaf of Glossopteris from the Permian of Antarctica, a plant found on every southern continent",
+				"fr": "Une feuille fossile de Glossopteris du Permien d'Antarctique, une plante trouvée sur tous les continents du Sud"
+			},
+			"author": "James St. John",
+			"licence": "CC BY 2.0",
+			"url": "https://commons.wikimedia.org/wiki/File:Glossopteris_sp._(fossil_leaf)_(Permian;_Antarctica)_1_(49063572172).jpg"
+		}
 	},
 	{
 		"id": 26,
@@ -3388,17 +3401,16 @@
 			}
 		],
 		"image": {
-			"file": "joggins-fossil-tree-stump.webp",
+			"file": "hylonomus-dawson.webp",
 			"width": 600,
-			"height": 450,
-			"fit": "contain",
+			"height": 600,
 			"alt": {
-				"en": "Fossil trunk of a lycopsid tree, probably Sigillaria, still standing upright with its roots in the Joggins Fossil Cliffs, Nova Scotia, where Hylonomus was found inside such stumps",
-				"fr": "Tronc fossile d'un lycophyte arborescent, probablement Sigillaria, encore debout avec ses racines dans les falaises fossilifères de Joggins, en Nouvelle-Écosse, où Hylonomus a été trouvé dans de telles souches"
+				"en": "Hylonomus and other animals of the coal forests around a hollow tree stump, engraved by William Dawson in 1863",
+				"fr": "Hylonomus et d'autres animaux des forêts houillères autour d'une souche creuse, gravés par William Dawson en 1863"
 			},
-			"author": "Michael C. Rygel",
-			"licence": "CC BY-SA 3.0",
-			"url": "https://commons.wikimedia.org/wiki/File:Lycopsid_joggins_mcr1.JPG"
+			"author": "John William Dawson",
+			"licence": "public domain",
+			"url": "https://commons.wikimedia.org/wiki/File:Dawson_1863_air_breathers.png"
 		}
 	},
 	{
@@ -4006,7 +4018,19 @@
 				"label": "Anbar et al. 2007, Science",
 				"url": "https://doi.org/10.1126/science.1140325"
 			}
-		]
+		],
+		"image": {
+			"file": "cylindrospermum.webp",
+			"width": 600,
+			"height": 390,
+			"alt": {
+				"en": "Chains of cells of Cylindrospermum, a cyanobacterium, under the microscope",
+				"fr": "Des chaînes de cellules de Cylindrospermum, une cyanobactérie, au microscope"
+			},
+			"author": "Willem van Aken, CSIRO",
+			"licence": "CC BY 3.0",
+			"url": "https://commons.wikimedia.org/wiki/File:CSIRO_ScienceImage_4203_A_bluegreen_algae_species_Cylindrospermum_sp_under_magnification.jpg"
+		}
 	},
 	{
 		"id": 149,
@@ -4031,7 +4055,19 @@
 				"label": "Bobrovskiy et al. 2018, Science",
 				"url": "https://doi.org/10.1126/science.aat7228"
 			}
-		]
+		],
+		"image": {
+			"file": "dickinsonia-nilpena.webp",
+			"width": 600,
+			"height": 480,
+			"alt": {
+				"en": "A Dickinsonia still in the rock where it was found, at Nilpena, Australia",
+				"fr": "Une Dickinsonia encore dans la roche où elle a été trouvée, à Nilpena, en Australie"
+			},
+			"author": "Citronnel",
+			"licence": "CC BY-SA 4.0",
+			"url": "https://commons.wikimedia.org/wiki/File:Dickinsonia_observed_in_situ_at_Nilpena_Ediacara_National_Park.jpg"
+		}
 	},
 	{
 		"id": 150,
@@ -4054,7 +4090,19 @@
 				"label": "Wikipedia: Great Ordovician Biodiversification Event",
 				"url": "https://en.wikipedia.org/wiki/Great_Ordovician_Biodiversification_Event"
 			}
-		]
+		],
+		"image": {
+			"file": "ordovician-slab.webp",
+			"width": 600,
+			"height": 422,
+			"alt": {
+				"en": "A slab of Ordovician limestone from Ohio crowded with brachiopods, bryozoans and corals",
+				"fr": "Une dalle de calcaire ordovicien de l'Ohio couverte de brachiopodes, de bryozoaires et de coraux"
+			},
+			"author": "Wilson44691",
+			"licence": "CC0",
+			"url": "https://commons.wikimedia.org/wiki/File:LibertyFormationSlab092313.jpg"
+		}
 	},
 	{
 		"id": 151,
@@ -6170,7 +6218,19 @@
 				"label": "Sánchez-Baracaldo et al. 2017, PNAS",
 				"url": "https://doi.org/10.1073/pnas.1620089114"
 			}
-		]
+		],
+		"image": {
+			"file": "chloroplasts.webp",
+			"width": 600,
+			"height": 450,
+			"alt": {
+				"en": "Moss cells under the microscope, filled with round chloroplasts",
+				"fr": "Des cellules de mousse au microscope, remplies de chloroplastes ronds"
+			},
+			"author": "Kristian Peters -- Fabelfroh",
+			"licence": "CC BY-SA 3.0",
+			"url": "https://commons.wikimedia.org/wiki/File:Plagiomnium_affine_laminazellen.jpeg"
+		}
 	},
 	{
 		"id": 217,
@@ -6308,7 +6368,19 @@
 				"label": "Wikipedia: Moscovian age",
 				"url": "https://en.wikipedia.org/wiki/Moscovian_age"
 			}
-		]
+		],
+		"image": {
+			"file": "walchia.webp",
+			"width": 600,
+			"height": 424,
+			"alt": {
+				"en": "A fossil branch of Walchia, one of the first conifers",
+				"fr": "Un rameau fossile de Walchia, l'un des premiers conifères"
+			},
+			"author": "Gyik Toma (Tommy the paleobear) from Romania",
+			"licence": "CC BY 2.0",
+			"url": "https://commons.wikimedia.org/wiki/File:Walchia_(7991702796).jpg"
+		}
 	},
 	{
 		"id": 221,
@@ -6337,7 +6409,19 @@
 				"label": "Wikipedia: Evolutionary history of plants",
 				"url": "https://en.wikipedia.org/wiki/Evolutionary_history_of_plants"
 			}
-		]
+		],
+		"image": {
+			"file": "lepidodendron-bark.webp",
+			"width": 600,
+			"height": 434,
+			"alt": {
+				"en": "Fossil bark of Lepidodendron, a giant club moss of the coal forests, with its diamond-shaped leaf scars",
+				"fr": "Écorce fossile de Lepidodendron, un lycophyte géant des forêts houillères, avec ses cicatrices de feuilles en losange"
+			},
+			"author": "Daderot",
+			"licence": "CC0",
+			"url": "https://commons.wikimedia.org/wiki/File:Lepidodendron_bark,_Carboniferous_(Pennsylvanian),_Lackawanna_County,_Pennsylvania,_USA_-_Houston_Museum_of_Natural_Science_-_DSC01753.JPG"
+		}
 	},
 	{
 		"id": 222,
