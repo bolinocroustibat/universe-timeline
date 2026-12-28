@@ -5294,16 +5294,16 @@
 			}
 		],
 		"image": {
-			"file": "messinian-gypsum.webp",
+			"file": "messinian-selenite.webp",
 			"width": 600,
-			"height": 450,
+			"height": 376,
 			"alt": {
-				"en": "A cliff of Messinian gypsum about 100 m high in the Sorbas basin, Spain",
-				"fr": "Une falaise de gypse messinien d'environ 100 m de haut dans le bassin de Sorbas, en Espagne"
+				"en": "Large gypsum crystals formed during the Messinian salinity crisis, in a cave of Sorbas, Spain",
+				"fr": "Grands cristaux de gypse formés pendant la crise de salinité messinienne, dans une grotte de Sorbas, en Espagne"
 			},
-			"author": "Verisimilus",
-			"licence": "CC BY 3.0",
-			"url": "https://commons.wikimedia.org/wiki/File:Yesares_gypsum.jpg"
+			"author": "Gaianauta",
+			"licence": "CC BY-SA 3.0 ES",
+			"url": "https://commons.wikimedia.org/wiki/File:Cristales_de_yeso_en_la_cueva_de_Sorbas.JPG"
 		}
 	},
 	{
@@ -8207,16 +8207,16 @@
 			}
 		],
 		"image": {
-			"file": "gowganda-tillite.webp",
+			"file": "gowganda-dropstone.webp",
 			"width": 600,
-			"height": 450,
+			"height": 406,
 			"alt": {
-				"en": "Huronian glacial deposit of the Gowganda Formation, Ontario: pebbles of all sizes in a grey matrix",
-				"fr": "Dépôt glaciaire huronien de la formation de Gowganda, en Ontario : des cailloux de toutes tailles dans une matrice grise"
+				"en": "A stone dropped by melting ice into fine layers of mud, Gowganda Formation, Ontario",
+				"fr": "Une pierre lâchée par la glace fondante dans de fines couches de boue, formation de Gowganda, en Ontario"
 			},
 			"author": "James St. John",
 			"licence": "CC BY 2.0",
-			"url": "https://commons.wikimedia.org/wiki/File:Clast-rich_mixtite_(Coleman_Member,_Gowganda_Formation,_Paleoproterozoic,_~2.3_Ga;_Percival_Lake_roadcut,_Ontario,_Canada)_10_(46810547545).jpg"
+			"url": "https://commons.wikimedia.org/wiki/File:Dropstones_in_argillite_(Coleman_Member,_Gowganda_Formation,_Paleoproterozoic,_~2.3_Ga;_Straight_Lake_West_roadcut,_north_of_Temagami,_Ontario,_Canada)_2_(40849289653).jpg"
 		}
 	},
 	{
