@@ -9463,7 +9463,20 @@
 				"label": "Wikipedia: Telychian",
 				"url": "https://en.wikipedia.org/wiki/Telychian"
 			}
-		]
+		],
+		"image": {
+			"file": "palaeophonus-caledonicus.webp",
+			"width": 600,
+			"height": 616,
+			"fit": "contain",
+			"alt": {
+				"en": "Fossil of Palaeophonus caledonicus, another Silurian scorpion from Lesmahagow, in Scotland, nearly as old as Dolichophonus, beside Pocock's 1901 reconstruction",
+				"fr": "Fossile de Palaeophonus caledonicus, un autre scorpion du Silurien trouvé à Lesmahagow, en Écosse, presque aussi ancien que Dolichophonus, à côté de la reconstitution de Pocock en 1901"
+			},
+			"author": "Jason A. Dunlop, Russell J. Garwood",
+			"licence": "CC BY 4.0",
+			"url": "https://commons.wikimedia.org/wiki/File:Palaeophonus_caledonicus_fossil.png"
+		}
 	},
 	{
 		"id": 304,
