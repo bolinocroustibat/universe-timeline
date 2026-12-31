@@ -71,6 +71,9 @@ Examined with the maintainer and left out; do not propose them again unless the 
 - A card of its own for Tiktaalik: the card "First terrestrial vertebrates" already tells it and shows it.
 - Copernicus crater: its age is unsettled (about 800 or 660 Ma). Rheasilvia on Vesta: only an upper bound. Betelgeuse's birth, the Oort cloud, Pluto and Charon, Arrokoth, Titan's atmosphere: no sourced margin.
 - Overlapping a card already there: the Sun reaching the main sequence (the Solar System), the origin of the Chicxulub impactor (the K–Pg extinction), the passage through cold clouds 2 to 3 Ma ago (the Local Bubble and the supernova ashes), the Chengjiang biota (the first vertebrates), *Arthropleura* (*Meganeura*), *Smilodon* (the megafauna extinction, and no margin for its end), the start of the Holocene (the end of the Younger Dryas).
+- First orchids: *Meliorchis* (Dominican amber, 20–15 Ma, itself disputed) is not the oldest orchid fossil, and the older *Succinanthera* (Baltic amber, 55–40 Ma) rests on one study.
+- First lizards: *Megachirella* (240 Ma) is now placed outside the squamates, and the oldest undisputed squamates (Bathonian) have no named fossil to anchor a card.
+- First proboscideans: *Eritherium* (about 60 Ma) has no numeric margin in its paper, and may not be a proboscidean at all.
 - First turtles: no margin on "220 million years", and *Pappochelys* and *Eunotosaurus* blur what counts as the first.
 - Hadean magnetic field (4.2 Ga, Jack Hills zircons): added, then removed: no margin, and its very existence is disputed.
 - Close pass of the Large Magellanic Cloud (about 50 Ma): added, then removed: no source gives a margin. The encounter of the two Magellanic Clouds (147 ± 33 Ma, Zivick et al. 2018) could replace it once that paper is read.
