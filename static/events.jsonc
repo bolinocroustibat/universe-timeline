@@ -2435,7 +2435,7 @@
 				"en": "Artist's view based on a simulation: the stars left by Gaia-Enceladus, on long orbits around the disc of the Milky Way",
 				"fr": "Vue d'artiste d'après une simulation : les étoiles laissées par Gaia-Encelade, sur de longues orbites autour du disque de la Voie lactée"
 			},
-			"author": "ESA (artist’s impression and composition); Koppelman, Villalobos and Helmi (simulation)",
+			"author": "ESA (artist's impression and composition); Koppelman, Villalobos and Helmi (simulation)",
 			"licence": "CC BY-SA 3.0 IGO",
 			"url": "https://commons.wikimedia.org/wiki/File:Simulated_Gaia-Enceladus_debris.jpg"
 		}
@@ -9492,7 +9492,20 @@
 				"label": "Wikipedia: Induan",
 				"url": "https://en.wikipedia.org/wiki/Induan"
 			}
-		]
+		],
+		"image": {
+			"file": "triadobatrachus.webp",
+			"width": 600,
+			"height": 780,
+			"fit": "contain",
+			"alt": {
+				"en": "Fossil of Triadobatrachus at the National Museum of Natural History in Paris",
+				"fr": "Fossile de Triadobatrachus au Muséum national d'histoire naturelle, à Paris"
+			},
+			"author": "Ghedoghedo",
+			"licence": "CC BY-SA 3.0",
+			"url": "https://commons.wikimedia.org/wiki/File:Triadobatrachus_massinoti.JPG"
+		}
 	},
 	{
 		"id": 305,
@@ -9521,7 +9534,19 @@
 				"label": "Wikipedia: Triassic",
 				"url": "https://en.wikipedia.org/wiki/Triassic"
 			}
-		]
+		],
+		"image": {
+			"file": "moth-wing-scales.webp",
+			"width": 600,
+			"height": 557,
+			"alt": {
+				"en": "Scales on the edge of a moth's wing under a microscope, in a field about 0.6 mm across",
+				"fr": "Écailles au bord d'une aile de papillon de nuit au microscope, sur un champ d'environ 0,6 mm de côté"
+			},
+			"author": "Jan Homann",
+			"licence": "public domain",
+			"url": "https://commons.wikimedia.org/wiki/File:Mottenflügel_in_Mikroskop.jpg"
+		}
 	},
 	{
 		"id": 306,
@@ -9603,7 +9628,20 @@
 				"label": "Wikipedia: Santonian",
 				"url": "https://en.wikipedia.org/wiki/Santonian"
 			}
-		]
+		],
+		"image": {
+			"file": "sabalites-fruitland.webp",
+			"width": 600,
+			"height": 900,
+			"fit": "contain",
+			"alt": {
+				"en": "Fossil leaf of the fan palm Sabalites, younger than the first palms, from the Late Cretaceous Fruitland Formation in New Mexico",
+				"fr": "Feuille fossile du palmier en éventail Sabalites, plus jeune que les premiers palmiers, de la formation de Fruitland, au Nouveau-Mexique, au Crétacé supérieur"
+			},
+			"author": "NickLongrich",
+			"licence": "CC BY-SA 4.0",
+			"url": "https://commons.wikimedia.org/wiki/File:Sabalites_fossil_palm_leaf_by_Nick_Longrich.jpg"
+		}
 	},
 	{
 		"id": 308,
@@ -9785,6 +9823,19 @@
 				"label": "Wikipedia: Australonycteris",
 				"url": "https://en.wikipedia.org/wiki/Australonycteris"
 			}
-		]
+		],
+		"image": {
+			"file": "icaronycteris-gunnelli.webp",
+			"width": 600,
+			"height": 836,
+			"fit": "contain",
+			"alt": {
+				"en": "Fossil skeleton of Icaronycteris gunnelli, one of the two oldest known bat skeletons, from the Green River Formation in Wyoming",
+				"fr": "Squelette fossile d'Icaronycteris gunnelli, l'un des deux plus anciens squelettes de chauves-souris connus, de la formation de Green River, dans le Wyoming"
+			},
+			"author": "T.B. Rietbergen et al.",
+			"licence": "CC BY 4.0",
+			"url": "https://commons.wikimedia.org/wiki/File:Fossil_holotype_of_Icaronycteris_gunnelli_(AMNH_FM.145747A)_dorsal_view.jpg"
+		}
 	}
 ]
