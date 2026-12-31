@@ -9423,5 +9423,368 @@
 				"url": "https://doi.org/10.18814/epiiugs/2018/018016"
 			}
 		]
+	},
+	{
+		"id": 303,
+		"importance": 3,
+		"ink": "madder",
+		"date": -435750000,
+		"dateUncertainty": 5700000,
+		"name": {
+			"en": "First scorpions",
+			"fr": "Premiers scorpions"
+		},
+		"description": {
+			"en": "The oldest known scorpion, Dolichophonus loudonensis, was found among sea scorpions (eurypterids) in the Pentland Hills, near Edinburgh, in rocks laid down in a shallow sea during the Telychian age of the Silurian, between about 438.6 and 432.9 million years ago. Whether the first scorpions lived in water or on land is still debated: slightly younger ones, such as Eramoscorpius in Canada, already had book lungs and legs to walk, but were mainly aquatic. Parioscorpio, once presented as older, is no longer considered a scorpion. More than 2,500 species are described today.",
+			"fr": "Le plus ancien scorpion connu, Dolichophonus loudonensis, a été trouvé parmi des scorpions de mer (euryptérides) dans les Pentland Hills, près d'Édimbourg, dans des roches déposées dans une mer peu profonde au Télychien, un âge du Silurien, il y a entre 438,6 et 432,9 millions d'années environ. On débat encore de savoir si les premiers scorpions vivaient dans l'eau ou sur la terre ferme : d'autres, un peu plus jeunes, comme Eramoscorpius au Canada, avaient déjà des poumons en feuillets et des pattes pour marcher, mais vivaient surtout dans l'eau. Parioscorpio, présenté un temps comme plus ancien, n'est plus considéré comme un scorpion. Plus de 2 500 espèces sont décrites aujourd'hui."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: Dolichophonus",
+				"url": "https://en.wikipedia.org/wiki/Dolichophonus"
+			},
+			{
+				"label": "Wikipedia: Scorpion",
+				"url": "https://en.wikipedia.org/wiki/Scorpion"
+			},
+			{
+				"label": "Lamsdell 2013, Earth and Environmental Science Transactions of the Royal Society of Edinburgh",
+				"url": "https://doi.org/10.1017/S1755691012000072"
+			},
+			{
+				"label": "Wikipedia: Eramoscorpius",
+				"url": "https://en.wikipedia.org/wiki/Eramoscorpius"
+			},
+			{
+				"label": "Wikipedia: Parioscorpio",
+				"url": "https://en.wikipedia.org/wiki/Parioscorpio"
+			},
+			{
+				"label": "Wikipedia: Telychian",
+				"url": "https://en.wikipedia.org/wiki/Telychian"
+			}
+		]
+	},
+	{
+		"id": 304,
+		"importance": 3,
+		"ink": "ochre",
+		"date": -250900000,
+		"dateUncertainty": 2000000,
+		"name": {
+			"en": "Triadobatrachus, the first of the frog lineage",
+			"fr": "Triadobatrachus, la première de la lignée des grenouilles"
+		},
+		"description": {
+			"en": "The oldest known member of the frog lineage, Triadobatrachus, lived in Madagascar at the very start of the Triassic, during the Induan age, between about 251.9 and 249.9 million years ago, shortly after the end-Permian extinction. Its skeleton is halfway between that of a salamander and that of a frog: at least 26 vertebrae, against 4 to 9 in today's frogs, ten of them forming a short tail. It probably swam by kicking its hind legs, but could not yet jump. More than 7,700 species of frogs live today.",
+			"fr": "Le plus ancien représentant connu de la lignée des grenouilles, Triadobatrachus, vivait à Madagascar tout au début du Trias, à l'Induen, il y a entre 251,9 et 249,9 millions d'années environ, peu après l'extinction de la fin du Permien. Son squelette est à mi-chemin entre celui d'une salamandre et celui d'une grenouille : au moins 26 vertèbres, contre 4 à 9 chez les grenouilles actuelles, dont dix forment une courte queue. Il nageait sans doute en battant des pattes arrière, mais ne savait pas encore sauter. Plus de 7 700 espèces de grenouilles vivent aujourd'hui."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: Triadobatrachus",
+				"url": "https://en.wikipedia.org/wiki/Triadobatrachus"
+			},
+			{
+				"label": "Wikipedia: Frog",
+				"url": "https://en.wikipedia.org/wiki/Frog"
+			},
+			{
+				"label": "Wikipedia: Induan",
+				"url": "https://en.wikipedia.org/wiki/Induan"
+			}
+		]
+	},
+	{
+		"id": 305,
+		"importance": 3,
+		"ink": "violet",
+		"date": -201400000,
+		"dateUncertainty": 400000,
+		"name": {
+			"en": "First moths with a proboscis",
+			"fr": "Premiers papillons à trompe"
+		},
+		"description": {
+			"en": "About seventy tiny wing scales, found among pollen grains in a core drilled near Braunschweig, in northern Germany, show that moths already lived at the boundary between the Triassic and the Jurassic, 201.4 million years ago, and came through the extinction that marks it. Some scales are hollow, like those of the moths and butterflies that feed with a proboscis: this mouthpart thus appeared long before flowers, and probably first sipped water droplets or the sugary drops of the seed plants of the time. About 180,000 species of moths and butterflies (Lepidoptera) are described today.",
+			"fr": "Environ soixante-dix minuscules écailles d'ailes, trouvées parmi des grains de pollen dans une carotte forée près de Brunswick, dans le nord de l'Allemagne, montrent que des papillons vivaient déjà à la limite entre le Trias et le Jurassique, il y a 201,4 millions d'années, et qu'ils ont traversé l'extinction qui la marque. Certaines écailles sont creuses, comme celles des papillons qui se nourrissent avec une trompe : cet organe est donc apparu bien avant les fleurs, et servait sans doute d'abord à aspirer des gouttelettes d'eau ou les gouttes sucrées des plantes à graines de l'époque. Environ 180 000 espèces de papillons (lépidoptères) sont décrites aujourd'hui."
+		},
+		"sources": [
+			{
+				"label": "van Eldijk et al. 2018, Science Advances",
+				"url": "https://doi.org/10.1126/sciadv.1701568"
+			},
+			{
+				"label": "Wikipedia: Lepidoptera",
+				"url": "https://en.wikipedia.org/wiki/Lepidoptera"
+			},
+			{
+				"label": "Wikipedia: Triassic",
+				"url": "https://en.wikipedia.org/wiki/Triassic"
+			}
+		]
+	},
+	{
+		"id": 306,
+		"importance": 3,
+		"ink": "graphite",
+		"date": -123000000,
+		"dateUncertainty": 30000000,
+		"name": {
+			"en": "Perhaps the Moon's last eruptions",
+			"fr": "Peut-être les dernières éruptions sur la Lune"
+		},
+		"description": {
+			"en": "Among some 3,000 glass beads from the soil brought back by China's Chang'e 5 mission, three are judged volcanic from their chemistry and their sulphur isotopes; uranium–lead dating gives them an age of 123 ± 15 million years. If they are volcanic, the Moon was still erupting while dinosaurs lived on Earth, long after its youngest dated lavas, about 2 billion years old. Rich in thorium and rare-earth elements, they suggest that heat from radioactive elements kept parts of its mantle molten. Their volcanic origin is disputed: no vent has been found nearby, and some researchers see them as glass melted by impacts.",
+			"fr": "Parmi quelque 3 000 billes de verre du sol rapporté par la mission chinoise Chang'e 5, trois sont jugées volcaniques d'après leur chimie et leurs isotopes du soufre ; la datation uranium-plomb leur donne un âge de 123 ± 15 millions d'années. Si elles sont bien volcaniques, la Lune connaissait encore des éruptions quand les dinosaures vivaient sur Terre, longtemps après ses plus jeunes laves datées, vieilles d'environ 2 milliards d'années. Riches en thorium et en terres rares, elles suggèrent que la chaleur d'éléments radioactifs a gardé des parties de son manteau en fusion. Leur origine volcanique est discutée : aucune bouche n'a été trouvée à proximité, et certains chercheurs y voient du verre fondu par des impacts."
+		},
+		"sources": [
+			{
+				"label": "Chinese Academy of Sciences: young volcanism in Chang'e-5 samples",
+				"url": "https://english.cas.cn/special-reports/2024q3/202512/t20251219_1138393.shtml"
+			},
+			{
+				"label": "Physics Today: Three glass beads bring into question the timeline of lunar volcanism",
+				"url": "https://physicstoday.aip.org/news/three-glass-beads-bring-into-question-the-timeline-of-lunar-volcanism"
+			},
+			{
+				"label": "Astronomy: China's Chang'e 5 finds evidence of recent volcanism on the Moon",
+				"url": "https://www.astronomy.com/science/chinas-change-5-finds-evidence-of-recent-volcanism-on-the-moon/"
+			},
+			{
+				"label": "Head, Wilson & Qian 2025, Icarus",
+				"url": "https://eprints.lancs.ac.uk/id/eprint/226181"
+			},
+			{
+				"label": "Wikipedia: Volcanism on the Moon",
+				"url": "https://en.wikipedia.org/wiki/Volcanism_on_the_Moon"
+			},
+			{
+				"label": "Wikipedia: Chang'e 5",
+				"url": "https://en.wikipedia.org/wiki/Chang%27e_5"
+			}
+		]
+	},
+	{
+		"id": 307,
+		"importance": 3,
+		"ink": "verdigris",
+		"date": -86700000,
+		"dateUncertainty": 6200000,
+		"name": {
+			"en": "First palms",
+			"fr": "Premiers palmiers"
+		},
+		"description": {
+			"en": "The oldest undisputed palm fossils are fan-shaped leaves from South Carolina, in the United States, from the end of the Coniacian or the start of the Santonian, between about 89.8 and 83.6 million years ago. A flower about 100 million years old, found in Kansas, may push the family further back, if it is confirmed. By the end of the Cretaceous palms have spread widely, and many of today's genera are widespread 60 million years ago. About 2,600 species of palms live today.",
+			"fr": "Les plus anciens fossiles incontestés de palmiers sont des feuilles en éventail de Caroline du Sud, aux États-Unis, datant de la fin du Coniacien ou du début du Santonien, il y a entre 89,8 et 83,6 millions d'années environ. Une fleur d'environ 100 millions d'années, trouvée au Kansas, pourrait faire remonter la famille plus loin, si elle est confirmée. À la fin du Crétacé, les palmiers se sont largement répandus, et bien des genres actuels sont déjà répandus il y a 60 millions d'années. Environ 2 600 espèces de palmiers vivent aujourd'hui."
+		},
+		"sources": [
+			{
+				"label": "Matsunaga & Smith 2021, American Journal of Botany",
+				"url": "https://doi.org/10.1002/ajb2.1616"
+			},
+			{
+				"label": "Kumar et al. 2022, Plant Diversity",
+				"url": "https://doi.org/10.1016/j.pld.2022.01.001"
+			},
+			{
+				"label": "Wikipedia: Arecaceae",
+				"url": "https://en.wikipedia.org/wiki/Arecaceae"
+			},
+			{
+				"label": "EurekAlert: Tiffney et al. 2026, a fossil palm flower from Kansas",
+				"url": "https://www.eurekalert.org/news-releases/1153288"
+			},
+			{
+				"label": "Wikipedia: Coniacian",
+				"url": "https://en.wikipedia.org/wiki/Coniacian"
+			},
+			{
+				"label": "Wikipedia: Santonian",
+				"url": "https://en.wikipedia.org/wiki/Santonian"
+			}
+		]
+	},
+	{
+		"id": 308,
+		"importance": 3,
+		"ink": "indigo",
+		"date": -71000000,
+		"dateUncertainty": 10000000,
+		"name": {
+			"en": "First plants of the daisy family",
+			"fr": "Premières plantes de la famille de la marguerite"
+		},
+		"description": {
+			"en": "The oldest known fossils of the daisy family (Asteraceae), that of sunflowers and lettuce, are pollen grains from Late Cretaceous rocks of the Antarctic Peninsula, about 76 to 66 million years old, in layers that also hold dinosaur remains. They belong to an early branch close to the living genus Dasyphyllum, which suggests the family arose in Gondwana; most of its lineages appear 60 to 50 million years ago, after the extinction of the dinosaurs. With more than 32,000 species, it is today the largest family of flowering plants.",
+			"fr": "Les plus anciens fossiles connus de la famille de la marguerite (astéracées), celle du tournesol et de la laitue, sont des grains de pollen des roches du Crétacé supérieur de la péninsule Antarctique, vieux d'environ 76 à 66 millions d'années, dans des couches qui renferment aussi des restes de dinosaures. Ils appartiennent à une branche ancienne, proche du genre actuel Dasyphyllum, ce qui suggère que la famille est née au Gondwana ; la plupart de ses lignées apparaissent il y a 60 à 50 millions d'années, après l'extinction des dinosaures. Avec plus de 32 000 espèces, c'est aujourd'hui la plus grande famille de plantes à fleurs."
+		},
+		"sources": [
+			{
+				"label": "Barreda et al. 2015, PNAS",
+				"url": "https://doi.org/10.1073/pnas.1423653112"
+			},
+			{
+				"label": "Wikipedia: Asteraceae",
+				"url": "https://en.wikipedia.org/wiki/Asteraceae"
+			}
+		]
+	},
+	{
+		"id": 309,
+		"importance": 3,
+		"ink": "vermilion",
+		"date": -69100000,
+		"dateUncertainty": 6200000,
+		"name": {
+			"en": "First grapes",
+			"fr": "Premières vignes"
+		},
+		"description": {
+			"en": "The oldest fruits of the grape family (Vitaceae), Indovitis, were preserved in chert between the lava flows of the Deccan, in India, during the Maastrichtian, the last age of the Cretaceous, between 72.2 and 66 million years ago. Their seeds already bear the folds that mark the family. The find suggests that grapes arose in the south, in Gondwana, before spreading to the Northern Hemisphere. In the Americas, the oldest grape seeds, from Colombia, are about 60 million years old, after the extinction of the dinosaurs. About 910 species of the family live today.",
+			"fr": "Les plus anciens fruits de la famille de la vigne (vitacées), Indovitis, ont été conservés dans du silex entre les coulées de lave du Deccan, en Inde, au Maastrichtien, le dernier âge du Crétacé, il y a entre 72,2 et 66 millions d'années. Leurs pépins portent déjà les replis qui distinguent la famille. La découverte suggère que la vigne est née au sud, au Gondwana, avant de gagner l'hémisphère Nord. Dans les Amériques, les plus anciens pépins de raisin, en Colombie, ont environ 60 millions d'années, après l'extinction des dinosaures. Environ 910 espèces de la famille vivent aujourd'hui."
+		},
+		"sources": [
+			{
+				"label": "Manchester, Kapgate & Wen 2013, American Journal of Botany",
+				"url": "https://doi.org/10.3732/ajb.1300008"
+			},
+			{
+				"label": "Florida Museum: Indovitis chitaleyae",
+				"url": "https://floridamuseum.ufl.edu/science/?p=1499"
+			},
+			{
+				"label": "Herrera et al. 2024, Nature Plants",
+				"url": "https://doi.org/10.1038/s41477-024-01717-9"
+			},
+			{
+				"label": "Wikipedia: Vitaceae",
+				"url": "https://en.wikipedia.org/wiki/Vitaceae"
+			},
+			{
+				"label": "Wikipedia: Maastrichtian",
+				"url": "https://en.wikipedia.org/wiki/Maastrichtian"
+			}
+		]
+	},
+	{
+		"id": 310,
+		"importance": 3,
+		"ink": "graphite",
+		"date": -61050000,
+		"dateUncertainty": 1100000,
+		"name": {
+			"en": "First penguins (Waimanu)",
+			"fr": "Premiers manchots (Waimanu)"
+		},
+		"description": {
+			"en": "Waimanu, the oldest known penguin, lived in New Zealand between about 61.6 and 60.5 million years ago, only some five million years after the extinction of the dinosaurs. About a metre tall, the size of an emperor penguin, it was probably already flightless and dived with its wings, though they were less specialised than those of today's penguins. It shows that penguins split early from the other birds, and helps date the evolution of modern birds.",
+			"fr": "Waimanu, le plus ancien manchot connu, vivait en Nouvelle-Zélande il y a entre 61,6 et 60,5 millions d'années environ, quelque cinq millions d'années seulement après l'extinction des dinosaures. Haut d'environ un mètre, de la taille d'un manchot empereur, il ne volait sans doute déjà plus et plongeait à l'aide de ses ailes, moins spécialisées pourtant que celles des manchots actuels. Il montre que les manchots se sont séparés tôt des autres oiseaux, et aide à dater l'évolution des oiseaux modernes."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: Waimanu",
+				"url": "https://en.wikipedia.org/wiki/Waimanu"
+			},
+			{
+				"label": "Slack et al. 2006, Molecular Biology and Evolution",
+				"url": "https://doi.org/10.1093/molbev/msj124"
+			},
+			{
+				"label": "NZ Birds Online: Mannering's penguin",
+				"url": "https://www.nzbirdsonline.org.nz/species/mannerings-penguin"
+			}
+		]
+	},
+	{
+		"id": 311,
+		"importance": 3,
+		"ink": "ochre",
+		"date": -55900000,
+		"dateUncertainty": 200000,
+		"name": {
+			"en": "First oaks",
+			"fr": "Premiers chênes"
+		},
+		"description": {
+			"en": "The oldest reliable oak fossils are pollen grains from marine clays at St. Pankraz, north of Salzburg, in Austria, laid down on the shore of the Tethys Ocean during the sudden warming at the boundary between the Paleocene and the Eocene, about 56 million years ago. Possible older records, from the Late Cretaceous of North America and East Asia, are not considered definitive. The first acorns appear in Oregon some 49 million years ago. About 500 species of oaks live today.",
+			"fr": "Les plus anciens fossiles fiables de chênes sont des grains de pollen des argiles marines de St. Pankraz, au nord de Salzbourg, en Autriche, déposées sur le rivage de l'océan Téthys pendant le brusque réchauffement du passage du Paléocène à l'Éocène, il y a environ 56 millions d'années. D'éventuels fossiles plus anciens, du Crétacé supérieur d'Amérique du Nord et d'Asie de l'Est, ne sont pas jugés probants. Les premiers glands apparaissent en Oregon il y a quelque 49 millions d'années. Environ 500 espèces de chênes vivent aujourd'hui."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: Oak",
+				"url": "https://en.wikipedia.org/wiki/Quercus"
+			},
+			{
+				"label": "Grímsson et al. 2015, Plant Systematics and Evolution",
+				"url": "https://doi.org/10.1007/s00606-014-1118-5"
+			},
+			{
+				"label": "Hofmann, Egger & Mohamed 2010, Journal of Alpine Geology",
+				"url": "https://opac.geologie.ac.at/ais312/dokumente/PANGEO_2010_143_A.pdf"
+			},
+			{
+				"label": "Wikipedia: Paleocene–Eocene Thermal Maximum",
+				"url": "https://en.wikipedia.org/wiki/Paleocene%E2%80%93Eocene_Thermal_Maximum"
+			}
+		]
+	},
+	{
+		"id": 312,
+		"importance": 3,
+		"ink": "bistre",
+		"date": -51910000,
+		"dateUncertainty": 440000,
+		"name": {
+			"en": "First eucalyptus",
+			"fr": "Premiers eucalyptus"
+		},
+		"description": {
+			"en": "The oldest well-dated eucalyptus fossils come not from Australia but from Patagonia, in Argentina: leaves, fruits, buds and a flower preserved in the sediments of a lake in a volcanic caldera, 51.91 ± 0.22 million years old. They show that the genus lived beyond Australia, and probably also in Antarctica, which still linked Australia to South America. Today more than 700 species of eucalyptus grow, almost all of them native to Australia.",
+			"fr": "Les plus anciens fossiles d'eucalyptus bien datés ne viennent pas d'Australie, mais de Patagonie, en Argentine : des feuilles, des fruits, des boutons et une fleur conservés dans les sédiments d'un lac de caldeira volcanique, vieux de 51,91 ± 0,22 millions d'années. Ils montrent que le genre vivait hors d'Australie, et sans doute aussi en Antarctique, qui reliait encore l'Australie à l'Amérique du Sud. Plus de 700 espèces d'eucalyptus poussent aujourd'hui, presque toutes originaires d'Australie."
+		},
+		"sources": [
+			{
+				"label": "Gandolfo et al. 2011, PLoS ONE",
+				"url": "https://doi.org/10.1371/journal.pone.0021084"
+			},
+			{
+				"label": "Wikipedia: Eucalyptus",
+				"url": "https://en.wikipedia.org/wiki/Eucalyptus"
+			}
+		]
+	},
+	{
+		"id": 313,
+		"importance": 3,
+		"ink": "violet",
+		"date": -51980000,
+		"dateUncertainty": 680000,
+		"name": {
+			"en": "First bats",
+			"fr": "Premières chauves-souris"
+		},
+		"description": {
+			"en": "The oldest bat skeletons, Icaronycteris and Onychonycteris, come from the lake deposits of the Green River Formation in Wyoming, from beneath a layer of volcanic ash dated 51.98 ± 0.34 million years. They already had the wings of modern bats, but kept a long free tail and primitive teeth. Onychonycteris lacks the enlarged inner ear of bats that echolocate, which suggests that bats flew before they found their way by sound; the question is still debated. Older bat teeth are known from Australia.",
+			"fr": "Les plus anciens squelettes de chauves-souris, Icaronycteris et Onychonycteris, viennent des dépôts lacustres de la formation de Green River, dans le Wyoming, sous une couche de cendres volcaniques datée de 51,98 ± 0,34 millions d'années. Ils avaient déjà les ailes des chauves-souris modernes, mais gardaient une longue queue libre et des dents primitives. Onychonycteris n'a pas l'oreille interne agrandie des chauves-souris qui s'orientent par écholocation, ce qui suggère qu'elles ont volé avant de se guider au son ; la question reste débattue. Des dents de chauves-souris plus anciennes sont connues en Australie."
+		},
+		"sources": [
+			{
+				"label": "Rietbergen et al. 2023, PLOS ONE",
+				"url": "https://doi.org/10.1371/journal.pone.0283505"
+			},
+			{
+				"label": "Wikipedia: Onychonycteris",
+				"url": "https://en.wikipedia.org/wiki/Onychonycteris"
+			},
+			{
+				"label": "Wikipedia: Icaronycteris",
+				"url": "https://en.wikipedia.org/wiki/Icaronycteris"
+			},
+			{
+				"label": "Wikipedia: Australonycteris",
+				"url": "https://en.wikipedia.org/wiki/Australonycteris"
+			}
+		]
 	}
 ]
