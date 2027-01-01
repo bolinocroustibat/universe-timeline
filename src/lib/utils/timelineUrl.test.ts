@@ -35,6 +35,37 @@ describe("parseTimelineUrl", () => {
 	})
 })
 
+describe("the debug flag", () => {
+	test("is read from a bare or valued debug parameter", () => {
+		expect(parse("debug").debug).toBe(true)
+		expect(parse("zoom=8&debug=1").debug).toBe(true)
+		expect(parse("zoom=8").debug).toBeUndefined()
+	})
+
+	test("is written last, without a value", () => {
+		const view = {
+			centerYear: 0,
+			zoomLevel: 8,
+			yearsPerPixel: 1,
+			isDefaultPosition: false,
+			eventId: 3,
+			periodId: null,
+		}
+		expect(formatTimelineUrl({ ...view, debug: true })).toBe(
+			"at=0&zoom=8&event=3&debug",
+		)
+		expect(
+			formatTimelineUrl({
+				...view,
+				isDefaultPosition: true,
+				zoomLevel: DEFAULT_ZOOM_LEVEL,
+				eventId: null,
+				debug: true,
+			}),
+		).toBe("debug")
+	})
+})
+
 describe("formatTimelineUrl", () => {
 	const base = {
 		centerYear: -4_539_876_543.21,
@@ -43,6 +74,7 @@ describe("formatTimelineUrl", () => {
 		isDefaultPosition: false,
 		eventId: null,
 		periodId: null,
+		debug: false,
 	}
 
 	test("rounds the year to a pixel and keeps a fixed order", () => {

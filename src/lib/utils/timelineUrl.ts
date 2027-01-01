@@ -8,13 +8,14 @@ import {
  * The timeline's view as written in the URL, so it can be shared and survives a reload:
  * `?at=-4540000000&zoom=8&event=3`. `at` is the calendar year at the centre of the screen
  * (so a link doesn't depend on the screen width), `event` / `period` the id of the open
- * event card or geological period.
+ * event card or geological period. `debug` (no value) shows the debug panel.
  */
 export type TimelineUrlState = {
 	centerYear?: number
 	zoomLevel?: number
 	eventId?: number
 	periodId?: number
+	debug?: true
 }
 
 const parsePositiveInteger = (value: string | null): number | undefined => {
@@ -49,6 +50,7 @@ export function parseTimelineUrl(searchParams: {
 	if (eventId !== undefined) state.eventId = eventId
 	const periodId = parsePositiveInteger(searchParams.get("period"))
 	if (periodId !== undefined) state.periodId = periodId
+	if (searchParams.get("debug") !== null) state.debug = true
 
 	return state
 }
@@ -56,8 +58,8 @@ export function parseTimelineUrl(searchParams: {
 /**
  * Writes the view as a query string, without the "?": `at` rounded to the year a pixel
  * covers (so URLs stay short and don't change for sub-pixel moves), then `zoom`, then
- * `event` or `period`. Empty for the default view: the timeline's start at the default
- * zoom, with nothing open.
+ * `event` or `period`, then `debug`. Empty for the default view: the timeline's start at
+ * the default zoom, with nothing open and no debug panel.
  */
 export function formatTimelineUrl({
 	centerYear,
@@ -66,6 +68,7 @@ export function formatTimelineUrl({
 	isDefaultPosition,
 	eventId,
 	periodId,
+	debug,
 }: {
 	centerYear: number
 	zoomLevel: number
@@ -74,6 +77,8 @@ export function formatTimelineUrl({
 	isDefaultPosition: boolean
 	eventId: number | null
 	periodId: number | null
+	/** The debug panel is shown */
+	debug: boolean
 }): string {
 	const params = new URLSearchParams()
 	const isDefaultView = isDefaultPosition && zoomLevel === DEFAULT_ZOOM_LEVEL
@@ -86,7 +91,10 @@ export function formatTimelineUrl({
 	if (eventId !== null) params.set("event", String(eventId))
 	else if (periodId !== null) params.set("period", String(periodId))
 
-	return params.toString()
+	// A bare flag, not "debug=": URLSearchParams would add the "="
+	const query = params.toString()
+	if (!debug) return query
+	return query ? `${query}&debug` : "debug"
 }
 
 /** The open event or geological period, as written in the URL (null when none) */

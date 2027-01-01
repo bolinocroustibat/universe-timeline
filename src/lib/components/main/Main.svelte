@@ -468,6 +468,7 @@ $effect(() => {
 			yearsPerPixel,
 		eventId: selection.eventId,
 		periodId: selection.periodId,
+		debug: $debugEnabled,
 	})
 	const timer = setTimeout(() => {
 		// The address bar, not page.url: a shallow replaceState doesn't update page.url

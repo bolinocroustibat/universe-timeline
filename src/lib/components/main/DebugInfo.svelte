@@ -143,7 +143,7 @@ async function copyState(): Promise<void> {
 	}
 }
 
-// Closing the panel turns debug mode off, like the header toggle
+// Closing the panel turns debug mode off, and Main.svelte drops `debug` from the URL
 function closeDebugInfo(): void {
 	debugEnabled.set(false)
 }

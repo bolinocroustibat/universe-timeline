@@ -12,4 +12,3 @@ services:
     environment:
       - PUBLIC_ENV=${PUBLIC_ENV:-production}
       - PUBLIC_SENTRY_DSN=${PUBLIC_SENTRY_DSN}
-      - PUBLIC_DEBUG=${PUBLIC_DEBUG:-false}

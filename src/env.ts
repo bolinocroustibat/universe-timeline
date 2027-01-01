@@ -9,8 +9,4 @@ export const variables = defineEnvVars({
 		public: true,
 		schema: (input: string | undefined): string => input ?? "",
 	},
-	PUBLIC_DEBUG: {
-		public: true,
-		schema: (input: string | undefined): string => input ?? "",
-	},
 })

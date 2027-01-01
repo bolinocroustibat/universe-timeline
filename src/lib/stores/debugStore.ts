@@ -1,36 +1,15 @@
 import { writable } from "svelte/store"
 import type { DebugSections } from "#lib/utils/debugSnapshot.js"
-import { safeGetItem, safeSetItem } from "#lib/utils/safeStorage.js"
-import { PUBLIC_DEBUG } from "$app/env/public"
-
-const STORAGE_KEY = "debugEnabled"
 
 /**
- * Debug mode exists only where PUBLIC_DEBUG is "true": elsewhere (production) neither
- * the header toggle nor the panel is shown, whatever was saved in the browser.
+ * The debug panel shows when the page's URL has `debug` (`/fr?debug`), in every
+ * environment, production included. Main.svelte keeps the flag in the URL it rewrites,
+ * and drops it when the panel is closed. Read in the browser only.
  */
-export const debugAvailable = PUBLIC_DEBUG === "true"
-
-const getInitialDebugEnabled = (): boolean => {
-	if (!debugAvailable) return false
-	if (typeof window !== "undefined") {
-		const saved = safeGetItem(STORAGE_KEY)
-		if (saved === "false") return false
-	}
-	return true
-}
-
-export const debugEnabled = writable(getInitialDebugEnabled())
-
-export function toggleDebugEnabled() {
-	debugEnabled.update((enabled) => debugAvailable && !enabled)
-}
-
-if (typeof window !== "undefined" && debugAvailable) {
-	debugEnabled.subscribe((enabled) => {
-		safeSetItem(STORAGE_KEY, String(enabled))
-	})
-}
+export const debugEnabled = writable(
+	typeof window !== "undefined" &&
+		new URLSearchParams(window.location.search).has("debug"),
+)
 
 /**
  * Sections published by components that hold their own state (events, geological

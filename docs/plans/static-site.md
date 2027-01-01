@@ -60,7 +60,7 @@ throws if a prerendered load reads `url.searchParams`), and nginx serves the sam
 
 ### 2. Environment at build time
 
-- `PUBLIC_ENV`, `PUBLIC_SENTRY_DSN` and `PUBLIC_DEBUG` (`$app/env/public`) are then
+- `PUBLIC_ENV` and `PUBLIC_SENTRY_DSN` (`$app/env/public`) are then
   fixed when the site is built, not when it starts. CI passes them to `bun run build`
   (from repository variables or secrets) instead of the server's `.env`.
 - The Google tag stays out of non-production builds, as now, but through the build's
