@@ -805,8 +805,8 @@
 			"fr": "Grande fusion de la galaxie d'Andromède"
 		},
 		"description": {
-			"en": "Andromeda, our closest large galactic neighbour, absorbs another galaxy, which forms much of its halo and disc. Andromeda is now approaching the Milky Way, with about a 50% chance that the two collide within the next 10 billion years.",
-			"fr": "Andromède, notre plus proche grande voisine, absorbe une autre galaxie, qui forme une grande partie de son halo et de son disque. Andromède se rapproche aujourd'hui de la Voie lactée, avec environ 50 % de chances que les deux entrent en collision dans les 10 prochains milliards d'années."
+			"en": "Andromeda, our closest large galactic neighbour, absorbs another galaxy, which forms much of its halo and disc. That galaxy, of about 25 billion Suns, was then the third largest of the Local Group: Andromeda's compact satellite M32 is probably its stripped core, and Andromeda's giant stellar stream was likely thrown out during the merger. Simulations place the merger 1.8 to 3 billion years ago. Andromeda is now approaching the Milky Way, with about a 50% chance that the two collide within the next 10 billion years.",
+			"fr": "Andromède, notre plus proche grande voisine, absorbe une autre galaxie, qui forme une grande partie de son halo et de son disque. Cette galaxie, d'environ 25 milliards de Soleils, était alors la troisième plus grande du Groupe local : M32, le petit satellite compact d'Andromède, en est sans doute le cœur mis à nu, et le grand courant d'étoiles d'Andromède a probablement été éjecté pendant la fusion. Les simulations situent la fusion il y a 1,8 à 3 milliards d'années. Andromède se rapproche aujourd'hui de la Voie lactée, avec environ 50 % de chances que les deux entrent en collision dans les 10 prochains milliards d'années."
 		},
 		"sources": [
 			{
@@ -816,6 +816,10 @@
 			{
 				"label": "D'Souza & Bell 2018, Nature Astronomy",
 				"url": "https://doi.org/10.1038/s41550-018-0533-x"
+			},
+			{
+				"label": "Hammer et al. 2018, Monthly Notices of the Royal Astronomical Society",
+				"url": "https://doi.org/10.1093/mnras/stx3343"
 			}
 		],
 		"image": {
