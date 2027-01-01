@@ -5,8 +5,8 @@ import type { CardImage } from "#lib/types/index.js"
 import { getCardImageUrls } from "#lib/utils/cardImage.js"
 
 /**
- * A card's image shown whole, over the whole app, on a darkened page. A click anywhere
- * or Escape closes it.
+ * A card's image shown whole, over the whole app, on a darkened page, with its description
+ * as a caption. A click anywhere or Escape closes it.
  *
  * It is moved out of the timeline, into the app's root container: inside a card it would
  * be clipped by it, and a click on it would reach the timeline, which would pan or close
@@ -65,6 +65,12 @@ function handleKeydown(event: KeyboardEvent): void {
 		alt={image.alt[$currentLocale]}
 		class="max-h-full max-w-full object-contain shadow-[var(--theme-card-shadow-raised)]"
 	/>
+	<p
+		aria-hidden="true"
+		class="absolute inset-x-0 bottom-6 mx-auto w-fit max-w-[min(48rem,calc(100%-3rem))] rounded-sm bg-background/85 px-3 py-2 text-center text-sm leading-snug text-foreground"
+	>
+		{image.alt[$currentLocale]}
+	</p>
 	<button
 		type="button"
 		bind:this={closeButton}
