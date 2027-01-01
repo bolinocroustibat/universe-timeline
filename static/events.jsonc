@@ -8707,6 +8707,27 @@
 		]
 	},
 	{
+		"id": 325,
+		"importance": 3,
+		"ink": "ochre",
+		"date": -13068000000,
+		"dateUncertainty": 20000000,
+		"name": {
+			"en": "REBELS-25, an early calm disc galaxy",
+			"fr": "REBELS-25, une galaxie en disque déjà calme"
+		},
+		"description": {
+			"en": "Seen 700 million years after the [Big Bang](event:1), at a redshift of 7.31, the galaxy REBELS-25 already turns as an orderly disc: the ALMA radio telescope shows its gas rotating about ten times faster than it moves at random. Models expected galaxies this young to be turbulent, stirred by mergers, infalling gas and exploding stars. REBELS-25 weighs about 8 billion Suns, forms some 200 Suns' worth of stars a year and may even hold a bar. Published in 2024, it shows that settled disc galaxies could form very early.",
+			"fr": "Vue 700 millions d'années après le [Big Bang](event:1), à un décalage vers le rouge de 7,31, la galaxie REBELS-25 tourne déjà comme un disque ordonné : le radiotélescope ALMA montre que son gaz tourne environ dix fois plus vite qu'il ne s'agite au hasard. Les modèles attendaient des galaxies aussi jeunes qu'elles soient turbulentes, remuées par les fusions, le gaz qui y tombe et les explosions d'étoiles. REBELS-25 pèse environ 8 milliards de Soleils, forme quelque 200 Soleils d'étoiles par an et pourrait même avoir une barre. Publiée en 2024, elle montre que des galaxies en disque apaisées pouvaient se former très tôt."
+		},
+		"sources": [
+			{
+				"label": "Rowland et al. 2024, Monthly Notices of the Royal Astronomical Society",
+				"url": "https://doi.org/10.1093/mnras/stae2217"
+			}
+		]
+	},
+	{
 		"id": 279,
 		"importance": 2,
 		"ink": "violet",
