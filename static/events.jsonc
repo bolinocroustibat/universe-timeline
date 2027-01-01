@@ -4528,8 +4528,8 @@
 			"fr": "Mars s'assèche"
 		},
 		"description": {
-			"en": "During the Hesperian period, Mars changes from the wetter, perhaps warmer world of the Noachian, with its rivers and lakes, to the cold, dry planet seen today. Its groundwater freezes, and water bursting out now and then carves huge outflow channels. Without its magnetic field, gone by about 3.8 billion years ago, it has much of its atmosphere stripped by the solar wind; part of its water escapes to space, part sinks deep underground, and what remains is frozen in the polar caps.",
-			"fr": "Au cours de l'Hespérien, Mars passe du monde plus humide, peut-être plus chaud, du Noachien, avec ses rivières et ses lacs, à la planète froide et sèche que l'on connaît. Son eau souterraine gèle, et de l'eau jaillissant par endroits creuse d'immenses chenaux de débâcle. Privée de son champ magnétique, éteint au plus tard il y a environ 3,8 milliards d'années, elle se fait arracher une grande partie de son atmosphère par le vent solaire ; une part de son eau s'échappe dans l'espace, une autre s'enfonce en profondeur, et ce qui reste est gelé dans les calottes polaires."
+			"en": "During the Hesperian period, Mars changes from the wetter, perhaps warmer world of the Noachian, with its rivers and lakes, to the cold, dry planet seen today. Its groundwater freezes, and water bursting out now and then carves huge outflow channels. Without [its magnetic field](event:319), gone by about 3.8 billion years ago, it has much of its atmosphere stripped by the solar wind; part of its water escapes to space, part sinks deep underground, and what remains is frozen in the polar caps.",
+			"fr": "Au cours de l'Hespérien, Mars passe du monde plus humide, peut-être plus chaud, du Noachien, avec ses rivières et ses lacs, à la planète froide et sèche que l'on connaît. Son eau souterraine gèle, et de l'eau jaillissant par endroits creuse d'immenses chenaux de débâcle. Privée de [son champ magnétique](event:319), éteint au plus tard il y a environ 3,8 milliards d'années, elle se fait arracher une grande partie de son atmosphère par le vent solaire ; une part de son eau s'échappe dans l'espace, une autre s'enfonce en profondeur, et ce qui reste est gelé dans les calottes polaires."
 		},
 		"sources": [
 			{
@@ -7987,8 +7987,8 @@
 			"fr": "Les planètes géantes changent d'orbite"
 		},
 		"description": {
-			"en": "According to the Nice model, Jupiter, Saturn, Uranus and Neptune form on tighter orbits, then become unstable: an ice giant passing close by pushes Saturn outwards and brings Jupiter slightly closer to the Sun, Uranus and Neptune are thrown outwards and scatter the disk of icy bodies beyond them, whose remains form the Kuiper belt, and Jupiter captures its Trojan asteroids. The Nice model first placed this instability about 600 million years after the Solar System formed, to explain the [Late Heavy Bombardment](event:82). Enstatite meteorites now date it 60 to 100 million years after that formation, perhaps at the time of the [giant impact that formed the Moon](event:4); other models place it only a few million years after, when the gas of the disk disperses.",
-			"fr": "Selon le modèle de Nice, Jupiter, Saturne, Uranus et Neptune se forment sur des orbites plus serrées, puis deviennent instables : une géante de glace qui les frôle repousse Saturne vers l'extérieur et rapproche un peu Jupiter du Soleil, Uranus et Neptune sont projetées vers l'extérieur et dispersent le disque de corps glacés situé au-delà, dont les restes forment la ceinture de Kuiper, et Jupiter capture ses astéroïdes troyens. Le modèle de Nice plaçait d'abord cette instabilité environ 600 millions d'années après la formation du système solaire, pour expliquer le [grand bombardement tardif](event:82). Les météorites à enstatite la datent aujourd'hui de 60 à 100 millions d'années après cette formation, peut-être au moment de l'[impact géant qui a formé la Lune](event:4) ; d'autres modèles la placent quelques millions d'années seulement après, quand le gaz du disque se dissipe."
+			"en": "According to the Nice model, Jupiter, Saturn, Uranus and Neptune form on tighter orbits, then become unstable: an ice giant passing close by pushes Saturn outwards and brings Jupiter slightly closer to the Sun, Uranus and Neptune are thrown outwards and scatter the disk of icy bodies beyond them, whose remains form the Kuiper belt, and Jupiter captures its Trojan asteroids. The Nice model first placed this instability about 600 million years after the Solar System formed, to explain the [Late Heavy Bombardment](event:82). Enstatite meteorites now date it 60 to 100 million years after that formation, perhaps at the time of the [giant impact that formed the Moon](event:4); other models place it only a few million years after, when [the gas of the disk disperses](event:317).",
+			"fr": "Selon le modèle de Nice, Jupiter, Saturne, Uranus et Neptune se forment sur des orbites plus serrées, puis deviennent instables : une géante de glace qui les frôle repousse Saturne vers l'extérieur et rapproche un peu Jupiter du Soleil, Uranus et Neptune sont projetées vers l'extérieur et dispersent le disque de corps glacés situé au-delà, dont les restes forment la ceinture de Kuiper, et Jupiter capture ses astéroïdes troyens. Le modèle de Nice plaçait d'abord cette instabilité environ 600 millions d'années après la formation du système solaire, pour expliquer le [grand bombardement tardif](event:82). Les météorites à enstatite la datent aujourd'hui de 60 à 100 millions d'années après cette formation, peut-être au moment de l'[impact géant qui a formé la Lune](event:4) ; d'autres modèles la placent quelques millions d'années seulement après, quand [le gaz du disque se dissipe](event:317)."
 		},
 		"sources": [
 			{
@@ -8372,8 +8372,8 @@
 			"fr": "ALH84001, une roche martienne de 4,09 milliards d'années"
 		},
 		"description": {
-			"en": "The Martian meteorite ALH84001, found in Antarctica in 1984, crystallised from magma 4.091 billion years ago, ± 30 million years, at a time of heavy bombardment, when the magnetic field of Mars was dying out. Its carbonates were later deposited by water at about 18 °C, probably in a shallow aquifer. In 1996, NASA scientists announced structures in it resembling fossil bacteria; a 2022 study instead traced its organic molecules to reactions between rock and hot water on early Mars, without life.",
-			"fr": "La météorite martienne ALH84001, trouvée en Antarctique en 1984, a cristallisé à partir d'un magma il y a 4,091 milliards d'années, à ± 30 millions d'années près, en pleine période de bombardement, quand le champ magnétique de Mars s'éteignait. Ses carbonates ont ensuite été déposés par de l'eau à environ 18 °C, sans doute dans une nappe peu profonde. En 1996, des scientifiques de la NASA y annoncent des structures semblables à des bactéries fossiles ; une étude de 2022 attribue plutôt ses molécules organiques à des réactions entre la roche et de l'eau chaude sur la jeune Mars, sans vie."
+			"en": "The Martian meteorite ALH84001, found in Antarctica in 1984, crystallised from magma 4.091 billion years ago, ± 30 million years, at a time of heavy bombardment, when [the magnetic field of Mars was dying out](event:319). Its carbonates were later deposited by water at about 18 °C, probably in a shallow aquifer. In 1996, NASA scientists announced structures in it resembling fossil bacteria; a 2022 study instead traced its organic molecules to reactions between rock and hot water on early Mars, without life.",
+			"fr": "La météorite martienne ALH84001, trouvée en Antarctique en 1984, a cristallisé à partir d'un magma il y a 4,091 milliards d'années, à ± 30 millions d'années près, en pleine période de bombardement, quand [le champ magnétique de Mars s'éteignait](event:319). Ses carbonates ont ensuite été déposés par de l'eau à environ 18 °C, sans doute dans une nappe peu profonde. En 1996, des scientifiques de la NASA y annoncent des structures semblables à des bactéries fossiles ; une étude de 2022 attribue plutôt ses molécules organiques à des réactions entre la roche et de l'eau chaude sur la jeune Mars, sans vie."
 		},
 		"sources": [
 			{
@@ -9950,6 +9950,85 @@
 			{
 				"label": "Haneda et al. 2020, Progress in Earth and Planetary Science",
 				"url": "https://doi.org/10.1186/s40645-020-00354-y"
+			}
+		]
+	},
+	{
+		"id": 317,
+		"importance": 3,
+		"ink": "indigo",
+		"date": -4563600000,
+		"dateUncertainty": 2400000,
+		"name": {
+			"en": "The gas of the Sun's disc vanishes",
+			"fr": "Le gaz du disque solaire se dissipe"
+		},
+		"description": {
+			"en": "A few million years after the [first solids](event:260), the disc of gas around the young Sun disperses. Meteorites keep the trace of its magnetic field: volcanic angrites that solidified 4.5635 billion years ago, ± 100,000 years, record almost none, so the gas was probably already gone from the inner Solar System; it was gone from the outer Solar System less than 5 million years after the first solids. The giant planets had to gather their gas before then, as [Jupiter](event:146) did. Discs around other young stars last about as long.",
+			"fr": "Quelques millions d'années après les [premiers solides](event:260), le disque de gaz qui entoure le jeune Soleil se dissipe. Les météorites gardent la trace de son champ magnétique : des angrites volcaniques solidifiées il y a 4,5635 milliards d'années, à 100 000 ans près, n'en enregistrent presque aucun, signe que le gaz avait sans doute déjà quitté le système solaire intérieur ; il avait quitté le système solaire extérieur moins de 5 millions d'années après les premiers solides. Les planètes géantes ont dû capter leur gaz avant, comme l'a fait [Jupiter](event:146). Les disques des autres jeunes étoiles durent à peu près aussi longtemps."
+		},
+		"sources": [
+			{
+				"label": "Wang et al. 2017, Science",
+				"url": "https://doi.org/10.1126/science.aaf5043"
+			},
+			{
+				"label": "Weiss et al. 2021, Science Advances",
+				"url": "https://doi.org/10.1126/sciadv.aba5967"
+			}
+		]
+	},
+	{
+		"id": 318,
+		"importance": 3,
+		"ink": "graphite",
+		"date": -4290000000,
+		"dateUncertainty": 90000000,
+		"name": {
+			"en": "The Moon's largest crater",
+			"fr": "Le plus grand cratère de la Lune"
+		},
+		"description": {
+			"en": "On the far side of the Moon, an impactor perhaps 200 km across digs the South Pole–Aitken basin: about 2,500 km wide and up to 8 km deep, it is the largest, oldest and deepest basin known on the Moon, and one of the largest impact craters in the Solar System. Its age is still debated: rocks crystallised from its melt sheet, brought back in 2024 by Chang'e 6, give 4.25 billion years, while zircons from a lunar meteorite that matches its rocks give 4.33 billion years. Either way, it is older than the other great basins, such as [Imbrium](event:275).",
+			"fr": "Sur la face cachée de la Lune, un impacteur d'environ 200 km creuse le bassin Pôle Sud–Aitken : large d'environ 2 500 km et profond jusqu'à 8 km, c'est le plus grand, le plus ancien et le plus profond bassin connu de la Lune, et l'un des plus grands cratères d'impact du système solaire. Son âge reste débattu : des roches cristallisées dans sa roche fondue, rapportées en 2024 par Chang'e 6, donnent 4,25 milliards d'années, tandis que des zircons d'une météorite lunaire proche de ses roches donnent 4,33 milliards d'années. Dans les deux cas, il est plus ancien que les autres grands bassins, comme [Imbrium](event:275)."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: South Pole–Aitken basin",
+				"url": "https://en.wikipedia.org/wiki/South_Pole%E2%80%93Aitken_basin"
+			},
+			{
+				"label": "Su et al. 2025, National Science Review",
+				"url": "https://doi.org/10.1093/nsr/nwaf103"
+			},
+			{
+				"label": "Yue et al. 2026, Science Advances",
+				"url": "https://doi.org/10.1126/sciadv.ady9265"
+			},
+			{
+				"label": "Joy et al. 2024, Nature Astronomy",
+				"url": "https://doi.org/10.1038/s41550-024-02380-y"
+			}
+		]
+	},
+	{
+		"id": 319,
+		"importance": 3,
+		"ink": "madder",
+		"date": -4000000000,
+		"dateUncertainty": 200000000,
+		"name": {
+			"en": "Mars loses its magnetic shield",
+			"fr": "Mars perd son bouclier magnétique"
+		},
+		"description": {
+			"en": "Four billion years ago, the core of Mars generates a magnetic field as strong as Earth's today: its oldest crust is still magnetised, and [ALH84001](event:274) records it. This dynamo dies before the great impact basins Hellas, Argyre and Isidis form, about 4.1 to 3.9 billion years ago, since their floors carry no magnetisation. When and why it stopped is still unclear, changes in the cooling of the planet and giant impacts have been proposed, and a weak field may have lasted until about 3.8 billion years ago. Without it, the solar wind strips the upper atmosphere, and [Mars dries out](event:161).",
+			"fr": "Il y a quatre milliards d'années, le noyau de Mars produit un champ magnétique aussi fort que celui de la Terre aujourd'hui : sa croûte la plus ancienne est encore aimantée, et [ALH84001](event:274) l'enregistre. Cette dynamo s'éteint avant la formation des grands bassins d'impact Hellas, Argyre et Isidis, il y a environ 4,1 à 3,9 milliards d'années, car leur fond n'est pas aimanté. Quand et pourquoi elle s'est arrêtée reste flou, des changements du refroidissement de la planète et des impacts géants ont été proposés, et un champ faible a peut-être duré jusqu'à environ 3,8 milliards d'années. Sans lui, le vent solaire arrache la haute atmosphère, et [Mars s'assèche](event:161)."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: Magnetic field of Mars",
+				"url": "https://en.wikipedia.org/wiki/Magnetic_field_of_Mars"
 			}
 		]
 	}
