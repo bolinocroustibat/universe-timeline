@@ -77,7 +77,7 @@ Examined with the maintainer and left out; do not propose them again unless the 
 - First proboscideans: *Eritherium* (about 60 Ma) has no numeric margin in its paper, and may not be a proboscidean at all.
 - First turtles: no margin on "220 million years", and *Pappochelys* and *Eunotosaurus* blur what counts as the first.
 - Hadean magnetic field (4.2 Ga, Jack Hills zircons): added, then removed: no margin, and its very existence is disputed.
-- Close pass of the Large Magellanic Cloud (about 50 Ma): added, then removed: no source gives a margin. The encounter of the two Magellanic Clouds (147 ± 33 Ma, Zivick et al. 2018) could replace it once that paper is read.
+- Close pass of the Large Magellanic Cloud (about 50 Ma): added, then removed: no source gives a margin. The collision of the two Magellanic Clouds (147 ± 33 Ma, Zivick et al. 2018) replaces it.
 - Jezero crater lake and delta on Mars: no source dates them.
 - Krakatoa: replaced by Tambora, stronger, and the cause of the year without a summer. Hekla 5, Mount St Helens and SN 1181: too modest at this scale.
 - First powered flight: the first man on the Moon stands for flight and space.

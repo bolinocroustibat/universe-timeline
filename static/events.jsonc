@@ -3400,6 +3400,39 @@
 		]
 	},
 	{
+		"id": 327,
+		"importance": 3,
+		"ink": "verdigris",
+		"date": -147000000,
+		"dateUncertainty": 66000000,
+		"name": {
+			"en": "The two Magellanic Clouds collide",
+			"fr": "Collision des deux Nuages de Magellan"
+		},
+		"description": {
+			"en": "The Large and the Small Magellanic Cloud, two dwarf galaxies close to the Milky Way, hit each other head-on about 147 million years ago, ± 33 million years: the Small Cloud passes within about 25,000 light-years of the centre of the Large one. This follows, in 97% of the cases modelled, from their motions measured with the Hubble Space Telescope. The collision is tearing the Small Cloud apart, whose outer stars move away from its centre, and supports the idea that the Large Cloud, rather than the Milky Way, shaped the Small Cloud, the bridge of gas and stars between them and the Magellanic Stream.",
+			"fr": "Le Grand et le Petit Nuage de Magellan, deux galaxies naines proches de la Voie lactée, se percutent de plein fouet il y a environ 147 millions d'années, à ± 33 millions d'années près : le Petit Nuage passe à environ 25 000 années-lumière du centre du Grand. C'est ce qui ressort, dans 97 % des cas modélisés, de leurs mouvements mesurés par le télescope spatial Hubble. La collision est en train de disloquer le Petit Nuage, dont les étoiles extérieures s'éloignent du centre, et conforte l'idée que c'est le Grand Nuage, plutôt que la Voie lactée, qui a façonné le Petit Nuage, le pont de gaz et d'étoiles qui les relie et le courant magellanique."
+		},
+		"sources": [
+			{
+				"label": "Zivick et al. 2018, The Astrophysical Journal",
+				"url": "https://doi.org/10.3847/1538-4357/aad4b0"
+			}
+		],
+		"image": {
+			"file": "magellanic-clouds.webp",
+			"width": 600,
+			"height": 382,
+			"alt": {
+				"en": "The Large and Small Magellanic Clouds, two pale patches of light in a starry southern sky",
+				"fr": "Le Grand et le Petit Nuage de Magellan, deux taches de lumière pâle dans un ciel austral étoilé"
+			},
+			"author": "ESO/S. Brunier",
+			"licence": "CC BY 4.0",
+			"url": "https://commons.wikimedia.org/wiki/File:Magellanic_Clouds_%E2%80%95_Irregular_Dwarf_Galaxies.jpg"
+		}
+	},
+	{
 		"id": 123,
 		"importance": 1,
 		"ink": "verdigris",
