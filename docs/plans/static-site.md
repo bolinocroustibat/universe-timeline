@@ -4,7 +4,7 @@ Status: proposed, not started.
 
 ## Why
 
-The Bun server only renders an empty shell: the timeline's data (`events.jsonc`,
+The Bun server renders little more than an empty shell: the timeline's data (`events.jsonc`,
 `geologicalPeriods.jsonc`) is fetched by the browser (`src/lib/api.ts`). Rendering on
 each request adds latency and keeps pages out of caches, and the deploy needs a Docker
 image, a registry (ghcr.io), `docker compose` and a Bun process on the server.
@@ -14,6 +14,7 @@ What the server does today, and how each part works once static:
 | Today (server) | Static |
 | --- | --- |
 | `/` redirects (307) to `/fr` or `/en` from the `locale` cookie, else `Accept-Language` (`src/routes/+page.server.ts`) | nginx redirects (307) the same way (step 6); a prerendered `/` that redirects in the browser stays as a fallback (step 3) |
+| Link previews: `?event=<id>` or `?period=<id>` read on each request to render the card's title, description and image in the head's Open Graph tags (`src/routes/[lang=locale]/+page.server.ts`, `getLinkPreview()` in `src/lib/utils/linkPreview.ts`) | A static file cannot depend on the query: prerender one page per card, with its tags in the HTML (step 1b) |
 | `<html lang>` from the path (`langHandle` in `hooks.server.ts`) | Unchanged: `handle` and `transformPageChunk` also run while prerendering |
 | Google tag kept in production only (`googleTagHandle`) | Unchanged, decided at build time by `PUBLIC_ENV` |
 | Sentry on the server (`hooks.server.ts`) | Nothing left to watch on the server; Sentry in the browser stays |
@@ -35,6 +36,27 @@ What the server does today, and how each part works once static:
 - Check that nothing reads `page.url.searchParams` during the prerender: SvelteKit
   throws if it does. `Main.svelte` only reads it in the browser (`browser ?
   parseTimelineUrl(page.url.searchParams) : …`), which is fine.
+
+### 1b. Link previews in the prerendered HTML
+
+Today the server reads `?event=<id>` and `?period=<id>` on each request and writes that
+card's Open Graph tags into the page. Prerendering cannot read the query (SvelteKit
+throws if a prerendered load reads `url.searchParams`), and nginx serves the same
+`fr.html` whatever it is, so this must move into the HTML generated at build time:
+
+- One prerendered page per event and per geological period, in each locale (for
+  example `/fr/event/<id>` and `/fr/period/<id>`), its load reading the data files at
+  build time and passing the card to `getLinkPreview()`, so its tags are in the HTML.
+  List their paths in `kit.prerender.entries` (or an `entries()` export), since no link
+  points to them.
+- Each page opens the timeline on its card, with the same view as `?event=<id>` today:
+  render the timeline there directly, or redirect to `/fr?event=<id>` in the browser
+  (robots read the tags before any script runs).
+- Shared links must use these paths: the URL written by `Main.svelte`
+  (`timelineUrl.ts`) keeps the query for the view, but the path of the open card, so
+  copying the address bar gives a link with a preview. Keep reading the old
+  `?event=<id>` links, which then only show the site's preview.
+- Drop `+page.server.ts` in `[lang=locale]`: `/fr` and `/en` keep the site's tags.
 
 ### 2. Environment at build time
 
@@ -164,15 +186,10 @@ server {
 - `bun run check`, `bunx biome check src`, `bun test`, `bun run build`; `build/` holds
   `index.html`, `fr.html`, `en.html`, `404.html`.
 - `bun run preview`, then: `/` sends to the right locale with and without the cookie;
-  `/fr?at=…&zoom=…&event=…` opens the card; `/de` shows the 404; `<html lang>` is right
+  `/fr?at=…&zoom=…&event=…` opens the card; `/fr/event/<id>` carries that event's
+  Open Graph tags in its HTML (`curl`) and opens its card; `/de` shows the 404; `<html lang>` is right
   on both pages; the `hreflang` links carry the production origin.
 - No Google tag in a non-production build, present in a production one.
 - Offline mode of the installed app, after one visit.
 - Sentry receives a browser error from a production build, tagged with the release.
 
-## Open questions
-
-- **Link previews**: a shared `?event=<id>` link shows the site's generic preview,
-  static or not (robots do not run the JS). If previews per event matter one day, give
-  events their own prerendered paths (`/fr/event/<id>`) rather than bring a server
-  back.
