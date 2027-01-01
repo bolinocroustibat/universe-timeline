@@ -8632,6 +8632,39 @@
 		}
 	},
 	{
+		"id": 322,
+		"importance": 2,
+		"ink": "verdigris",
+		"date": -13180000000,
+		"dateUncertainty": 20000000,
+		"name": {
+			"en": "Firefly Sparkle, a Milky Way in the making",
+			"fr": "Firefly Sparkle, une Voie lactée en devenir"
+		},
+		"description": {
+			"en": "Seen 600 million years after the [Big Bang](event:1), at a redshift of 8.296, the Firefly Sparkle galaxy is still assembling. It weighs several million Suns, about what the ancestor of a galaxy like the Milky Way weighed at that time, some 10,000 times less than today: it shows what our galaxy may have looked like as it took shape. About half its mass lies in ten star clusters, denser than the Milky Way's globular clusters, wrapped in a diffuse arc, and two companion galaxies lie close by. The James Webb Space Telescope could study it in 2024 thanks to the galaxy cluster MACS J1423, whose gravity stretches and magnifies its light, up to more than 40 times.",
+			"fr": "Vue 600 millions d'années après le [Big Bang](event:1), à un décalage vers le rouge de 8,296, la galaxie Firefly Sparkle est encore en train de s'assembler. Elle pèse quelques millions de Soleils, à peu près ce que pesait alors l'ancêtre d'une galaxie comme la Voie lactée, quelque 10 000 fois moins qu'aujourd'hui : elle montre à quoi notre galaxie a pu ressembler en prenant forme. Environ la moitié de sa masse se trouve dans dix amas d'étoiles, plus denses que les amas globulaires de la Voie lactée, enveloppés dans un arc diffus, et deux galaxies compagnes se tiennent tout près. Le télescope spatial James Webb a pu l'étudier en 2024 grâce à l'amas de galaxies MACS J1423, dont la gravité étire et grossit sa lumière, jusqu'à plus de 40 fois."
+		},
+		"sources": [
+			{
+				"label": "Mowla et al. 2024, Nature",
+				"url": "https://doi.org/10.1038/s41586-024-08293-0"
+			}
+		],
+		"image": {
+			"file": "firefly-sparkle.webp",
+			"width": 600,
+			"height": 389,
+			"alt": {
+				"en": "The Firefly Sparkle galaxy seen by Webb: a thin arc stretched by gravitational lensing, dotted with star clusters and circled by a dashed line",
+				"fr": "La galaxie Firefly Sparkle vue par Webb : un arc mince étiré par l'effet de lentille gravitationnelle, parsemé d'amas d'étoiles et entouré d'un pointillé"
+			},
+			"author": "NASA, ESA, CSA, STScI, Chris Willott (NRC-Canada), Lamiya Mowla (Wellesley College), Kartheik Iyer (Columbia)",
+			"licence": "public domain",
+			"url": "https://commons.wikimedia.org/wiki/File:Firefly_Sparkle_Galaxy_and_Companions_in_Galaxy_Cluster_MACS_J1423_(NIRCam_Image)_(2024-116).png"
+		}
+	},
+	{
 		"id": 279,
 		"importance": 2,
 		"ink": "violet",
