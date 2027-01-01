@@ -2432,6 +2432,31 @@
 		]
 	},
 	{
+		"id": 328,
+		"importance": 3,
+		"ink": "vermilion",
+		"date": -13783850000,
+		"dateUncertainty": 200000,
+		"name": {
+			"en": "The last visible glow fades",
+			"fr": "La dernière lueur visible s'éteint"
+		},
+		"description": {
+			"en": "When the [cosmic microwave background](event:90) is released, the light that fills the universe glows orange, at some 3,000 kelvins. As space expands it cools and reddens, and about 3 million years after the [Big Bang](event:1) it falls below the Draper point, around 525 °C, under which a hot body gives out almost no visible light. The glow slips into the infrared: with no star yet, the universe becomes truly dark, and the [Dark Ages](event:91) earn their name. The date follows from the temperature of the radiation and Planck's measurements, but the Draper point itself is approximate; it is given relative to the Big Bang, whose own date is known to ± 20 million years.",
+			"fr": "Quand le [fond diffus cosmologique](event:90) est libéré, la lumière qui emplit l'univers luit en orange, à quelque 3 000 kelvins. À mesure que l'espace s'étend, elle se refroidit et rougit, et environ 3 millions d'années après le [Big Bang](event:1) elle passe sous le point de Draper, vers 525 °C, en dessous duquel un corps chaud n'émet presque plus de lumière visible. La lueur glisse dans l'infrarouge : sans aucune étoile encore, l'univers devient vraiment noir, et les [âges sombres](event:91) méritent leur nom. La date découle de la température du rayonnement et des mesures de Planck, mais le point de Draper lui-même est approximatif ; elle est donnée par rapport au Big Bang, lui-même daté à ± 20 millions d'années près."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: Draper point",
+				"url": "https://en.wikipedia.org/wiki/Draper_point"
+			},
+			{
+				"label": "Planck Collaboration 2020, Astronomy & Astrophysics",
+				"url": "https://doi.org/10.1051/0004-6361/201833910"
+			}
+		]
+	},
+	{
 		"id": 321,
 		"importance": 3,
 		"ink": "madder",
