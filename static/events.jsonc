@@ -9951,7 +9951,19 @@
 				"label": "Haneda et al. 2020, Progress in Earth and Planetary Science",
 				"url": "https://doi.org/10.1186/s40645-020-00354-y"
 			}
-		]
+		],
+		"image": {
+			"file": "chiba-section.webp",
+			"width": 600,
+			"height": 400,
+			"alt": {
+				"en": "The Chiba section along the Yoro River in Japan: the golden spike of the base of the Chibanian, and coloured stakes marking the reversal of the magnetic field in the layers",
+				"fr": "La coupe de Chiba, le long de la rivière Yoro au Japon : le clou d'or de la base du Chibanien, et des piquets de couleur qui marquent l'inversion du champ magnétique dans les couches"
+			},
+			"author": "MaedaAkihiko",
+			"licence": "CC0",
+			"url": "https://commons.wikimedia.org/wiki/File:Chibanian_Strata_Stake.jpg"
+		}
 	},
 	{
 		"id": 317,
@@ -10009,7 +10021,19 @@
 				"label": "Joy et al. 2024, Nature Astronomy",
 				"url": "https://doi.org/10.1038/s41550-024-02380-y"
 			}
-		]
+		],
+		"image": {
+			"file": "south-pole-aitken.webp",
+			"width": 600,
+			"height": 382,
+			"alt": {
+				"en": "Relief map of the far side of the Moon, from Lunar Reconnaissance Orbiter data, centred on the South Pole–Aitken basin, whose vast low floor fills the middle",
+				"fr": "Carte du relief de la face cachée de la Lune, d'après les données de Lunar Reconnaissance Orbiter, centrée sur le bassin Pôle Sud–Aitken, dont le vaste fond bas occupe le centre"
+			},
+			"author": "NASA (shaded relief images, created from the topographic model GLD100, based on measurements by Lunar Reconnaissance Orbiter)",
+			"licence": "public domain",
+			"url": "https://commons.wikimedia.org/wiki/File:South_Pole%E2%80%93Aitken_basin_(GLD100).png"
+		}
 	},
 	{
 		"id": 319,
