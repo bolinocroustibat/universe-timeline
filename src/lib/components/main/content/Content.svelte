@@ -400,7 +400,7 @@ function flyToSurpriseEvent(): void {
 }
 
 // A link in a description: closes the open card, flies to the linked one and opens it
-// (a period only while the periods are shown)
+// (a period shows the periods band first, if it was hidden)
 function openLinkedCard(link: DescriptionLink): void {
 	if (link.kind === "event") {
 		const event = events.find((candidate) => candidate.id === link.id)
@@ -414,15 +414,14 @@ function openLinkedCard(link: DescriptionLink): void {
 	const period = geologicalPeriods.find((candidate) => candidate.id === link.id)
 	if (!period) return
 	deselectCards()
+	$displaySettings.showGeologicalPeriods = true
 	const range = {
 		start: period.start,
 		end: period.end,
 		center: (period.start + period.end) / 2,
 	}
 	onFlyToEvent?.(range, () => {
-		if ($displaySettings.showGeologicalPeriods) {
-			selection = { kind: "geologicalPeriod", id: period.id }
-		}
+		selection = { kind: "geologicalPeriod", id: period.id }
 	})
 }
 
