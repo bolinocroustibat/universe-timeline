@@ -8665,6 +8665,27 @@
 		}
 	},
 	{
+		"id": 323,
+		"importance": 3,
+		"ink": "bistre",
+		"date": -12983000000,
+		"dateUncertainty": 20000000,
+		"name": {
+			"en": "The oldest carbon dust grains",
+			"fr": "Les plus anciens grains de poussière de carbone"
+		},
+		"description": {
+			"en": "In the light of the galaxy JADES-GS-z6-0, seen 800 million years after the [Big Bang](event:1), at a redshift of 6.706, the James Webb Space Telescope finds the mark of carbon-rich dust: a dip in its ultraviolet light near 2175 ångströms, well known in the Milky Way, where it comes from tiny grains of graphite or from large carbon molecules. Dust was already known in galaxies this early, but not its carbon grains. Their usual makers, low-mass stars at the end of their lives, need more than 300 million years; this galaxy shows no sign of stars that old, so faster sources must have made them, probably massive Wolf–Rayet stars or supernovae.",
+			"fr": "Dans la lumière de la galaxie JADES-GS-z6-0, vue 800 millions d'années après le [Big Bang](event:1), à un décalage vers le rouge de 6,706, le télescope spatial James Webb trouve la marque de poussières riches en carbone : un creux dans sa lumière ultraviolette vers 2175 ångströms, bien connu dans la Voie lactée, où il vient de grains minuscules de graphite ou de grosses molécules carbonées. On connaissait déjà de la poussière dans des galaxies aussi anciennes, mais pas ses grains de carbone. Leurs fabricants habituels, les étoiles de faible masse en fin de vie, demandent plus de 300 millions d'années ; cette galaxie ne montre aucun signe d'étoiles aussi vieilles, et des sources plus rapides ont donc dû les produire, sans doute des étoiles massives de Wolf-Rayet ou des supernovae."
+		},
+		"sources": [
+			{
+				"label": "Witstok et al. 2023, Nature",
+				"url": "https://doi.org/10.1038/s41586-023-06413-w"
+			}
+		]
+	},
+	{
 		"id": 279,
 		"importance": 2,
 		"ink": "violet",
