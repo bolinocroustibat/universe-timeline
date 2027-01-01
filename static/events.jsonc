@@ -4107,8 +4107,8 @@
 			"fr": "Galaxie la plus lointaine observée (MoM-z14)"
 		},
 		"description": {
-			"en": "MoM-z14, the most distant galaxy known, is seen about 280 million years after the [Big Bang](event:1), at a redshift of 14.44. Detected by the James Webb Space Telescope in 2025, it is about one percent the size of the Milky Way, yet remarkably bright. It overtook JADES-GS-z14-0, found in 2024. Such bright galaxies turn out to be more than ten times more common so early than expected before Webb.",
-			"fr": "MoM-z14, la galaxie la plus lointaine connue, est vue environ 280 millions d'années après le [big-bang](event:1), à un décalage vers le rouge de 14,44. Détectée par le télescope spatial James Webb en 2025, elle fait environ un centième de la taille de la Voie lactée, mais elle est remarquablement brillante. Elle a détrôné JADES-GS-z14-0, découverte en 2024. Ces galaxies brillantes se révèlent plus de dix fois plus nombreuses si tôt qu'on ne le prévoyait avant Webb."
+			"en": "MoM-z14, the most distant galaxy known, is seen about 280 million years after the [Big Bang](event:1), at a redshift of 14.44. Detected by the James Webb Space Telescope in 2025, it is about one percent the size of the Milky Way, yet remarkably bright. It overtook [JADES-GS-z14-0](event:326), found in 2024. Such bright galaxies turn out to be more than ten times more common so early than expected before Webb.",
+			"fr": "MoM-z14, la galaxie la plus lointaine connue, est vue environ 280 millions d'années après le [big-bang](event:1), à un décalage vers le rouge de 14,44. Détectée par le télescope spatial James Webb en 2025, elle fait environ un centième de la taille de la Voie lactée, mais elle est remarquablement brillante. Elle a détrôné [JADES-GS-z14-0](event:326), découverte en 2024. Ces galaxies brillantes se révèlent plus de dix fois plus nombreuses si tôt qu'on ne le prévoyait avant Webb."
 		},
 		"sources": [
 			{
@@ -8726,6 +8726,39 @@
 				"url": "https://doi.org/10.1093/mnras/stae2217"
 			}
 		]
+	},
+	{
+		"id": 326,
+		"importance": 3,
+		"ink": "vermilion",
+		"date": -13497000000,
+		"dateUncertainty": 20000000,
+		"name": {
+			"en": "Oxygen 300 million years after the Big Bang",
+			"fr": "De l'oxygène 300 millions d'années après le Big Bang"
+		},
+		"description": {
+			"en": "In 2024 the ALMA radio telescope picks up the light of oxygen from JADES-GS-z14-0, a galaxy seen 290 million years after the [Big Bang](event:1), and pins down its redshift at 14.18. Its gas already holds 5 to 20% of the Sun's share of heavy elements, left by earlier generations of stars: galaxies enriched themselves much faster than expected. It was then the most distant galaxy known; [MoM-z14](event:145) has since overtaken it.",
+			"fr": "En 2024, le radiotélescope ALMA capte la lumière de l'oxygène de JADES-GS-z14-0, une galaxie vue 290 millions d'années après le [Big Bang](event:1), et fixe son décalage vers le rouge à 14,18. Son gaz contient déjà 5 à 20 % de la part d'éléments lourds du Soleil, laissés par des générations d'étoiles antérieures : les galaxies se sont enrichies bien plus vite que prévu. C'était alors la galaxie la plus lointaine connue ; [MoM-z14](event:145) l'a dépassée depuis."
+		},
+		"sources": [
+			{
+				"label": "Schouws et al. 2025, The Astrophysical Journal",
+				"url": "https://doi.org/10.3847/1538-4357/adbf1b"
+			}
+		],
+		"image": {
+			"file": "jades-gs-z14-0.webp",
+			"width": 446,
+			"height": 362,
+			"alt": {
+				"en": "JADES-GS-z14-0 seen by Webb: a small reddish smudge, pointed at by an arrow, beside a brighter foreground galaxy",
+				"fr": "JADES-GS-z14-0 vue par Webb : une petite tache rougeâtre, désignée par une flèche, à côté d'une galaxie d'avant-plan plus brillante"
+			},
+			"author": "NASA, ESA, CSA, STScI, Brant Robertson (UC Santa Cruz), Ben Johnson (CfA), Sandro Tacchella (Cambridge), Phill Cargile (CfA)",
+			"licence": "public domain",
+			"url": "https://commons.wikimedia.org/wiki/File:JADES-GS-z14-0_NASA.png"
+		}
 	},
 	{
 		"id": 279,
