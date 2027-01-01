@@ -9850,5 +9850,61 @@
 			"licence": "CC BY 4.0",
 			"url": "https://commons.wikimedia.org/wiki/File:Fossil_holotype_of_Icaronycteris_gunnelli_(AMNH_FM.145747A)_dorsal_view.jpg"
 		}
+	},
+	{
+		"id": 314,
+		"importance": 3,
+		"ink": "indigo",
+		"startDate": -122300000,
+		"startUncertainty": 2200000,
+		"endDate": -83070000,
+		"endUncertainty": 300000,
+		"name": {
+			"en": "Earth's magnetic field holds still for 40 million years",
+			"fr": "Le champ magnétique figé pendant 40 millions d'années"
+		},
+		"description": {
+			"en": "Earth's magnetic field reverses at random, a few times every million years on average. In the middle of the [Cretaceous](period:39), it stops: for 38 to 40.5 million years, while [dinosaurs walk the Earth](event:8), the north magnetic pole stays in the north. This Cretaceous Normal Superchron is the only stretch of more than 10 million years without a reversal since the [Permian](period:36). Why the geodynamo, the churning of molten iron in the core, settled down for so long is still not understood.",
+			"fr": "Le champ magnétique terrestre s'inverse au hasard, quelques fois par million d'années en moyenne. Au milieu du [Crétacé](period:39), il s'arrête : pendant 38 à 40,5 millions d'années, alors que les [dinosaures peuplent la Terre](event:8), le pôle Nord magnétique reste au nord. Ce superchron normal du Crétacé est la seule période de plus de 10 millions d'années sans inversion depuis le [Permien](period:36). On ne comprend toujours pas pourquoi la géodynamo, le brassage du fer liquide du noyau, s'est assagie si longtemps."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: Geomagnetic reversal",
+				"url": "https://en.wikipedia.org/wiki/Geomagnetic_reversal"
+			},
+			{
+				"label": "Olierook et al. 2019, Earth-Science Reviews",
+				"url": "https://doi.org/10.1016/j.earscirev.2019.102906"
+			}
+		]
+	},
+	{
+		"id": 316,
+		"importance": 3,
+		"ink": "indigo",
+		"date": -770950,
+		"dateUncertainty": 10800,
+		"name": {
+			"en": "The last time compasses flipped",
+			"fr": "La dernière fois que les boussoles se sont inversées"
+		},
+		"description": {
+			"en": "About 773,000 years ago, Earth's magnetic field takes its present direction: before this, a compass needle would have pointed south. This Brunhes–Matuyama reversal is the last full reversal of the field. It was not a sudden flip: the field begins to weaken about 795,000 years ago, swings several times, and settles only after some 22,000 years of instability. Recorded in lavas, ocean sediments and Antarctic ice, it serves to date them, and it marks the start of the Middle [Pleistocene](period:48), defined at Chiba in Japan.",
+			"fr": "Il y a environ 773 000 ans, le champ magnétique terrestre prend sa direction actuelle : auparavant, l'aiguille d'une boussole aurait indiqué le sud. Cette inversion Brunhes-Matuyama est la dernière inversion complète du champ. Elle n'a rien d'un basculement soudain : le champ commence à faiblir il y a environ 795 000 ans, oscille plusieurs fois et ne se stabilise qu'après quelque 22 000 ans d'instabilité. Enregistrée dans les laves, les sédiments océaniques et la glace de l'Antarctique, elle sert à les dater, et elle marque le début du [Pléistocène](period:48) moyen, défini à Chiba, au Japon."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: Brunhes–Matuyama reversal",
+				"url": "https://en.wikipedia.org/wiki/Brunhes%E2%80%93Matuyama_reversal"
+			},
+			{
+				"label": "Singer et al. 2019, Science Advances",
+				"url": "https://doi.org/10.1126/sciadv.aaw4621"
+			},
+			{
+				"label": "Haneda et al. 2020, Progress in Earth and Planetary Science",
+				"url": "https://doi.org/10.1186/s40645-020-00354-y"
+			}
+		]
 	}
 ]
