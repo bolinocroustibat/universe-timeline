@@ -3472,13 +3472,17 @@
 			"fr": "L'expansion de l'univers commence à accélérer"
 		},
 		"description": {
-			"en": "Until then, the gravity of matter slowed the expansion of the universe. About 5 to 6 billion years ago, as matter thins out, dark energy takes over and the expansion speeds up. This acceleration was discovered in 1998 by observing distant supernovae, and earned the 2011 Nobel Prize in Physics.",
-			"fr": "Jusque-là, la gravité de la matière freinait l'expansion de l'univers. Il y a environ 5 à 6 milliards d'années, à mesure que la matière se dilue, l'énergie sombre prend le dessus et l'expansion s'accélère. Cette accélération a été découverte en 1998 grâce à l'observation de supernovae lointaines, et récompensée par le prix Nobel de physique 2011."
+			"en": "Until then, the gravity of matter slowed the expansion of the universe. About 5 to 6 billion years ago, as matter thins out, dark energy takes over and the expansion speeds up. Dark energy becomes the largest share of the universe's energy only later, about 4 billion years ago. This acceleration was discovered in 1998 by observing distant supernovae, and earned the 2011 Nobel Prize in Physics.",
+			"fr": "Jusque-là, la gravité de la matière freinait l'expansion de l'univers. Il y a environ 5 à 6 milliards d'années, à mesure que la matière se dilue, l'énergie sombre prend le dessus et l'expansion s'accélère. L'énergie sombre ne devient la plus grande part de l'énergie de l'univers que plus tard, il y a environ 4 milliards d'années. Cette accélération a été découverte en 1998 grâce à l'observation de supernovae lointaines, et récompensée par le prix Nobel de physique 2011."
 		},
 		"sources": [
 			{
 				"label": "Wikipedia: Accelerating expansion of the universe",
 				"url": "https://en.wikipedia.org/wiki/Accelerating_expansion_of_the_universe"
+			},
+			{
+				"label": "Wikipedia: Scale factor (cosmology)",
+				"url": "https://en.wikipedia.org/wiki/Scale_factor_(cosmology)"
 			}
 		],
 		"image": {
