@@ -2457,6 +2457,31 @@
 		]
 	},
 	{
+		"id": 329,
+		"importance": 3,
+		"ink": "indigo",
+		"date": -13779750000,
+		"dateUncertainty": 3100000,
+		"name": {
+			"en": "The gas grows colder than the light",
+			"fr": "Le gaz devient plus froid que la lumière"
+		},
+		"description": {
+			"en": "Since the [cosmic microwave background](event:90), the few electrons still free have kept the gas at the temperature of the radiation, by constantly bouncing off its photons. As they grow too rare, the gas breaks away, at a redshift of about 200 to 150, 6 to 9 million years after the [Big Bang](event:1), and from then on cools faster than the radiation. Colder than it, the hydrogen absorbs the radiation at a wavelength of 21 centimetres: this faint radio signal from the [Dark Ages](event:91), which depends only on simple physics, is one that radio astronomers hope to detect. The dates follow from Planck's measurements; they are given relative to the Big Bang, whose own date is known to ± 20 million years.",
+			"fr": "Depuis le [fond diffus cosmologique](event:90), les rares électrons encore libres maintiennent le gaz à la température du rayonnement, en rebondissant sans cesse sur ses photons. Quand ils deviennent trop rares, le gaz s'en détache, à un décalage vers le rouge d'environ 200 à 150, 6 à 9 millions d'années après le [Big Bang](event:1), et se refroidit dès lors plus vite que le rayonnement. Plus froid que lui, l'hydrogène absorbe le rayonnement à la longueur d'onde de 21 centimètres : ce faible signal radio des [âges sombres](event:91), qui ne dépend que d'une physique simple, est l'un de ceux que les radioastronomes espèrent détecter. Les dates découlent des mesures de Planck ; elles sont données par rapport au Big Bang, lui-même daté à ± 20 millions d'années près."
+		},
+		"sources": [
+			{
+				"label": "Furlanetto, Oh & Briggs 2006, Physics Reports",
+				"url": "https://doi.org/10.1016/j.physrep.2006.08.002"
+			},
+			{
+				"label": "Planck Collaboration 2020, Astronomy & Astrophysics",
+				"url": "https://doi.org/10.1051/0004-6361/201833910"
+			}
+		]
+	},
+	{
 		"id": 321,
 		"importance": 3,
 		"ink": "madder",
