@@ -312,17 +312,16 @@
 			}
 		],
 		"image": {
-			"file": "earthrise-apollo-8.webp",
+			"file": "giant-impact-hd172555.webp",
 			"width": 600,
-			"height": 600,
-			"fit": "contain",
+			"height": 480,
 			"alt": {
-				"en": "Earthrise: the Earth rising above the Moon's horizon, photographed by Bill Anders from Apollo 8 in 1968",
-				"fr": "Lever de Terre : la Terre se levant au-dessus de l'horizon lunaire, photographiée par Bill Anders depuis Apollo 8 en 1968"
+				"en": "Artist's view of a giant impact: a body the size of the Moon strikes a planet the size of Mercury, a collision of the kind that formed the Moon",
+				"fr": "Vue d'artiste d'un impact géant : un corps de la taille de la Lune percute une planète de la taille de Mercure, une collision du genre de celle qui a formé la Lune"
 			},
-			"author": "NASA/Bill Anders",
+			"author": "NASA/JPL-Caltech",
 			"licence": "public domain",
-			"url": "https://commons.wikimedia.org/wiki/File:NASA-Apollo8-Dec24-Earthrise.jpg"
+			"url": "https://commons.wikimedia.org/wiki/File:Artist%27s_concept_of_collision_at_HD_172555.jpg"
 		}
 	},
 	{
