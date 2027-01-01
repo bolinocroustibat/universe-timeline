@@ -891,17 +891,17 @@
 			}
 		],
 		"image": {
-			"file": "glossopteris.webp",
+			"file": "gondwana-fossil-map.webp",
 			"width": 600,
-			"height": 1775,
+			"height": 462,
 			"fit": "contain",
 			"alt": {
-				"en": "A fossil leaf of Glossopteris from the Permian of Antarctica, a plant found on every southern continent",
-				"fr": "Une feuille fossile de Glossopteris du Permien d'Antarctique, une plante trouvée sur tous les continents du Sud"
+				"en": "Map of the southern continents brought back together, with the bands where the same fossils are found on each: Glossopteris, Lystrosaurus, Mesosaurus and Cynognathus",
+				"fr": "Carte des continents du Sud rassemblés, avec les bandes où l'on trouve les mêmes fossiles sur chacun : Glossopteris, Lystrosaurus, Mesosaurus et Cynognathus"
 			},
-			"author": "James St. John",
-			"licence": "CC BY 2.0",
-			"url": "https://commons.wikimedia.org/wiki/File:Glossopteris_sp._(fossil_leaf)_(Permian;_Antarctica)_1_(49063572172).jpg"
+			"author": "Osvaldocangaspadilla",
+			"licence": "public domain",
+			"url": "https://commons.wikimedia.org/wiki/File:Snider-Pellegrini_Wegener_fossil_map.svg"
 		}
 	},
 	{
