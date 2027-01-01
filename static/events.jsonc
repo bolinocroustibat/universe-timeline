@@ -2335,8 +2335,8 @@
 			"fr": "Ère des photons"
 		},
 		"description": {
-			"en": "After the lepton epoch, the energy of the universe is dominated by light. Matter is an opaque plasma of nuclei and electrons that constantly scatter photons. Its date is given relative to the [Big Bang](event:1), whose own date is known to ± 20 million years.",
-			"fr": "Après l'ère des leptons, l'énergie de l'univers est dominée par la lumière. La matière est un plasma opaque de noyaux et d'électrons qui diffusent sans cesse les photons. Sa date est donnée par rapport au [Big Bang](event:1), lui-même daté à ± 20 millions d'années près."
+			"en": "After the lepton epoch, the energy of the universe is dominated by light, until [matter overtakes radiation](event:320) about 51,000 years after the [Big Bang](event:1). Matter is an opaque plasma of nuclei and electrons that constantly scatter photons. Its date is given relative to the Big Bang, whose own date is known to ± 20 million years.",
+			"fr": "Après l'ère des leptons, l'énergie de l'univers est dominée par la lumière, jusqu'à ce que [la matière l'emporte sur le rayonnement](event:320), environ 51 000 ans après le [Big Bang](event:1). La matière est un plasma opaque de noyaux et d'électrons qui diffusent sans cesse les photons. Sa date est donnée par rapport au Big Bang, lui-même daté à ± 20 millions d'années près."
 		},
 		"sources": [
 			{
