@@ -1,5 +1,6 @@
 <script lang="ts">
 import type { TransitionConfig } from "svelte/transition"
+import DescriptionText from "#lib/components/main/content/DescriptionText.svelte"
 import CardImageViewer from "#lib/components/main/content/events/CardImageViewer.svelte"
 import SourcesNote from "#lib/components/main/content/SourcesNote.svelte"
 import {
@@ -20,6 +21,7 @@ import {
 	getCardImageUrls,
 	getDuotoneFilterId,
 } from "#lib/utils/cardImage.js"
+import type { DescriptionLink } from "#lib/utils/descriptionLinks.js"
 import type { ExpandedEventCardGeometry } from "#lib/utils/eventCardExpansion.js"
 import { getEventCardLayers } from "#lib/utils/eventCardLayers.js"
 import { formatEventDate } from "#lib/utils/eventDateFormat.js"
@@ -70,6 +72,8 @@ interface Props {
 	isDimmed: boolean
 	onCardClick: (eventId: number) => void
 	onCardHover: (eventId: number | null) => void
+	/** A link in the description to another card */
+	onLinkClick: (link: DescriptionLink) => void
 	/** Fade the card's elements in and out as the event comes and goes */
 	fadeIn: (node: Element, event: Event) => TransitionConfig
 	fadeOut: (node: Element, event: Event) => TransitionConfig
@@ -86,6 +90,7 @@ let {
 	isDimmed,
 	onCardClick,
 	onCardHover,
+	onLinkClick,
 	fadeIn,
 	fadeOut,
 }: Props = $props()
@@ -398,7 +403,7 @@ function handlePointerLeave(): void {
 						/>
 					</button>
 				{/if}
-				{description}
+				<DescriptionText text={description} {onLinkClick} />
 				<SourcesNote {sources} {image} />
 			</div>
 		</div>

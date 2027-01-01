@@ -89,6 +89,11 @@ Examined with the maintainer and left out; do not propose them again unless the 
 - Left out on the assistant's advice, never discussed further, so open to reconsideration: the late veneer (too abstract), the South Pole–Aitken basin (date too uncertain), Olympus Mons (built over too long a time), Homo rudolfensis, ergaster, georgicus and heidelbergensis (disputed taxonomy), Socrates and Plato (morals and politics, off topic), Thales' eclipse (disputed by historians), the Antikythera mechanism (anecdotal).
 - Not rejected, kept in reserve: *Quetzalcoatlus* (sourced, but 69 to 66 Ma is already crowded); mosasaurs, *Basilosaurus*, *Gastornis*, *Megatherium*, the birth of Iceland and the Great Barrier Reef were not researched yet.
 
+### Links between cards
+- When a description names another event or geological period of the timeline, link it: wrap the words already there in `[…](event:<id>)` or `[…](period:<id>)`, without rewording them (`src/lib/utils/descriptionLinks.ts`; a click flies to that card and opens it). Link the first mention in each description and language, never the card itself.
+- A named event that holds a period's name links to that event, not to the period: the Cretaceous–Paleogene extinction, the Cambrian explosion, the Great Oxidation Event. A boundary or a transition with no card of its own (the Permian–Triassic boundary, the Eocene–Oligocene transition) gets no link.
+- When you add a card, link the mentions of it in the other descriptions too; when you write or edit a description, link what it names. `descriptionLinksData.test.ts` checks that every link points to an existing card.
+
 ### Sources of events and geological periods
 - `sources` in `events.jsonc` (and in `geologicalPeriods.jsonc`) record where the scientific information comes from: pick the most complete and reliable source, whatever its language. That is often the English Wikipedia article, plus the paper (a `https://doi.org/...` URL) when a date rests on one. A source does not need to match the card's language, so English sources serve the French texts too: do not add French articles for that or flag it in reviews.
 - Every event or geological period you add must come with its sources. When you change the dates, uncertainties or text of one, check again that its sources back the new version, and update them if not.

@@ -1,7 +1,9 @@
 <script lang="ts">
+import DescriptionText from "#lib/components/main/content/DescriptionText.svelte"
 import SourcesNote from "#lib/components/main/content/SourcesNote.svelte"
 import { TIME_CONSTANTS } from "#lib/constants/index.js"
 import { currentLocale } from "#lib/stores/localeStore.js"
+import type { DescriptionLink } from "#lib/utils/descriptionLinks.js"
 import { DETAIL_POPOVER_Z_INDEX } from "#lib/utils/detailPopoverLayout.js"
 import { formatGeologicalPeriodSpan } from "#lib/utils/geologicalAgeFormat.js"
 import type {
@@ -22,9 +24,11 @@ interface Props {
 	geometry: GeologicalPeriodUnfoldedGeometry
 	/** Any click inside closes it, as a click outside does (see bindDismissClick) */
 	onClose: () => void
+	/** A link in the description to another card */
+	onLinkClick: (link: DescriptionLink) => void
 }
 
-let { layout, geometry, onClose }: Props = $props()
+let { layout, geometry, onClose, onLinkClick }: Props = $props()
 
 const tint = $derived(
 	`color-mix(in srgb, ${layout.color || "#3d4558"} var(--theme-period-tint), var(--theme-background))`,
@@ -83,7 +87,7 @@ const span = $derived(
 			class="min-h-0 flex-1 overflow-y-auto px-4 pt-2 pb-4 text-[12.5px] leading-relaxed text-foreground/90"
 		>
 			<div bind:contentRect={textRect}>
-				{description}
+				<DescriptionText text={description} {onLinkClick} />
 				<SourcesNote {sources} />
 			</div>
 		</div>

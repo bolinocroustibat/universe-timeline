@@ -21,6 +21,10 @@ import {
 	describeEventLayout,
 	summarizeEventLayouts,
 } from "#lib/utils/debugSnapshot.js"
+import {
+	type DescriptionLink,
+	stripDescriptionLinks,
+} from "#lib/utils/descriptionLinks.js"
 import { unfoldEventCard } from "#lib/utils/eventCardExpansion.js"
 import { isEventShownAtViewSpan } from "#lib/utils/eventImportance.js"
 import { assignEventInks } from "#lib/utils/eventInks.js"
@@ -327,7 +331,7 @@ const selectedGeologicalPeriodUnfolded = $derived.by(() => {
 		viewportWidth,
 		roomBottom: contentHeight - stage.bottom,
 		title: layout.name[$currentLocale],
-		description: layout.description[$currentLocale],
+		description: stripDescriptionLinks(layout.description[$currentLocale]),
 		sources: formatSourcesLine(layout.sources ?? [], $currentLocale),
 	})
 })
@@ -392,6 +396,33 @@ function flyToSurpriseEvent(): void {
 	deselectCards()
 	onFlyToEvent?.(getEventDateRange(event), () => {
 		selection = { kind: "event", id: event.id }
+	})
+}
+
+// A link in a description: closes the open card, flies to the linked one and opens it
+// (a period only while the periods are shown)
+function openLinkedCard(link: DescriptionLink): void {
+	if (link.kind === "event") {
+		const event = events.find((candidate) => candidate.id === link.id)
+		if (!event) return
+		deselectCards()
+		onFlyToEvent?.(getEventDateRange(event), () => {
+			selection = { kind: "event", id: event.id }
+		})
+		return
+	}
+	const period = geologicalPeriods.find((candidate) => candidate.id === link.id)
+	if (!period) return
+	deselectCards()
+	const range = {
+		start: period.start,
+		end: period.end,
+		center: (period.start + period.end) / 2,
+	}
+	onFlyToEvent?.(range, () => {
+		if ($displaySettings.showGeologicalPeriods) {
+			selection = { kind: "geologicalPeriod", id: period.id }
+		}
 	})
 }
 
@@ -509,6 +540,7 @@ const messages = {
 					isHovered={hoveredCardEventId === layout.event.id}
 					onCardClick={handleEventClick}
 					onCardHover={handleEventHover}
+					onLinkClick={openLinkedCard}
 					fadeIn={fadeEventIn}
 					fadeOut={fadeEventOut}
 				/>
@@ -520,6 +552,7 @@ const messages = {
 				layout={selectedGeologicalPeriodLayout}
 				geometry={selectedGeologicalPeriodUnfolded}
 				onClose={deselectCards}
+				onLinkClick={openLinkedCard}
 			/>
 		{/if}
 	{/if}

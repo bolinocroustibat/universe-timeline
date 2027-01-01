@@ -5,6 +5,7 @@ import type {
 	GeologicalPeriod,
 	SupportedLocales,
 } from "#lib/types/index.js"
+import { stripDescriptionLinks } from "#lib/utils/descriptionLinks.js"
 import { formatEventDate } from "#lib/utils/eventDateFormat.js"
 import { formatGeologicalPeriodSpan } from "#lib/utils/geologicalAgeFormat.js"
 import type { TimelineUrlCard } from "#lib/utils/timelineUrl.js"
@@ -59,7 +60,10 @@ export function getLinkPreview(
 			? data.periods.find((candidate) => candidate.id === card.periodId)
 			: undefined
 	const describe = (date: string, description: string): string =>
-		truncateText(`${date} — ${description}`, LINK_PREVIEW_DESCRIPTION_MAX)
+		truncateText(
+			`${date} — ${stripDescriptionLinks(description)}`,
+			LINK_PREVIEW_DESCRIPTION_MAX,
+		)
 
 	if (event) {
 		const { date, margin } = formatEventDate(event, locale)

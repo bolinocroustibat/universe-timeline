@@ -9,6 +9,7 @@ import {
 } from "#lib/constants/index.js"
 import type { CardImage, SupportedLocales } from "#lib/types/index.js"
 import { formatImageCreditLine, getCardImageBox } from "#lib/utils/cardImage.js"
+import { stripDescriptionLinks } from "#lib/utils/descriptionLinks.js"
 import { estimateLineCount } from "#lib/utils/detailContentFit.js"
 import { makeRoomForUnfoldedCard } from "#lib/utils/eventLanes.js"
 import {
@@ -255,7 +256,8 @@ export function unfoldEventCard(
 	const { eventId, locale, roomHeight, viewportWidth } = params
 	const index = layouts.findIndex((layout) => layout.event.id === eventId)
 	const layout = layouts[index]
-	const description = layout?.event.description[locale]
+	const description =
+		layout && stripDescriptionLinks(layout.event.description[locale])
 	if (!layout || !description || roomHeight <= 0) {
 		return { layouts, expanded: null }
 	}

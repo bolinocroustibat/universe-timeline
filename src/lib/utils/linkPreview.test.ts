@@ -95,6 +95,20 @@ describe("getLinkPreview", () => {
 		).toEqual(site)
 	})
 
+	test("quotes the description without its links' markup", () => {
+		const linked = {
+			...bigBang,
+			description: { en: "After the [Cretaceous](period:33).", fr: "" },
+		}
+		const preview = getLinkPreview(
+			{ ...none, eventId: 1 },
+			{ events: [linked], periods: [] },
+			"en",
+			origin,
+		)
+		expect(preview.description.endsWith("— After the Cretaceous.")).toBe(true)
+	})
+
 	test("cuts a long description", () => {
 		const long = {
 			...bigBang,
