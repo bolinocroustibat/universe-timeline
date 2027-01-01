@@ -121,7 +121,7 @@
 			"fr": "Réionisation de l'univers"
 		},
 		"description": {
-			"en": "The intense radiation from the first stars and galaxies ionizes the neutral hydrogen gas that fills the universe. The gas between galaxies becomes a plasma again, which stays transparent because the expansion has spread it thin. It begins with the first stars, between about 150 and 250 million years after the Big Bang depending on the estimate, and ends around 1 billion years.",
+			"en": "The intense radiation from the first stars and galaxies ionizes the neutral hydrogen gas that fills the universe. The gas between galaxies becomes a plasma again, which stays transparent because the expansion has spread it thin. It begins with the first stars, between about 150 and 250 million years after the [Big Bang](event:1) depending on the estimate, and ends around 1 billion years.",
 			"fr": "Le rayonnement intense des premières étoiles et galaxies ionise le gaz d'hydrogène neutre qui remplit l'univers. Le gaz entre les galaxies redevient un plasma, qui reste transparent car l'expansion l'a dilué. Elle commence avec les premières étoiles, entre environ 150 et 250 millions d'années après le Big Bang selon les estimations, et s'achève vers 1 milliard d'années."
 		},
 		"sources": [
@@ -443,8 +443,8 @@
 			"fr": "Âge des dinosaures"
 		},
 		"description": {
-			"en": "Dinosaurs evolve from archosaur reptiles in the Middle or early Late Triassic, as small bipedal predators. After the Triassic–Jurassic extinction they become the ruling land vertebrates, from the giant sauropods of the Jurassic to Tyrannosaurus and Triceratops at the end of the Cretaceous. Their reign of about 170 million years ends with the Cretaceous–Paleogene extinction; only birds, their descendants, survive.",
-			"fr": "Les dinosaures évoluent à partir de reptiles archosaures au Trias moyen ou au début du Trias supérieur, sous la forme de petits prédateurs bipèdes. Après l'extinction du Trias-Jurassique, ils deviennent les vertébrés terrestres dominants, des sauropodes géants du Jurassique jusqu'au Tyrannosaurus et au Triceratops de la fin du Crétacé. Leur règne d'environ 170 millions d'années s'achève avec l'extinction Crétacé-Paléogène ; seuls les oiseaux, leurs descendants, survivent."
+			"en": "Dinosaurs evolve from archosaur reptiles in the Middle or early Late [Triassic](period:37), as small bipedal predators. After the [Triassic–Jurassic extinction](event:104) they become the ruling land vertebrates, from the giant sauropods of the [Jurassic](period:38) to Tyrannosaurus and [Triceratops](event:248) at the end of the [Cretaceous](period:39). Their reign of about 170 million years ends with the [Cretaceous–Paleogene extinction](event:23); only birds, their descendants, survive.",
+			"fr": "Les dinosaures évoluent à partir de reptiles archosaures au [Trias moyen](period:67) ou au début du [Trias supérieur](period:68), sous la forme de petits prédateurs bipèdes. Après l'[extinction du Trias-Jurassique](event:104), ils deviennent les vertébrés terrestres dominants, des sauropodes géants du [Jurassique](period:38) jusqu'au Tyrannosaurus et au [Triceratops](event:248) de la fin du [Crétacé](period:39). Leur règne d'environ 170 millions d'années s'achève avec l'[extinction Crétacé-Paléogène](event:23) ; seuls les oiseaux, leurs descendants, survivent."
 		},
 		"sources": [
 			{
@@ -882,8 +882,8 @@
 			"fr": "Gondwana, le paléocontinent disparu"
 		},
 		"description": {
-			"en": "Gondwana was a supercontinent formed at the very end of the Neoproterozoic. We distinguish between Paleozoic Gondwana and Mesozoic Gondwana. Between the two, Gondwana was part of the supercontinent Pangaea. It starts to break up in the Early Jurassic.",
-			"fr": "Le Gondwana est un supercontinent formé tout à la fin du Néoprotérozoïque. On distingue le Gondwana du Paléozoïque et celui du Mésozoïque. Entre les deux, le Gondwana a fait partie du supercontinent Pangée. Il commence à se fracturer au Jurassique inférieur."
+			"en": "Gondwana was a supercontinent formed at the very end of the [Neoproterozoic](period:7). We distinguish between [Paleozoic](period:28) Gondwana and [Mesozoic](period:29) Gondwana. Between the two, Gondwana was part of the supercontinent [Pangaea](event:27). It starts to break up in the Early [Jurassic](period:38).",
+			"fr": "Le Gondwana est un supercontinent formé tout à la fin du [Néoprotérozoïque](period:7). On distingue le Gondwana du [Paléozoïque](period:28) et celui du [Mésozoïque](period:29). Entre les deux, le Gondwana a fait partie du supercontinent [Pangée](event:27). Il commence à se fracturer au [Jurassique inférieur](period:69)."
 		},
 		"sources": [
 			{
@@ -955,8 +955,8 @@
 			"fr": "Pangée"
 		},
 		"description": {
-			"en": "The supercontinent Pangaea brings together almost all landmasses, from its assembly in the Carboniferous until it starts to break up at the beginning of the Jurassic, separating Laurasia and Gondwana.",
-			"fr": "Le supercontinent Pangée rassemble presque toutes les terres émergées, de son assemblage au Carbonifère jusqu'au début de sa fragmentation au début du Jurassique, qui sépare la Laurasie et le Gondwana."
+			"en": "The supercontinent Pangaea brings together almost all landmasses, from its assembly in the [Carboniferous](period:35) until it starts to break up at the beginning of the [Jurassic](period:38), separating Laurasia and Gondwana.",
+			"fr": "Le supercontinent Pangée rassemble presque toutes les terres émergées, de son assemblage au [Carbonifère](period:35) jusqu'au début de sa fragmentation au début du [Jurassique](period:38), qui sépare la Laurasie et le Gondwana."
 		},
 		"sources": [
 			{
@@ -989,8 +989,8 @@
 			"fr": "Premiers mammifères"
 		},
 		"description": {
-			"en": "The first mammals, or their closest relatives, appear in the Late Triassic, descended from cynodonts, synapsids long mistaken for reptiles. Small, furry and probably nocturnal, they live in the shadow of dinosaurs for more than 150 million years.",
-			"fr": "Les premiers mammifères, ou leurs plus proches parents, apparaissent à la fin du Trias, descendants des cynodontes, des synapsides longtemps pris pour des reptiles. Petits, couverts de poils et probablement nocturnes, ils vivent dans l'ombre des dinosaures pendant plus de 150 millions d'années."
+			"en": "The first mammals, or their closest relatives, appear in the Late [Triassic](period:37), descended from cynodonts, synapsids long mistaken for reptiles. Small, furry and probably nocturnal, they live in the shadow of dinosaurs for more than 150 million years.",
+			"fr": "Les premiers mammifères, ou leurs plus proches parents, apparaissent à la fin du [Trias](period:37), descendants des cynodontes, des synapsides longtemps pris pour des reptiles. Petits, couverts de poils et probablement nocturnes, ils vivent dans l'ombre des dinosaures pendant plus de 150 millions d'années."
 		},
 		"sources": [
 			{
@@ -1018,8 +1018,8 @@
 			"fr": "Archaeopteryx"
 		},
 		"description": {
-			"en": "Archaeopteryx, long considered the first bird, lives in the Late Jurassic. Older bird-like dinosaurs have since been found.",
-			"fr": "Archaeopteryx, longtemps considéré comme le premier oiseau, vit à la fin du Jurassique. Des dinosaures plus anciens proches des oiseaux ont depuis été découverts."
+			"en": "Archaeopteryx, long considered the first bird, lives in the Late [Jurassic](period:38). Older bird-like dinosaurs have since been found.",
+			"fr": "Archaeopteryx, longtemps considéré comme le premier oiseau, vit à la fin du [Jurassique](period:38). Des dinosaures plus anciens proches des oiseaux ont depuis été découverts."
 		},
 		"sources": [
 			{
@@ -1052,8 +1052,8 @@
 			"fr": "Origine des primates"
 		},
 		"description": {
-			"en": "Primates, the group that will include humans, arise from small mammals. Molecular clocks place their origin in the Late Cretaceous, but the oldest fossils of true primates are only about 57 million years old.",
-			"fr": "Les primates, le groupe auquel appartiendront les humains, apparaissent à partir de petits mammifères. Les horloges moléculaires situent leur origine à la fin du Crétacé, mais les plus anciens fossiles de vrais primates n'ont qu'environ 57 millions d'années."
+			"en": "Primates, the group that will include humans, arise from small mammals. Molecular clocks place their origin in the Late [Cretaceous](period:39), but the oldest fossils of true primates are only about 57 million years old.",
+			"fr": "Les primates, le groupe auquel appartiendront les humains, apparaissent à partir de petits mammifères. Les horloges moléculaires situent leur origine à la fin du [Crétacé](period:39), mais les plus anciens fossiles de vrais primates n'ont qu'environ 57 millions d'années."
 		},
 		"sources": [
 			{
@@ -1199,8 +1199,8 @@
 			"fr": "Homo erectus"
 		},
 		"description": {
-			"en": "Homo erectus, with a body close to ours, appears in Africa about 2 million years ago: a child's skull from Drimolen, in South Africa, 2.04 to 1.95 million years old, is its earliest known fossil. It is the first hominin known outside Africa, at Dmanisi in Georgia 1.8 million years ago, then as far as China and Java. It makes Acheulean hand axes, and some of its sites show the earliest likely use of fire, about a million years ago. Its last known fossils, skull caps from Ngandong in Java, are 117,000 to 108,000 years old: this long-lived species was still there long after Neanderthals and Homo sapiens had appeared.",
-			"fr": "Homo erectus, au corps proche du nôtre, apparaît en Afrique il y a environ 2 millions d'années : le crâne d'un enfant trouvé à Drimolen, en Afrique du Sud, vieux de 1,95 à 2,04 millions d'années, est son plus ancien fossile connu. C'est le premier hominine connu hors d'Afrique, à Dmanissi en Géorgie il y a 1,8 million d'années, puis jusqu'en Chine et à Java. Il taille des bifaces acheuléens, et certains de ses sites montrent le plus ancien usage probable du feu, il y a environ un million d'années. Ses derniers fossiles connus, des calottes crâniennes de Ngandong à Java, ont entre 117 000 et 108 000 ans : cette espèce si durable vivait encore bien après l'apparition des Néandertaliens et d'Homo sapiens."
+			"en": "Homo erectus, with a body close to ours, appears in Africa about 2 million years ago: a child's skull from Drimolen, in South Africa, 2.04 to 1.95 million years old, is its earliest known fossil. It is the first hominin known outside Africa, at Dmanisi in Georgia 1.8 million years ago, then as far as China and Java. It makes Acheulean hand axes, and some of its sites show the earliest likely use of fire, about a million years ago. Its last known fossils, skull caps from Ngandong in Java, are 117,000 to 108,000 years old: this long-lived species was still there long after [Neanderthals](event:107) and Homo sapiens had appeared.",
+			"fr": "Homo erectus, au corps proche du nôtre, apparaît en Afrique il y a environ 2 millions d'années : le crâne d'un enfant trouvé à Drimolen, en Afrique du Sud, vieux de 1,95 à 2,04 millions d'années, est son plus ancien fossile connu. C'est le premier hominine connu hors d'Afrique, à Dmanissi en Géorgie il y a 1,8 million d'années, puis jusqu'en Chine et à Java. Il taille des bifaces acheuléens, et certains de ses sites montrent le plus ancien usage probable du feu, il y a environ un million d'années. Ses derniers fossiles connus, des calottes crâniennes de Ngandong à Java, ont entre 117 000 et 108 000 ans : cette espèce si durable vivait encore bien après l'apparition des [Néandertaliens](event:107) et d'Homo sapiens."
 		},
 		"sources": [
 			{
@@ -1545,8 +1545,8 @@
 			"fr": "Déluge de lave en Sibérie"
 		},
 		"description": {
-			"en": "About two million years of massive volcanic eruptions, the Siberian Traps, spanning the Permian–Triassic boundary, which cause the Permian–Triassic extinction.",
-			"fr": "Environ deux millions d'années d'éruptions volcaniques massives, les trapps de Sibérie, de part et d'autre de la limite Permien-Trias, qui causent l'extinction du Permien-Trias."
+			"en": "About two million years of massive volcanic eruptions, the Siberian Traps, spanning the Permian–Triassic boundary, which cause the [Permian–Triassic extinction](event:7).",
+			"fr": "Environ deux millions d'années d'éruptions volcaniques massives, les trapps de Sibérie, de part et d'autre de la limite Permien-Trias, qui causent l'[extinction du Permien-Trias](event:7)."
 		},
 		"sources": [
 			{
@@ -1572,8 +1572,8 @@
 			"fr": "Éruptions géantes à l'ouverture de l'Atlantique"
 		},
 		"description": {
-			"en": "The first pulses of massive volcanic eruptions, over about 200,000 years, in the Central Atlantic Magmatic Province, which stays active for about 600,000 years. They cause the Triassic–Jurassic extinction.",
-			"fr": "Premières impulsions d'éruptions volcaniques massives, sur environ 200 000 ans, de la province magmatique centre-atlantique, restée active environ 600 000 ans. Elles causent l'extinction du Trias-Jurassique."
+			"en": "The first pulses of massive volcanic eruptions, over about 200,000 years, in the Central Atlantic Magmatic Province, which stays active for about 600,000 years. They cause the [Triassic–Jurassic extinction](event:104).",
+			"fr": "Premières impulsions d'éruptions volcaniques massives, sur environ 200 000 ans, de la province magmatique centre-atlantique, restée active environ 600 000 ans. Elles causent l'[extinction du Trias-Jurassique](event:104)."
 		},
 		"sources": [
 			{
@@ -1830,8 +1830,8 @@
 			"fr": "Éruption du volcan Campi Flegrei"
 		},
 		"description": {
-			"en": "Near Naples, the Campi Flegrei caldera produces the Campanian Ignimbrite eruption, the largest in Europe in the last 200,000 years. Its ash falls as far as Russia. The cooling that followed comes just after the time when Neanderthals were disappearing from Europe.",
-			"fr": "Près de Naples, la caldeira des champs Phlégréens produit l'éruption de l'ignimbrite campanienne, la plus importante d'Europe depuis 200 000 ans. Ses cendres retombent jusqu'en Russie. Le refroidissement qui suit survient juste après l'époque où les Néandertaliens disparaissent d'Europe."
+			"en": "Near Naples, the Campi Flegrei caldera produces the Campanian Ignimbrite eruption, the largest in Europe in the last 200,000 years. Its ash falls as far as Russia. The cooling that followed comes just after the time when [Neanderthals](event:107) were disappearing from Europe.",
+			"fr": "Près de Naples, la caldeira des champs Phlégréens produit l'éruption de l'ignimbrite campanienne, la plus importante d'Europe depuis 200 000 ans. Ses cendres retombent jusqu'en Russie. Le refroidissement qui suit survient juste après l'époque où les [Néandertaliens](event:107) disparaissent d'Europe."
 		},
 		"sources": [
 			{
@@ -1869,8 +1869,8 @@
 			"fr": "Retour brutal du froid"
 		},
 		"description": {
-			"en": "The Younger Dryas is a temporary return to glacial conditions after warming. Its rapid end marks the beginning of the Holocene.",
-			"fr": "Le Dryas récent est un retour temporaire à des conditions glaciaires après le réchauffement. Sa fin rapide marque le début de l'Holocène."
+			"en": "The Younger Dryas is a temporary return to glacial conditions after warming. Its rapid end marks the beginning of the [Holocene](period:47).",
+			"fr": "Le Dryas récent est un retour temporaire à des conditions glaciaires après le réchauffement. Sa fin rapide marque le début de l'[Holocène](period:47)."
 		},
 		"sources": [
 			{
@@ -1927,8 +1927,8 @@
 			"fr": "Éruption du Vésuve"
 		},
 		"description": {
-			"en": "In 79 CE, Vesuvius buries the Roman towns of Pompeii and Herculaneum under ash and pyroclastic flows. Pliny the Younger describes the eruption, in which his uncle Pliny the Elder dies. Preserved under the ash, the towns give an exceptional picture of daily life in the Roman Empire.",
-			"fr": "En 79 apr. J.-C., le Vésuve ensevelit les villes romaines de Pompéi et d'Herculanum sous les cendres et les nuées ardentes. Pline le Jeune décrit l'éruption, au cours de laquelle meurt son oncle Pline l'Ancien. Préservées sous les cendres, ces villes offrent une image exceptionnelle de la vie quotidienne dans l'Empire romain."
+			"en": "In 79 CE, Vesuvius buries the Roman towns of Pompeii and Herculaneum under ash and pyroclastic flows. Pliny the Younger describes the eruption, in which his uncle Pliny the Elder dies. Preserved under the ash, the towns give an exceptional picture of daily life in the [Roman Empire](event:14).",
+			"fr": "En 79 apr. J.-C., le Vésuve ensevelit les villes romaines de Pompéi et d'Herculanum sous les cendres et les nuées ardentes. Pline le Jeune décrit l'éruption, au cours de laquelle meurt son oncle Pline l'Ancien. Préservées sous les cendres, ces villes offrent une image exceptionnelle de la vie quotidienne dans l'[Empire romain](event:14)."
 		},
 		"sources": [
 			{
@@ -2277,7 +2277,7 @@
 			"fr": "Âge du fer au Proche-Orient"
 		},
 		"description": {
-			"en": "Iron replaces bronze for tools and weapons after the Late Bronze Age collapse. It traditionally ends with the founding of the Achaemenid Empire.",
+			"en": "Iron replaces bronze for tools and weapons after the [Late Bronze Age collapse](event:175). It traditionally ends with the founding of the Achaemenid Empire.",
 			"fr": "Le fer remplace le bronze pour les outils et les armes après l'effondrement de l'âge du bronze. Il s'achève traditionnellement avec la fondation de l'Empire achéménide."
 		},
 		"sources": [
@@ -2336,7 +2336,7 @@
 			"fr": "Ère des photons"
 		},
 		"description": {
-			"en": "After the lepton epoch, the energy of the universe is dominated by light. Matter is an opaque plasma of nuclei and electrons that constantly scatter photons. Its date is given relative to the Big Bang, whose own date is known to ± 20 million years.",
+			"en": "After the lepton epoch, the energy of the universe is dominated by light. Matter is an opaque plasma of nuclei and electrons that constantly scatter photons. Its date is given relative to the [Big Bang](event:1), whose own date is known to ± 20 million years.",
 			"fr": "Après l'ère des leptons, l'énergie de l'univers est dominée par la lumière. La matière est un plasma opaque de noyaux et d'électrons qui diffusent sans cesse les photons. Sa date est donnée par rapport au Big Bang, lui-même daté à ± 20 millions d'années près."
 		},
 		"sources": [
@@ -2357,7 +2357,7 @@
 			"fr": "Fond diffus cosmologique"
 		},
 		"description": {
-			"en": "Electrons and nuclei combine into neutral atoms (recombination) and light travels freely for the first time. This light, emitted about 380,000 years after the Big Bang, is still seen today as the cosmic microwave background. Its date is given relative to the Big Bang, whose own date is known to ± 20 million years.",
+			"en": "Electrons and nuclei combine into neutral atoms (recombination) and light travels freely for the first time. This light, emitted about 380,000 years after the [Big Bang](event:1), is still seen today as the cosmic microwave background. Its date is given relative to the Big Bang, whose own date is known to ± 20 million years.",
 			"fr": "Électrons et noyaux s'assemblent en atomes neutres (recombinaison) et la lumière circule librement pour la première fois. Cette lumière, émise environ 380 000 ans après le Big Bang, s'observe encore aujourd'hui : c'est le fond diffus cosmologique. Sa date est donnée par rapport au Big Bang, lui-même daté à ± 20 millions d'années près."
 		},
 		"sources": [
@@ -2393,7 +2393,7 @@
 			"fr": "Âges sombres"
 		},
 		"description": {
-			"en": "The universe is transparent but there is no star yet: only the fading glow of the cosmic microwave background. They fade as the first stars light up, a few hundred million years after the Big Bang, and only end fully with reionization, around 1 billion years. Its date is given relative to the Big Bang, whose own date is known to ± 20 million years.",
+			"en": "The universe is transparent but there is no star yet: only the fading glow of the cosmic microwave background. They fade as the first stars light up, a few hundred million years after the [Big Bang](event:1), and only end fully with reionization, around 1 billion years. Its date is given relative to the Big Bang, whose own date is known to ± 20 million years.",
 			"fr": "L'univers est transparent mais aucune étoile ne brille encore : seule la lueur déclinante du fond diffus cosmologique. Ils s'estompent quand s'allument les premières étoiles, quelques centaines de millions d'années après le Big Bang, et ne s'achèvent tout à fait qu'avec la réionisation, vers 1 milliard d'années. Sa date est donnée par rapport au Big Bang, lui-même daté à ± 20 millions d'années près."
 		},
 		"sources": [
@@ -2570,8 +2570,8 @@
 			"fr": "Terre boule de neige"
 		},
 		"description": {
-			"en": "During the Cryogenian, ice reaches the tropics in two great glaciations, the Sturtian (about 717 to 660 million years ago) and the Marinoan, or Varanger (ending about 635 million years ago). Earth may then have been almost entirely covered in ice.",
-			"fr": "Au Cryogénien, la glace atteint les tropiques lors de deux grandes glaciations, le Sturtien (il y a environ 717 à 660 millions d'années) et le Marinoen, ou Varanger (qui s'achève il y a environ 635 millions d'années). La Terre a peut-être alors été presque entièrement couverte de glace."
+			"en": "During the [Cryogenian](period:24), ice reaches the tropics in two great glaciations, the Sturtian (about 717 to 660 million years ago) and the Marinoan, or Varanger (ending about 635 million years ago). Earth may then have been almost entirely covered in ice.",
+			"fr": "Au [Cryogénien](period:24), la glace atteint les tropiques lors de deux grandes glaciations, le Sturtien (il y a environ 717 à 660 millions d'années) et le Marinoen, ou Varanger (qui s'achève il y a environ 635 millions d'années). La Terre a peut-être alors été presque entièrement couverte de glace."
 		},
 		"sources": [
 			{
@@ -2597,8 +2597,8 @@
 			"fr": "Faune de l'Édiacarien"
 		},
 		"description": {
-			"en": "The first large, complex multicellular organisms: soft, often frond- or disc-shaped creatures, without shells or skeletons. The oldest well-dated assemblages, in Newfoundland, are about 575 million years old. They vanish at the start of the Cambrian.",
-			"fr": "Les premiers grands organismes multicellulaires complexes : des créatures molles, souvent en forme de fronde ou de disque, sans coquille ni squelette. Les plus anciens assemblages bien datés, à Terre-Neuve, ont environ 575 millions d'années. Ils disparaissent au début du Cambrien."
+			"en": "The first large, complex multicellular organisms: soft, often frond- or disc-shaped creatures, without shells or skeletons. The oldest well-dated assemblages, in Newfoundland, are about 575 million years old. They vanish at the start of the [Cambrian](period:31).",
+			"fr": "Les premiers grands organismes multicellulaires complexes : des créatures molles, souvent en forme de fronde ou de disque, sans coquille ni squelette. Les plus anciens assemblages bien datés, à Terre-Neuve, ont environ 575 millions d'années. Ils disparaissent au début du [Cambrien](period:31)."
 		},
 		"sources": [
 			{
@@ -2756,8 +2756,8 @@
 			"fr": "Extinction du Trias-Jurassique"
 		},
 		"description": {
-			"en": "The fourth great mass extinction, 201.4 million years ago, is linked to the eruptions of the Central Atlantic Magmatic Province. It wipes out many marine species and large land reptiles, leaving dinosaurs to dominate the Jurassic.",
-			"fr": "La quatrième grande extinction de masse, il y a 201,4 millions d'années, est liée aux éruptions de la province magmatique centre-atlantique. Elle anéantit de nombreuses espèces marines et de grands reptiles terrestres, laissant les dinosaures dominer le Jurassique."
+			"en": "The fourth great mass extinction, 201.4 million years ago, is linked to the eruptions of the Central Atlantic Magmatic Province. It wipes out many marine species and large land reptiles, leaving dinosaurs to dominate the [Jurassic](period:38).",
+			"fr": "La quatrième grande extinction de masse, il y a 201,4 millions d'années, est liée aux éruptions de la province magmatique centre-atlantique. Elle anéantit de nombreuses espèces marines et de grands reptiles terrestres, laissant les dinosaures dominer le [Jurassique](period:38)."
 		},
 		"sources": [
 			{
@@ -3226,8 +3226,8 @@
 			"fr": "Découverte de l'expansion de l'univers"
 		},
 		"description": {
-			"en": "Edwin Hubble shows that galaxies move away from us at a speed proportional to their distance. He measures those distances with Cepheids, pulsating stars whose period gives their true brightness, a law discovered in 1912 by Henrietta Swan Leavitt. The speeds come largely from Vesto Slipher's measurements, and Georges Lemaître had derived the law two years earlier, in 1927. The expansion of the universe leads to the Big Bang theory.",
-			"fr": "Edwin Hubble montre que les galaxies s'éloignent de nous à une vitesse proportionnelle à leur distance. Il mesure ces distances grâce aux céphéides, des étoiles pulsantes dont la période donne la luminosité réelle, une loi découverte en 1912 par Henrietta Swan Leavitt. Les vitesses viennent en grande partie des mesures de Vesto Slipher, et Georges Lemaître avait établi cette loi deux ans plus tôt, en 1927. L'expansion de l'univers conduit à la théorie du Big-bang."
+			"en": "Edwin Hubble shows that galaxies move away from us at a speed proportional to their distance. He measures those distances with Cepheids, pulsating stars whose period gives their true brightness, a law discovered in 1912 by Henrietta Swan Leavitt. The speeds come largely from Vesto Slipher's measurements, and Georges Lemaître had derived the law two years earlier, in 1927. The expansion of the universe leads to the [Big Bang](event:1) theory.",
+			"fr": "Edwin Hubble montre que les galaxies s'éloignent de nous à une vitesse proportionnelle à leur distance. Il mesure ces distances grâce aux céphéides, des étoiles pulsantes dont la période donne la luminosité réelle, une loi découverte en 1912 par Henrietta Swan Leavitt. Les vitesses viennent en grande partie des mesures de Vesto Slipher, et Georges Lemaître avait établi cette loi deux ans plus tôt, en 1927. L'expansion de l'univers conduit à la théorie du [Big-bang](event:1)."
 		},
 		"sources": [
 			{
@@ -3325,8 +3325,8 @@
 			"fr": "L'âge d'or des naissances d'étoiles"
 		},
 		"description": {
-			"en": "At cosmic noon, about 3.5 billion years after the Big Bang, the universe forms stars faster than at any other time, and quasars, fed by supermassive black holes, are at their most active. About a quarter of the stars that exist today formed before this peak, and half had formed some 1.5 billion years later; star formation has been slowing down ever since.",
-			"fr": "Au midi cosmique, environ 3,5 milliards d'années après le Big-bang, l'univers forme des étoiles plus vite qu'à aucune autre époque, et les quasars, alimentés par des trous noirs supermassifs, sont au sommet de leur activité. Environ un quart des étoiles qui existent aujourd'hui se sont formées avant ce pic, et la moitié l'étaient quelque 1,5 milliard d'années plus tard ; depuis, la formation d'étoiles ralentit."
+			"en": "At cosmic noon, about 3.5 billion years after the [Big Bang](event:1), the universe forms stars faster than at any other time, and quasars, fed by supermassive black holes, are at their most active. About a quarter of the stars that exist today formed before this peak, and half had formed some 1.5 billion years later; star formation has been slowing down ever since.",
+			"fr": "Au midi cosmique, environ 3,5 milliards d'années après le [Big-bang](event:1), l'univers forme des étoiles plus vite qu'à aucune autre époque, et les quasars, alimentés par des trous noirs supermassifs, sont au sommet de leur activité. Environ un quart des étoiles qui existent aujourd'hui se sont formées avant ce pic, et la moitié l'étaient quelque 1,5 milliard d'années plus tard ; depuis, la formation d'étoiles ralentit."
 		},
 		"sources": [
 			{
@@ -3407,8 +3407,8 @@
 			"fr": "Columbia (Nuna), premier supercontinent connu"
 		},
 		"description": {
-			"en": "Collisions between 2.1 and 1.8 billion years ago weld most of the continental crust of the time into one landmass, the oldest supercontinent that can be reconstructed. It breaks apart slowly, from about 1.5 to 1.2 billion years ago, before its pieces gather again into Rodinia.",
-			"fr": "Des collisions entre 2,1 et 1,8 milliards d'années soudent l'essentiel de la croûte continentale de l'époque en une seule masse, le plus ancien supercontinent que l'on sache reconstituer. Il se fragmente lentement, d'environ 1,5 à 1,2 milliard d'années, avant que ses morceaux ne se rassemblent en Rodinia."
+			"en": "Collisions between 2.1 and 1.8 billion years ago weld most of the continental crust of the time into one landmass, the oldest supercontinent that can be reconstructed. It breaks apart slowly, from about 1.5 to 1.2 billion years ago, before its pieces gather again into [Rodinia](event:128).",
+			"fr": "Des collisions entre 2,1 et 1,8 milliards d'années soudent l'essentiel de la croûte continentale de l'époque en une seule masse, le plus ancien supercontinent que l'on sache reconstituer. Il se fragmente lentement, d'environ 1,5 à 1,2 milliard d'années, avant que ses morceaux ne se rassemblent en [Rodinia](event:128)."
 		},
 		"sources": [
 			{
@@ -3434,8 +3434,8 @@
 			"fr": "Rodinia"
 		},
 		"description": {
-			"en": "A supercontinent assembled between about 1.26 and 0.9 billion years ago, surrounded by a single ocean, Mirovia. Its breakup, from about 750 million years ago, opens new oceans and may have helped trigger the Snowball Earth glaciations by increasing rock weathering.",
-			"fr": "Supercontinent assemblé entre environ 1,26 et 0,9 milliard d'années, entouré d'un océan unique, la Mirovia. Sa fragmentation, à partir d'environ 750 millions d'années, ouvre de nouveaux océans et pourrait avoir contribué à déclencher les glaciations de la Terre boule de neige en accélérant l'altération des roches."
+			"en": "A supercontinent assembled between about 1.26 and 0.9 billion years ago, surrounded by a single ocean, Mirovia. Its breakup, from about 750 million years ago, opens new oceans and may have helped trigger the [Snowball Earth](event:97) glaciations by increasing rock weathering.",
+			"fr": "Supercontinent assemblé entre environ 1,26 et 0,9 milliard d'années, entouré d'un océan unique, la Mirovia. Sa fragmentation, à partir d'environ 750 millions d'années, ouvre de nouveaux océans et pourrait avoir contribué à déclencher les glaciations de la [Terre boule de neige](event:97) en accélérant l'altération des roches."
 		},
 		"sources": [
 			{
@@ -3459,8 +3459,8 @@
 			"fr": "Premières forêts"
 		},
 		"description": {
-			"en": "In the Middle Devonian, plants grow into trees several metres tall: cladoxylopsids at Gilboa, then Archaeopteris, with deep roots and true wood, near Cairo, New York, about 386 million years ago. A fossil forest found in Somerset, England, may be older still, about 390 million years. Forests deepen soils, draw carbon dioxide from the air and change the climate.",
-			"fr": "Au Dévonien moyen, des plantes deviennent des arbres de plusieurs mètres : les cladoxylopsides de Gilboa, puis Archaeopteris, aux racines profondes et au vrai bois, près de Cairo, dans l'État de New York, il y a environ 386 millions d'années. Une forêt fossile du Somerset, en Angleterre, serait plus ancienne encore, vers 390 millions d'années. Les forêts creusent les sols, retirent du dioxyde de carbone de l'air et modifient le climat."
+			"en": "In the [Middle Devonian](period:59), plants grow into trees several metres tall: cladoxylopsids at Gilboa, then Archaeopteris, with deep roots and true wood, near Cairo, New York, about 386 million years ago. A fossil forest found in Somerset, England, may be older still, about 390 million years. Forests deepen soils, draw carbon dioxide from the air and change the climate.",
+			"fr": "Au [Dévonien moyen](period:59), des plantes deviennent des arbres de plusieurs mètres : les cladoxylopsides de Gilboa, puis Archaeopteris, aux racines profondes et au vrai bois, près de Cairo, dans l'État de New York, il y a environ 386 millions d'années. Une forêt fossile du Somerset, en Angleterre, serait plus ancienne encore, vers 390 millions d'années. Les forêts creusent les sols, retirent du dioxyde de carbone de l'air et modifient le climat."
 		},
 		"sources": [
 			{
@@ -3572,8 +3572,8 @@
 			"fr": "Début des glaciations du Quaternaire"
 		},
 		"description": {
-			"en": "Ice sheets spread over North America and Europe, and glacial and interglacial periods start to alternate, every 41,000 then about 100,000 years. The base of the Quaternary is set at 2.58 million years. The genus Homo evolves in this changing climate, and we still live in one of its interglacials.",
-			"fr": "Des calottes de glace s'étendent sur l'Amérique du Nord et l'Europe, et les périodes glaciaires et interglaciaires se mettent à alterner, tous les 41 000 puis environ 100 000 ans. La base du Quaternaire est fixée à 2,58 millions d'années. Le genre Homo évolue dans ce climat changeant, et nous vivons encore dans l'un de ses interglaciaires."
+			"en": "Ice sheets spread over North America and Europe, and glacial and interglacial periods start to alternate, every 41,000 then about 100,000 years. The base of the [Quaternary](period:42) is set at 2.58 million years. The genus Homo evolves in this changing climate, and we still live in one of its interglacials.",
+			"fr": "Des calottes de glace s'étendent sur l'Amérique du Nord et l'Europe, et les périodes glaciaires et interglaciaires se mettent à alterner, tous les 41 000 puis environ 100 000 ans. La base du [Quaternaire](period:42) est fixée à 2,58 millions d'années. Le genre Homo évolue dans ce climat changeant, et nous vivons encore dans l'un de ses interglaciaires."
 		},
 		"sources": [
 			{
@@ -3885,8 +3885,8 @@
 			"fr": "Prise de Constantinople"
 		},
 		"description": {
-			"en": "On 29 May 1453, after a siege of nearly two months, the Ottoman army of Mehmed II takes Constantinople, whose walls its cannons have breached. The Byzantine Empire, heir to the Roman Empire in the East, comes to an end, a date often used to mark the end of the Middle Ages.",
-			"fr": "Le 29 mai 1453, après un siège de près de deux mois, l'armée ottomane de Mehmed II prend Constantinople, dont ses canons ont ouvert les murailles. L'Empire byzantin, héritier de l'Empire romain en Orient, prend fin, une date souvent retenue pour marquer la fin du Moyen Âge."
+			"en": "On 29 May 1453, after a siege of nearly two months, the Ottoman army of Mehmed II takes Constantinople, whose walls its cannons have breached. The Byzantine Empire, heir to the [Roman Empire](event:14) in the East, comes to an end, a date often used to mark the end of the Middle Ages.",
+			"fr": "Le 29 mai 1453, après un siège de près de deux mois, l'armée ottomane de Mehmed II prend Constantinople, dont ses canons ont ouvert les murailles. L'Empire byzantin, héritier de l'[Empire romain](event:14) en Orient, prend fin, une date souvent retenue pour marquer la fin du Moyen Âge."
 		},
 		"sources": [
 			{
@@ -3988,7 +3988,7 @@
 			"fr": "Plus ancien quasar connu"
 		},
 		"description": {
-			"en": "Quasars are powered by gas falling onto a supermassive black hole, and the brightest outshine a galaxy like the Milky Way thousands of times. The most distant known, J1504+6252, found by Euclid and confirmed in 2026, shines 630 million years after the Big Bang. Its black hole already weighs several hundred million Suns, which requires a massive seed or very fast early growth, an open question.",
+			"en": "Quasars are powered by gas falling onto a supermassive black hole, and the brightest outshine a galaxy like the Milky Way thousands of times. The most distant known, J1504+6252, found by Euclid and confirmed in 2026, shines 630 million years after the [Big Bang](event:1). Its black hole already weighs several hundred million Suns, which requires a massive seed or very fast early growth, an open question.",
 			"fr": "Les quasars sont alimentés par du gaz qui tombe sur un trou noir supermassif, et les plus brillants surpassent des milliers de fois une galaxie comme la Voie lactée. Le plus lointain connu, J1504+6252, repéré par Euclid et confirmé en 2026, brille 630 millions d'années après le big-bang. Son trou noir pèse déjà plusieurs centaines de millions de Soleils, ce qui suppose une graine très massive ou une croissance initiale très rapide, une question encore ouverte."
 		},
 		"sources": [
@@ -4030,7 +4030,7 @@
 			"fr": "Galaxie la plus lointaine observée (MoM-z14)"
 		},
 		"description": {
-			"en": "MoM-z14, the most distant galaxy known, is seen about 280 million years after the Big Bang, at a redshift of 14.44. Detected by the James Webb Space Telescope in 2025, it is about one percent the size of the Milky Way, yet remarkably bright. It overtook JADES-GS-z14-0, found in 2024. Such bright galaxies turn out to be more than ten times more common so early than expected before Webb.",
+			"en": "MoM-z14, the most distant galaxy known, is seen about 280 million years after the [Big Bang](event:1), at a redshift of 14.44. Detected by the James Webb Space Telescope in 2025, it is about one percent the size of the Milky Way, yet remarkably bright. It overtook JADES-GS-z14-0, found in 2024. Such bright galaxies turn out to be more than ten times more common so early than expected before Webb.",
 			"fr": "MoM-z14, la galaxie la plus lointaine connue, est vue environ 280 millions d'années après le big-bang, à un décalage vers le rouge de 14,44. Détectée par le télescope spatial James Webb en 2025, elle fait environ un centième de la taille de la Voie lactée, mais elle est remarquablement brillante. Elle a détrôné JADES-GS-z14-0, découverte en 2024. Ces galaxies brillantes se révèlent plus de dix fois plus nombreuses si tôt qu'on ne le prévoyait avant Webb."
 		},
 		"sources": [
@@ -4124,8 +4124,8 @@
 			"fr": "Premières cyanobactéries, la photosynthèse qui produit de l'oxygène"
 		},
 		"description": {
-			"en": "Photosynthesis that releases oxygen probably appears in the ancestors of cyanobacteria, by 2.7 billion years ago or earlier, a much debated date. Cyanobacteria are the only prokaryotes that make oxygen this way. A whiff of oxygen appears in 2.5-billion-year-old shales in Australia, but it takes at least 400 million years, as iron, sulphur and methane soak it up, before oxygen builds up in the air with the Great Oxidation Event, which they caused.",
-			"fr": "La photosynthèse qui libère de l'oxygène apparaît sans doute chez les ancêtres des cyanobactéries, il y a 2,7 milliards d'années ou plus tôt, une date très débattue. Les cyanobactéries sont les seuls procaryotes à produire ainsi de l'oxygène. Une trace d'oxygène apparaît dans des schistes australiens de 2,5 milliards d'années, mais il faut au moins 400 millions d'années, le fer, le soufre et le méthane l'absorbant d'abord, pour que l'oxygène s'accumule dans l'air avec la Grande Oxydation, qu'elles ont provoquée."
+			"en": "Photosynthesis that releases oxygen probably appears in the ancestors of cyanobacteria, by 2.7 billion years ago or earlier, a much debated date. Cyanobacteria are the only prokaryotes that make oxygen this way. A whiff of oxygen appears in 2.5-billion-year-old shales in Australia, but it takes at least 400 million years, as iron, sulphur and methane soak it up, before oxygen builds up in the air with the [Great Oxidation Event](event:83), which they caused.",
+			"fr": "La photosynthèse qui libère de l'oxygène apparaît sans doute chez les ancêtres des cyanobactéries, il y a 2,7 milliards d'années ou plus tôt, une date très débattue. Les cyanobactéries sont les seuls procaryotes à produire ainsi de l'oxygène. Une trace d'oxygène apparaît dans des schistes australiens de 2,5 milliards d'années, mais il faut au moins 400 millions d'années, le fer, le soufre et le méthane l'absorbant d'abord, pour que l'oxygène s'accumule dans l'air avec la [Grande Oxydation](event:83), qu'elles ont provoquée."
 		},
 		"sources": [
 			{
@@ -4165,8 +4165,8 @@
 			"fr": "Dickinsonia, l'un des premiers animaux confirmés"
 		},
 		"description": {
-			"en": "Dickinsonia, a flat, oval and segmented creature from a few millimetres to about 1.4 m long, lives on the late Ediacaran seafloor, which it probably grazes through its underside, without mouth or gut. Long taken for a jellyfish, a lichen or even a giant single cell, it was found in 2018 to contain cholesterol, a molecule made only by animals, which makes it one of the oldest confirmed large animals; some researchers question this result.",
-			"fr": "Dickinsonia, créature plate, ovale et segmentée, de quelques millimètres à environ 1,4 m de long, vit sur les fonds marins de la fin de l'Édiacarien, qu'elle broute sans doute par sa face inférieure, sans bouche ni intestin. Longtemps prise pour une méduse, un lichen ou même une cellule géante, on y a trouvé en 2018 du cholestérol, une molécule que seuls les animaux produisent, ce qui en fait l'un des plus anciens grands animaux confirmés ; certains chercheurs contestent ce résultat."
+			"en": "Dickinsonia, a flat, oval and segmented creature from a few millimetres to about 1.4 m long, lives on the late [Ediacaran](period:25) seafloor, which it probably grazes through its underside, without mouth or gut. Long taken for a jellyfish, a lichen or even a giant single cell, it was found in 2018 to contain cholesterol, a molecule made only by animals, which makes it one of the oldest confirmed large animals; some researchers question this result.",
+			"fr": "Dickinsonia, créature plate, ovale et segmentée, de quelques millimètres à environ 1,4 m de long, vit sur les fonds marins de la fin de l'[Édiacarien](period:25), qu'elle broute sans doute par sa face inférieure, sans bouche ni intestin. Longtemps prise pour une méduse, un lichen ou même une cellule géante, on y a trouvé en 2018 du cholestérol, une molécule que seuls les animaux produisent, ce qui en fait l'un des plus anciens grands animaux confirmés ; certains chercheurs contestent ce résultat."
 		},
 		"sources": [
 			{
@@ -4204,8 +4204,8 @@
 			"fr": "Explosion de la vie dans les mers ordoviciennes"
 		},
 		"description": {
-			"en": "During the Great Ordovician Biodiversification Event, for about 30 million years, marine life diversifies again: the number of marine orders doubles and families triple, reaching levels comparable to today. If the Cambrian explosion produced the main groups of animals, this event fills them with new classes and lower groups. Brachiopods, snails and bivalves boom, and trilobites and cephalopods move into open water. It happens at different times in different places.",
-			"fr": "Lors de la grande biodiversification ordovicienne, pendant environ 30 millions d'années, la vie marine se diversifie de nouveau : le nombre d'ordres marins double et celui des familles triple, pour atteindre des niveaux comparables à ceux d'aujourd'hui. Si l'explosion cambrienne a produit les grands groupes d'animaux, cet événement les remplit de nouvelles classes et de groupes de rang inférieur. Brachiopodes, gastéropodes et bivalves prolifèrent, et trilobites et céphalopodes gagnent la pleine eau. Elle survient à des moments différents selon les régions."
+			"en": "During the Great Ordovician Biodiversification Event, for about 30 million years, marine life diversifies again: the number of marine orders doubles and families triple, reaching levels comparable to today. If the [Cambrian explosion](event:6) produced the main groups of animals, this event fills them with new classes and lower groups. Brachiopods, snails and bivalves boom, and trilobites and cephalopods move into open water. It happens at different times in different places.",
+			"fr": "Lors de la grande biodiversification ordovicienne, pendant environ 30 millions d'années, la vie marine se diversifie de nouveau : le nombre d'ordres marins double et celui des familles triple, pour atteindre des niveaux comparables à ceux d'aujourd'hui. Si l'[explosion cambrienne](event:6) a produit les grands groupes d'animaux, cet événement les remplit de nouvelles classes et de groupes de rang inférieur. Brachiopodes, gastéropodes et bivalves prolifèrent, et trilobites et céphalopodes gagnent la pleine eau. Elle survient à des moments différents selon les régions."
 		},
 		"sources": [
 			{
@@ -4237,8 +4237,8 @@
 			"fr": "Premiers ptérosaures, les premiers vertébrés volants"
 		},
 		"description": {
-			"en": "In the Late Triassic, pterosaurs become the first vertebrates to evolve powered flight, long before birds and bats. Their wing is a membrane of skin and muscle stretched from a hugely lengthened fourth finger to the ankles, and the oldest known are already fully built for flight. They are not dinosaurs, but their closest relatives are small dinosaur cousins that ran on the ground, the lagerpetids. They die out 66 million years ago.",
-			"fr": "À la fin du Trias, les ptérosaures deviennent les premiers vertébrés à acquérir le vol battu, bien avant les oiseaux et les chauves-souris. Leur aile est une membrane de peau et de muscle tendue d'un quatrième doigt très allongé jusqu'aux chevilles, et les plus anciens connus sont déjà pleinement adaptés au vol. Ce ne sont pas des dinosaures, mais leurs plus proches parents sont de petits cousins des dinosaures qui couraient au sol, les lagerpétidés. Ils disparaissent il y a 66 millions d'années."
+			"en": "In the Late [Triassic](period:37), pterosaurs become the first vertebrates to evolve powered flight, long before birds and bats. Their wing is a membrane of skin and muscle stretched from a hugely lengthened fourth finger to the ankles, and the oldest known are already fully built for flight. They are not dinosaurs, but their closest relatives are small dinosaur cousins that ran on the ground, the lagerpetids. They die out 66 million years ago.",
+			"fr": "À la fin du [Trias](period:37), les ptérosaures deviennent les premiers vertébrés à acquérir le vol battu, bien avant les oiseaux et les chauves-souris. Leur aile est une membrane de peau et de muscle tendue d'un quatrième doigt très allongé jusqu'aux chevilles, et les plus anciens connus sont déjà pleinement adaptés au vol. Ce ne sont pas des dinosaures, mais leurs plus proches parents sont de petits cousins des dinosaures qui couraient au sol, les lagerpétidés. Ils disparaissent il y a 66 millions d'années."
 		},
 		"sources": [
 			{
@@ -4302,8 +4302,8 @@
 			"fr": "Dénisoviens"
 		},
 		"description": {
-			"en": "Archaic humans, sister to the Neanderthals, known mostly from their DNA: they were identified in 2010 from a child's finger bone found in Denisova Cave, in Siberia. They lived across Asia, up to the Tibetan Plateau, where a rib shows they were still present between 48,000 and 32,000 years ago. They interbred with Neanderthals and with modern humans: about 5% of the DNA of Melanesians and Aboriginal Australians is Denisovan.",
-			"fr": "Humains archaïques, groupe frère des Néandertaliens, connus surtout par leur ADN : ils ont été identifiés en 2010 grâce à un os de doigt d'enfant trouvé dans la grotte de Denisova, en Sibérie. Ils vivaient à travers l'Asie, jusqu'au plateau tibétain, où une côte montre qu'ils étaient encore présents entre 48 000 et 32 000 ans. Ils se sont mêlés aux Néandertaliens et aux humains modernes : environ 5 % de l'ADN des Mélanésiens et des Aborigènes d'Australie est dénisovien."
+			"en": "Archaic humans, sister to the [Neanderthals](event:107), known mostly from their DNA: they were identified in 2010 from a child's finger bone found in Denisova Cave, in Siberia. They lived across Asia, up to the Tibetan Plateau, where a rib shows they were still present between 48,000 and 32,000 years ago. They interbred with Neanderthals and with modern humans: about 5% of the DNA of Melanesians and Aboriginal Australians is Denisovan.",
+			"fr": "Humains archaïques, groupe frère des [Néandertaliens](event:107), connus surtout par leur ADN : ils ont été identifiés en 2010 grâce à un os de doigt d'enfant trouvé dans la grotte de Denisova, en Sibérie. Ils vivaient à travers l'Asie, jusqu'au plateau tibétain, où une côte montre qu'ils étaient encore présents entre 48 000 et 32 000 ans. Ils se sont mêlés aux Néandertaliens et aux humains modernes : environ 5 % de l'ADN des Mélanésiens et des Aborigènes d'Australie est dénisovien."
 		},
 		"sources": [
 			{
@@ -4603,8 +4603,8 @@
 			"fr": "Premiers poissons cartilagineux"
 		},
 		"description": {
-			"en": "Fossils from southern China, about 439 million years old, are the oldest undisputed remains of cartilaginous fishes, the group of sharks and rays. Older scales from the Late Ordovician, 458 to 444 million years ago, look like theirs, but their classification remains uncertain. Shark-like forms such as Cladoselache appear in the Devonian, and modern sharks only about 200 million years ago.",
-			"fr": "Des fossiles du sud de la Chine, vieux d'environ 439 millions d'années, sont les plus anciens restes incontestés de poissons cartilagineux, le groupe des requins et des raies. Des écailles plus anciennes, de l'Ordovicien supérieur, il y a 458 à 444 millions d'années, ressemblent aux leurs, mais leur classification reste incertaine. Des formes proches des requins, comme Cladoselache, apparaissent au Dévonien, et les requins modernes seulement il y a environ 200 millions d'années."
+			"en": "Fossils from southern China, about 439 million years old, are the oldest undisputed remains of cartilaginous fishes, the group of sharks and rays. Older scales from the Late [Ordovician](period:32), 458 to 444 million years ago, look like theirs, but their classification remains uncertain. Shark-like forms such as Cladoselache appear in the [Devonian](period:34), and modern sharks only about 200 million years ago.",
+			"fr": "Des fossiles du sud de la Chine, vieux d'environ 439 millions d'années, sont les plus anciens restes incontestés de poissons cartilagineux, le groupe des requins et des raies. Des écailles plus anciennes, de l'[Ordovicien supérieur](period:53), il y a 458 à 444 millions d'années, ressemblent aux leurs, mais leur classification reste incertaine. Des formes proches des requins, comme Cladoselache, apparaissent au [Dévonien](period:34), et les requins modernes seulement il y a environ 200 millions d'années."
 		},
 		"sources": [
 			{
@@ -4673,8 +4673,8 @@
 			"fr": "Tyrannosaurus rex"
 		},
 		"description": {
-			"en": "Tyrannosaurus rex lives in western North America, then an island continent called Laramidia, from about 69 million years ago until the Cretaceous–Paleogene extinction. The largest reach about 12 to 13 m long and nearly 9 tonnes, among the largest land predators known. It is by far the largest carnivore of its environment and one of the last non-avian dinosaurs.",
-			"fr": "Tyrannosaurus rex vit dans l'ouest de l'Amérique du Nord, alors un continent insulaire appelé Laramidia, d'il y a environ 69 millions d'années jusqu'à l'extinction Crétacé-Paléogène. Les plus grands atteignent 12 à 13 m de long et près de 9 tonnes, ce qui le place parmi les plus grands prédateurs terrestres connus. C'est de loin le plus grand carnivore de son milieu et l'un des derniers dinosaures non aviens."
+			"en": "Tyrannosaurus rex lives in western North America, then an island continent called Laramidia, from about 69 million years ago until the [Cretaceous–Paleogene extinction](event:23). The largest reach about 12 to 13 m long and nearly 9 tonnes, among the largest land predators known. It is by far the largest carnivore of its environment and one of the last non-avian dinosaurs.",
+			"fr": "Tyrannosaurus rex vit dans l'ouest de l'Amérique du Nord, alors un continent insulaire appelé Laramidia, d'il y a environ 69 millions d'années jusqu'à l'[extinction Crétacé-Paléogène](event:23). Les plus grands atteignent 12 à 13 m de long et près de 9 tonnes, ce qui le place parmi les plus grands prédateurs terrestres connus. C'est de loin le plus grand carnivore de son milieu et l'un des derniers dinosaures non aviens."
 		},
 		"sources": [
 			{
@@ -4801,8 +4801,8 @@
 			"fr": "Formation de la calotte glaciaire de l'Antarctique"
 		},
 		"description": {
-			"en": "About 34 million years ago, at the passage from the Eocene to the Oligocene, Antarctica is covered for the first time by a lasting ice sheet, which grows in two main steps. The Earth leaves its warm greenhouse climate for an icehouse one: sea level falls by about 70 m and many marine and land species die out. The main suggested causes are a fall in atmospheric CO₂ and changes in the ocean passages around Antarctica.",
-			"fr": "Il y a environ 34 millions d'années, au passage de l'Éocène à l'Oligocène, l'Antarctique se couvre pour la première fois d'une calotte glaciaire durable, qui grandit en deux grandes étapes. La Terre quitte son climat chaud de serre pour un climat glaciaire : le niveau des mers baisse d'environ 70 m et de nombreuses espèces marines et terrestres disparaissent. Les causes avancées sont surtout une baisse du CO₂ atmosphérique et l'ouverture de passages océaniques autour de l'Antarctique."
+			"en": "About 34 million years ago, at the passage from the [Eocene](period:75) to the [Oligocene](period:76), Antarctica is covered for the first time by a lasting ice sheet, which grows in two main steps. The Earth leaves its warm greenhouse climate for an icehouse one: sea level falls by about 70 m and many marine and land species die out. The main suggested causes are a fall in atmospheric CO₂ and changes in the ocean passages around Antarctica.",
+			"fr": "Il y a environ 34 millions d'années, au passage de l'[Éocène](period:75) à l'[Oligocène](period:76), l'Antarctique se couvre pour la première fois d'une calotte glaciaire durable, qui grandit en deux grandes étapes. La Terre quitte son climat chaud de serre pour un climat glaciaire : le niveau des mers baisse d'environ 70 m et de nombreuses espèces marines et terrestres disparaissent. Les causes avancées sont surtout une baisse du CO₂ atmosphérique et l'ouverture de passages océaniques autour de l'Antarctique."
 		},
 		"sources": [
 			{
@@ -5321,8 +5321,8 @@
 			"fr": "Schistes de Burgess"
 		},
 		"description": {
-			"en": "In the Canadian Rockies of British Columbia, a black shale 508 to 505 million years old preserves soft-bodied animals as thin dark films, buried by sediment-laden currents before they could decay. Discovered by Charles Walcott in 1909, it reveals strange creatures such as the five-eyed Opabinia, Anomalocaris and Hallucigenia. It is one of the key records of the Cambrian explosion.",
-			"fr": "Dans les Rocheuses canadiennes, en Colombie-Britannique, un schiste noir vieux de 508 à 505 millions d'années conserve des animaux à corps mou sous forme de fines pellicules sombres, ensevelis par des courants chargés de sédiments avant d'avoir pu se décomposer. Découvert par Charles Walcott en 1909, il révèle d'étranges créatures comme Opabinia, aux cinq yeux, Anomalocaris et Hallucigenia. C'est l'un des principaux témoignages de l'explosion cambrienne."
+			"en": "In the Canadian Rockies of British Columbia, a black shale 508 to 505 million years old preserves soft-bodied animals as thin dark films, buried by sediment-laden currents before they could decay. Discovered by Charles Walcott in 1909, it reveals strange creatures such as the five-eyed Opabinia, Anomalocaris and Hallucigenia. It is one of the key records of the [Cambrian explosion](event:6).",
+			"fr": "Dans les Rocheuses canadiennes, en Colombie-Britannique, un schiste noir vieux de 508 à 505 millions d'années conserve des animaux à corps mou sous forme de fines pellicules sombres, ensevelis par des courants chargés de sédiments avant d'avoir pu se décomposer. Découvert par Charles Walcott en 1909, il révèle d'étranges créatures comme Opabinia, aux cinq yeux, Anomalocaris et Hallucigenia. C'est l'un des principaux témoignages de l'[explosion cambrienne](event:6)."
 		},
 		"sources": [
 			{
@@ -5355,8 +5355,8 @@
 			"fr": "Pluie de météorites de l'Ordovicien"
 		},
 		"description": {
-			"en": "In the asteroid belt, a body about 150 km across, the parent of the L-chondrite meteorites, is shattered. Its fragments start a rain of meteorites on Earth that continues today, and fossil meteorites are abundant in rocks of that age in southern Sweden. A 2019 study proposes that its dust cooled the Earth; a link with the Ordovician boom in marine life was also suggested, but a 2017 dating found none.",
-			"fr": "Dans la ceinture d'astéroïdes, un corps d'environ 150 km de diamètre, à l'origine des météorites de type chondrite L, vole en éclats. Ses fragments déclenchent sur la Terre une pluie de météorites qui dure encore aujourd'hui, et les météorites fossiles abondent dans les roches de cet âge du sud de la Suède. Une étude de 2019 suggère que sa poussière a refroidi la Terre ; un lien avec l'essor de la vie marine à l'Ordovicien a aussi été proposé, mais une datation de 2017 l'a écarté."
+			"en": "In the asteroid belt, a body about 150 km across, the parent of the L-chondrite meteorites, is shattered. Its fragments start a rain of meteorites on Earth that continues today, and fossil meteorites are abundant in rocks of that age in southern Sweden. A 2019 study proposes that its dust cooled the Earth; a link with the [Ordovician](period:32) boom in marine life was also suggested, but a 2017 dating found none.",
+			"fr": "Dans la ceinture d'astéroïdes, un corps d'environ 150 km de diamètre, à l'origine des météorites de type chondrite L, vole en éclats. Ses fragments déclenchent sur la Terre une pluie de météorites qui dure encore aujourd'hui, et les météorites fossiles abondent dans les roches de cet âge du sud de la Suède. Une étude de 2019 suggère que sa poussière a refroidi la Terre ; un lien avec l'essor de la vie marine à l'[Ordovicien](period:32) a aussi été proposé, mais une datation de 2017 l'a écarté."
 		},
 		"sources": [
 			{
@@ -5384,8 +5384,8 @@
 			"fr": "Premières plantes à graines"
 		},
 		"description": {
-			"en": "The oldest known seeds, about 365 million years old, belong to Elkinsia polymorpha, an early seed fern from the Late Devonian of West Virginia. Earlier plants reproduced with spores, and their sperm had to swim across moist ground to reach an egg; in seed plants, pollen carries the male cell and a waterproof coat encloses the seed. Later, seeds that could wait out drought before sprouting let trees spread into drier places such as dry mountain slopes.",
-			"fr": "Les plus anciennes graines connues, vieilles d'environ 365 millions d'années, appartiennent à Elkinsia polymorpha, une fougère à graines primitive du Dévonien supérieur de Virginie-Occidentale. Les plantes plus anciennes se reproduisaient par des spores, et leurs spermatozoïdes devaient nager sur un sol humide pour atteindre un ovule ; chez les plantes à graines, le pollen transporte la cellule mâle et une enveloppe imperméable enferme la graine. Plus tard, des graines capables d'attendre la fin d'une sécheresse avant de germer permettent aux arbres de gagner des milieux plus secs, comme les pentes arides des montagnes."
+			"en": "The oldest known seeds, about 365 million years old, belong to Elkinsia polymorpha, an early seed fern from the Late [Devonian](period:34) of West Virginia. Earlier plants reproduced with spores, and their sperm had to swim across moist ground to reach an egg; in seed plants, pollen carries the male cell and a waterproof coat encloses the seed. Later, seeds that could wait out drought before sprouting let trees spread into drier places such as dry mountain slopes.",
+			"fr": "Les plus anciennes graines connues, vieilles d'environ 365 millions d'années, appartiennent à Elkinsia polymorpha, une fougère à graines primitive du [Dévonien supérieur](period:60) de Virginie-Occidentale. Les plantes plus anciennes se reproduisaient par des spores, et leurs spermatozoïdes devaient nager sur un sol humide pour atteindre un ovule ; chez les plantes à graines, le pollen transporte la cellule mâle et une enveloppe imperméable enferme la graine. Plus tard, des graines capables d'attendre la fin d'une sécheresse avant de germer permettent aux arbres de gagner des milieux plus secs, comme les pentes arides des montagnes."
 		},
 		"sources": [
 			{
@@ -5459,8 +5459,8 @@
 			"fr": "Premiers chevaux"
 		},
 		"description": {
-			"en": "At the start of the Eocene, about 56 million years ago, the first equids, the horse family, appear in North America; the oldest known, Sifrhippus from Wyoming, weighs only 4 to 5 kg, and these early horses grow smaller still as the climate warms during the Paleocene–Eocene Thermal Maximum. Another early horse, Eohippus, the size of a fox, has four toes on its front feet and three on its hind feet, and browses in forests. Both were long classed under Hyracotherium, a genus now no longer counted among horses.",
-			"fr": "Au début de l'Éocène, il y a environ 56 millions d'années, les premiers équidés, la famille du cheval, apparaissent en Amérique du Nord ; le plus ancien connu, Sifrhippus, du Wyoming, ne pèse que 4 à 5 kg, et ces premiers chevaux rapetissent encore quand le climat se réchauffe lors du maximum thermique du passage Paléocène-Éocène. Un autre cheval primitif, Eohippus, de la taille d'un renard, porte quatre doigts aux pattes avant et trois aux pattes arrière, et broute en forêt. Tous deux ont longtemps été rangés dans le genre Hyracotherium, qui n'est plus compté parmi les chevaux."
+			"en": "At the start of the [Eocene](period:75), about 56 million years ago, the first equids, the horse family, appear in North America; the oldest known, Sifrhippus from Wyoming, weighs only 4 to 5 kg, and these early horses grow smaller still as the climate warms during the [Paleocene–Eocene Thermal Maximum](event:106). Another early horse, Eohippus, the size of a fox, has four toes on its front feet and three on its hind feet, and browses in forests. Both were long classed under Hyracotherium, a genus now no longer counted among horses.",
+			"fr": "Au début de l'[Éocène](period:75), il y a environ 56 millions d'années, les premiers équidés, la famille du cheval, apparaissent en Amérique du Nord ; le plus ancien connu, Sifrhippus, du Wyoming, ne pèse que 4 à 5 kg, et ces premiers chevaux rapetissent encore quand le climat se réchauffe lors du [maximum thermique du passage Paléocène-Éocène](event:106). Un autre cheval primitif, Eohippus, de la taille d'un renard, porte quatre doigts aux pattes avant et trois aux pattes arrière, et broute en forêt. Tous deux ont longtemps été rangés dans le genre Hyracotherium, qui n'est plus compté parmi les chevaux."
 		},
 		"sources": [
 			{
@@ -5690,8 +5690,8 @@
 			"fr": "Premières sépultures d'Homo sapiens"
 		},
 		"description": {
-			"en": "In the caves of Qafzeh and Skhul, in Israel, Homo sapiens bury their dead around 100,000 years ago: a teenager at Qafzeh holds the antlers of a red deer against its chest, and lumps of red ochre lie near the bones. They are the oldest known intentional burials of our species. Homo naledi is claimed to have buried its dead much earlier, but that claim is widely disputed.",
-			"fr": "Dans les grottes de Qafzeh et de Skhul, en Israël, des Homo sapiens enterrent leurs morts il y a environ 100 000 ans : à Qafzeh, un adolescent serre contre sa poitrine des bois de cerf élaphe, et des morceaux d'ocre rouge sont posés près des ossements. Ce sont les plus anciennes sépultures intentionnelles connues de notre espèce. Homo naledi aurait enterré ses morts bien plus tôt, mais cette hypothèse est très contestée."
+			"en": "In the caves of Qafzeh and Skhul, in Israel, Homo sapiens bury their dead around 100,000 years ago: a teenager at Qafzeh holds the antlers of a red deer against its chest, and lumps of red ochre lie near the bones. They are the oldest known intentional burials of our species. [Homo naledi](event:172) is claimed to have buried its dead much earlier, but that claim is widely disputed.",
+			"fr": "Dans les grottes de Qafzeh et de Skhul, en Israël, des Homo sapiens enterrent leurs morts il y a environ 100 000 ans : à Qafzeh, un adolescent serre contre sa poitrine des bois de cerf élaphe, et des morceaux d'ocre rouge sont posés près des ossements. Ce sont les plus anciennes sépultures intentionnelles connues de notre espèce. [Homo naledi](event:172) aurait enterré ses morts bien plus tôt, mais cette hypothèse est très contestée."
 		},
 		"sources": [
 			{
@@ -5878,7 +5878,7 @@
 			"fr": "Les plus anciennes poteries, à Xianrendong"
 		},
 		"description": {
-			"en": "In Xianrendong Cave, in Jiangxi province, China, hunter-gatherers make pottery 20,000 to 19,000 years ago, the earliest yet known anywhere in the world. These mobile foragers live during the Last Glacial Maximum, thousands of years before farming begins. Scorch marks on many of the shards suggest the pots were used for cooking.",
+			"en": "In Xianrendong Cave, in Jiangxi province, China, hunter-gatherers make pottery 20,000 to 19,000 years ago, the earliest yet known anywhere in the world. These mobile foragers live during the [Last Glacial Maximum](event:199), thousands of years before farming begins. Scorch marks on many of the shards suggest the pots were used for cooking.",
 			"fr": "Dans la grotte de Xianrendong, dans la province chinoise du Jiangxi, des chasseurs-cueilleurs fabriquent des poteries il y a 20 000 à 19 000 ans, les plus anciennes connues au monde. Ces nomades vivent pendant le dernier maximum glaciaire, des milliers d'années avant les débuts de l'agriculture. Des traces de brûlure sur de nombreux tessons suggèrent que les pots servaient à cuire les aliments."
 		},
 		"sources": [
@@ -6464,8 +6464,8 @@
 			"fr": "Premières plantes vasculaires (Cooksonia)"
 		},
 		"description": {
-			"en": "Cooksonia, a plant a few centimetres tall with no leaves or roots, whose branching stems each end in a spore capsule, appears in the middle of the Silurian, about 433 to 427 million years ago. It is among the oldest known fossils with water-conducting tissue (xylem) in their stems. Some Cooksonia species lacked this tissue, however, and the name probably groups several different plants.",
-			"fr": "Cooksonia, une plante de quelques centimètres sans feuilles ni racines, dont chaque tige ramifiée se termine par une capsule à spores, apparaît au milieu du Silurien, il y a environ 433 à 427 millions d'années. Elle compte parmi les plus anciens fossiles connus dont la tige contient un tissu conducteur d'eau (le xylème). Certaines espèces de Cooksonia en étaient pourtant dépourvues, et ce nom regroupe sans doute plusieurs plantes différentes."
+			"en": "Cooksonia, a plant a few centimetres tall with no leaves or roots, whose branching stems each end in a spore capsule, appears in the middle of the [Silurian](period:33), about 433 to 427 million years ago. It is among the oldest known fossils with water-conducting tissue (xylem) in their stems. Some Cooksonia species lacked this tissue, however, and the name probably groups several different plants.",
+			"fr": "Cooksonia, une plante de quelques centimètres sans feuilles ni racines, dont chaque tige ramifiée se termine par une capsule à spores, apparaît au milieu du [Silurien](period:33), il y a environ 433 à 427 millions d'années. Elle compte parmi les plus anciens fossiles connus dont la tige contient un tissu conducteur d'eau (le xylème). Certaines espèces de Cooksonia en étaient pourtant dépourvues, et ce nom regroupe sans doute plusieurs plantes différentes."
 		},
 		"sources": [
 			{
@@ -6506,8 +6506,8 @@
 			"fr": "Le chert de Rhynie, un écosystème terrestre primitif fossilisé"
 		},
 		"description": {
-			"en": "In the Early Devonian, about 411 to 407 million years ago, silica-rich water from volcanic hot springs near Rhynie, Scotland, turns a small ecosystem to stone. Plants, fungi, lichens, algae and animals such as mites, springtails and harvestmen are preserved so finely that individual cell walls can be seen. It shows life on land at an early stage, including the oldest known fungi living in partnership with plants (mycorrhizae).",
-			"fr": "Au Dévonien inférieur, il y a environ 411 à 407 millions d'années, l'eau riche en silice de sources chaudes volcaniques, près de Rhynie en Écosse, pétrifie un petit écosystème. Plantes, champignons, lichens, algues et animaux comme des acariens, des collemboles et des opilions y sont conservés si finement qu'on distingue les parois de chaque cellule. Il montre la vie sur la terre ferme à un stade précoce, dont les plus anciens champignons connus vivant en association avec des plantes (mycorhizes)."
+			"en": "In the Early [Devonian](period:34), about 411 to 407 million years ago, silica-rich water from volcanic hot springs near Rhynie, Scotland, turns a small ecosystem to stone. Plants, fungi, lichens, algae and animals such as mites, springtails and harvestmen are preserved so finely that individual cell walls can be seen. It shows life on land at an early stage, including the oldest known fungi living in partnership with plants (mycorrhizae).",
+			"fr": "Au [Dévonien inférieur](period:58), il y a environ 411 à 407 millions d'années, l'eau riche en silice de sources chaudes volcaniques, près de Rhynie en Écosse, pétrifie un petit écosystème. Plantes, champignons, lichens, algues et animaux comme des acariens, des collemboles et des opilions y sont conservés si finement qu'on distingue les parois de chaque cellule. Il montre la vie sur la terre ferme à un stade précoce, dont les plus anciens champignons connus vivant en association avec des plantes (mycorhizes)."
 		},
 		"sources": [
 			{
@@ -6548,8 +6548,8 @@
 			"fr": "Premiers conifères"
 		},
 		"description": {
-			"en": "The oldest known conifers, the walchian conifers, appear in the Late Carboniferous, during the Moscovian age, about 315 to 307 million years ago. These small trees probably arose in dry uplands. Their order holds the ancestral lineages of today's conifers, more than 600 species including pines, firs, spruces and cedars, which dominate the land plants of the Mesozoic.",
-			"fr": "Les plus anciens conifères connus, les conifères walchiens, apparaissent au Carbonifère supérieur, au Moscovien, il y a environ 315 à 307 millions d'années. Ces petits arbres sont sans doute nés dans des hautes terres sèches. Leur ordre renferme les lignées ancestrales des conifères actuels, plus de 600 espèces dont les pins, les sapins, les épicéas et les cèdres, qui dominent la flore terrestre du Mésozoïque."
+			"en": "The oldest known conifers, the walchian conifers, appear in the Late [Carboniferous](period:35), during the Moscovian age, about 315 to 307 million years ago. These small trees probably arose in dry uplands. Their order holds the ancestral lineages of today's conifers, more than 600 species including pines, firs, spruces and cedars, which dominate the land plants of the [Mesozoic](period:29).",
+			"fr": "Les plus anciens conifères connus, les conifères walchiens, apparaissent au [Carbonifère](period:35) supérieur, au Moscovien, il y a environ 315 à 307 millions d'années. Ces petits arbres sont sans doute nés dans des hautes terres sèches. Leur ordre renferme les lignées ancestrales des conifères actuels, plus de 600 espèces dont les pins, les sapins, les épicéas et les cèdres, qui dominent la flore terrestre du [Mésozoïque](period:29)."
 		},
 		"sources": [
 			{
@@ -6630,8 +6630,8 @@
 			"fr": "La lignée du ginkgo"
 		},
 		"description": {
-			"en": "The probable oldest member of the ginkgo's lineage, Trichopitys, grew in France at the start of the Permian, about 299 to 293 million years ago. The group was common in Permian and Triassic floras, then declined as flowering plants rose, and Ginkgo biloba is its only living species. From the Middle Jurassic, about 170 million years ago, Ginkgo fossils already bear reproductive organs similar to the living tree's, which is why it is often called a living fossil.",
-			"fr": "Le plus ancien représentant probable de la lignée du ginkgo, Trichopitys, pousse en France au tout début du Permien, il y a environ 299 à 293 millions d'années. Le groupe est courant dans les flores du Permien et du Trias, puis décline avec l'essor des plantes à fleurs ; Ginkgo biloba en est la seule espèce vivante. Dès le Jurassique moyen, il y a environ 170 millions d'années, des fossiles de Ginkgo portent déjà des organes reproducteurs semblables à ceux de l'arbre actuel, d'où son surnom de « fossile vivant »."
+			"en": "The probable oldest member of the ginkgo's lineage, Trichopitys, grew in France at the start of the [Permian](period:36), about 299 to 293 million years ago. The group was common in Permian and [Triassic](period:37) floras, then declined as flowering plants rose, and Ginkgo biloba is its only living species. From the [Middle Jurassic](period:70), about 170 million years ago, Ginkgo fossils already bear reproductive organs similar to the living tree's, which is why it is often called a living fossil.",
+			"fr": "Le plus ancien représentant probable de la lignée du ginkgo, Trichopitys, pousse en France au tout début du [Permien](period:36), il y a environ 299 à 293 millions d'années. Le groupe est courant dans les flores du Permien et du [Trias](period:37), puis décline avec l'essor des plantes à fleurs ; Ginkgo biloba en est la seule espèce vivante. Dès le [Jurassique moyen](period:70), il y a environ 170 millions d'années, des fossiles de Ginkgo portent déjà des organes reproducteurs semblables à ceux de l'arbre actuel, d'où son surnom de « fossile vivant »."
 		},
 		"sources": [
 			{
@@ -6668,8 +6668,8 @@
 			"fr": "Premières graminées"
 		},
 		"description": {
-			"en": "The oldest known grass fossils are tiny bits of leaf skin and silica bodies (phytoliths) caught on the teeth of an early relative of the duck-billed dinosaurs, in north-western China, about 113 to 101 million years old. By the end of the Cretaceous, some 66 million years ago, dinosaur dung from India already holds several kinds of grasses, including relatives of rice. Today grasses count about 12,000 species, and three of them, rice, wheat and maize, provide more than half of the calories humans eat.",
-			"fr": "Les plus anciens fossiles de graminées connus sont de minuscules fragments d'épiderme de feuille et des corps siliceux (phytolithes) pris dans les dents d'un proche parent ancien des dinosaures à bec de canard, dans le nord-ouest de la Chine, vieux d'environ 113 à 101 millions d'années. À la fin du Crétacé, il y a quelque 66 millions d'années, des excréments de dinosaures d'Inde renferment déjà plusieurs sortes de graminées, dont des parentes du riz. Les graminées comptent aujourd'hui environ 12 000 espèces, et trois d'entre elles, le riz, le blé et le maïs, fournissent plus de la moitié des calories consommées par l'humanité."
+			"en": "The oldest known grass fossils are tiny bits of leaf skin and silica bodies (phytoliths) caught on the teeth of an early relative of the duck-billed dinosaurs, in north-western China, about 113 to 101 million years old. By the end of the [Cretaceous](period:39), some 66 million years ago, dinosaur dung from India already holds several kinds of grasses, including relatives of rice. Today grasses count about 12,000 species, and three of them, rice, wheat and maize, provide more than half of the calories humans eat.",
+			"fr": "Les plus anciens fossiles de graminées connus sont de minuscules fragments d'épiderme de feuille et des corps siliceux (phytolithes) pris dans les dents d'un proche parent ancien des dinosaures à bec de canard, dans le nord-ouest de la Chine, vieux d'environ 113 à 101 millions d'années. À la fin du [Crétacé](period:39), il y a quelque 66 millions d'années, des excréments de dinosaures d'Inde renferment déjà plusieurs sortes de graminées, dont des parentes du riz. Les graminées comptent aujourd'hui environ 12 000 espèces, et trois d'entre elles, le riz, le blé et le maïs, fournissent plus de la moitié des calories consommées par l'humanité."
 		},
 		"sources": [
 			{
@@ -6769,8 +6769,8 @@
 			"fr": "Deuxième montée de l'oxygène"
 		},
 		"description": {
-			"en": "In the Neoproterozoic Oxygenation Event, between about 850 and 540 million years ago, oxygen in the air rises from less than 0.1% of today's level to more than 13% of it, and perhaps half of it at times. It is unclear whether this was one global event or a series of regional pulses. Some researchers link it to the spread of the first large animals in the Ediacaran, but evidence for the link is thin and it is debated.",
-			"fr": "Lors de l'oxygénation néoprotérozoïque, il y a environ 850 à 540 millions d'années, l'oxygène de l'air passe de moins de 0,1 % de son niveau actuel à plus de 13 %, et peut-être à la moitié par moments. On ignore s'il s'agit d'un seul événement mondial ou d'une série d'épisodes régionaux. Certains chercheurs le relient à l'essor des premiers grands animaux à l'Édiacarien, mais les preuves de ce lien sont minces et il est débattu."
+			"en": "In the [Neoproterozoic](period:7) Oxygenation Event, between about 850 and 540 million years ago, oxygen in the air rises from less than 0.1% of today's level to more than 13% of it, and perhaps half of it at times. It is unclear whether this was one global event or a series of regional pulses. Some researchers link it to the spread of the first large animals in the [Ediacaran](period:25), but evidence for the link is thin and it is debated.",
+			"fr": "Lors de l'oxygénation néoprotérozoïque, il y a environ 850 à 540 millions d'années, l'oxygène de l'air passe de moins de 0,1 % de son niveau actuel à plus de 13 %, et peut-être à la moitié par moments. On ignore s'il s'agit d'un seul événement mondial ou d'une série d'épisodes régionaux. Certains chercheurs le relient à l'essor des premiers grands animaux à l'[Édiacarien](period:25), mais les preuves de ce lien sont minces et il est débattu."
 		},
 		"sources": [
 			{
@@ -6798,8 +6798,8 @@
 			"fr": "Premières fourmis"
 		},
 		"description": {
-			"en": "The oldest undisputed ant, Vulcanidris, a 'hell ant' preserved as an impression in the limestone of the Crato Formation in Brazil, dates from the Aptian age, between about 121 and 113 million years ago, most likely near its end, about 113 million years ago; the next oldest, in amber from Myanmar and France, are some 13 million years younger. Molecular clocks place the origin of modern ants earlier, about 139 to 158 million years ago. Ants become ecologically dominant only around 60 million years ago, after the Cretaceous; more than 13,800 species are described today.",
-			"fr": "La plus ancienne fourmi incontestée, Vulcanidris, une « fourmi de l'enfer » conservée en empreinte dans le calcaire de la formation de Crato, au Brésil, date de l'Aptien, il y a entre 121 et 113 millions d'années environ, plus probablement vers sa fin, il y a environ 113 millions d'années ; les suivantes, prises dans l'ambre de Birmanie et de France, sont plus jeunes d'environ 13 millions d'années. Les horloges moléculaires placent l'origine des fourmis modernes plus tôt, il y a environ 139 à 158 millions d'années. Les fourmis ne deviennent écologiquement dominantes qu'il y a environ 60 millions d'années, après le Crétacé ; plus de 13 800 espèces sont décrites aujourd'hui."
+			"en": "The oldest undisputed ant, Vulcanidris, a 'hell ant' preserved as an impression in the limestone of the Crato Formation in Brazil, dates from the Aptian age, between about 121 and 113 million years ago, most likely near its end, about 113 million years ago; the next oldest, in amber from Myanmar and France, are some 13 million years younger. Molecular clocks place the origin of modern ants earlier, about 139 to 158 million years ago. Ants become ecologically dominant only around 60 million years ago, after the [Cretaceous](period:39); more than 13,800 species are described today.",
+			"fr": "La plus ancienne fourmi incontestée, Vulcanidris, une « fourmi de l'enfer » conservée en empreinte dans le calcaire de la formation de Crato, au Brésil, date de l'Aptien, il y a entre 121 et 113 millions d'années environ, plus probablement vers sa fin, il y a environ 113 millions d'années ; les suivantes, prises dans l'ambre de Birmanie et de France, sont plus jeunes d'environ 13 millions d'années. Les horloges moléculaires placent l'origine des fourmis modernes plus tôt, il y a environ 139 à 158 millions d'années. Les fourmis ne deviennent écologiquement dominantes qu'il y a environ 60 millions d'années, après le [Crétacé](period:39) ; plus de 13 800 espèces sont décrites aujourd'hui."
 		},
 		"sources": [
 			{
@@ -6841,8 +6841,8 @@
 			"fr": "Diversification des mammifères placentaires"
 		},
 		"description": {
-			"en": "After the Cretaceous–Paleogene extinction, placental mammals spread into the niches left empty and diversify quickly. Molecular clocks place their origin in the Cretaceous, but a 2013 study combining fossils and DNA finds that their last common ancestor and their orders arose after the extinction. The oldest fossils of most modern orders, such as primates, horses, bats and rodents, appear in the early Eocene; early placentals first grow larger bodies, and their brains enlarge only later.",
-			"fr": "Après l'extinction Crétacé-Paléogène, les mammifères placentaires occupent les niches laissées vides et se diversifient rapidement. Les horloges moléculaires placent leur origine au Crétacé, mais une étude de 2013 croisant fossiles et ADN conclut que leur dernier ancêtre commun et leurs ordres sont apparus après l'extinction. Les plus anciens fossiles de la plupart des ordres actuels, comme les primates, les chevaux, les chauves-souris et les rongeurs, datent du début de l'Éocène ; les premiers placentaires grandissent d'abord en taille, et leur cerveau ne grossit que plus tard."
+			"en": "After the [Cretaceous–Paleogene extinction](event:23), placental mammals spread into the niches left empty and diversify quickly. Molecular clocks place their origin in the [Cretaceous](period:39), but a 2013 study combining fossils and DNA finds that their last common ancestor and their orders arose after the extinction. The oldest fossils of most modern orders, such as primates, horses, bats and rodents, appear in the early [Eocene](period:75); early placentals first grow larger bodies, and their brains enlarge only later.",
+			"fr": "Après l'[extinction Crétacé-Paléogène](event:23), les mammifères placentaires occupent les niches laissées vides et se diversifient rapidement. Les horloges moléculaires placent leur origine au [Crétacé](period:39), mais une étude de 2013 croisant fossiles et ADN conclut que leur dernier ancêtre commun et leurs ordres sont apparus après l'extinction. Les plus anciens fossiles de la plupart des ordres actuels, comme les primates, les chevaux, les chauves-souris et les rongeurs, datent du début de l'[Éocène](period:75) ; les premiers placentaires grandissent d'abord en taille, et leur cerveau ne grossit que plus tard."
 		},
 		"sources": [
 			{
@@ -7132,8 +7132,8 @@
 			"fr": "Premiers vertébrés à mâchoires"
 		},
 		"description": {
-			"en": "The oldest unambiguous jawed vertebrates, Qianodus and Fanjingshania, lived in the early Silurian of Guizhou, in China, about 439 million years ago; Late Ordovician scales may be older still. Jaws probably come from the bending of the first pair of gill arches. Among the first jawed fishes are the armoured placoderms, which include giant predators such as Dunkleosteus and die out 358.9 million years ago. Jawed vertebrates now make up 99% of living vertebrates, about 60,000 species, humans included.",
-			"fr": "Les plus anciens vertébrés à mâchoires incontestés, Qianodus et Fanjingshania, vivaient au début du Silurien au Guizhou, en Chine, il y a environ 439 millions d'années ; des écailles de l'Ordovicien supérieur pourraient être plus anciennes encore. Les mâchoires proviennent sans doute de la courbure de la première paire d'arcs branchiaux. Parmi les premiers poissons à mâchoires figurent les placodermes cuirassés, qui comptent des prédateurs géants comme Dunkleosteus et disparaissent il y a 358,9 millions d'années. Les vertébrés à mâchoires forment aujourd'hui 99 % des vertébrés vivants, environ 60 000 espèces, humains compris."
+			"en": "The oldest unambiguous jawed vertebrates, Qianodus and Fanjingshania, lived in the early [Silurian](period:33) of Guizhou, in China, about 439 million years ago; Late [Ordovician](period:32) scales may be older still. Jaws probably come from the bending of the first pair of gill arches. Among the first jawed fishes are the armoured placoderms, which include giant predators such as Dunkleosteus and die out 358.9 million years ago. Jawed vertebrates now make up 99% of living vertebrates, about 60,000 species, humans included.",
+			"fr": "Les plus anciens vertébrés à mâchoires incontestés, Qianodus et Fanjingshania, vivaient au début du [Silurien](period:33) au Guizhou, en Chine, il y a environ 439 millions d'années ; des écailles de l'[Ordovicien supérieur](period:53) pourraient être plus anciennes encore. Les mâchoires proviennent sans doute de la courbure de la première paire d'arcs branchiaux. Parmi les premiers poissons à mâchoires figurent les placodermes cuirassés, qui comptent des prédateurs géants comme Dunkleosteus et disparaissent il y a 358,9 millions d'années. Les vertébrés à mâchoires forment aujourd'hui 99 % des vertébrés vivants, environ 60 000 espèces, humains compris."
 		},
 		"sources": [
 			{
@@ -7165,8 +7165,8 @@
 			"fr": "Asteriornis, l'un des premiers oiseaux modernes"
 		},
 		"description": {
-			"en": "Found in a quarry of the Maastricht Formation, in Belgium, and nicknamed \"Wonderchicken\", Asteriornis lived 66.8 to 66.7 million years ago, less than a million years before the asteroid that ended the Cretaceous. It is one of the oldest birds that surely belong to the modern birds, the Neornithes, and mixes traits of chicken-like and duck-like birds, close to their last common ancestor. Small, long-legged and living by the coast, it fits the traits thought to have let modern birds survive the extinction: small size, life on the ground and a varied diet. Vegavis, from Antarctica and about 69 million years old, may be older still, but its place is debated.",
-			"fr": "Découvert dans une carrière de la formation de Maastricht, en Belgique, et surnommé « Wonderchicken », Asteriornis a vécu il y a 66,8 à 66,7 millions d'années, moins d'un million d'années avant l'astéroïde qui a mis fin au Crétacé. C'est l'un des plus anciens oiseaux appartenant à coup sûr aux oiseaux modernes, les néornithes, et il mêle des traits des oiseaux proches des poules et de ceux proches des canards, près de leur dernier ancêtre commun. Petit, haut sur pattes et vivant près des côtes, il réunit les traits qui auraient permis aux oiseaux modernes de survivre à l'extinction : petite taille, vie au sol et régime varié. Vegavis, d'Antarctique, vieux d'environ 69 millions d'années, pourrait être plus ancien, mais sa place est débattue."
+			"en": "Found in a quarry of the Maastricht Formation, in Belgium, and nicknamed \"Wonderchicken\", Asteriornis lived 66.8 to 66.7 million years ago, less than a million years before the asteroid that ended the [Cretaceous](period:39). It is one of the oldest birds that surely belong to the modern birds, the Neornithes, and mixes traits of chicken-like and duck-like birds, close to their last common ancestor. Small, long-legged and living by the coast, it fits the traits thought to have let modern birds survive the extinction: small size, life on the ground and a varied diet. Vegavis, from Antarctica and about 69 million years old, may be older still, but its place is debated.",
+			"fr": "Découvert dans une carrière de la formation de Maastricht, en Belgique, et surnommé « Wonderchicken », Asteriornis a vécu il y a 66,8 à 66,7 millions d'années, moins d'un million d'années avant l'astéroïde qui a mis fin au [Crétacé](period:39). C'est l'un des plus anciens oiseaux appartenant à coup sûr aux oiseaux modernes, les néornithes, et il mêle des traits des oiseaux proches des poules et de ceux proches des canards, près de leur dernier ancêtre commun. Petit, haut sur pattes et vivant près des côtes, il réunit les traits qui auraient permis aux oiseaux modernes de survivre à l'extinction : petite taille, vie au sol et régime varié. Vegavis, d'Antarctique, vieux d'environ 69 millions d'années, pourrait être plus ancien, mais sa place est débattue."
 		},
 		"sources": [
 			{
@@ -7190,8 +7190,8 @@
 			"fr": "Renouvellement de la faune européenne"
 		},
 		"description": {
-			"en": "In the Grande Coupure, around 33.5 million years ago, early in the Oligocene, Europe's mammals change abruptly: endemic forms such as Palaeotherium and Anoplotherium vanish, and newcomers from Asia arrive, among them true rhinoceroses, hamsters, beavers and hedgehogs. The Swiss palaeontologist Hans Georg Stehlin named this \"great break\" the Grande Coupure in 1910. It follows the abrupt cooling of the Eocene–Oligocene transition, when Antarctica freezes over and the seasons grow sharper.",
-			"fr": "Lors de la Grande Coupure, il y a environ 33,5 millions d'années, au début de l'Oligocène, les mammifères d'Europe changent brutalement : des formes endémiques comme Palaeotherium et Anoplotherium disparaissent, et des nouveaux venus d'Asie arrivent, dont de vrais rhinocéros, des hamsters, des castors et des hérissons. Le paléontologue suisse Hans Georg Stehlin a nommé cette rupture la Grande Coupure en 1910. Elle suit le refroidissement brutal du passage Éocène-Oligocène, quand l'Antarctique se couvre de glace et que les saisons deviennent plus marquées."
+			"en": "In the Grande Coupure, around 33.5 million years ago, early in the [Oligocene](period:76), Europe's mammals change abruptly: endemic forms such as Palaeotherium and Anoplotherium vanish, and newcomers from Asia arrive, among them true rhinoceroses, hamsters, beavers and hedgehogs. The Swiss palaeontologist Hans Georg Stehlin named this \"great break\" the Grande Coupure in 1910. It follows the abrupt cooling of the Eocene–Oligocene transition, when Antarctica freezes over and the seasons grow sharper.",
+			"fr": "Lors de la Grande Coupure, il y a environ 33,5 millions d'années, au début de l'[Oligocène](period:76), les mammifères d'Europe changent brutalement : des formes endémiques comme Palaeotherium et Anoplotherium disparaissent, et des nouveaux venus d'Asie arrivent, dont de vrais rhinocéros, des hamsters, des castors et des hérissons. Le paléontologue suisse Hans Georg Stehlin a nommé cette rupture la Grande Coupure en 1910. Elle suit le refroidissement brutal du passage Éocène-Oligocène, quand l'Antarctique se couvre de glace et que les saisons deviennent plus marquées."
 		},
 		"sources": [
 			{
@@ -7225,8 +7225,8 @@
 			"fr": "Formation des Alpes"
 		},
 		"description": {
-			"en": "The Alps rise as the African plate, through its Adriatic spur, pushes north against Europe. A first collision in the Late Cretaceous is followed, once the Piemont-Liguria Ocean between them has sunk under the Adriatic plate, by the main collision in the Paleocene and Eocene, when the Adriatic crust is thrust over the European one. In the Oligocene and Miocene, the subducted slab breaks off and the thickened crust rises and erodes; folded marine rocks become peaks such as Mont Blanc, 4,808 m, and the Matterhorn. Parts of the range still rise by up to 2.5 mm a year, mainly as they rebound from the melting of their ice-age glaciers.",
-			"fr": "Les Alpes s'élèvent quand la plaque africaine, par son éperon adriatique, pousse vers le nord contre l'Europe. Une première collision à la fin du Crétacé est suivie, une fois l'océan Piémont-Ligure qui les séparait englouti sous la plaque adriatique, de la collision principale au Paléocène et à l'Éocène, quand la croûte adriatique chevauche la croûte européenne. À l'Oligocène et au Miocène, la plaque plongeante se détache et la croûte épaissie remonte et s'érode ; des roches marines plissées deviennent des sommets comme le mont Blanc, 4 808 m, et le Cervin. Certaines parties de la chaîne s'élèvent encore jusqu'à 2,5 mm par an, surtout par rebond après la fonte de leurs glaciers de l'ère glaciaire."
+			"en": "The Alps rise as the African plate, through its Adriatic spur, pushes north against Europe. A first collision in the Late [Cretaceous](period:39) is followed, once the Piemont-Liguria Ocean between them has sunk under the Adriatic plate, by the main collision in the [Paleocene](period:74) and [Eocene](period:75), when the Adriatic crust is thrust over the European one. In the [Oligocene](period:76) and [Miocene](period:77), the subducted slab breaks off and the thickened crust rises and erodes; folded marine rocks become peaks such as Mont Blanc, 4,808 m, and the Matterhorn. Parts of the range still rise by up to 2.5 mm a year, mainly as they rebound from the melting of their ice-age glaciers.",
+			"fr": "Les Alpes s'élèvent quand la plaque africaine, par son éperon adriatique, pousse vers le nord contre l'Europe. Une première collision à la fin du [Crétacé](period:39) est suivie, une fois l'océan Piémont-Ligure qui les séparait englouti sous la plaque adriatique, de la collision principale au [Paléocène](period:74) et à l'[Éocène](period:75), quand la croûte adriatique chevauche la croûte européenne. À l'[Oligocène](period:76) et au [Miocène](period:77), la plaque plongeante se détache et la croûte épaissie remonte et s'érode ; des roches marines plissées deviennent des sommets comme le mont Blanc, 4 808 m, et le Cervin. Certaines parties de la chaîne s'élèvent encore jusqu'à 2,5 mm par an, surtout par rebond après la fonte de leurs glaciers de l'ère glaciaire."
 		},
 		"sources": [
 			{
@@ -7313,8 +7313,8 @@
 			"fr": "Homo habilis"
 		},
 		"description": {
-			"en": "Homo habilis, the \"handy man\", lives in East and South Africa from about 2.4 to 1.65 million years ago, or even 1.44 million years ago if a fossil from Kenya belongs to it. Louis Leakey, Phillip Tobias and John Napier name it in 1964 from fossils of Olduvai Gorge, in Tanzania. With a brain of about 500 to 900 cm³, larger than that of the australopithecines, it makes Oldowan stone tools, used mainly for butchering. Its place in the genus Homo was contested from the start, and it shares its world with Homo erectus, Homo rudolfensis and Paranthropus boisei.",
-			"fr": "Homo habilis, « l'homme habile », vit en Afrique de l'Est et du Sud d'il y a environ 2,4 à 1,65 million d'années, voire 1,44 million d'années si un fossile du Kenya lui appartient. Louis Leakey, Phillip Tobias et John Napier le nomment en 1964 d'après des fossiles des gorges d'Olduvai, en Tanzanie. Avec un cerveau d'environ 500 à 900 cm³, plus gros que celui des australopithèques, il fabrique des outils de pierre de l'Oldowayen, surtout pour découper la viande. Sa place dans le genre Homo a été contestée dès le début, et il partage son monde avec Homo erectus, Homo rudolfensis et Paranthropus boisei."
+			"en": "Homo habilis, the \"handy man\", lives in East and South Africa from about 2.4 to 1.65 million years ago, or even 1.44 million years ago if a fossil from Kenya belongs to it. Louis Leakey, Phillip Tobias and John Napier name it in 1964 from fossils of Olduvai Gorge, in Tanzania. With a brain of about 500 to 900 cm³, larger than that of the australopithecines, it makes Oldowan stone tools, used mainly for butchering. Its place in the genus Homo was contested from the start, and it shares its world with [Homo erectus](event:34), Homo rudolfensis and Paranthropus boisei.",
+			"fr": "Homo habilis, « l'homme habile », vit en Afrique de l'Est et du Sud d'il y a environ 2,4 à 1,65 million d'années, voire 1,44 million d'années si un fossile du Kenya lui appartient. Louis Leakey, Phillip Tobias et John Napier le nomment en 1964 d'après des fossiles des gorges d'Olduvai, en Tanzanie. Avec un cerveau d'environ 500 à 900 cm³, plus gros que celui des australopithèques, il fabrique des outils de pierre de l'Oldowayen, surtout pour découper la viande. Sa place dans le genre Homo a été contestée dès le début, et il partage son monde avec [Homo erectus](event:34), Homo rudolfensis et Paranthropus boisei."
 		},
 		"sources": [
 			{
@@ -7412,8 +7412,8 @@
 			"fr": "Eoraptor et Herrerasaurus"
 		},
 		"description": {
-			"en": "Eoraptor and Herrerasaurus live 231 to 230 million years ago, in the Carnian, in the Late Triassic, in what is now Argentina's Ischigualasto Formation. With the slightly older finds of Brazil's Santa Maria Formation, about 233 million years old, they are among the oldest dinosaurs known from substantial remains. Eoraptor, 1.2 to 1.3 m long and 10 kg or less, probably looks like the common ancestor of all dinosaurs, which suggests that the first dinosaurs were small bipedal predators. Herrerasaurus, from the same rocks, is much larger: about 6 m long and 350 kg.",
-			"fr": "Eoraptor et Herrerasaurus vivent il y a 231 à 230 millions d'années, au Carnien, au Trias supérieur, dans l'actuelle formation d'Ischigualasto, en Argentine. Avec les fossiles un peu plus anciens de la formation de Santa Maria, au Brésil, vieux d'environ 233 millions d'années, ils comptent parmi les plus anciens dinosaures connus par des restes substantiels. Eoraptor, long de 1,2 à 1,3 m pour 10 kg au plus, ressemble sans doute à l'ancêtre commun de tous les dinosaures, ce qui suggère que les premiers dinosaures étaient de petits prédateurs bipèdes. Herrerasaurus, des mêmes roches, est bien plus grand : environ 6 m de long pour 350 kg."
+			"en": "Eoraptor and Herrerasaurus live 231 to 230 million years ago, in the Carnian, in the Late [Triassic](period:37), in what is now Argentina's Ischigualasto Formation. With the slightly older finds of Brazil's Santa Maria Formation, about 233 million years old, they are among the oldest dinosaurs known from substantial remains. Eoraptor, 1.2 to 1.3 m long and 10 kg or less, probably looks like the common ancestor of all dinosaurs, which suggests that the first dinosaurs were small bipedal predators. Herrerasaurus, from the same rocks, is much larger: about 6 m long and 350 kg.",
+			"fr": "Eoraptor et Herrerasaurus vivent il y a 231 à 230 millions d'années, au Carnien, au [Trias supérieur](period:68), dans l'actuelle formation d'Ischigualasto, en Argentine. Avec les fossiles un peu plus anciens de la formation de Santa Maria, au Brésil, vieux d'environ 233 millions d'années, ils comptent parmi les plus anciens dinosaures connus par des restes substantiels. Eoraptor, long de 1,2 à 1,3 m pour 10 kg au plus, ressemble sans doute à l'ancêtre commun de tous les dinosaures, ce qui suggère que les premiers dinosaures étaient de petits prédateurs bipèdes. Herrerasaurus, des mêmes roches, est bien plus grand : environ 6 m de long pour 350 kg."
 		},
 		"sources": [
 			{
@@ -7455,8 +7455,8 @@
 			"fr": "Stegosaurus"
 		},
 		"description": {
-			"en": "Stegosaurus, an armoured four-legged plant-eater of the Late Jurassic, lives between about 155 and 147 million years ago in what are now the western United States and Portugal. It bears upright kite-shaped plates along its back, probably mainly for display, and spikes on its tail, most likely for defence against predators. The largest reach about 9 m long and over 6.9 tonnes, yet its braincase is no larger than a dog's.",
-			"fr": "Stegosaurus, un herbivore cuirassé à quatre pattes de la fin du Jurassique, vit il y a environ 155 à 147 millions d'années dans ce qui est aujourd'hui l'ouest des États-Unis et le Portugal. Il porte sur le dos des plaques dressées en forme de cerf-volant, sans doute surtout pour la parade, et des pointes au bout de la queue, très probablement pour se défendre des prédateurs. Les plus grands atteignent environ 9 m de long et plus de 6,9 tonnes, mais sa boîte crânienne n'est pas plus grande que celle d'un chien."
+			"en": "Stegosaurus, an armoured four-legged plant-eater of the Late [Jurassic](period:38), lives between about 155 and 147 million years ago in what are now the western United States and Portugal. It bears upright kite-shaped plates along its back, probably mainly for display, and spikes on its tail, most likely for defence against predators. The largest reach about 9 m long and over 6.9 tonnes, yet its braincase is no larger than a dog's.",
+			"fr": "Stegosaurus, un herbivore cuirassé à quatre pattes de la fin du [Jurassique](period:38), vit il y a environ 155 à 147 millions d'années dans ce qui est aujourd'hui l'ouest des États-Unis et le Portugal. Il porte sur le dos des plaques dressées en forme de cerf-volant, sans doute surtout pour la parade, et des pointes au bout de la queue, très probablement pour se défendre des prédateurs. Les plus grands atteignent environ 9 m de long et plus de 6,9 tonnes, mais sa boîte crânienne n'est pas plus grande que celle d'un chien."
 		},
 		"sources": [
 			{
@@ -7498,8 +7498,8 @@
 			"fr": "Brachiosaurus"
 		},
 		"description": {
-			"en": "Brachiosaurus, a sauropod of the Late Jurassic, lives in North America about 156 to 147 million years ago, one of the rarer sauropods of the Morrison Formation. It is 18 to 22 m long, and its subadult holotype is estimated at 28.3 to 46.9 tonnes. Unlike most sauropods, its forelimbs are longer than its hindlimbs, so its trunk slopes steeply. Most popular images of Brachiosaurus actually show Giraffatitan, from Tanzania, first described in 1914 as one of its species.",
-			"fr": "Brachiosaurus, un sauropode de la fin du Jurassique, vit en Amérique du Nord il y a environ 156 à 147 millions d'années ; c'est l'un des sauropodes les plus rares de la formation de Morrison. Il mesure de 18 à 22 m de long, et son holotype, un individu pas tout à fait adulte, est estimé entre 28,3 et 46,9 tonnes. Contrairement à la plupart des sauropodes, ses pattes avant sont plus longues que ses pattes arrière, si bien que son tronc est fortement incliné. La plupart des images populaires de Brachiosaurus représentent en fait Giraffatitan, de Tanzanie, d'abord décrit en 1914 comme l'une de ses espèces."
+			"en": "Brachiosaurus, a sauropod of the Late [Jurassic](period:38), lives in North America about 156 to 147 million years ago, one of the rarer sauropods of the Morrison Formation. It is 18 to 22 m long, and its subadult holotype is estimated at 28.3 to 46.9 tonnes. Unlike most sauropods, its forelimbs are longer than its hindlimbs, so its trunk slopes steeply. Most popular images of Brachiosaurus actually show Giraffatitan, from Tanzania, first described in 1914 as one of its species.",
+			"fr": "Brachiosaurus, un sauropode de la fin du [Jurassique](period:38), vit en Amérique du Nord il y a environ 156 à 147 millions d'années ; c'est l'un des sauropodes les plus rares de la formation de Morrison. Il mesure de 18 à 22 m de long, et son holotype, un individu pas tout à fait adulte, est estimé entre 28,3 et 46,9 tonnes. Contrairement à la plupart des sauropodes, ses pattes avant sont plus longues que ses pattes arrière, si bien que son tronc est fortement incliné. La plupart des images populaires de Brachiosaurus représentent en fait Giraffatitan, de Tanzanie, d'abord décrit en 1914 comme l'une de ses espèces."
 		},
 		"sources": [
 			{
@@ -7536,8 +7536,8 @@
 			"fr": "Sinosauropteryx, le premier dinosaure à plumes découvert"
 		},
 		"description": {
-			"en": "Found in August 1996 by Li Yumin, a farmer and part-time fossil hunter, in the Yixian Formation of Liaoning, in north-eastern China, Sinosauropteryx is the first dinosaur outside the birds and their close relatives found with evidence of feathers: a coat of very simple filaments. It is a small Early Cretaceous predator with an unusually long tail, up to 1.07 m long and about 0.55 kg. Structures preserved in its feathers show its colour pattern: a countershaded body and a banded tail.",
-			"fr": "Découvert en août 1996 par Li Yumin, agriculteur et chasseur de fossiles à ses heures, dans la formation d'Yixian, au Liaoning, dans le nord-est de la Chine, Sinosauropteryx est le premier dinosaure hors des oiseaux et de leurs proches parents trouvé avec des traces de plumes : un pelage de filaments très simples. C'est un petit prédateur du Crétacé inférieur à la queue exceptionnellement longue, jusqu'à 1,07 m de long pour environ 0,55 kg. Des structures conservées dans ses plumes révèlent ses couleurs : un corps à contre-ombrage et une queue rayée."
+			"en": "Found in August 1996 by Li Yumin, a farmer and part-time fossil hunter, in the Yixian Formation of Liaoning, in north-eastern China, Sinosauropteryx is the first dinosaur outside the birds and their close relatives found with evidence of feathers: a coat of very simple filaments. It is a small Early [Cretaceous](period:39) predator with an unusually long tail, up to 1.07 m long and about 0.55 kg. Structures preserved in its feathers show its colour pattern: a countershaded body and a banded tail.",
+			"fr": "Découvert en août 1996 par Li Yumin, agriculteur et chasseur de fossiles à ses heures, dans la formation d'Yixian, au Liaoning, dans le nord-est de la Chine, Sinosauropteryx est le premier dinosaure hors des oiseaux et de leurs proches parents trouvé avec des traces de plumes : un pelage de filaments très simples. C'est un petit prédateur du [Crétacé inférieur](period:72) à la queue exceptionnellement longue, jusqu'à 1,07 m de long pour environ 0,55 kg. Des structures conservées dans ses plumes révèlent ses couleurs : un corps à contre-ombrage et une queue rayée."
 		},
 		"sources": [
 			{
@@ -7572,8 +7572,8 @@
 			"fr": "Triceratops"
 		},
 		"description": {
-			"en": "Triceratops, the best-known horned dinosaur, lives at the very end of the Cretaceous, about 69 to 66 million years ago, on Laramidia, the island continent that is now western North America. About 8 to 9 m long and up to 6 to 10 tonnes, it bears a frill and three horns on its face, long seen as defensive weapons. It shares its landscape with Tyrannosaurus rex, which most likely preyed on it, and is one of the last non-avian dinosaurs, until the Cretaceous–Paleogene extinction.",
-			"fr": "Triceratops, le plus connu des dinosaures à cornes, vit à la toute fin du Crétacé, il y a environ 69 à 66 millions d'années, sur Laramidia, le continent insulaire qui forme aujourd'hui l'ouest de l'Amérique du Nord. Long d'environ 8 à 9 m et pesant jusqu'à 6 à 10 tonnes, il porte une collerette et trois cornes sur la face, longtemps vues comme des armes de défense. Il partage son milieu avec Tyrannosaurus rex, qui en faisait très probablement sa proie, et compte parmi les derniers dinosaures non aviens, jusqu'à l'extinction Crétacé-Paléogène."
+			"en": "Triceratops, the best-known horned dinosaur, lives at the very end of the [Cretaceous](period:39), about 69 to 66 million years ago, on Laramidia, the island continent that is now western North America. About 8 to 9 m long and up to 6 to 10 tonnes, it bears a frill and three horns on its face, long seen as defensive weapons. It shares its landscape with [Tyrannosaurus rex](event:165), which most likely preyed on it, and is one of the last non-avian dinosaurs, until the [Cretaceous–Paleogene extinction](event:23).",
+			"fr": "Triceratops, le plus connu des dinosaures à cornes, vit à la toute fin du [Crétacé](period:39), il y a environ 69 à 66 millions d'années, sur Laramidia, le continent insulaire qui forme aujourd'hui l'ouest de l'Amérique du Nord. Long d'environ 8 à 9 m et pesant jusqu'à 6 à 10 tonnes, il porte une collerette et trois cornes sur la face, longtemps vues comme des armes de défense. Il partage son milieu avec [Tyrannosaurus rex](event:165), qui en faisait très probablement sa proie, et compte parmi les derniers dinosaures non aviens, jusqu'à l'[extinction Crétacé-Paléogène](event:23)."
 		},
 		"sources": [
 			{
@@ -8134,7 +8134,7 @@
 			"fr": "Ceinture de Nuvvuagittuq, peut-être les plus vieilles roches"
 		},
 		"description": {
-			"en": "On the eastern shore of Hudson Bay, in Quebec, the Nuvvuagittuq greenstone belt may be the only known remnant of Hadean crust, but its age is debated, from 3.75 to 4.3 billion years. Zircons from its sediments are at most 3.78 billion years old, while the samarium and neodymium of its volcanic rocks give 4.28 billion years, and those of intrusions dated in 2025 about 4.16 to 4.20 billion years; for their critics, these ages are inherited from an older crust melted to form the belt. It also holds haematite tubes and filaments, at least 3.77 billion years old, that look like the microbes of submarine hydrothermal vents, but similar shapes have since been made without life.",
+			"en": "On the eastern shore of Hudson Bay, in Quebec, the Nuvvuagittuq greenstone belt may be the only known remnant of [Hadean](period:1) crust, but its age is debated, from 3.75 to 4.3 billion years. Zircons from its sediments are at most 3.78 billion years old, while the samarium and neodymium of its volcanic rocks give 4.28 billion years, and those of intrusions dated in 2025 about 4.16 to 4.20 billion years; for their critics, these ages are inherited from an older crust melted to form the belt. It also holds haematite tubes and filaments, at least 3.77 billion years old, that look like the microbes of submarine hydrothermal vents, but similar shapes have since been made without life.",
 			"fr": "Sur la rive est de la baie d'Hudson, au Québec, la ceinture de roches vertes de Nuvvuagittuq pourrait être le seul reste connu de croûte hadéenne, mais son âge est débattu, de 3,75 à 4,3 milliards d'années. Les zircons de ses sédiments n'ont pas plus de 3,78 milliards d'années, alors que le samarium et le néodyme de ses roches volcaniques donnent 4,28 milliards d'années, et ceux d'intrusions datées en 2025 environ 4,16 à 4,20 milliards d'années ; pour leurs critiques, ces âges sont hérités d'une croûte plus ancienne, fondue pour former la ceinture. Elle renferme aussi des tubes et des filaments d'hématite, vieux d'au moins 3,77 milliards d'années, qui ressemblent aux microbes des sources hydrothermales sous-marines, mais des formes semblables ont depuis été obtenues sans vie."
 		},
 		"sources": [
@@ -8173,7 +8173,7 @@
 			"fr": "Disque épais, puis disque mince de la Voie lactée"
 		},
 		"description": {
-			"en": "Most of the Milky Way's stars lie in a disc. Its oldest part, the thick disc, starts forming about 13 billion years ago, only 0.8 billion years after the Big Bang, from gas that keeps getting richer in heavy elements; most of its stars are born about 11 billion years ago, when Gaia-Enceladus merges with the galaxy. About 8 billion years ago, the ages of stars show a sharp break: a calmer phase begins, that of the thin disc, three to four times thinner and richer in heavy elements, which now holds about 85% of the stars in the galactic plane.",
+			"en": "Most of the Milky Way's stars lie in a disc. Its oldest part, the thick disc, starts forming about 13 billion years ago, only 0.8 billion years after the [Big Bang](event:1), from gas that keeps getting richer in heavy elements; most of its stars are born about 11 billion years ago, when Gaia-Enceladus merges with the galaxy. About 8 billion years ago, the ages of stars show a sharp break: a calmer phase begins, that of the thin disc, three to four times thinner and richer in heavy elements, which now holds about 85% of the stars in the galactic plane.",
 			"fr": "La plupart des étoiles de la Voie lactée se trouvent dans un disque. Sa partie la plus ancienne, le disque épais, commence à se former il y a environ 13 milliards d'années, 0,8 milliard d'années seulement après le Big Bang, à partir d'un gaz de plus en plus riche en éléments lourds ; la plupart de ses étoiles naissent il y a environ 11 milliards d'années, quand Gaia-Enceladus fusionne avec la galaxie. Vers 8 milliards d'années, l'âge des étoiles marque une rupture nette : commence une phase plus calme, celle du disque mince, trois à quatre fois moins épais et plus riche en éléments lourds, qui rassemble aujourd'hui environ 85 % des étoiles du plan galactique."
 		},
 		"sources": [
@@ -8565,7 +8565,7 @@
 			"fr": "Plus anciens trous noirs observés"
 		},
 		"description": {
-			"en": "The James Webb Space Telescope finds supermassive black holes already in place 400 to 500 million years after the Big Bang. GN-z11's weighs about 1.6 million Suns; UHZ1's, also detected in X-rays by the Chandra telescope behind the galaxy cluster Abell 2744, some 10 to 100 million. Growing so heavy so early implies heavy seeds, or growth faster than the usual limit. For UHZ1, the active nucleus has since been disputed.",
+			"en": "The James Webb Space Telescope finds supermassive black holes already in place 400 to 500 million years after the [Big Bang](event:1). GN-z11's weighs about 1.6 million Suns; UHZ1's, also detected in X-rays by the Chandra telescope behind the galaxy cluster Abell 2744, some 10 to 100 million. Growing so heavy so early implies heavy seeds, or growth faster than the usual limit. For UHZ1, the active nucleus has since been disputed.",
 			"fr": "Le télescope spatial James Webb trouve des trous noirs supermassifs déjà en place 400 à 500 millions d'années après le big-bang. Celui de GN-z11 pèse environ 1,6 million de Soleils ; celui d'UHZ1, détecté aussi en rayons X par le télescope Chandra derrière l'amas de galaxies Abell 2744, de 10 à 100 millions. Devenir aussi massifs aussi tôt suppose des germes déjà lourds, ou une croissance plus rapide que la limite habituelle. Pour UHZ1, le noyau actif a depuis été contesté."
 		},
 		"sources": [
@@ -8631,8 +8631,8 @@
 			"fr": "La Terre en boule de neige, pour la première fois"
 		},
 		"description": {
-			"en": "The Huronian glaciations, the oldest thought to have covered the whole Earth, begin between 2.46 and 2.43 billion years ago. Their glacial deposits are found from Canada, north of Lake Huron, to South Africa; in Canada, they record three glacial episodes. They broadly coincide with the Great Oxidation Event: oxygen rising in the air may have destroyed methane, a powerful greenhouse gas. Whether the ice really reached the equator is debated.",
-			"fr": "Les glaciations huroniennes, les plus anciennes que l'on pense avoir couvert toute la Terre, commencent il y a 2,46 à 2,43 milliards d'années. On retrouve leurs dépôts glaciaires du Canada, au nord du lac Huron, jusqu'en Afrique du Sud ; au Canada, ils enregistrent trois épisodes glaciaires. Elles coïncident à peu près avec la Grande Oxydation : l'oxygène qui monte dans l'air aurait détruit le méthane, un puissant gaz à effet de serre. La question de savoir si la glace a vraiment atteint l'équateur reste débattue."
+			"en": "The Huronian glaciations, the oldest thought to have covered the whole Earth, begin between 2.46 and 2.43 billion years ago. Their glacial deposits are found from Canada, north of Lake Huron, to South Africa; in Canada, they record three glacial episodes. They broadly coincide with the [Great Oxidation Event](event:83): oxygen rising in the air may have destroyed methane, a powerful greenhouse gas. Whether the ice really reached the equator is debated.",
+			"fr": "Les glaciations huroniennes, les plus anciennes que l'on pense avoir couvert toute la Terre, commencent il y a 2,46 à 2,43 milliards d'années. On retrouve leurs dépôts glaciaires du Canada, au nord du lac Huron, jusqu'en Afrique du Sud ; au Canada, ils enregistrent trois épisodes glaciaires. Elles coïncident à peu près avec la [Grande Oxydation](event:83) : l'oxygène qui monte dans l'air aurait détruit le méthane, un puissant gaz à effet de serre. La question de savoir si la glace a vraiment atteint l'équateur reste débattue."
 		},
 		"sources": [
 			{
@@ -8764,8 +8764,8 @@
 			"fr": "Meganeura, un insecte géant"
 		},
 		"description": {
-			"en": "Found in the coal measures of Commentry, in France, Meganeura is a griffinfly, a relative of dragonflies, with a wingspan of 65 to 75 cm: among the largest insects ever. Air richer in oxygen than today probably allowed such sizes, until predators, birds especially, came to limit them. The idea is debated: giants of the same size still lived in the Permian. Its date is that of the geological stage it was found in.",
-			"fr": "Découverte dans le bassin houiller de Commentry, en France, Meganeura est une méganisoptère, une parente des libellules, de 65 à 75 cm d'envergure : l'un des plus grands insectes de tous les temps. Un air plus riche en oxygène qu'aujourd'hui a sans doute permis de telles tailles, jusqu'à ce que les prédateurs, les oiseaux surtout, viennent les limiter. L'idée est débattue : des géants de même taille vivaient encore au Permien. Sa date est celle de l'étage géologique où elle a été trouvée."
+			"en": "Found in the coal measures of Commentry, in France, Meganeura is a griffinfly, a relative of dragonflies, with a wingspan of 65 to 75 cm: among the largest insects ever. Air richer in oxygen than today probably allowed such sizes, until predators, birds especially, came to limit them. The idea is debated: giants of the same size still lived in the [Permian](period:36). Its date is that of the geological stage it was found in.",
+			"fr": "Découverte dans le bassin houiller de Commentry, en France, Meganeura est une méganisoptère, une parente des libellules, de 65 à 75 cm d'envergure : l'un des plus grands insectes de tous les temps. Un air plus riche en oxygène qu'aujourd'hui a sans doute permis de telles tailles, jusqu'à ce que les prédateurs, les oiseaux surtout, viennent les limiter. L'idée est débattue : des géants de même taille vivaient encore au [Permien](period:36). Sa date est celle de l'étage géologique où elle a été trouvée."
 		},
 		"sources": [
 			{
@@ -8806,8 +8806,8 @@
 			"fr": "Premiers ichthyosaures"
 		},
 		"description": {
-			"en": "Ichthyosaur bones found in Spitsbergen, about 250 million years old, show reptiles already large and living in the open sea, barely 2 million years after the end-Permian extinction. Whether ichthyosaurs arose before the extinction and survived it, or only after it, is debated. In China, the slightly younger Cartorhynchus, about 40 cm long, had flippers that may still have let it move on land.",
-			"fr": "Des os d'ichthyosaures trouvés au Spitzberg, vieux d'environ 250 millions d'années, montrent des reptiles déjà grands et vivant en haute mer, à peine 2 millions d'années après l'extinction de la fin du Permien. La question de savoir si les ichthyosaures sont apparus avant l'extinction et y ont survécu, ou seulement après, reste débattue. En Chine, Cartorhynchus, un peu plus jeune et long d'environ 40 cm, avait des nageoires qui lui permettaient peut-être encore de se déplacer sur la terre ferme."
+			"en": "Ichthyosaur bones found in Spitsbergen, about 250 million years old, show reptiles already large and living in the open sea, barely 2 million years after the [end-Permian extinction](event:7). Whether ichthyosaurs arose before the extinction and survived it, or only after it, is debated. In China, the slightly younger Cartorhynchus, about 40 cm long, had flippers that may still have let it move on land.",
+			"fr": "Des os d'ichthyosaures trouvés au Spitzberg, vieux d'environ 250 millions d'années, montrent des reptiles déjà grands et vivant en haute mer, à peine 2 millions d'années après l'[extinction de la fin du Permien](event:7). La question de savoir si les ichthyosaures sont apparus avant l'extinction et y ont survécu, ou seulement après, reste débattue. En Chine, Cartorhynchus, un peu plus jeune et long d'environ 40 cm, avait des nageoires qui lui permettaient peut-être encore de se déplacer sur la terre ferme."
 		},
 		"sources": [
 			{
@@ -9202,8 +9202,8 @@
 			"fr": "Dunkleosteus, un poisson cuirassé"
 		},
 		"description": {
-			"en": "In the seas of the late Devonian, Dunkleosteus is one of the first great vertebrate predators. This placoderm wears plates of bone over its head and the front of its body. Long credited with 6 to 10 metres, it is now estimated at about 3.4 metres, 4 for the largest. Its date is that of the geological stage it was found in.",
-			"fr": "Dans les mers de la fin du Dévonien, Dunkleosteus est l'un des premiers grands prédateurs vertébrés. Ce placoderme porte des plaques d'os sur la tête et l'avant du corps. Longtemps crédité de 6 à 10 mètres, il est aujourd'hui estimé à environ 3,4 mètres, 4 pour les plus grands. Sa date est celle de l'étage géologique où il a été trouvé."
+			"en": "In the seas of the late [Devonian](period:34), Dunkleosteus is one of the first great vertebrate predators. This placoderm wears plates of bone over its head and the front of its body. Long credited with 6 to 10 metres, it is now estimated at about 3.4 metres, 4 for the largest. Its date is that of the geological stage it was found in.",
+			"fr": "Dans les mers de la fin du [Dévonien](period:34), Dunkleosteus est l'un des premiers grands prédateurs vertébrés. Ce placoderme porte des plaques d'os sur la tête et l'avant du corps. Longtemps crédité de 6 à 10 mètres, il est aujourd'hui estimé à environ 3,4 mètres, 4 pour les plus grands. Sa date est celle de l'étage géologique où il a été trouvé."
 		},
 		"sources": [
 			{
@@ -9245,8 +9245,8 @@
 			"fr": "Lystrosaurus, survivant de la Grande Extinction"
 		},
 		"description": {
-			"en": "A plant-eater with two tusks, from the line that leads to mammals, Lystrosaurus crosses the Permian-Triassic extinction and then rules the land: for a time, 95% of land vertebrates in parts of South Africa are Lystrosaurus. Found in Antarctica, India, China, Russia and South Africa, it is one of the fossils showing that these lands once formed Pangaea. Its end is dated by the geological stage.",
-			"fr": "Herbivore à deux défenses, de la lignée qui mène aux mammifères, Lystrosaurus traverse l'extinction Permien-Trias puis domine la terre ferme : un temps, 95 % des vertébrés terrestres de certaines régions d'Afrique du Sud sont des Lystrosaurus. Trouvé en Antarctique, en Inde, en Chine, en Russie et en Afrique du Sud, il est l'un des fossiles qui montrent que ces terres formaient la Pangée. Sa fin est datée par l'étage géologique."
+			"en": "A plant-eater with two tusks, from the line that leads to mammals, Lystrosaurus crosses the [Permian-Triassic extinction](event:7) and then rules the land: for a time, 95% of land vertebrates in parts of South Africa are Lystrosaurus. Found in Antarctica, India, China, Russia and South Africa, it is one of the fossils showing that these lands once formed [Pangaea](event:27). Its end is dated by the geological stage.",
+			"fr": "Herbivore à deux défenses, de la lignée qui mène aux mammifères, Lystrosaurus traverse l'[extinction Permien-Trias](event:7) puis domine la terre ferme : un temps, 95 % des vertébrés terrestres de certaines régions d'Afrique du Sud sont des Lystrosaurus. Trouvé en Antarctique, en Inde, en Chine, en Russie et en Afrique du Sud, il est l'un des fossiles qui montrent que ces terres formaient la [Pangée](event:27). Sa fin est datée par l'étage géologique."
 		},
 		"sources": [
 			{
@@ -9331,8 +9331,8 @@
 			"fr": "Paraceratherium, le plus grand mammifère terrestre"
 		},
 		"description": {
-			"en": "A hornless relative of the rhinoceros, Paraceratherium is among the largest land mammals that ever lived: about 4.8 metres at the shoulder and 15 to 20 tonnes. Its fossils are found across Eurasia, from China to the Balkans. Its dates are those of the Oligocene, the epoch it lived in.",
-			"fr": "Parent sans corne du rhinocéros, Paraceratherium est l'un des plus grands mammifères terrestres ayant jamais vécu : environ 4,8 mètres au garrot et 15 à 20 tonnes. Ses fossiles se trouvent à travers l'Eurasie, de la Chine aux Balkans. Ses dates sont celles de l'Oligocène, l'époque où il a vécu."
+			"en": "A hornless relative of the rhinoceros, Paraceratherium is among the largest land mammals that ever lived: about 4.8 metres at the shoulder and 15 to 20 tonnes. Its fossils are found across Eurasia, from China to the Balkans. Its dates are those of the [Oligocene](period:76), the epoch it lived in.",
+			"fr": "Parent sans corne du rhinocéros, Paraceratherium est l'un des plus grands mammifères terrestres ayant jamais vécu : environ 4,8 mètres au garrot et 15 à 20 tonnes. Ses fossiles se trouvent à travers l'Eurasie, de la Chine aux Balkans. Ses dates sont celles de l'[Oligocène](period:76), l'époque où il a vécu."
 		},
 		"sources": [
 			{
@@ -9406,8 +9406,8 @@
 			"fr": "Le coup de froid d'il y a 8 200 ans"
 		},
 		"description": {
-			"en": "As the last North American ice sheet collapses, glacial lakes Agassiz and Ojibway empty into the North Atlantic. Fresh water slows the ocean currents, and Greenland cools by about 3 °C in less than twenty years, for some 160 years. The drainage was probably not the only cause. The start of this cold snap marks the start of the middle Holocene.",
-			"fr": "Alors que la dernière calotte d'Amérique du Nord s'effondre, les lacs glaciaires Agassiz et Ojibway se vident dans l'Atlantique Nord. L'eau douce ralentit les courants océaniques, et le Groenland se refroidit d'environ 3 °C en moins de vingt ans, pour quelque 160 ans. La vidange n'est sans doute pas la seule cause. Le début de ce coup de froid marque celui de l'Holocène moyen."
+			"en": "As the last North American ice sheet collapses, glacial lakes Agassiz and Ojibway empty into the North Atlantic. Fresh water slows the ocean currents, and Greenland cools by about 3 °C in less than twenty years, for some 160 years. The drainage was probably not the only cause. The start of this cold snap marks the start of the middle [Holocene](period:47).",
+			"fr": "Alors que la dernière calotte d'Amérique du Nord s'effondre, les lacs glaciaires Agassiz et Ojibway se vident dans l'Atlantique Nord. L'eau douce ralentit les courants océaniques, et le Groenland se refroidit d'environ 3 °C en moins de vingt ans, pour quelque 160 ans. La vidange n'est sans doute pas la seule cause. Le début de ce coup de froid marque celui de l'[Holocène](period:47) moyen."
 		},
 		"sources": [
 			{
@@ -9435,8 +9435,8 @@
 			"fr": "Premiers scorpions"
 		},
 		"description": {
-			"en": "The oldest known scorpion, Dolichophonus loudonensis, was found among sea scorpions (eurypterids) in the Pentland Hills, near Edinburgh, in rocks laid down in a shallow sea during the Telychian age of the Silurian, between about 438.6 and 432.9 million years ago. Whether the first scorpions lived in water or on land is still debated: slightly younger ones, such as Eramoscorpius in Canada, already had book lungs and legs to walk, but were mainly aquatic. Parioscorpio, once presented as older, is no longer considered a scorpion. More than 2,500 species are described today.",
-			"fr": "Le plus ancien scorpion connu, Dolichophonus loudonensis, a été trouvé parmi des scorpions de mer (euryptérides) dans les Pentland Hills, près d'Édimbourg, dans des roches déposées dans une mer peu profonde au Télychien, un âge du Silurien, il y a entre 438,6 et 432,9 millions d'années environ. On débat encore de savoir si les premiers scorpions vivaient dans l'eau ou sur la terre ferme : d'autres, un peu plus jeunes, comme Eramoscorpius au Canada, avaient déjà des poumons en feuillets et des pattes pour marcher, mais vivaient surtout dans l'eau. Parioscorpio, présenté un temps comme plus ancien, n'est plus considéré comme un scorpion. Plus de 2 500 espèces sont décrites aujourd'hui."
+			"en": "The oldest known scorpion, Dolichophonus loudonensis, was found among sea scorpions (eurypterids) in the Pentland Hills, near Edinburgh, in rocks laid down in a shallow sea during the Telychian age of the [Silurian](period:33), between about 438.6 and 432.9 million years ago. Whether the first scorpions lived in water or on land is still debated: slightly younger ones, such as Eramoscorpius in Canada, already had book lungs and legs to walk, but were mainly aquatic. Parioscorpio, once presented as older, is no longer considered a scorpion. More than 2,500 species are described today.",
+			"fr": "Le plus ancien scorpion connu, Dolichophonus loudonensis, a été trouvé parmi des scorpions de mer (euryptérides) dans les Pentland Hills, près d'Édimbourg, dans des roches déposées dans une mer peu profonde au Télychien, un âge du [Silurien](period:33), il y a entre 438,6 et 432,9 millions d'années environ. On débat encore de savoir si les premiers scorpions vivaient dans l'eau ou sur la terre ferme : d'autres, un peu plus jeunes, comme Eramoscorpius au Canada, avaient déjà des poumons en feuillets et des pattes pour marcher, mais vivaient surtout dans l'eau. Parioscorpio, présenté un temps comme plus ancien, n'est plus considéré comme un scorpion. Plus de 2 500 espèces sont décrites aujourd'hui."
 		},
 		"sources": [
 			{
@@ -9489,8 +9489,8 @@
 			"fr": "Triadobatrachus, la première de la lignée des grenouilles"
 		},
 		"description": {
-			"en": "The oldest known member of the frog lineage, Triadobatrachus, lived in Madagascar at the very start of the Triassic, during the Induan age, between about 251.9 and 249.9 million years ago, shortly after the end-Permian extinction. Its skeleton is halfway between that of a salamander and that of a frog: at least 26 vertebrae, against 4 to 9 in today's frogs, ten of them forming a short tail. It probably swam by kicking its hind legs, but could not yet jump. More than 7,700 species of frogs live today.",
-			"fr": "Le plus ancien représentant connu de la lignée des grenouilles, Triadobatrachus, vivait à Madagascar tout au début du Trias, à l'Induen, il y a entre 251,9 et 249,9 millions d'années environ, peu après l'extinction de la fin du Permien. Son squelette est à mi-chemin entre celui d'une salamandre et celui d'une grenouille : au moins 26 vertèbres, contre 4 à 9 chez les grenouilles actuelles, dont dix forment une courte queue. Il nageait sans doute en battant des pattes arrière, mais ne savait pas encore sauter. Plus de 7 700 espèces de grenouilles vivent aujourd'hui."
+			"en": "The oldest known member of the frog lineage, Triadobatrachus, lived in Madagascar at the very start of the [Triassic](period:37), during the Induan age, between about 251.9 and 249.9 million years ago, shortly after the [end-Permian extinction](event:7). Its skeleton is halfway between that of a salamander and that of a frog: at least 26 vertebrae, against 4 to 9 in today's frogs, ten of them forming a short tail. It probably swam by kicking its hind legs, but could not yet jump. More than 7,700 species of frogs live today.",
+			"fr": "Le plus ancien représentant connu de la lignée des grenouilles, Triadobatrachus, vivait à Madagascar tout au début du [Trias](period:37), à l'Induen, il y a entre 251,9 et 249,9 millions d'années environ, peu après l'[extinction de la fin du Permien](event:7). Son squelette est à mi-chemin entre celui d'une salamandre et celui d'une grenouille : au moins 26 vertèbres, contre 4 à 9 chez les grenouilles actuelles, dont dix forment une courte queue. Il nageait sans doute en battant des pattes arrière, mais ne savait pas encore sauter. Plus de 7 700 espèces de grenouilles vivent aujourd'hui."
 		},
 		"sources": [
 			{
@@ -9531,8 +9531,8 @@
 			"fr": "Premiers papillons à trompe"
 		},
 		"description": {
-			"en": "About seventy tiny wing scales, found among pollen grains in a core drilled near Braunschweig, in northern Germany, show that moths already lived at the boundary between the Triassic and the Jurassic, 201.4 million years ago, and came through the extinction that marks it. Some scales are hollow, like those of the moths and butterflies that feed with a proboscis: this mouthpart thus appeared long before flowers, and probably first sipped water droplets or the sugary drops of the seed plants of the time. About 180,000 species of moths and butterflies (Lepidoptera) are described today.",
-			"fr": "Environ soixante-dix minuscules écailles d'ailes, trouvées parmi des grains de pollen dans une carotte forée près de Brunswick, dans le nord de l'Allemagne, montrent que des papillons vivaient déjà à la limite entre le Trias et le Jurassique, il y a 201,4 millions d'années, et qu'ils ont traversé l'extinction qui la marque. Certaines écailles sont creuses, comme celles des papillons qui se nourrissent avec une trompe : cet organe est donc apparu bien avant les fleurs, et servait sans doute d'abord à aspirer des gouttelettes d'eau ou les gouttes sucrées des plantes à graines de l'époque. Environ 180 000 espèces de papillons (lépidoptères) sont décrites aujourd'hui."
+			"en": "About seventy tiny wing scales, found among pollen grains in a core drilled near Braunschweig, in northern Germany, show that moths already lived at the boundary between the [Triassic](period:37) and the [Jurassic](period:38), 201.4 million years ago, and came through the extinction that marks it. Some scales are hollow, like those of the moths and butterflies that feed with a proboscis: this mouthpart thus appeared long before flowers, and probably first sipped water droplets or the sugary drops of the seed plants of the time. About 180,000 species of moths and butterflies (Lepidoptera) are described today.",
+			"fr": "Environ soixante-dix minuscules écailles d'ailes, trouvées parmi des grains de pollen dans une carotte forée près de Brunswick, dans le nord de l'Allemagne, montrent que des papillons vivaient déjà à la limite entre le [Trias](period:37) et le [Jurassique](period:38), il y a 201,4 millions d'années, et qu'ils ont traversé l'extinction qui la marque. Certaines écailles sont creuses, comme celles des papillons qui se nourrissent avec une trompe : cet organe est donc apparu bien avant les fleurs, et servait sans doute d'abord à aspirer des gouttelettes d'eau ou les gouttes sucrées des plantes à graines de l'époque. Environ 180 000 espèces de papillons (lépidoptères) sont décrites aujourd'hui."
 		},
 		"sources": [
 			{
@@ -9613,8 +9613,8 @@
 			"fr": "Premiers palmiers"
 		},
 		"description": {
-			"en": "The oldest undisputed palm fossils are fan-shaped leaves from South Carolina, in the United States, from the end of the Coniacian or the start of the Santonian, between about 89.8 and 83.6 million years ago. A flower about 100 million years old, found in Kansas, may push the family further back, if it is confirmed. By the end of the Cretaceous palms have spread widely, and many of today's genera are widespread 60 million years ago. About 2,600 species of palms live today.",
-			"fr": "Les plus anciens fossiles incontestés de palmiers sont des feuilles en éventail de Caroline du Sud, aux États-Unis, datant de la fin du Coniacien ou du début du Santonien, il y a entre 89,8 et 83,6 millions d'années environ. Une fleur d'environ 100 millions d'années, trouvée au Kansas, pourrait faire remonter la famille plus loin, si elle est confirmée. À la fin du Crétacé, les palmiers se sont largement répandus, et bien des genres actuels sont déjà répandus il y a 60 millions d'années. Environ 2 600 espèces de palmiers vivent aujourd'hui."
+			"en": "The oldest undisputed palm fossils are fan-shaped leaves from South Carolina, in the United States, from the end of the Coniacian or the start of the Santonian, between about 89.8 and 83.6 million years ago. A flower about 100 million years old, found in Kansas, may push the family further back, if it is confirmed. By the end of the [Cretaceous](period:39) palms have spread widely, and many of today's genera are widespread 60 million years ago. About 2,600 species of palms live today.",
+			"fr": "Les plus anciens fossiles incontestés de palmiers sont des feuilles en éventail de Caroline du Sud, aux États-Unis, datant de la fin du Coniacien ou du début du Santonien, il y a entre 89,8 et 83,6 millions d'années environ. Une fleur d'environ 100 millions d'années, trouvée au Kansas, pourrait faire remonter la famille plus loin, si elle est confirmée. À la fin du [Crétacé](period:39), les palmiers se sont largement répandus, et bien des genres actuels sont déjà répandus il y a 60 millions d'années. Environ 2 600 espèces de palmiers vivent aujourd'hui."
 		},
 		"sources": [
 			{
@@ -9667,8 +9667,8 @@
 			"fr": "Premières plantes de la famille de la marguerite"
 		},
 		"description": {
-			"en": "The oldest known fossils of the daisy family (Asteraceae), that of sunflowers and lettuce, are pollen grains from Late Cretaceous rocks of the Antarctic Peninsula, about 76 to 66 million years old, in layers that also hold dinosaur remains. They belong to an early branch close to the living genus Dasyphyllum, which suggests the family arose in Gondwana; most of its lineages appear 60 to 50 million years ago, after the extinction of the dinosaurs. With more than 32,000 species, it is today the largest family of flowering plants.",
-			"fr": "Les plus anciens fossiles connus de la famille de la marguerite (astéracées), celle du tournesol et de la laitue, sont des grains de pollen des roches du Crétacé supérieur de la péninsule Antarctique, vieux d'environ 76 à 66 millions d'années, dans des couches qui renferment aussi des restes de dinosaures. Ils appartiennent à une branche ancienne, proche du genre actuel Dasyphyllum, ce qui suggère que la famille est née au Gondwana ; la plupart de ses lignées apparaissent il y a 60 à 50 millions d'années, après l'extinction des dinosaures. Avec plus de 32 000 espèces, c'est aujourd'hui la plus grande famille de plantes à fleurs."
+			"en": "The oldest known fossils of the daisy family (Asteraceae), that of sunflowers and lettuce, are pollen grains from Late [Cretaceous](period:39) rocks of the Antarctic Peninsula, about 76 to 66 million years old, in layers that also hold dinosaur remains. They belong to an early branch close to the living genus Dasyphyllum, which suggests the family arose in Gondwana; most of its lineages appear 60 to 50 million years ago, after the [extinction of the dinosaurs](event:23). With more than 32,000 species, it is today the largest family of flowering plants.",
+			"fr": "Les plus anciens fossiles connus de la famille de la marguerite (astéracées), celle du tournesol et de la laitue, sont des grains de pollen des roches du [Crétacé supérieur](period:73) de la péninsule Antarctique, vieux d'environ 76 à 66 millions d'années, dans des couches qui renferment aussi des restes de dinosaures. Ils appartiennent à une branche ancienne, proche du genre actuel Dasyphyllum, ce qui suggère que la famille est née au Gondwana ; la plupart de ses lignées apparaissent il y a 60 à 50 millions d'années, après l'[extinction des dinosaures](event:23). Avec plus de 32 000 espèces, c'est aujourd'hui la plus grande famille de plantes à fleurs."
 		},
 		"sources": [
 			{
@@ -9692,8 +9692,8 @@
 			"fr": "Premières vignes"
 		},
 		"description": {
-			"en": "The oldest fruits of the grape family (Vitaceae), Indovitis, were preserved in chert between the lava flows of the Deccan, in India, during the Maastrichtian, the last age of the Cretaceous, between 72.2 and 66 million years ago. Their seeds already bear the folds that mark the family. The find suggests that grapes arose in the south, in Gondwana, before spreading to the Northern Hemisphere. In the Americas, the oldest grape seeds, from Colombia, are about 60 million years old, after the extinction of the dinosaurs. About 910 species of the family live today.",
-			"fr": "Les plus anciens fruits de la famille de la vigne (vitacées), Indovitis, ont été conservés dans du silex entre les coulées de lave du Deccan, en Inde, au Maastrichtien, le dernier âge du Crétacé, il y a entre 72,2 et 66 millions d'années. Leurs pépins portent déjà les replis qui distinguent la famille. La découverte suggère que la vigne est née au sud, au Gondwana, avant de gagner l'hémisphère Nord. Dans les Amériques, les plus anciens pépins de raisin, en Colombie, ont environ 60 millions d'années, après l'extinction des dinosaures. Environ 910 espèces de la famille vivent aujourd'hui."
+			"en": "The oldest fruits of the grape family (Vitaceae), Indovitis, were preserved in chert between the lava flows of the Deccan, in India, during the Maastrichtian, the last age of the [Cretaceous](period:39), between 72.2 and 66 million years ago. Their seeds already bear the folds that mark the family. The find suggests that grapes arose in the south, in Gondwana, before spreading to the Northern Hemisphere. In the Americas, the oldest grape seeds, from Colombia, are about 60 million years old, after the [extinction of the dinosaurs](event:23). About 910 species of the family live today.",
+			"fr": "Les plus anciens fruits de la famille de la vigne (vitacées), Indovitis, ont été conservés dans du silex entre les coulées de lave du Deccan, en Inde, au Maastrichtien, le dernier âge du [Crétacé](period:39), il y a entre 72,2 et 66 millions d'années. Leurs pépins portent déjà les replis qui distinguent la famille. La découverte suggère que la vigne est née au sud, au Gondwana, avant de gagner l'hémisphère Nord. Dans les Amériques, les plus anciens pépins de raisin, en Colombie, ont environ 60 millions d'années, après l'[extinction des dinosaures](event:23). Environ 910 espèces de la famille vivent aujourd'hui."
 		},
 		"sources": [
 			{
@@ -9729,8 +9729,8 @@
 			"fr": "Premiers manchots (Waimanu)"
 		},
 		"description": {
-			"en": "Waimanu, the oldest known penguin, lived in New Zealand between about 61.6 and 60.5 million years ago, only some five million years after the extinction of the dinosaurs. About a metre tall, the size of an emperor penguin, it was probably already flightless and dived with its wings, though they were less specialised than those of today's penguins. It shows that penguins split early from the other birds, and helps date the evolution of modern birds.",
-			"fr": "Waimanu, le plus ancien manchot connu, vivait en Nouvelle-Zélande il y a entre 61,6 et 60,5 millions d'années environ, quelque cinq millions d'années seulement après l'extinction des dinosaures. Haut d'environ un mètre, de la taille d'un manchot empereur, il ne volait sans doute déjà plus et plongeait à l'aide de ses ailes, moins spécialisées pourtant que celles des manchots actuels. Il montre que les manchots se sont séparés tôt des autres oiseaux, et aide à dater l'évolution des oiseaux modernes."
+			"en": "Waimanu, the oldest known penguin, lived in New Zealand between about 61.6 and 60.5 million years ago, only some five million years after the [extinction of the dinosaurs](event:23). About a metre tall, the size of an emperor penguin, it was probably already flightless and dived with its wings, though they were less specialised than those of today's penguins. It shows that penguins split early from the other birds, and helps date the evolution of modern birds.",
+			"fr": "Waimanu, le plus ancien manchot connu, vivait en Nouvelle-Zélande il y a entre 61,6 et 60,5 millions d'années environ, quelque cinq millions d'années seulement après l'[extinction des dinosaures](event:23). Haut d'environ un mètre, de la taille d'un manchot empereur, il ne volait sans doute déjà plus et plongeait à l'aide de ses ailes, moins spécialisées pourtant que celles des manchots actuels. Il montre que les manchots se sont séparés tôt des autres oiseaux, et aide à dater l'évolution des oiseaux modernes."
 		},
 		"sources": [
 			{
@@ -9758,8 +9758,8 @@
 			"fr": "Premiers chênes"
 		},
 		"description": {
-			"en": "The oldest reliable oak fossils are pollen grains from marine clays at St. Pankraz, north of Salzburg, in Austria, laid down on the shore of the Tethys Ocean during the sudden warming at the boundary between the Paleocene and the Eocene, about 56 million years ago. Possible older records, from the Late Cretaceous of North America and East Asia, are not considered definitive. The first acorns appear in Oregon some 49 million years ago. About 500 species of oaks live today.",
-			"fr": "Les plus anciens fossiles fiables de chênes sont des grains de pollen des argiles marines de St. Pankraz, au nord de Salzbourg, en Autriche, déposées sur le rivage de l'océan Téthys pendant le brusque réchauffement du passage du Paléocène à l'Éocène, il y a environ 56 millions d'années. D'éventuels fossiles plus anciens, du Crétacé supérieur d'Amérique du Nord et d'Asie de l'Est, ne sont pas jugés probants. Les premiers glands apparaissent en Oregon il y a quelque 49 millions d'années. Environ 500 espèces de chênes vivent aujourd'hui."
+			"en": "The oldest reliable oak fossils are pollen grains from marine clays at St. Pankraz, north of Salzburg, in Austria, laid down on the shore of the Tethys Ocean during the sudden warming at the boundary between the [Paleocene](period:74) and the [Eocene](period:75), about 56 million years ago. Possible older records, from the Late [Cretaceous](period:39) of North America and East Asia, are not considered definitive. The first acorns appear in Oregon some 49 million years ago. About 500 species of oaks live today.",
+			"fr": "Les plus anciens fossiles fiables de chênes sont des grains de pollen des argiles marines de St. Pankraz, au nord de Salzbourg, en Autriche, déposées sur le rivage de l'océan Téthys pendant le brusque réchauffement du passage du [Paléocène](period:74) à l'[Éocène](period:75), il y a environ 56 millions d'années. D'éventuels fossiles plus anciens, du [Crétacé supérieur](period:73) d'Amérique du Nord et d'Asie de l'Est, ne sont pas jugés probants. Les premiers glands apparaissent en Oregon il y a quelque 49 millions d'années. Environ 500 espèces de chênes vivent aujourd'hui."
 		},
 		"sources": [
 			{
