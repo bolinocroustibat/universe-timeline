@@ -8686,6 +8686,27 @@
 		]
 	},
 	{
+		"id": 324,
+		"importance": 3,
+		"ink": "indigo",
+		"date": -13137000000,
+		"dateUncertainty": 20000000,
+		"name": {
+			"en": "A2744-z7p9OD, a galaxy cluster in the making",
+			"fr": "A2744-z7p9OD, un amas de galaxies en formation"
+		},
+		"description": {
+			"en": "Seen 650 million years after the [Big Bang](event:1), at a redshift of 7.88, seven galaxies crowd within about 60 kiloparsecs (some 200,000 light-years), in a region more than 20 times denser than average: the heart of a galaxy cluster in the making, which should grow to about 2 × 10¹⁵ Suns, like the Coma cluster today. It lies behind the galaxy cluster Abell 2744, whose gravity magnifies it. When the James Webb Space Telescope confirmed it in 2023, it was the most distant protocluster confirmed by spectroscopy. Its galaxies give out little Lyman-alpha light, a sign that the gas around them was still largely neutral, in the middle of [reionization](event:78).",
+			"fr": "Vues 650 millions d'années après le [Big Bang](event:1), à un décalage vers le rouge de 7,88, sept galaxies se pressent dans un rayon d'environ 60 kiloparsecs (quelque 200 000 années-lumière), dans une région plus de 20 fois plus dense que la moyenne : le cœur d'un amas de galaxies en formation, qui devrait atteindre environ 2 × 10¹⁵ Soleils, comme l'amas de Coma aujourd'hui. Il se trouve derrière l'amas de galaxies Abell 2744, dont la gravité le grossit. Quand le télescope spatial James Webb l'a confirmé en 2023, c'était le proto-amas le plus lointain confirmé par spectroscopie. Ses galaxies émettent peu de lumière Lyman-alpha, signe que le gaz qui les entoure était encore en grande partie neutre, en pleine [réionisation](event:78)."
+		},
+		"sources": [
+			{
+				"label": "Morishita et al. 2023, The Astrophysical Journal Letters",
+				"url": "https://doi.org/10.3847/2041-8213/acb99e"
+			}
+		]
+	},
+	{
 		"id": 279,
 		"importance": 2,
 		"ink": "violet",
