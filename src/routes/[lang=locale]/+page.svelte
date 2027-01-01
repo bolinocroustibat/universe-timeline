@@ -9,6 +9,8 @@ let { data }: PageProps = $props()
 </script>
 
 <svelte:head>
+	<link rel="preload" href="/events.jsonc" as="fetch" crossorigin="anonymous" />
+	<link rel="preload" href="/geologicalPeriods.jsonc" as="fetch" crossorigin="anonymous" />
 	<meta property="og:type" content="website" />
 	<meta property="og:site_name" content={SITE_TITLE[$currentLocale]} />
 	<meta property="og:url" content={page.url.href} />
