@@ -2428,6 +2428,33 @@
 		]
 	},
 	{
+		"id": 321,
+		"importance": 3,
+		"ink": "madder",
+		"startDate": -13776730000,
+		"startUncertainty": 200000,
+		"endDate": -13770330000,
+		"endUncertainty": 200000,
+		"name": {
+			"en": "The universe at the temperature of liquid water",
+			"fr": "L'univers à la température de l'eau liquide"
+		},
+		"description": {
+			"en": "In the middle of the [Dark Ages](event:91), the radiation left by the [cosmic microwave background](event:90), which fills the whole universe, cools from 100 °C to 0 °C, the range of liquid water. In 2014 the astrophysicist Avi Loeb suggested that this radiation alone could then have kept a rocky planet warm enough for liquid water, even far from any star, and life could have begun. The idea is speculative: rocky planets need heavy elements, which only [the first stars](event:2) and [their supernovae](event:76) can make, and so early they could have formed only in extremely rare places. The dates follow from the temperature of the radiation and Planck's measurements; they are given relative to the [Big Bang](event:1), whose own date is known to ± 20 million years.",
+			"fr": "Au milieu des [âges sombres](event:91), le rayonnement laissé par le [fond diffus cosmologique](event:90), qui emplit tout l'univers, se refroidit de 100 °C à 0 °C, le domaine de l'eau liquide. En 2014, l'astrophysicien Avi Loeb a suggéré que ce rayonnement aurait alors suffi à garder une planète rocheuse assez chaude pour de l'eau liquide, même loin de toute étoile, et que la vie aurait pu y apparaître. L'idée est spéculative : les planètes rocheuses ont besoin d'éléments lourds, que seules les [premières étoiles](event:2) et [leurs supernovae](event:76) peuvent produire, et si tôt elles n'auraient pu se former qu'en des endroits extrêmement rares. Les dates découlent de la température du rayonnement et des mesures de Planck ; elles sont données par rapport au [Big Bang](event:1), lui-même daté à ± 20 millions d'années près."
+		},
+		"sources": [
+			{
+				"label": "Loeb 2014, International Journal of Astrobiology",
+				"url": "https://doi.org/10.1017/S1473550414000196"
+			},
+			{
+				"label": "Planck Collaboration 2020, Astronomy & Astrophysics",
+				"url": "https://doi.org/10.1051/0004-6361/201833910"
+			}
+		]
+	},
+	{
 		"id": 92,
 		"importance": 1,
 		"ink": "indigo",
