@@ -2721,7 +2721,20 @@
 				"label": "Haug & Haug 2017, PeerJ",
 				"url": "https://doi.org/10.7717/peerj.3402"
 			}
-		]
+		],
+		"image": {
+			"file": "rhyniognatha.webp",
+			"width": 590,
+			"height": 1083,
+			"fit": "contain",
+			"alt": {
+				"en": "The fossil of Rhyniognatha under the microscope, in the Rhynie chert: the only known specimen, a fragment of the head less than a millimetre long (the white bar is 0.2 mm)",
+				"fr": "Le fossile de Rhyniognatha au microscope, dans le chert de Rhynie : le seul spécimen connu, un fragment de tête long de moins d'un millimètre (la barre blanche mesure 0,2 mm)"
+			},
+			"author": "Joanna M. Wolfe, Allison C. Daley, David A. Legg, Gregory D. Edgecombe",
+			"licence": "CC BY 4.0",
+			"url": "https://commons.wikimedia.org/wiki/File:Rhyniognatha_hirsti_BMNH_IN._38234.png"
+		}
 	},
 	{
 		"id": 103,
@@ -3445,7 +3458,20 @@
 				"label": "Li et al. 2008, Precambrian Research",
 				"url": "https://doi.org/10.1016/j.precamres.2007.04.021"
 			}
-		]
+		],
+		"image": {
+			"file": "rodinia.webp",
+			"width": 600,
+			"height": 600,
+			"fit": "contain",
+			"alt": {
+				"en": "Reconstruction of Rodinia 900 million years ago, after Li et al. 2008: today's continents, drawn with their present relief, gathered around North America (Laurentia), in the middle",
+				"fr": "Reconstitution de Rodinia il y a 900 millions d'années, d'après Li et al. 2008 : les continents actuels, dessinés avec leur relief d'aujourd'hui, rassemblés autour de l'Amérique du Nord (Laurentia), au centre"
+			},
+			"author": "Fama Clamosa",
+			"licence": "CC BY-SA 4.0",
+			"url": "https://commons.wikimedia.org/wiki/File:Rodinia_900Ma.jpg"
+		}
 	},
 	{
 		"id": 129,
