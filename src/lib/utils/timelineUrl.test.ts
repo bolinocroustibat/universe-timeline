@@ -4,7 +4,11 @@ import {
 	MAX_ZOOM_LEVEL,
 	TIME_CONSTANTS,
 } from "#lib/constants/index.js"
-import { formatTimelineUrl, parseTimelineUrl } from "#lib/utils/timelineUrl.js"
+import {
+	formatTimelineUrl,
+	getTimelineHistoryMode,
+	parseTimelineUrl,
+} from "#lib/utils/timelineUrl.js"
 
 const parse = (query: string) => parseTimelineUrl(new URLSearchParams(query))
 
@@ -74,5 +78,32 @@ describe("formatTimelineUrl", () => {
 			zoomLevel: 8,
 			eventId: 7,
 		})
+	})
+})
+
+describe("getTimelineHistoryMode", () => {
+	const none = { eventId: null, periodId: null }
+	const event3 = { eventId: 3, periodId: null }
+	const period33 = { eventId: null, periodId: 33 }
+
+	test("adds an entry when a card opens, closes or gives way to another", () => {
+		expect(getTimelineHistoryMode(none, event3)).toBe("push")
+		expect(getTimelineHistoryMode(event3, none)).toBe("push")
+		expect(getTimelineHistoryMode(event3, { eventId: 7, periodId: null })).toBe(
+			"push",
+		)
+		expect(getTimelineHistoryMode(event3, period33)).toBe("push")
+		expect(getTimelineHistoryMode(period33, none)).toBe("push")
+	})
+
+	test("replaces the entry when only the view moves", () => {
+		expect(getTimelineHistoryMode(none, none)).toBe("replace")
+		expect(getTimelineHistoryMode(event3, { ...event3 })).toBe("replace")
+		expect(getTimelineHistoryMode(period33, { ...period33 })).toBe("replace")
+	})
+
+	test("replaces the link's entry until its card has been checked", () => {
+		expect(getTimelineHistoryMode(null, event3)).toBe("replace")
+		expect(getTimelineHistoryMode(null, none)).toBe("replace")
 	})
 })

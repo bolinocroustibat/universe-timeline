@@ -43,6 +43,7 @@ import { formatSourcesLine } from "#lib/utils/sourcesFormat.js"
 import { getClampedSpanPosition } from "#lib/utils/spanPosition.js"
 import { pickSurpriseEvent } from "#lib/utils/surpriseEvent.js"
 import { computeTimelineStage } from "#lib/utils/timelineStage.js"
+import type { TimelineUrlCard } from "#lib/utils/timelineUrl.js"
 
 interface Props {
 	zoomLevel: number
@@ -413,6 +414,14 @@ function handleGeologicalPeriodClick(geologicalPeriodId: number) {
 
 export function deselectCards() {
 	selection = null
+}
+
+/** Opens the card of a history entry (Back, Forward), or none, where the view is */
+export function showCard({ eventId, periodId }: TimelineUrlCard): void {
+	if (eventId !== null) selection = { kind: "event", id: eventId }
+	else if (periodId !== null)
+		selection = { kind: "geologicalPeriod", id: periodId }
+	else selection = null
 }
 
 const messages = {

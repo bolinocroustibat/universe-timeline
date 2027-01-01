@@ -88,3 +88,24 @@ export function formatTimelineUrl({
 
 	return params.toString()
 }
+
+/** The open event or geological period, as written in the URL (null when none) */
+export type TimelineUrlCard = {
+	eventId: number | null
+	periodId: number | null
+}
+
+/**
+ * How to write the next URL in the browser's history: a new entry when the open card
+ * changes (opened, closed or another one), so Back returns to it; in place otherwise
+ * (pan, zoom), and when no card has been written yet (`written` null: the link's).
+ */
+export function getTimelineHistoryMode(
+	written: TimelineUrlCard | null,
+	next: TimelineUrlCard,
+): "push" | "replace" {
+	if (written === null) return "replace"
+	return written.eventId !== next.eventId || written.periodId !== next.periodId
+		? "push"
+		: "replace"
+}

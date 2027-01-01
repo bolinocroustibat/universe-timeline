@@ -11,6 +11,7 @@ import DebugInfo from "#lib/components/main/DebugInfo.svelte"
 import DockTools from "#lib/components/main/DockTools.svelte"
 import TimelineNavigator from "#lib/components/main/TimelineNavigator.svelte"
 import {
+	DEFAULT_ZOOM_LEVEL,
 	getZoomScale,
 	MAX_ZOOM_LEVEL,
 	PINCH_ZOOM_STEP_PX,
@@ -40,7 +41,9 @@ import {
 } from "#lib/utils/timelineNavigator.js"
 import {
 	formatTimelineUrl,
+	getTimelineHistoryMode,
 	parseTimelineUrl,
+	type TimelineUrlCard,
 	type TimelineUrlState,
 } from "#lib/utils/timelineUrl.js"
 import {
@@ -62,11 +65,16 @@ import {
 	type WheelZoomState,
 } from "#lib/utils/wheelZoom.js"
 import { browser } from "$app/env"
-import { replaceState } from "$app/navigation"
+import { pushState, replaceState } from "$app/navigation"
 import { page } from "$app/state"
 
 let containerElement: HTMLDivElement | undefined = $state()
-let contentInstance: { deselectCards: () => void } | undefined = $state()
+let contentInstance:
+	| {
+			deselectCards: () => void
+			showCard: (card: TimelineUrlCard) => void
+	  }
+	| undefined = $state()
 let viewportWidth = $state(0)
 let navigatorTrackWidth = $state(0)
 // Gesture bookkeeping, read only by the handlers: plain variables, not state
@@ -110,16 +118,30 @@ let leftEdgeYearOffset = $state(
 
 // Open event or geological period, reported by Content, written to the URL
 // (the link's until Content has loaded its data and applied it)
-let selection = $state<{ eventId: number | null; periodId: number | null }>({
+let selection = $state<TimelineUrlCard>({
 	eventId: initialUrlState.eventId ?? null,
 	periodId: initialUrlState.periodId ?? null,
 })
+// The card in the current history entry's URL: null until Content has opened the link's
+let urlCard: TimelineUrlCard | null = null
 
-function handleSelectionChange(next: {
-	eventId: number | null
-	periodId: number | null
-}): void {
+function handleSelectionChange(next: TimelineUrlCard): void {
+	urlCard ??= next
 	selection = next
+}
+
+// Back and Forward: the view and the card of that history entry
+function handlePopState(): void {
+	const state = parseTimelineUrl(new URL(window.location.href).searchParams)
+	finishZoomAnimation()
+	$zoomLevel = state.zoomLevel ?? DEFAULT_ZOOM_LEVEL
+	yearSpanTween.set(currentScale.viewportYearSpan, { duration: 0 })
+	leftEdgeYearOffset =
+		state.centerYear !== undefined
+			? getCenteredLeftEdgeOffset(state.centerYear, viewportYearSpan)
+			: clampLeftEdgeOffset(0, viewportYearSpan)
+	urlCard = { eventId: state.eventId ?? null, periodId: state.periodId ?? null }
+	contentInstance?.showCard(urlCard)
 }
 
 // A link that opens a card without a position (e.g. ?event=3): centre on its date. An
@@ -257,6 +279,7 @@ onMount(() => {
 	window.addEventListener("keyup", handleKeyup)
 	// A key released while the window is in the background never sends keyup
 	window.addEventListener("blur", stopKeyboardPan)
+	window.addEventListener("popstate", handlePopState)
 
 	return () => {
 		window.removeEventListener("pointermove", handleDragMove)
@@ -273,6 +296,7 @@ onMount(() => {
 		window.removeEventListener("keydown", handleKeydown)
 		window.removeEventListener("keyup", handleKeyup)
 		window.removeEventListener("blur", stopKeyboardPan)
+		window.removeEventListener("popstate", handlePopState)
 		stopPanning()
 		stopFlight()
 	}
@@ -404,8 +428,8 @@ let centerYear = $derived(
 )
 
 // Keep the URL in step with the view, so it can be shared and survives a reload:
-// written once the view has settled (not on every frame while panning), replacing the
-// history entry rather than adding one
+// written once the view has settled (not on every frame while panning), in a new
+// history entry when the open card changed, replacing the current one otherwise
 const URL_UPDATE_DELAY_MS = 300
 $effect(() => {
 	if (!browser || viewportWidth <= 0 || yearsPerPixel <= 0) return
@@ -424,7 +448,10 @@ $effect(() => {
 		const url = new URL(window.location.href)
 		if (url.search.replace(/^\?/, "") === query) return
 		url.search = query
-		replaceState(url, page.state)
+		const mode = getTimelineHistoryMode(urlCard, selection)
+		if (mode === "push") pushState(url, page.state)
+		else replaceState(url, page.state)
+		if (urlCard) urlCard = { ...selection }
 	}, URL_UPDATE_DELAY_MS)
 	return () => clearTimeout(timer)
 })
