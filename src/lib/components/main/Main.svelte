@@ -24,6 +24,10 @@ import { yearsPerPixel as yearsPerPixelStore } from "#lib/stores/viewportStore.j
 import { zoomLevel } from "#lib/stores/zoomStore.js"
 import type { EventDateRange } from "#lib/utils/eventSpan.js"
 import {
+	getKeyboardZoomStep,
+	shouldKeyboardZoom,
+} from "#lib/utils/keyboardZoom.js"
+import {
 	cancelPointerClicks,
 	forgetPointerClick,
 	POINTER_DRAG_THRESHOLD_PX,
@@ -248,10 +252,32 @@ onMount(() => {
 
 	// Escape closes the unfolded event (or selected period). Left/right arrows pan
 	// like the on-screen arrows held down: from keydown until the key is released.
+	// Up/down arrows, + and - zoom like the on-screen buttons, one hand on the arrows
+	// steering the whole view.
 	const handleKeydown = (event: KeyboardEvent) => {
 		if (event.key === "Escape") {
 			cancelFlight()
 			contentInstance?.deselectCards()
+			return
+		}
+		const zoomStep = getKeyboardZoomStep(event.key)
+		if (zoomStep !== null) {
+			// Ctrl/Cmd + and - zoom the page, in the browser
+			if (
+				event.altKey ||
+				event.metaKey ||
+				event.ctrlKey ||
+				isTextInput(event.target)
+			) {
+				return
+			}
+			event.preventDefault()
+			const now = performance.now()
+			if (!shouldKeyboardZoom(event.repeat, now, lastKeyboardZoomTime)) return
+			const level = Math.min(MAX_ZOOM_LEVEL, Math.max(1, $zoomLevel + zoomStep))
+			if (level === $zoomLevel) return
+			lastKeyboardZoomTime = now
+			performZoom(level)
 			return
 		}
 		if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return
@@ -777,6 +803,8 @@ function startPan(direction: PanDirection): void {
 
 // Arrow key currently panning the timeline (keyboard hold-pan), if any
 let keyboardPanKey: string | null = null
+// When a zoom key last changed the level, to pace a held key's auto-repeat
+let lastKeyboardZoomTime = Number.NEGATIVE_INFINITY
 
 function stopKeyboardPan() {
 	if (keyboardPanKey === null) return

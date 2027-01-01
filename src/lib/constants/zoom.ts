@@ -138,5 +138,11 @@ export const TOUCH_PINCH_STEP_RATIO = 1.4
 /** Minimum time between two zoom levels within one gesture (ms). */
 export const WHEEL_ZOOM_COOLDOWN_MS = 100
 
+/**
+ * Minimum time between two zoom levels while a zoom key is held (ms): the key's
+ * auto-repeat is faster than a level's glide (see `src/lib/utils/keyboardZoom.ts`).
+ */
+export const KEYBOARD_ZOOM_REPEAT_MS = 150
+
 /** A pause this long between wheel events starts a new gesture (ms). */
 export const WHEEL_GESTURE_IDLE_MS = 250

@@ -32,8 +32,8 @@ const ISSUES_URL =
 const text = {
 	title: { en: "How to use the timeline", fr: "Comment utiliser la frise" },
 	zoom: {
-		en: "As on a map, the closer you zoom, the more you see: from afar, only the major events show, and the others appear as you zoom in. Zooming works with the mouse wheel, by pinching the screen or with the controls at the bottom of the screen:",
-		fr: "Comme sur une carte, plus on zoome, plus on voit de détails : de loin, seuls les grands événements s'affichent, les autres apparaissent en zoomant. On zoome à la molette, en pinçant l'écran ou avec les commandes en bas de l'écran :",
+		en: "As on a map, the closer you zoom, the more you see: from afar, only the major events show, and the others appear as you zoom in. Zooming works with the mouse wheel, by pinching the screen, with the ↑ and ↓ arrow keys (← and → move along the timeline) or with the controls at the bottom of the screen:",
+		fr: "Comme sur une carte, plus on zoome, plus on voit de détails : de loin, seuls les grands événements s'affichent, les autres apparaissent en zoomant. On zoome à la molette, en pinçant l'écran, avec les flèches ↑ et ↓ du clavier (← et → déplacent la frise) ou avec les commandes en bas de l'écran :",
 	},
 	scale: {
 		en: "Durations are to scale, so that all of human history fits in a thin sliver at the far right, visible only when zooming far in.",
