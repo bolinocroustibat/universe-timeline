@@ -337,7 +337,8 @@ const selectedGeologicalPeriodUnfolded = $derived.by(() => {
 })
 
 // Opens the card a shared link points to, if it exists in the data, and centres the
-// view on it (Main ignores this when the link also gives a position)
+// view on it (Main ignores this when the link also gives a position); a period shows
+// the periods band, if it was hidden
 function openInitialSelection(): void {
 	const { eventId, periodId } = initialSelection ?? {}
 	const event = events.find((candidate) => candidate.id === eventId)
@@ -350,7 +351,8 @@ function openInitialSelection(): void {
 	const period = geologicalPeriods.find(
 		(candidate) => candidate.id === periodId,
 	)
-	if (period && $displaySettings.showGeologicalPeriods) {
+	if (period) {
+		$displaySettings.showGeologicalPeriods = true
 		selection = { kind: "geologicalPeriod", id: period.id }
 		onCenterOn?.((period.start + period.end) / 2)
 	}
