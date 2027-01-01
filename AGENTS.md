@@ -100,7 +100,7 @@ Examined with the maintainer and left out; do not propose them again unless the 
 - Add a source only after opening it and checking it backs the dates and the claims of the description. When it disagrees, fix the card or leave it unsourced; never cite a page that contradicts the card.
 
 ### Images of events
-- An event may have an `image` (`CardImage` in `src/lib/types/index.ts`), shown at the top of its unfolded card and credited on its own line of the sources note. Not every event needs one: add one only when a real image says something the text cannot.
+- An event may have an `image` (`CardImage` in `src/lib/types/index.ts`), shown at the top of its unfolded card and credited on its own line of the sources note. Add one when it is relevant.
 - Prefer real images: the thing itself (a fossil, a site, an object, a manuscript), a real observation (a telescope, a probe), or an old painting in the public domain for extinct animals. An artist's view is allowed when it shows what no real image can. No AI-generated images.
 - Only images free to reuse: public domain, CC0, CC BY or CC BY-SA (`IMAGE_LICENCE` in `eventsData.test.ts`). Add one only after opening its page (usually Wikimedia Commons) and checking its licence, its author and where it comes from; when the provenance is doubtful (a photo of a closed cave, say), leave it out. `url` is that page, `author` and `licence` are written as it gives them.
 - The card prints its image in two tones, from the paper to the event's ink (SVG filters in `CardImageDuotoneFilters.svelte`), and its credit says "modified", as the CC licences ask; the image enlarged on click keeps its colours. An image whose point is its colour loses it on the card.
