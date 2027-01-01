@@ -22,8 +22,8 @@ import {
 } from "#lib/utils/cardImage.js"
 import type { ExpandedEventCardGeometry } from "#lib/utils/eventCardExpansion.js"
 import { getEventCardLayers } from "#lib/utils/eventCardLayers.js"
+import { formatEventDate } from "#lib/utils/eventDateFormat.js"
 import type { EventLayout } from "#lib/utils/eventLayout.js"
-import { getEventBounds, isLastingEvent } from "#lib/utils/eventSpan.js"
 import {
 	getCardTextAlign,
 	getClippedSides,
@@ -36,11 +36,6 @@ import {
 	bindDismissClick,
 	bindPointerClick,
 } from "#lib/utils/pointerClickOrDrag.js"
-import {
-	formatDate,
-	formatDateRange,
-	formatUncertaintyMargin,
-} from "#lib/utils/yearFormat.js"
 
 /**
  * Atlas "lavis" event: a card washed with the event's ink, linked to the time axis:
@@ -125,33 +120,9 @@ const layers = $derived(
 
 const shape = $derived(layout.shape)
 
-const bounds = $derived(getEventBounds(layout.event))
-// The date's own margin, or else its age's (the Big Bang's, shown but not drawn)
-const halfUncertainty = $derived(
-	isLastingEvent(layout.event)
-		? 0
-		: (layout.event.dateUncertainty || layout.event.ageUncertainty || 0) / 2,
-)
-const marginText = $derived(
-	halfUncertainty > 0
-		? ` ± ${formatUncertaintyMargin(halfUncertainty, $currentLocale)}`
-		: "",
-)
-const cardDate = $derived.by(() => {
-	const event = layout.event
-	// A lasting event: start – end, "≈" marking an uncertain bound
-	if (isLastingEvent(event)) {
-		return formatDateRange({
-			start: event.startDate,
-			end: event.endDate,
-			startApprox: !bounds.startFixed,
-			endApprox: !bounds.endFixed,
-			locale: $currentLocale,
-		})
-	}
-	// A single date, even when its card stretches over its margin: date ± margin
-	return formatDate(event.date, $currentLocale)
-})
+const cardDateParts = $derived(formatEventDate(layout.event, $currentLocale))
+const marginText = $derived(cardDateParts.margin)
+const cardDate = $derived(cardDateParts.date)
 
 // Unfolded card: the description opens above the title, or below it when there isn't
 // room above (see unfoldEventCard, which also pushes the cards it would cover); the
