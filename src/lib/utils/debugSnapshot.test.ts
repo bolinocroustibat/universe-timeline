@@ -1,9 +1,10 @@
 import { describe, expect, test } from "bun:test"
-import type { PointEvent } from "#lib/types/index.js"
+import type { Event, GeologicalPeriod, PointEvent } from "#lib/types/index.js"
 import {
 	describeEventLayout,
 	roundForDebug,
 	summarizeEventLayouts,
+	summarizeTimelineData,
 } from "#lib/utils/debugSnapshot.js"
 import { buildEventLayouts } from "#lib/utils/eventLayout.js"
 
@@ -62,5 +63,81 @@ describe("describeEventLayout", () => {
 			cardWidth: 200,
 			unfoldedX: null,
 		})
+	})
+})
+
+describe("summarizeTimelineData", () => {
+	const image = {
+		file: "a.webp",
+		width: 600,
+		height: 400,
+		alt: { en: "", fr: "" },
+		author: "",
+		licence: "CC0",
+		url: "",
+	}
+	const period: GeologicalPeriod = {
+		id: 7,
+		parentPeriodId: null,
+		start: -1000,
+		end: -500,
+		startUncertainty: 0,
+		endUncertainty: 0,
+		duration: 500,
+		name: { en: "P", fr: "P" },
+		description: { en: "Before [Event 3](event:3).", fr: "" },
+		color: "#000",
+	}
+	const events: Event[] = [
+		{
+			...event(1, -1000),
+			dateUncertainty: 200,
+			image,
+			sources: [
+				{ label: "Paper", url: "https://doi.org/10.1/x" },
+				{ label: "Wikipedia", url: "https://en.wikipedia.org/wiki/X" },
+			],
+		},
+		{
+			...event(2, 0),
+			importance: 2,
+			dateUncertainty: 20,
+			description: { en: "After [Event 1](event:1) in [P](period:7).", fr: "" },
+		},
+		{
+			id: 3,
+			startDate: -100,
+			startUncertainty: 10,
+			endDate: -50,
+			endUncertainty: 10,
+			importance: 2,
+			name: { en: "Event 3", fr: "Événement 3" },
+			description: { en: "", fr: "" },
+		},
+	]
+
+	test("sums up the events, the periods, their images, links, sources and margins", () => {
+		expect(summarizeTimelineData(events, [period], 0)).toEqual({
+			events: 3,
+			periods: 1,
+			eventsByTier: "1 2 0 0",
+			pointEvents: 2,
+			lastingEvents: 1,
+			illustratedEvents: 1,
+			illustratedPercent: 33.3,
+			illustratedByTier: "100% 0% — —",
+			descriptionLinks: 3,
+			cardsNeverLinked: 1,
+			sourcesPerEvent: 0.67,
+			eventsWithDoi: 1,
+			// Half-margins over ages: 100/1000 and 5/100 (event 2, of age 0, is left out)
+			medianRelativeMarginPercent: 7.5,
+		})
+	})
+
+	test("has no percentages before the events are loaded", () => {
+		const empty = summarizeTimelineData([], [], 0)
+		expect(empty.illustratedPercent).toBeNull()
+		expect(empty.medianRelativeMarginPercent).toBeNull()
 	})
 })

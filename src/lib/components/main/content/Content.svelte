@@ -9,7 +9,7 @@ import EventCard from "#lib/components/main/content/events/EventCard.svelte"
 import GeologicalPeriodCard from "#lib/components/main/content/GeologicalPeriodCard.svelte"
 import GeologicalPeriodUnfolded from "#lib/components/main/content/GeologicalPeriodUnfolded.svelte"
 import TimelineGrid from "#lib/components/main/content/TimelineGrid.svelte"
-import { STAGE_GAP_PX } from "#lib/constants/index.js"
+import { STAGE_GAP_PX, TIME_CONSTANTS } from "#lib/constants/index.js"
 import { contentDebug, debugEnabled } from "#lib/stores/debugStore.js"
 import { displaySettings } from "#lib/stores/displayStore.js"
 import { currentLocale } from "#lib/stores/localeStore.js"
@@ -20,6 +20,7 @@ import {
 	type DebugSections,
 	describeEventLayout,
 	summarizeEventLayouts,
+	summarizeTimelineData,
 } from "#lib/utils/debugSnapshot.js"
 import {
 	type DescriptionLink,
@@ -286,6 +287,11 @@ $effect(() => {
 		return describeEventLayout(layout, expanded)
 	}
 	const sections: DebugSections = {
+		Data: summarizeTimelineData(
+			events,
+			geologicalPeriods,
+			TIME_CONSTANTS.END_YEAR,
+		),
 		Events: summarizeEventLayouts(eventLayouts, events.length, stage.height),
 		"Geological periods": {
 			shown: $displaySettings.showGeologicalPeriods,

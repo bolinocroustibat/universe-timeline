@@ -61,8 +61,15 @@ const showMinorLabels = $derived(
 let windowWidth = $state(0)
 let windowHeight = $state(0)
 
+// What the timeline holds comes first, then the environment and the view
+const contentSections = $derived.by(() => {
+	const { Data, ...rest } = $contentDebug
+	return { data: Data, rest }
+})
+
 // Every section, as plain values: rendered below and copied as JSON
 const sections: DebugSections = $derived({
+	...(contentSections.data ? { Data: contentSections.data } : {}),
 	Environment: {
 		version: __APP_VERSION__,
 		env: PUBLIC_ENV,
@@ -104,7 +111,7 @@ const sections: DebugSections = $derived({
 		thumbWidthPx: roundForDebug(thumbWidth),
 		centerOnAxisPercent: roundForDebug(centerTimelinePercent),
 	},
-	...$contentDebug,
+	...contentSections.rest,
 })
 
 const formatValue = (value: DebugValue): string =>
