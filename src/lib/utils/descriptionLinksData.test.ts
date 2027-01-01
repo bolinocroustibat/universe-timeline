@@ -50,6 +50,18 @@ describe("links in descriptions", () => {
 		expect(wrong).toEqual([])
 	})
 
+	test("link each card once per description, on its first mention", () => {
+		const repeated = descriptions.flatMap(({ where, text }) => {
+			const targets = parseDescriptionLinks(text).flatMap((segment) =>
+				segment.link ? [`${segment.link.kind} ${segment.link.id}`] : [],
+			)
+			return targets
+				.filter((target, index) => targets.indexOf(target) !== index)
+				.map((target) => `${where} → ${target}`)
+		})
+		expect(repeated).toEqual([])
+	})
+
 	test("leave no markup half written", () => {
 		const broken = descriptions
 			.filter(({ text }) => /[[\]]|\]\(/.test(stripDescriptionLinks(text)))

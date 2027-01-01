@@ -12,8 +12,8 @@
 			"fr": "Hadéen"
 		},
 		"description": {
-			"en": "Earth's first eon, from the formation of the planet to the oldest known rocks. A giant impact forms the Moon, a magma ocean covers the surface, then the crust cools and water condenses into the first oceans. Almost no rock survives from this time, only a few zircon crystals over 4.4 billion years old.",
-			"fr": "Premier éon de la Terre, de la formation de la planète jusqu'aux plus anciennes roches connues. Un impact géant forme la Lune, un océan de magma recouvre la surface, puis la croûte refroidit et l'eau se condense en premiers océans. Presque aucune roche n'a survécu à cette époque, seulement quelques cristaux de zircon vieux de plus de 4,4 milliards d'années."
+			"en": "Earth's first eon, from the [formation of the planet](event:3) to the [oldest known rocks](event:162). A [giant impact](event:4) forms the Moon, a magma ocean covers the surface, then the crust cools and water condenses into the first oceans. Almost no rock survives from this time, only a few [zircon crystals over 4.4 billion years old](event:93).",
+			"fr": "Premier éon de la Terre, de la [formation de la planète](event:3) jusqu'aux [plus anciennes roches connues](event:162). Un [impact géant](event:4) forme la Lune, un océan de magma recouvre la surface, puis la croûte refroidit et l'eau se condense en premiers océans. Presque aucune roche n'a survécu à cette époque, seulement quelques [cristaux de zircon vieux de plus de 4,4 milliards d'années](event:93)."
 		},
 		"color": "#AE027E",
 		"sources": [
@@ -36,8 +36,8 @@
 			"fr": "Archéen"
 		},
 		"description": {
-			"en": "The eon of the first continents and the first life. Small cratons form and slowly grow, in an atmosphere almost free of oxygen. Microbes leave the oldest widely accepted traces of life, stromatolites about 3.5 billion years old, and some of them, cyanobacteria, begin to release oxygen by photosynthesis.",
-			"fr": "L'éon des premiers continents et de la première vie. De petits cratons se forment et grandissent lentement, sous une atmosphère presque sans oxygène. Des microbes laissent les plus anciennes traces de vie largement admises, des stromatolithes d'environ 3,5 milliards d'années, et certains d'entre eux, les cyanobactéries, commencent à libérer de l'oxygène par photosynthèse."
+			"en": "The eon of the first continents and the first life. Small cratons form and slowly grow, in an atmosphere almost free of oxygen. Microbes leave the oldest widely accepted traces of life, [stromatolites about 3.5 billion years old](event:94), and some of them, cyanobacteria, begin to release oxygen by photosynthesis.",
+			"fr": "L'éon des premiers continents et de la première vie. De petits cratons se forment et grandissent lentement, sous une atmosphère presque sans oxygène. Des microbes laissent les plus anciennes traces de vie largement admises, des [stromatolithes d'environ 3,5 milliards d'années](event:94), et certains d'entre eux, les cyanobactéries, commencent à libérer de l'oxygène par photosynthèse."
 		},
 		"color": "#F0047F",
 		"sources": [
@@ -60,8 +60,8 @@
 			"fr": "Protérozoïque"
 		},
 		"description": {
-			"en": "The eon of oxygen and of complex cells. Oxygen builds up in the atmosphere during the [Great Oxidation Event](event:83), cells with a nucleus (eukaryotes) appear, and two supercontinents, Columbia then [Rodinia](event:128), assemble and break apart. It ends with global glaciations and the first animals, the [Ediacaran biota](event:98).",
-			"fr": "L'éon de l'oxygène et des cellules complexes. L'oxygène s'accumule dans l'atmosphère lors de la [Grande Oxydation](event:83), les cellules à noyau (eucaryotes) apparaissent, et deux supercontinents, Columbia puis [Rodinia](event:128), se forment et se disloquent. Il s'achève par des glaciations planétaires et les premiers animaux, le biote de l'[Édiacarien](period:25)."
+			"en": "The eon of oxygen and of complex cells. Oxygen builds up in the atmosphere during the [Great Oxidation Event](event:83), cells with a nucleus (eukaryotes) appear, and two supercontinents, [Columbia](event:127) then [Rodinia](event:128), assemble and break apart. It ends with [global glaciations](event:97) and the first animals, the [Ediacaran biota](event:98).",
+			"fr": "L'éon de l'oxygène et des cellules complexes. L'oxygène s'accumule dans l'atmosphère lors de la [Grande Oxydation](event:83), les cellules à noyau (eucaryotes) apparaissent, et deux supercontinents, [Columbia](event:127) puis [Rodinia](event:128), se forment et se disloquent. Il s'achève par des [glaciations planétaires](event:97) et les premiers animaux, le [biote de l'Édiacarien](event:98)."
 		},
 		"color": "#F73563",
 		"sources": [
@@ -84,8 +84,8 @@
 			"fr": "Phanérozoïque"
 		},
 		"description": {
-			"en": "The current eon of visible life, characterized by the proliferation of complex multicellular organisms. Includes the [Paleozoic](period:28), [Mesozoic](period:29), and [Cenozoic](period:30) eras, featuring the evolution of vertebrates, plants, and the rise and fall of dinosaurs.",
-			"fr": "L'éon actuel de la vie visible, caractérisé par la prolifération d'organismes multicellulaires complexes. Inclut les ères [Paléozoïque](period:28), [Mésozoïque](period:29) et [Cénozoïque](period:30), avec l'évolution des vertébrés, des plantes, et l'essor et la chute des dinosaures."
+			"en": "The current eon of visible life, characterized by the proliferation of complex multicellular organisms. Includes the [Paleozoic](period:28), [Mesozoic](period:29), and [Cenozoic](period:30) eras, featuring the evolution of vertebrates, plants, and the [rise and fall of dinosaurs](event:8).",
+			"fr": "L'éon actuel de la vie visible, caractérisé par la prolifération d'organismes multicellulaires complexes. Inclut les ères [Paléozoïque](period:28), [Mésozoïque](period:29) et [Cénozoïque](period:30), avec l'évolution des vertébrés, des plantes, et l'[essor et la chute des dinosaures](event:8)."
 		},
 		"color": "#9AD9DD",
 		"sources": [
@@ -108,8 +108,8 @@
 			"fr": "Paléoprotérozoïque"
 		},
 		"description": {
-			"en": "The era of the [Great Oxidation Event](event:83): oxygen released by cyanobacteria finally accumulates in the atmosphere, about 2.4 billion years ago. The Huronian glaciation, possibly global, follows. Continents gather into the supercontinent Columbia, and the first cells with a nucleus (eukaryotes) appear near the end of the era.",
-			"fr": "L'ère de la [Grande Oxydation](event:83) : l'oxygène libéré par les cyanobactéries s'accumule enfin dans l'atmosphère, il y a environ 2,4 milliards d'années. Suit la glaciation huronienne, peut-être planétaire. Les continents se rassemblent en un supercontinent, Columbia, et les premières cellules à noyau (eucaryotes) apparaissent vers la fin de l'ère."
+			"en": "The era of the [Great Oxidation Event](event:83): oxygen released by cyanobacteria finally accumulates in the atmosphere, about 2.4 billion years ago. The [Huronian glaciation](event:281), possibly global, follows. Continents gather into the supercontinent [Columbia](event:127), and the [first cells with a nucleus](event:95) (eukaryotes) appear near the end of the era.",
+			"fr": "L'ère de la [Grande Oxydation](event:83) : l'oxygène libéré par les cyanobactéries s'accumule enfin dans l'atmosphère, il y a environ 2,4 milliards d'années. Suit la [glaciation huronienne](event:281), peut-être planétaire. Les continents se rassemblent en un supercontinent, [Columbia](event:127), et les [premières cellules à noyau](event:95) (eucaryotes) apparaissent vers la fin de l'ère."
 		},
 		"color": "#F74370",
 		"sources": [
@@ -132,8 +132,8 @@
 			"fr": "Mésoprotérozoïque"
 		},
 		"description": {
-			"en": "An era of slow change, sometimes nicknamed the \"boring billion\": the climate stays stable and oxygen low. Columbia breaks up, then [Rodinia](event:128) assembles through the Grenville mountain building. Eukaryotes diversify, and the first multicellular algae reproducing sexually appear, about 1.05 billion years ago.",
-			"fr": "Une ère de changements lents, parfois surnommée le « milliard ennuyeux » : le climat reste stable et l'oxygène rare. Columbia se disloque, puis [Rodinia](event:128) se forme lors de l'orogenèse grenvillienne. Les eucaryotes se diversifient, et les premières algues multicellulaires à reproduction sexuée apparaissent, il y a environ 1,05 milliard d'années."
+			"en": "An era of slow change, sometimes nicknamed the \"[boring billion](event:183)\": the climate stays stable and oxygen low. [Columbia](event:127) breaks up, then [Rodinia](event:128) assembles through the Grenville mountain building. Eukaryotes diversify, and the [first multicellular algae reproducing sexually](event:96) appear, about 1.05 billion years ago.",
+			"fr": "Une ère de changements lents, parfois surnommée le « [milliard ennuyeux](event:183) » : le climat reste stable et l'oxygène rare. [Columbia](event:127) se disloque, puis [Rodinia](event:128) se forme lors de l'orogenèse grenvillienne. Les eucaryotes se diversifient, et les [premières algues multicellulaires à reproduction sexuée](event:96) apparaissent, il y a environ 1,05 milliard d'années."
 		},
 		"color": "#FDB462",
 		"sources": [
@@ -157,7 +157,7 @@
 		},
 		"description": {
 			"en": "The era of great upheavals before the age of animals. [Rodinia](event:128) breaks apart, ice may cover the whole planet during the [Snowball Earth](event:97) glaciations, and oxygen rises again. The first animals appear, sponges then the [Ediacaran biota](event:98), just before the [Cambrian explosion](event:6).",
-			"fr": "L'ère des grands bouleversements qui précèdent l'âge des animaux. [Rodinia](event:128) se disloque, la glace recouvre peut-être toute la planète lors des glaciations de la [Terre boule de neige](event:97), et l'oxygène augmente de nouveau. Les premiers animaux apparaissent, les éponges puis le biote de l'[Édiacarien](period:25), juste avant l'[explosion cambrienne](event:6)."
+			"fr": "L'ère des grands bouleversements qui précèdent l'âge des animaux. [Rodinia](event:128) se disloque, la glace recouvre peut-être toute la planète lors des glaciations de la [Terre boule de neige](event:97), et l'oxygène augmente de nouveau. Les premiers animaux apparaissent, les éponges puis le [biote de l'Édiacarien](event:98), juste avant l'[explosion cambrienne](event:6)."
 		},
 		"color": "#FEB342",
 		"sources": [
@@ -205,7 +205,7 @@
 		},
 		"description": {
 			"en": "A period when oxygen continued to build up in the atmosphere during the [Great Oxidation Event](event:83). The rising oxygen levels fundamentally altered how minerals formed and paved the way for more complex life.",
-			"fr": "Période durant laquelle l'oxygène continue de s'accumuler dans l'atmosphère lors de la grande oxydation. Ces niveaux croissants modifient profondément la formation des minéraux et ouvrent la voie à une vie plus complexe."
+			"fr": "Période durant laquelle l'oxygène continue de s'accumuler dans l'atmosphère lors de la [grande oxydation](event:83). Ces niveaux croissants modifient profondément la formation des minéraux et ouvrent la voie à une vie plus complexe."
 		},
 		"color": "#F75B89",
 		"sources": [
@@ -228,8 +228,8 @@
 			"fr": "Orosirien"
 		},
 		"description": {
-			"en": "A late period of the [Paleoproterozoic](period:5), marked by intense mountain building as continents collide to form the supercontinent Columbia. Two of the largest known impact craters date from it: Vredefort, in South Africa (about 2.02 billion years ago), and Sudbury, in Canada (about 1.85 billion years ago).",
-			"fr": "Période de la fin du [Paléoprotérozoïque](period:5), marquée par d'intenses formations de montagnes, à mesure que les continents entrent en collision pour former le supercontinent Columbia. Deux des plus grands cratères d'impact connus en datent : Vredefort, en Afrique du Sud (il y a environ 2,02 milliards d'années), et Sudbury, au Canada (il y a environ 1,85 milliard d'années)."
+			"en": "A late period of the [Paleoproterozoic](period:5), marked by intense mountain building as continents collide to form the supercontinent [Columbia](event:127). Two of the largest known impact craters date from it: [Vredefort](event:181), in South Africa (about 2.02 billion years ago), and [Sudbury](event:182), in Canada (about 1.85 billion years ago).",
+			"fr": "Période de la fin du [Paléoprotérozoïque](period:5), marquée par d'intenses formations de montagnes, à mesure que les continents entrent en collision pour former le supercontinent [Columbia](event:127). Deux des plus grands cratères d'impact connus en datent : [Vredefort](event:181), en Afrique du Sud (il y a environ 2,02 milliards d'années), et [Sudbury](event:182), au Canada (il y a environ 1,85 milliard d'années)."
 		},
 		"color": "#F76898",
 		"sources": [
@@ -252,8 +252,8 @@
 			"fr": "Stathérien"
 		},
 		"description": {
-			"en": "The last period of the [Paleoproterozoic](period:5), when the supercontinent Columbia (or Nuna) is complete. The oldest widely accepted fossils of eukaryotes, cells with a nucleus, appear in its rocks, about 1.65 billion years old.",
-			"fr": "Dernière période du [Paléoprotérozoïque](period:5), durant laquelle le supercontinent Columbia (ou Nuna) est achevé. Les plus anciens fossiles largement admis d'eucaryotes, des cellules à noyau, apparaissent dans ses roches, vieilles d'environ 1,65 milliard d'années."
+			"en": "The last period of the [Paleoproterozoic](period:5), when the supercontinent [Columbia](event:127) (or Nuna) is complete. The [oldest widely accepted fossils of eukaryotes](event:95), cells with a nucleus, appear in its rocks, about 1.65 billion years old.",
+			"fr": "Dernière période du [Paléoprotérozoïque](period:5), durant laquelle le supercontinent [Columbia](event:127) (ou Nuna) est achevé. Les [plus anciens fossiles largement admis d'eucaryotes](event:95), des cellules à noyau, apparaissent dans ses roches, vieilles d'environ 1,65 milliard d'années."
 		},
 		"color": "#F875A7",
 		"sources": [
@@ -276,8 +276,8 @@
 			"fr": "Eoarchéen"
 		},
 		"description": {
-			"en": "The earliest division of the [Archean](period:2), when Earth was still a hot, young planet with a barely solid crust. The oldest known rocks on Earth date from this period, though few traces of life have survived.",
-			"fr": "Première division de l'[Archéen](period:2), lorsque la Terre est encore une planète jeune et brûlante à la croûte à peine solidifiée. Les roches les plus anciennes connues datent de cette période, mais peu de traces de vie ont survécu."
+			"en": "The earliest division of the [Archean](period:2), when Earth was still a hot, young planet with a barely solid crust. The [oldest known rocks on Earth](event:162) date from this period, though few traces of life have survived.",
+			"fr": "Première division de l'[Archéen](period:2), lorsque la Terre est encore une planète jeune et brûlante à la croûte à peine solidifiée. Les [roches les plus anciennes connues](event:162) datent de cette période, mais peu de traces de vie ont survécu."
 		},
 		"color": "#DA037F",
 		"sources": [
@@ -300,8 +300,8 @@
 			"fr": "Paléoarchéen"
 		},
 		"description": {
-			"en": "The era of the oldest widely accepted fossils: stromatolites and microbial mats about 3.48 billion years old in the Pilbara, Western Australia. The first stable pieces of continental crust form, and volcanic islands rise from a global ocean.",
-			"fr": "L'ère des plus anciens fossiles largement reconnus : des stromatolithes et des tapis microbiens d'environ 3,48 milliards d'années dans le Pilbara, en Australie-Occidentale. Les premiers fragments stables de croûte continentale se forment, et des îles volcaniques émergent d'un océan mondial."
+			"en": "The era of the oldest widely accepted fossils: [stromatolites](event:94) and microbial mats about 3.48 billion years old in the Pilbara, Western Australia. The first stable pieces of continental crust form, and volcanic islands rise from a global ocean.",
+			"fr": "L'ère des plus anciens fossiles largement reconnus : des [stromatolithes](event:94) et des tapis microbiens d'environ 3,48 milliards d'années dans le Pilbara, en Australie-Occidentale. Les premiers fragments stables de croûte continentale se forment, et des îles volcaniques émergent d'un océan mondial."
 		},
 		"color": "#F4449F",
 		"sources": [
@@ -420,8 +420,8 @@
 			"fr": "Sténien"
 		},
 		"description": {
-			"en": "The last period of the [Mesoproterozoic](period:6), when the Grenville mountain building welds the continents into the supercontinent [Rodinia](event:128). Bangiomorpha, a red alga about 1.05 billion years old, is the oldest known organism to reproduce sexually and the oldest multicellular one with specialised cells.",
-			"fr": "Dernière période du [Mésoprotérozoïque](period:6), durant laquelle l'orogenèse grenvillienne soude les continents en un supercontinent, [Rodinia](event:128). Bangiomorpha, une algue rouge d'environ 1,05 milliard d'années, est le plus ancien organisme connu à se reproduire de façon sexuée et le plus ancien organisme multicellulaire aux cellules spécialisées."
+			"en": "The last period of the [Mesoproterozoic](period:6), when the Grenville mountain building welds the continents into the supercontinent [Rodinia](event:128). [Bangiomorpha](event:96), a red alga about 1.05 billion years old, is the oldest known organism to reproduce sexually and the oldest multicellular one with specialised cells.",
+			"fr": "Dernière période du [Mésoprotérozoïque](period:6), durant laquelle l'orogenèse grenvillienne soude les continents en un supercontinent, [Rodinia](event:128). [Bangiomorpha](event:96), une algue rouge d'environ 1,05 milliard d'années, est le plus ancien organisme connu à se reproduire de façon sexuée et le plus ancien organisme multicellulaire aux cellules spécialisées."
 		},
 		"color": "#FED99A",
 		"sources": [
@@ -493,7 +493,7 @@
 		},
 		"description": {
 			"en": "The final period of the [Neoproterozoic](period:7) and the Precambrian, when a warmer Earth followed the great [Cryogenian](period:24) glaciations. Enigmatic soft-bodied organisms—the [Ediacaran biota](event:98)—colonized shallow seas, representing life's first major experiment with large multicellular forms before the [Cambrian explosion](event:6).",
-			"fr": "Dernière période du [Néoprotérozoïque](period:7) et du Précambrien, après le réchauffement qui suit les grandes glaciations du [Cryogénien](period:24). Des organismes à corps mou et d'aspect mystérieux — le biote de l'Édiacarien — colonisent les mers peu profondes, inaugurant la première grande vague de vie multicellulaire complexe avant l'[explosion cambrienne](event:6)."
+			"fr": "Dernière période du [Néoprotérozoïque](period:7) et du Précambrien, après le réchauffement qui suit les grandes glaciations du [Cryogénien](period:24). Des organismes à corps mou et d'aspect mystérieux — le [biote de l'Édiacarien](event:98) — colonisent les mers peu profondes, inaugurant la première grande vague de vie multicellulaire complexe avant l'[explosion cambrienne](event:6)."
 		},
 		"color": "#FED96A",
 		"sources": [
@@ -516,8 +516,8 @@
 			"fr": "Paléozoïque"
 		},
 		"description": {
-			"en": "The era of ancient life, beginning with an explosion of marine animal diversity in the [Cambrian](period:31) and ending with the largest mass extinction of all time. Fish, plants, and the first land vertebrates all evolved during this span.",
-			"fr": "Ère de la vie ancienne, qui s'ouvre sur une explosion de diversité animale marine au [Cambrien](period:31) et se clôture par la plus grande extinction de masse de tous les temps. Poissons, plantes et premiers vertébrés terrestres évoluent durant cette ère."
+			"en": "The era of ancient life, beginning with an [explosion of marine animal diversity](event:6) in the [Cambrian](period:31) and ending with the [largest mass extinction of all time](event:7). Fish, plants, and the [first land vertebrates](event:26) all evolved during this span.",
+			"fr": "Ère de la vie ancienne, qui s'ouvre sur une [explosion de diversité animale marine](event:6) au [Cambrien](period:31) et se clôture par la [plus grande extinction de masse de tous les temps](event:7). Poissons, plantes et [premiers vertébrés terrestres](event:26) évoluent durant cette ère."
 		},
 		"color": "#99C08D",
 		"sources": [
@@ -540,8 +540,8 @@
 			"fr": "Mésozoïque"
 		},
 		"description": {
-			"en": "The middle era of the [Phanerozoic](period:4), often called the [Age of Dinosaurs](event:8). Giant reptiles dominated land and sea, while the breakup of the supercontinent Pangea reshaped the face of the Earth.",
-			"fr": "Ère intermédiaire du [Phanérozoïque](period:4), souvent appelée l'âge des dinosaures. D'immenses reptiles dominent la terre et la mer, tandis que la fragmentation du supercontinent [Pangée](event:27) redessine la surface du globe."
+			"en": "The middle era of the [Phanerozoic](period:4), often called the [Age of Dinosaurs](event:8). Giant reptiles dominated land and sea, while the breakup of the supercontinent [Pangea](event:27) reshaped the face of the Earth.",
+			"fr": "Ère intermédiaire du [Phanérozoïque](period:4), souvent appelée l'[âge des dinosaures](event:8). D'immenses reptiles dominent la terre et la mer, tandis que la fragmentation du supercontinent [Pangée](event:27) redessine la surface du globe."
 		},
 		"color": "#67C5CA",
 		"sources": [
@@ -612,8 +612,8 @@
 			"fr": "Ordovicien"
 		},
 		"description": {
-			"en": "A period of thriving marine life when seas teemed with trilobites, mollusks and the first great reefs built by corals and bryozoans. It ended with a major mass extinction caused by rapid climate and sea-level changes.",
-			"fr": "Période de vie marine florissante, où les mers grouillent de trilobites, de mollusques et des premiers grands récifs bâtis par les coraux et les bryozoaires. Elle s'achève par une extinction de masse due à des changements rapides de climat et de niveau marin."
+			"en": "A period of thriving marine life when seas teemed with trilobites, mollusks and the first great reefs built by corals and bryozoans. It ended with a [major mass extinction](event:101) caused by rapid climate and sea-level changes.",
+			"fr": "Période de vie marine florissante, où les mers grouillent de trilobites, de mollusques et des premiers grands récifs bâtis par les coraux et les bryozoaires. Elle s'achève par une [extinction de masse](event:101) due à des changements rapides de climat et de niveau marin."
 		},
 		"color": "#009270",
 		"sources": [
@@ -636,8 +636,8 @@
 			"fr": "Silurien"
 		},
 		"description": {
-			"en": "A period when life firmly colonized the land, with the first vascular plants and primitive scorpion-like arthropods venturing onto shorelines. Coral reefs flourished in warm, shallow tropical seas.",
-			"fr": "Période durant laquelle la vie colonise durablement la terre ferme, avec les premières plantes vasculaires et des arthropodes primitifs proches des scorpions sur les rivages. Les récifs coralliens prospèrent en eaux tropicales chaudes et peu profondes."
+			"en": "A period when life firmly colonized the land, with the [first vascular plants](event:218) and primitive scorpion-like arthropods venturing onto shorelines. Coral reefs flourished in warm, shallow tropical seas.",
+			"fr": "Période durant laquelle la vie colonise durablement la terre ferme, avec les [premières plantes vasculaires](event:218) et des arthropodes primitifs proches des scorpions sur les rivages. Les récifs coralliens prospèrent en eaux tropicales chaudes et peu profondes."
 		},
 		"color": "#B3E1B6",
 		"sources": [
@@ -660,8 +660,8 @@
 			"fr": "Dévonien"
 		},
 		"description": {
-			"en": "Often called the Age of Fish, this period saw the rise of diverse jawed vertebrates and the first tetrapods crawling onto land. Lush forests of early trees transformed landscapes and enriched the atmosphere with oxygen.",
-			"fr": "Souvent appelée « âge des poissons », cette période voit l'essor de vertébrés à mâchoires très divers et les premiers tétrapodes gagner la terre ferme. De luxuriantes forêts d'arbres primitifs transforment les paysages et enrichissent l'atmosphère en oxygène."
+			"en": "Often called the Age of Fish, this period saw the rise of diverse jawed vertebrates and the [first tetrapods](event:26) crawling onto land. Lush forests of early trees transformed landscapes and enriched the atmosphere with oxygen.",
+			"fr": "Souvent appelée « âge des poissons », cette période voit l'essor de vertébrés à mâchoires très divers et les [premiers tétrapodes](event:26) gagner la terre ferme. De luxuriantes forêts d'arbres primitifs transforment les paysages et enrichissent l'atmosphère en oxygène."
 		},
 		"color": "#CB8C37",
 		"sources": [
@@ -732,7 +732,7 @@
 			"fr": "Trias"
 		},
 		"description": {
-			"en": "The opening period of the [Mesozoic](period:29), when life slowly recovered after the devastating [Permian extinction](event:7). Early dinosaurs and mammals both appeared, while the supercontinent Pangea remained largely intact.",
+			"en": "The opening period of the [Mesozoic](period:29), when life slowly recovered after the devastating [Permian extinction](event:7). Early dinosaurs and mammals both appeared, while the supercontinent [Pangea](event:27) remained largely intact.",
 			"fr": "Période d'ouverture du [Mésozoïque](period:29), durant laquelle la vie reprend lentement après la dévastatrice [extinction permienne](event:7). Les premiers dinosaures et mammifères apparaissent, tandis que le supercontinent [Pangée](event:27) reste largement intact."
 		},
 		"color": "#812B92",
@@ -780,8 +780,8 @@
 			"fr": "Crétacé"
 		},
 		"description": {
-			"en": "The longest period of the [Mesozoic](period:29) and the final age of the dinosaurs, which reached their greatest size and diversity. It ended abruptly when a massive asteroid impact triggered their extinction along with many marine species.",
-			"fr": "Plus longue période du [Mésozoïque](period:29) et dernier âge des dinosaures, qui atteignent alors leur taille et leur diversité maximales. Elle s'achève brutalement lorsqu'un immense astéroïde provoque leur extinction ainsi que celle de nombreuses espèces marines."
+			"en": "The longest period of the [Mesozoic](period:29) and the final [age of the dinosaurs](event:8), which reached their greatest size and diversity. It ended abruptly when a massive asteroid impact triggered their extinction along with many marine species.",
+			"fr": "Plus longue période du [Mésozoïque](period:29) et dernier [âge des dinosaures](event:8), qui atteignent alors leur taille et leur diversité maximales. Elle s'achève brutalement lorsqu'un immense astéroïde provoque leur extinction ainsi que celle de nombreuses espèces marines."
 		},
 		"color": "#7FC64E",
 		"sources": [
@@ -805,7 +805,7 @@
 		},
 		"description": {
 			"en": "The opening period of the [Cenozoic](period:30), when mammals rapidly diversified to fill niches left by extinct dinosaurs. Early whales returned to the sea and primates and many modern mammal groups appeared, while a very warm climate slowly cooled until ice formed on Antarctica.",
-			"fr": "Période d'ouverture du [Cénozoïque](period:30), durant laquelle les mammifères se diversifient rapidement pour occuper les niches laissées par les dinosaures. Les premières baleines retournent à la mer, les primates et de nombreux groupes de mammifères modernes apparaissent, tandis qu'un climat très chaud se refroidit lentement jusqu'à la formation des glaces de l'Antarctique."
+			"fr": "Période d'ouverture du [Cénozoïque](period:30), durant laquelle les mammifères se diversifient rapidement pour occuper les niches laissées par les dinosaures. Les premières baleines retournent à la mer, les primates et de nombreux groupes de mammifères modernes apparaissent, tandis qu'un climat très chaud se refroidit lentement jusqu'à la [formation des glaces de l'Antarctique](event:169)."
 		},
 		"color": "#FD9A52",
 		"sources": [
@@ -972,8 +972,8 @@
 			"fr": "Holocène"
 		},
 		"description": {
-			"en": "The most recent subdivision of the [Quaternary](period:42), beginning with the end of the last ice age about 11,700 years ago. During this time humans developed agriculture, built civilizations, and became the dominant force shaping Earth's environment.",
-			"fr": "Subdivision la plus récente du [Quaternaire](period:42), qui commence avec la fin du dernier âge glaciaire il y a environ 11 700 ans. Durant cette période, l'humanité développe l'agriculture, fonde des civilisations et devient la force dominante façonnant l'environnement terrestre."
+			"en": "The most recent subdivision of the [Quaternary](period:42), beginning with the end of the [last ice age](event:37) about 11,700 years ago. During this time humans developed agriculture, built civilizations, and became the dominant force shaping Earth's environment.",
+			"fr": "Subdivision la plus récente du [Quaternaire](period:42), qui commence avec la fin du [dernier âge glaciaire](event:37) il y a environ 11 700 ans. Durant cette période, l'humanité développe l'agriculture, fonde des civilisations et devient la force dominante façonnant l'environnement terrestre."
 		},
 		"color": "#FEEBD2",
 		"sources": [
@@ -1048,8 +1048,8 @@
 			"fr": "Ordovicien supérieur"
 		},
 		"description": {
-			"en": "The final phase of the [Ordovician](period:32), ending with a severe mass extinction that wiped out many marine species. Rapid cooling and falling sea levels are thought to have triggered this dramatic loss of biodiversity.",
-			"fr": "Phase finale de l'[Ordovicien](period:32), qui s'achève par une grave extinction de masse ayant éliminé de nombreuses espèces marines. Un refroidissement rapide et une baisse du niveau marin auraient déclenché cette perte spectaculaire de biodiversité."
+			"en": "The final phase of the [Ordovician](period:32), ending with a [severe mass extinction](event:101) that wiped out many marine species. Rapid cooling and falling sea levels are thought to have triggered this dramatic loss of biodiversity.",
+			"fr": "Phase finale de l'[Ordovicien](period:32), qui s'achève par une [grave extinction de masse](event:101) ayant éliminé de nombreuses espèces marines. Un refroidissement rapide et une baisse du niveau marin auraient déclenché cette perte spectaculaire de biodiversité."
 		},
 		"color": "#7FCA93",
 		"sources": [
@@ -1072,8 +1072,8 @@
 			"fr": "Pléistocène"
 		},
 		"description": {
-			"en": "The longer subdivision of the [Quaternary](period:42), dominated by repeated glacial cycles that carved landscapes and drove the evolution of cold-adapted mammals such as mammoths. [Homo erectus](event:34), then the [Neanderthals](event:107) and finally our own species, Homo sapiens, appeared and spread across Africa, Asia and Europe.",
-			"fr": "Plus longue subdivision du [Quaternaire](period:42), dominée par des cycles glaciaires répétés qui sculptent les paysages et favorisent l'évolution de mammifères adaptés au froid comme les mammouths. [Homo erectus](event:34), puis les [Néandertaliens](event:107) et enfin notre espèce, Homo sapiens, apparaissent et se répandent en Afrique, en Asie et en Europe."
+			"en": "The longer subdivision of the [Quaternary](period:42), dominated by repeated glacial cycles that carved landscapes and drove the evolution of cold-adapted mammals such as mammoths. [Homo erectus](event:34), then the [Neanderthals](event:107) and finally our own species, [Homo sapiens](event:35), appeared and spread across Africa, Asia and Europe.",
+			"fr": "Plus longue subdivision du [Quaternaire](period:42), dominée par des cycles glaciaires répétés qui sculptent les paysages et favorisent l'évolution de mammifères adaptés au froid comme les mammouths. [Homo erectus](event:34), puis les [Néandertaliens](event:107) et enfin notre espèce, [Homo sapiens](event:35), apparaissent et se répandent en Afrique, en Asie et en Europe."
 		},
 		"color": "#FFEFAF",
 		"sources": [
@@ -1192,8 +1192,8 @@
 			"fr": "Dévonien inférieur"
 		},
 		"description": {
-			"en": "The early phase of the [Devonian](period:34), when jawed fishes diversified dramatically in freshwater and marine environments. The first forests of primitive plants began to take root on land.",
-			"fr": "Phase initiale du [Dévonien](period:34), durant laquelle les poissons à mâchoires se diversifient fortement en eaux douces et marines. Les premières forêts de plantes primitives commencent à s'enraciner sur la terre ferme."
+			"en": "The early phase of the [Devonian](period:34), when jawed fishes diversified dramatically in freshwater and marine environments. The [first forests](event:129) of primitive plants began to take root on land.",
+			"fr": "Phase initiale du [Dévonien](period:34), durant laquelle les poissons à mâchoires se diversifient fortement en eaux douces et marines. Les [premières forêts](event:129) de plantes primitives commencent à s'enraciner sur la terre ferme."
 		},
 		"color": "#E5AC4D",
 		"sources": [
@@ -1240,8 +1240,8 @@
 			"fr": "Dévonien supérieur"
 		},
 		"description": {
-			"en": "The final phase of the [Devonian](period:34), when the first tetrapods evolved from lobe-finned fishes and ventured onto land. It ended with a major mass extinction that devastated marine communities.",
-			"fr": "Phase finale du [Dévonien](period:34), lorsque les premiers tétrapodes évoluent à partir de poissons à nageoires lobées et s'aventurent sur la terre ferme. Elle s'achève par une extinction de masse majeure qui dévaste les communautés marines."
+			"en": "The final phase of the [Devonian](period:34), when the [first tetrapods](event:26) evolved from lobe-finned fishes and ventured onto land. It ended with a [major mass extinction](event:103) that devastated marine communities.",
+			"fr": "Phase finale du [Dévonien](period:34), lorsque les [premiers tétrapodes](event:26) évoluent à partir de poissons à nageoires lobées et s'aventurent sur la terre ferme. Elle s'achève par une [extinction de masse majeure](event:103) qui dévaste les communautés marines."
 		},
 		"color": "#F1E19D",
 		"sources": [
@@ -1312,7 +1312,7 @@
 			"fr": "Cisuralien"
 		},
 		"description": {
-			"en": "The earliest series of the [Permian](period:36), when the supercontinent Pangea assembled and synapsids diversified on land. Arid conditions expanded inland as the climate gradually warmed.",
+			"en": "The earliest series of the [Permian](period:36), when the supercontinent [Pangea](event:27) assembled and synapsids diversified on land. Arid conditions expanded inland as the climate gradually warmed.",
 			"fr": "Première série du [Permien](period:36), durant laquelle le supercontinent [Pangée](event:27) s'assemble et les synapsides se diversifient sur terre. Des conditions arides s'étendent vers l'intérieur des terres à mesure que le climat se réchauffe progressivement."
 		},
 		"color": "#EF5845",
@@ -1336,7 +1336,7 @@
 			"fr": "Guadalupien"
 		},
 		"description": {
-			"en": "The middle series of the [Permian](period:36), marked by the diversification of advanced synapsids and rich reef communities in warm equatorial seas. Vast deserts spread across the interior of Pangea.",
+			"en": "The middle series of the [Permian](period:36), marked by the diversification of advanced synapsids and rich reef communities in warm equatorial seas. Vast deserts spread across the interior of [Pangea](event:27).",
 			"fr": "Série médiane du [Permien](period:36), marquée par la diversification de synapsides avancés et de riches communautés récifales en mers équatoriales chaudes. De vastes déserts s'étendent à l'intérieur de [Pangée](event:27)."
 		},
 		"color": "#FB745C",
@@ -1360,8 +1360,8 @@
 			"fr": "Lopingien"
 		},
 		"description": {
-			"en": "The final series of the [Permian](period:36), ending with the catastrophic [Permian-Triassic extinction](event:7). Massive volcanic eruptions in Siberia likely triggered runaway climate change that wiped out most species on Earth.",
-			"fr": "Dernière série du [Permien](period:36), qui s'achève par la catastrophique [extinction Permien-Trias](event:7). D'immenses éruptions volcaniques en Sibérie déclenchent probablement un changement climatique incontrôlé qui élimine la plupart des espèces sur Terre."
+			"en": "The final series of the [Permian](period:36), ending with the catastrophic [Permian-Triassic extinction](event:7). [Massive volcanic eruptions in Siberia](event:48) likely triggered runaway climate change that wiped out most species on Earth.",
+			"fr": "Dernière série du [Permien](period:36), qui s'achève par la catastrophique [extinction Permien-Trias](event:7). D'[immenses éruptions volcaniques en Sibérie](event:48) déclenchent probablement un changement climatique incontrôlé qui élimine la plupart des espèces sur Terre."
 		},
 		"color": "#FBA794",
 		"sources": [
@@ -1384,8 +1384,8 @@
 			"fr": "Trias inférieur"
 		},
 		"description": {
-			"en": "The opening epoch of the [Triassic](period:37), when life slowly recovered from the worst mass extinction in Earth's history. Harsh, hot conditions dominated as opportunistic reptiles and amphibians began to repopulate devastated ecosystems.",
-			"fr": "Première époque du [Trias](period:37), durant laquelle la vie reprend lentement après la pire extinction de masse de l'histoire de la Terre. Des conditions chaudes et rudes dominent tandis que reptiles et amphibiens opportunistes repeuplent les écosystèmes dévastés."
+			"en": "The opening epoch of the [Triassic](period:37), when life slowly recovered from the [worst mass extinction in Earth's history](event:7). Harsh, hot conditions dominated as opportunistic reptiles and amphibians began to repopulate devastated ecosystems.",
+			"fr": "Première époque du [Trias](period:37), durant laquelle la vie reprend lentement après la [pire extinction de masse de l'histoire de la Terre](event:7). Des conditions chaudes et rudes dominent tandis que reptiles et amphibiens opportunistes repeuplent les écosystèmes dévastés."
 		},
 		"color": "#983999",
 		"sources": [
@@ -1436,8 +1436,8 @@
 			"fr": "Trias supérieur"
 		},
 		"description": {
-			"en": "The final epoch of the [Triassic](period:37), when dinosaurs grew larger and more diverse while the supercontinent Pangea began to rift apart. It ended with another mass extinction that cleared the way for dinosaur dominance in the [Jurassic](period:38).",
-			"fr": "Dernière époque du [Trias](period:37), durant laquelle les dinosaures grossissent et se diversifient tandis que le supercontinent [Pangée](event:27) commence à se fragmenter. Elle s'achève par une extinction de masse qui ouvre la voie à la domination des dinosaures au [Jurassique](period:38)."
+			"en": "The final epoch of the [Triassic](period:37), when dinosaurs grew larger and more diverse while the supercontinent [Pangea](event:27) began to rift apart. It ended with another [mass extinction](event:104) that cleared the way for dinosaur dominance in the [Jurassic](period:38).",
+			"fr": "Dernière époque du [Trias](period:37), durant laquelle les dinosaures grossissent et se diversifient tandis que le supercontinent [Pangée](event:27) commence à se fragmenter. Elle s'achève par une [extinction de masse](event:104) qui ouvre la voie à la domination des dinosaures au [Jurassique](period:38)."
 		},
 		"color": "#BD8CC3",
 		"sources": [
@@ -1632,8 +1632,8 @@
 			"fr": "Oligocène"
 		},
 		"description": {
-			"en": "The final epoch of the [Paleogene](period:40), when the climate cooled and Antarctica developed its first ice sheets. Grasslands expanded and early apes appeared in Africa as modern continental ecosystems took shape.",
-			"fr": "Dernière époque du [Paléogène](period:40), durant laquelle le climat se refroidit et l'Antarctique développe ses premières calottes glaciaires. Les prairies s'étendent et les premiers singes apparaissent en Afrique tandis que les écosystèmes continentaux modernes prennent forme."
+			"en": "The final epoch of the [Paleogene](period:40), when the climate cooled and Antarctica developed its [first ice sheets](event:169). Grasslands expanded and [early apes](event:288) appeared in Africa as modern continental ecosystems took shape.",
+			"fr": "Dernière époque du [Paléogène](period:40), durant laquelle le climat se refroidit et l'Antarctique développe ses [premières calottes glaciaires](event:169). Les prairies s'étendent et les [premiers singes](event:288) apparaissent en Afrique tandis que les écosystèmes continentaux modernes prennent forme."
 		},
 		"color": "#FEC07A",
 		"sources": [
@@ -1684,8 +1684,8 @@
 			"fr": "Pliocène"
 		},
 		"description": {
-			"en": "The final epoch of the [Neogene](period:41), when the climate cooled further and the Panama land bridge connected the Americas. Early hominins like Australopithecus walked upright in Africa as ice ages approached.",
-			"fr": "Dernière époque du [Néogène](period:41), durant laquelle le climat se refroidit davantage et l'isthme de Panama relie les Amériques. Des hominines primitifs comme Australopithecus marchent debout en Afrique à l'approche des âges glaciaires."
+			"en": "The final epoch of the [Neogene](period:41), when the climate cooled further and the [Panama land bridge](event:55) connected the Americas. Early hominins like Australopithecus walked upright in Africa as ice ages approached.",
+			"fr": "Dernière époque du [Néogène](period:41), durant laquelle le climat se refroidit davantage et l'[isthme de Panama](event:55) relie les Amériques. Des hominines primitifs comme Australopithecus marchent debout en Afrique à l'approche des âges glaciaires."
 		},
 		"color": "#FFFF99",
 		"sources": [

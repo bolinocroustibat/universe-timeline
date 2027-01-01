@@ -61,8 +61,8 @@
 			"fr": "Premières supernovae et formation des éléments lourds"
 		},
 		"description": {
-			"en": "The first massive stars explode as supernovae, creating the first heavy elements like carbon, oxygen, and iron. These elements are scattered into space, enriching the interstellar medium for future generations of stars. These stars live only 2 to 5 million years: the first supernovae follow the first stars by a few million years, and their date is as uncertain as theirs.",
-			"fr": "Les premières étoiles massives explosent en supernovae, créant les premiers éléments lourds comme le carbone, l'oxygène et le fer. Ces éléments sont dispersés dans l'espace, enrichissant le milieu interstellaire pour les générations futures d'étoiles. Ces étoiles ne vivent que 2 à 5 millions d'années : les premières supernovae suivent l'allumage des premières étoiles de quelques millions d'années, et leur date est aussi incertaine que la leur."
+			"en": "The first massive stars explode as supernovae, creating the first heavy elements like carbon, oxygen, and iron. These elements are scattered into space, enriching the interstellar medium for future generations of stars. These stars live only 2 to 5 million years: the first supernovae follow [the first stars](event:2) by a few million years, and their date is as uncertain as theirs.",
+			"fr": "Les premières étoiles massives explosent en supernovae, créant les premiers éléments lourds comme le carbone, l'oxygène et le fer. Ces éléments sont dispersés dans l'espace, enrichissant le milieu interstellaire pour les générations futures d'étoiles. Ces étoiles ne vivent que 2 à 5 millions d'années : les premières supernovae suivent l'[allumage des premières étoiles](event:2) de quelques millions d'années, et leur date est aussi incertaine que la leur."
 		},
 		"sources": [
 			{
@@ -121,8 +121,8 @@
 			"fr": "Réionisation de l'univers"
 		},
 		"description": {
-			"en": "The intense radiation from the first stars and galaxies ionizes the neutral hydrogen gas that fills the universe. The gas between galaxies becomes a plasma again, which stays transparent because the expansion has spread it thin. It begins with the first stars, between about 150 and 250 million years after the [Big Bang](event:1) depending on the estimate, and ends around 1 billion years.",
-			"fr": "Le rayonnement intense des premières étoiles et galaxies ionise le gaz d'hydrogène neutre qui remplit l'univers. Le gaz entre les galaxies redevient un plasma, qui reste transparent car l'expansion l'a dilué. Elle commence avec les premières étoiles, entre environ 150 et 250 millions d'années après le Big Bang selon les estimations, et s'achève vers 1 milliard d'années."
+			"en": "The intense radiation from the [first stars](event:2) and galaxies ionizes the neutral hydrogen gas that fills the universe. The gas between galaxies becomes a plasma again, which stays transparent because the expansion has spread it thin. It begins with the first stars, between about 150 and 250 million years after the [Big Bang](event:1) depending on the estimate, and ends around 1 billion years.",
+			"fr": "Le rayonnement intense des [premières étoiles](event:2) et galaxies ionise le gaz d'hydrogène neutre qui remplit l'univers. Le gaz entre les galaxies redevient un plasma, qui reste transparent car l'expansion l'a dilué. Elle commence avec les premières étoiles, entre environ 150 et 250 millions d'années après le [Big Bang](event:1) selon les estimations, et s'achève vers 1 milliard d'années."
 		},
 		"sources": [
 			{
@@ -146,8 +146,8 @@
 			"fr": "Formation des étoiles de Population II"
 		},
 		"description": {
-			"en": "The second generation of stars begins forming from gas enriched with heavy elements from the first supernovae. These stars have longer lifespans and are more similar to the stars we see today in our galaxy.",
-			"fr": "La deuxième génération d'étoiles commence à se former à partir de gaz enrichi en éléments lourds des premières supernovae. Ces étoiles ont une durée de vie plus longue et sont plus similaires aux étoiles que nous voyons aujourd'hui dans notre galaxie."
+			"en": "The second generation of stars begins forming from gas enriched with heavy elements from the [first supernovae](event:76). These stars have longer lifespans and are more similar to the stars we see today in our galaxy.",
+			"fr": "La deuxième génération d'étoiles commence à se former à partir de gaz enrichi en éléments lourds des [premières supernovae](event:76). Ces étoiles ont une durée de vie plus longue et sont plus similaires aux étoiles que nous voyons aujourd'hui dans notre galaxie."
 		},
 		"sources": [
 			{
@@ -404,8 +404,8 @@
 			"fr": "Extinction du Permien-Trias"
 		},
 		"description": {
-			"en": "The largest mass extinction in Earth's history unfolds, known as the 'Great Dying.' Massive volcanic eruptions in Siberia trigger catastrophic climate change, wiping out about 80% of marine species and 70% of terrestrial vertebrates.",
-			"fr": "La plus grande extinction de masse de l'histoire de la Terre se déroule, connue sous le nom de 'Grande Mort.' D'énormes éruptions volcaniques en Sibérie déclenchent un changement climatique catastrophique, éliminant environ 80% des espèces marines et 70% des vertébrés terrestres."
+			"en": "The largest mass extinction in Earth's history unfolds, known as the 'Great Dying.' [Massive volcanic eruptions in Siberia](event:48) trigger catastrophic climate change, wiping out about 80% of marine species and 70% of terrestrial vertebrates.",
+			"fr": "La plus grande extinction de masse de l'histoire de la Terre se déroule, connue sous le nom de 'Grande Mort.' D'[énormes éruptions volcaniques en Sibérie](event:48) déclenchent un changement climatique catastrophique, éliminant environ 80% des espèces marines et 70% des vertébrés terrestres."
 		},
 		"sources": [
 			{
@@ -443,8 +443,8 @@
 			"fr": "Âge des dinosaures"
 		},
 		"description": {
-			"en": "Dinosaurs evolve from archosaur reptiles in the Middle or early Late [Triassic](period:37), as small bipedal predators. After the [Triassic–Jurassic extinction](event:104) they become the ruling land vertebrates, from the giant sauropods of the [Jurassic](period:38) to Tyrannosaurus and [Triceratops](event:248) at the end of the [Cretaceous](period:39). Their reign of about 170 million years ends with the [Cretaceous–Paleogene extinction](event:23); only birds, their descendants, survive.",
-			"fr": "Les dinosaures évoluent à partir de reptiles archosaures au [Trias moyen](period:67) ou au début du [Trias supérieur](period:68), sous la forme de petits prédateurs bipèdes. Après l'[extinction du Trias-Jurassique](event:104), ils deviennent les vertébrés terrestres dominants, des sauropodes géants du [Jurassique](period:38) jusqu'au Tyrannosaurus et au [Triceratops](event:248) de la fin du [Crétacé](period:39). Leur règne d'environ 170 millions d'années s'achève avec l'[extinction Crétacé-Paléogène](event:23) ; seuls les oiseaux, leurs descendants, survivent."
+			"en": "Dinosaurs evolve from archosaur reptiles in the Middle or early [Late Triassic](period:68), as small bipedal predators. After the [Triassic–Jurassic extinction](event:104) they become the ruling land vertebrates, from the giant sauropods of the [Jurassic](period:38) to [Tyrannosaurus](event:165) and [Triceratops](event:248) at the end of the [Cretaceous](period:39). Their reign of about 170 million years ends with the [Cretaceous–Paleogene extinction](event:23); only birds, their descendants, survive.",
+			"fr": "Les dinosaures évoluent à partir de reptiles archosaures au [Trias moyen](period:67) ou au début du [Trias supérieur](period:68), sous la forme de petits prédateurs bipèdes. Après l'[extinction du Trias-Jurassique](event:104), ils deviennent les vertébrés terrestres dominants, des sauropodes géants du [Jurassique](period:38) jusqu'au [Tyrannosaurus](event:165) et au [Triceratops](event:248) de la fin du [Crétacé](period:39). Leur règne d'environ 170 millions d'années s'achève avec l'[extinction Crétacé-Paléogène](event:23) ; seuls les oiseaux, leurs descendants, survivent."
 		},
 		"sources": [
 			{
@@ -843,8 +843,8 @@
 			"fr": "Extinction Crétacé-Paléogène"
 		},
 		"description": {
-			"en": "About 66 million years ago, an asteroid roughly 10 km wide strikes Chicxulub, in the Yucatán, while the Deccan Traps erupt in India. About three quarters of species disappear, including all non-avian dinosaurs. Birds, the descendants of dinosaurs, survive, and mammals diversify in the space left free.",
-			"fr": "Il y a environ 66 millions d'années, un astéroïde d'une dizaine de kilomètres percute Chicxulub, dans le Yucatán, tandis que les trapps du Deccan entrent en éruption en Inde. Environ trois quarts des espèces disparaissent, dont tous les dinosaures non aviens. Les oiseaux, descendants des dinosaures, survivent, et les mammifères se diversifient dans l'espace laissé libre."
+			"en": "About 66 million years ago, an asteroid roughly 10 km wide strikes Chicxulub, in the Yucatán, while the [Deccan Traps](event:166) erupt in India. About three quarters of species disappear, including all non-avian dinosaurs. Birds, the descendants of dinosaurs, survive, and mammals diversify in the space left free.",
+			"fr": "Il y a environ 66 millions d'années, un astéroïde d'une dizaine de kilomètres percute Chicxulub, dans le Yucatán, tandis que les [trapps du Deccan](event:166) entrent en éruption en Inde. Environ trois quarts des espèces disparaissent, dont tous les dinosaures non aviens. Les oiseaux, descendants des dinosaures, survivent, et les mammifères se diversifient dans l'espace laissé libre."
 		},
 		"sources": [
 			{
@@ -882,7 +882,7 @@
 			"fr": "Gondwana, le paléocontinent disparu"
 		},
 		"description": {
-			"en": "Gondwana was a supercontinent formed at the very end of the [Neoproterozoic](period:7). We distinguish between [Paleozoic](period:28) Gondwana and [Mesozoic](period:29) Gondwana. Between the two, Gondwana was part of the supercontinent [Pangaea](event:27). It starts to break up in the Early [Jurassic](period:38).",
+			"en": "Gondwana was a supercontinent formed at the very end of the [Neoproterozoic](period:7). We distinguish between [Paleozoic](period:28) Gondwana and [Mesozoic](period:29) Gondwana. Between the two, Gondwana was part of the supercontinent [Pangaea](event:27). It starts to break up in the [Early Jurassic](period:69).",
 			"fr": "Le Gondwana est un supercontinent formé tout à la fin du [Néoprotérozoïque](period:7). On distingue le Gondwana du [Paléozoïque](period:28) et celui du [Mésozoïque](period:29). Entre les deux, le Gondwana a fait partie du supercontinent [Pangée](event:27). Il commence à se fracturer au [Jurassique inférieur](period:69)."
 		},
 		"sources": [
@@ -955,8 +955,8 @@
 			"fr": "Pangée"
 		},
 		"description": {
-			"en": "The supercontinent Pangaea brings together almost all landmasses, from its assembly in the [Carboniferous](period:35) until it starts to break up at the beginning of the [Jurassic](period:38), separating Laurasia and Gondwana.",
-			"fr": "Le supercontinent Pangée rassemble presque toutes les terres émergées, de son assemblage au [Carbonifère](period:35) jusqu'au début de sa fragmentation au début du [Jurassique](period:38), qui sépare la Laurasie et le Gondwana."
+			"en": "The supercontinent Pangaea brings together almost all landmasses, from its assembly in the [Carboniferous](period:35) until it starts to break up at the beginning of the [Jurassic](period:38), separating Laurasia and [Gondwana](event:24).",
+			"fr": "Le supercontinent Pangée rassemble presque toutes les terres émergées, de son assemblage au [Carbonifère](period:35) jusqu'au début de sa fragmentation au début du [Jurassique](period:38), qui sépare la Laurasie et le [Gondwana](event:24)."
 		},
 		"sources": [
 			{
@@ -989,8 +989,8 @@
 			"fr": "Premiers mammifères"
 		},
 		"description": {
-			"en": "The first mammals, or their closest relatives, appear in the Late [Triassic](period:37), descended from cynodonts, synapsids long mistaken for reptiles. Small, furry and probably nocturnal, they live in the shadow of dinosaurs for more than 150 million years.",
-			"fr": "Les premiers mammifères, ou leurs plus proches parents, apparaissent à la fin du [Trias](period:37), descendants des cynodontes, des synapsides longtemps pris pour des reptiles. Petits, couverts de poils et probablement nocturnes, ils vivent dans l'ombre des dinosaures pendant plus de 150 millions d'années."
+			"en": "The first mammals, or their closest relatives, appear in the [Late Triassic](period:68), descended from cynodonts, synapsids long mistaken for reptiles. Small, furry and probably nocturnal, they live in the shadow of [dinosaurs](event:8) for more than 150 million years.",
+			"fr": "Les premiers mammifères, ou leurs plus proches parents, apparaissent à la fin du [Trias](period:37), descendants des cynodontes, des synapsides longtemps pris pour des reptiles. Petits, couverts de poils et probablement nocturnes, ils vivent dans l'ombre des [dinosaures](event:8) pendant plus de 150 millions d'années."
 		},
 		"sources": [
 			{
@@ -1018,7 +1018,7 @@
 			"fr": "Archaeopteryx"
 		},
 		"description": {
-			"en": "Archaeopteryx, long considered the first bird, lives in the Late [Jurassic](period:38). Older bird-like dinosaurs have since been found.",
+			"en": "Archaeopteryx, long considered the first bird, lives in the [Late Jurassic](period:71). Older bird-like dinosaurs have since been found.",
 			"fr": "Archaeopteryx, longtemps considéré comme le premier oiseau, vit à la fin du [Jurassique](period:38). Des dinosaures plus anciens proches des oiseaux ont depuis été découverts."
 		},
 		"sources": [
@@ -1052,7 +1052,7 @@
 			"fr": "Origine des primates"
 		},
 		"description": {
-			"en": "Primates, the group that will include humans, arise from small mammals. Molecular clocks place their origin in the Late [Cretaceous](period:39), but the oldest fossils of true primates are only about 57 million years old.",
+			"en": "Primates, the group that will include humans, arise from small mammals. Molecular clocks place their origin in the [Late Cretaceous](period:73), but the oldest fossils of true primates are only about 57 million years old.",
 			"fr": "Les primates, le groupe auquel appartiendront les humains, apparaissent à partir de petits mammifères. Les horloges moléculaires situent leur origine à la fin du [Crétacé](period:39), mais les plus anciens fossiles de vrais primates n'ont qu'environ 57 millions d'années."
 		},
 		"sources": [
@@ -1199,8 +1199,8 @@
 			"fr": "Homo erectus"
 		},
 		"description": {
-			"en": "Homo erectus, with a body close to ours, appears in Africa about 2 million years ago: a child's skull from Drimolen, in South Africa, 2.04 to 1.95 million years old, is its earliest known fossil. It is the first hominin known outside Africa, at Dmanisi in Georgia 1.8 million years ago, then as far as China and Java. It makes Acheulean hand axes, and some of its sites show the earliest likely use of fire, about a million years ago. Its last known fossils, skull caps from Ngandong in Java, are 117,000 to 108,000 years old: this long-lived species was still there long after [Neanderthals](event:107) and Homo sapiens had appeared.",
-			"fr": "Homo erectus, au corps proche du nôtre, apparaît en Afrique il y a environ 2 millions d'années : le crâne d'un enfant trouvé à Drimolen, en Afrique du Sud, vieux de 1,95 à 2,04 millions d'années, est son plus ancien fossile connu. C'est le premier hominine connu hors d'Afrique, à Dmanissi en Géorgie il y a 1,8 million d'années, puis jusqu'en Chine et à Java. Il taille des bifaces acheuléens, et certains de ses sites montrent le plus ancien usage probable du feu, il y a environ un million d'années. Ses derniers fossiles connus, des calottes crâniennes de Ngandong à Java, ont entre 117 000 et 108 000 ans : cette espèce si durable vivait encore bien après l'apparition des [Néandertaliens](event:107) et d'Homo sapiens."
+			"en": "Homo erectus, with a body close to ours, appears in Africa about 2 million years ago: a child's skull from Drimolen, in South Africa, 2.04 to 1.95 million years old, is its earliest known fossil. It is the first hominin known outside Africa, at Dmanisi in Georgia 1.8 million years ago, then as far as China and Java. It makes Acheulean hand axes, and some of its sites show the [earliest likely use of fire](event:133), about a million years ago. Its last known fossils, skull caps from Ngandong in Java, are 117,000 to 108,000 years old: this long-lived species was still there long after [Neanderthals](event:107) and [Homo sapiens](event:35) had appeared.",
+			"fr": "Homo erectus, au corps proche du nôtre, apparaît en Afrique il y a environ 2 millions d'années : le crâne d'un enfant trouvé à Drimolen, en Afrique du Sud, vieux de 1,95 à 2,04 millions d'années, est son plus ancien fossile connu. C'est le premier hominine connu hors d'Afrique, à Dmanissi en Géorgie il y a 1,8 million d'années, puis jusqu'en Chine et à Java. Il taille des bifaces acheuléens, et certains de ses sites montrent le [plus ancien usage probable du feu](event:133), il y a environ un million d'années. Ses derniers fossiles connus, des calottes crâniennes de Ngandong à Java, ont entre 117 000 et 108 000 ans : cette espèce si durable vivait encore bien après l'apparition des [Néandertaliens](event:107) et d'[Homo sapiens](event:35)."
 		},
 		"sources": [
 			{
@@ -1323,8 +1323,8 @@
 			"fr": "Dernière période glaciaire"
 		},
 		"description": {
-			"en": "Ice sheets cover much of the northern hemisphere. It ends with the retreat of glaciers and climate warming at the close of the Younger Dryas.",
-			"fr": "Des calottes glaciaires couvrent une grande partie de l'hémisphère nord. Elle s'achève avec le retrait des glaciers et le réchauffement, à la fin du Dryas récent."
+			"en": "Ice sheets cover much of the northern hemisphere. It ends with the retreat of glaciers and climate warming at the close of the [Younger Dryas](event:59).",
+			"fr": "Des calottes glaciaires couvrent une grande partie de l'hémisphère nord. Elle s'achève avec le retrait des glaciers et le réchauffement, à la fin du [Dryas récent](event:59)."
 		},
 		"sources": [
 			{
@@ -1630,8 +1630,8 @@
 			"fr": "Formation de l'océan Indien"
 		},
 		"description": {
-			"en": "As Gondwana breaks up, India, still joined to Madagascar, separates from Antarctica and Australia. The ocean opening between them becomes the Indian Ocean. India then drifts north, at times by more than 15 cm a year, one of the fastest plate movements known.",
-			"fr": "Lors de la dislocation du Gondwana, l'Inde, encore soudée à Madagascar, se sépare de l'Antarctique et de l'Australie. L'océan qui s'ouvre entre elles devient l'océan Indien. L'Inde dérive ensuite vers le nord, parfois à plus de 15 cm par an, l'un des mouvements de plaque les plus rapides connus."
+			"en": "As [Gondwana](event:24) breaks up, India, still joined to Madagascar, separates from Antarctica and Australia. The ocean opening between them becomes the Indian Ocean. India then drifts north, at times by more than 15 cm a year, one of the fastest plate movements known.",
+			"fr": "Lors de la dislocation du [Gondwana](event:24), l'Inde, encore soudée à Madagascar, se sépare de l'Antarctique et de l'Australie. L'océan qui s'ouvre entre elles devient l'océan Indien. L'Inde dérive ensuite vers le nord, parfois à plus de 15 cm par an, l'un des mouvements de plaque les plus rapides connus."
 		},
 		"sources": [
 			{
@@ -2143,8 +2143,8 @@
 			"fr": "Supernova SN 1987A"
 		},
 		"description": {
-			"en": "On 23 February 1987, a star explodes in the Large Magellanic Cloud, about 168,000 light-years away, the closest supernova seen since Kepler's. A few hours before its light, detectors in Japan and the United States catch a burst of neutrinos, the first ever detected from outside the solar system.",
-			"fr": "Le 23 février 1987, une étoile explose dans le Grand Nuage de Magellan, à environ 168 000 années-lumière, la supernova la plus proche observée depuis celle de Kepler. Quelques heures avant sa lumière, des détecteurs au Japon et aux États-Unis captent une bouffée de neutrinos, les premiers jamais détectés en dehors du système solaire."
+			"en": "On 23 February 1987, a star explodes in the Large Magellanic Cloud, about 168,000 light-years away, the closest supernova seen since [Kepler's](event:251). A few hours before its light, detectors in Japan and the United States catch a burst of neutrinos, the first ever detected from outside the solar system.",
+			"fr": "Le 23 février 1987, une étoile explose dans le Grand Nuage de Magellan, à environ 168 000 années-lumière, la supernova la plus proche observée depuis [celle de Kepler](event:251). Quelques heures avant sa lumière, des détecteurs au Japon et aux États-Unis captent une bouffée de neutrinos, les premiers jamais détectés en dehors du système solaire."
 		},
 		"sources": [
 			{
@@ -2254,8 +2254,8 @@
 			"fr": "Âge du bronze au Proche-Orient"
 		},
 		"description": {
-			"en": "Bronze tools and weapons spread, alongside the first cities, states and writing. It ends with the collapse of the Late Bronze Age.",
-			"fr": "Les outils et les armes en bronze se diffusent, avec les premières villes, les premiers États et l'écriture. Il s'achève avec l'effondrement de l'âge du bronze récent."
+			"en": "Bronze tools and weapons spread, alongside the first cities, states and writing. It ends with the [collapse of the Late Bronze Age](event:175).",
+			"fr": "Les outils et les armes en bronze se diffusent, avec les premières villes, les premiers États et l'écriture. Il s'achève avec l'[effondrement de l'âge du bronze récent](event:175)."
 		},
 		"sources": [
 			{
@@ -2278,7 +2278,7 @@
 		},
 		"description": {
 			"en": "Iron replaces bronze for tools and weapons after the [Late Bronze Age collapse](event:175). It traditionally ends with the founding of the Achaemenid Empire.",
-			"fr": "Le fer remplace le bronze pour les outils et les armes après l'effondrement de l'âge du bronze. Il s'achève traditionnellement avec la fondation de l'Empire achéménide."
+			"fr": "Le fer remplace le bronze pour les outils et les armes après l'[effondrement de l'âge du bronze](event:175). Il s'achève traditionnellement avec la fondation de l'Empire achéménide."
 		},
 		"sources": [
 			{
@@ -2337,7 +2337,7 @@
 		},
 		"description": {
 			"en": "After the lepton epoch, the energy of the universe is dominated by light. Matter is an opaque plasma of nuclei and electrons that constantly scatter photons. Its date is given relative to the [Big Bang](event:1), whose own date is known to ± 20 million years.",
-			"fr": "Après l'ère des leptons, l'énergie de l'univers est dominée par la lumière. La matière est un plasma opaque de noyaux et d'électrons qui diffusent sans cesse les photons. Sa date est donnée par rapport au Big Bang, lui-même daté à ± 20 millions d'années près."
+			"fr": "Après l'ère des leptons, l'énergie de l'univers est dominée par la lumière. La matière est un plasma opaque de noyaux et d'électrons qui diffusent sans cesse les photons. Sa date est donnée par rapport au [Big Bang](event:1), lui-même daté à ± 20 millions d'années près."
 		},
 		"sources": [
 			{
@@ -2358,7 +2358,7 @@
 		},
 		"description": {
 			"en": "Electrons and nuclei combine into neutral atoms (recombination) and light travels freely for the first time. This light, emitted about 380,000 years after the [Big Bang](event:1), is still seen today as the cosmic microwave background. Its date is given relative to the Big Bang, whose own date is known to ± 20 million years.",
-			"fr": "Électrons et noyaux s'assemblent en atomes neutres (recombinaison) et la lumière circule librement pour la première fois. Cette lumière, émise environ 380 000 ans après le Big Bang, s'observe encore aujourd'hui : c'est le fond diffus cosmologique. Sa date est donnée par rapport au Big Bang, lui-même daté à ± 20 millions d'années près."
+			"fr": "Électrons et noyaux s'assemblent en atomes neutres (recombinaison) et la lumière circule librement pour la première fois. Cette lumière, émise environ 380 000 ans après le [Big Bang](event:1), s'observe encore aujourd'hui : c'est le fond diffus cosmologique. Sa date est donnée par rapport au Big Bang, lui-même daté à ± 20 millions d'années près."
 		},
 		"sources": [
 			{
@@ -2393,8 +2393,8 @@
 			"fr": "Âges sombres"
 		},
 		"description": {
-			"en": "The universe is transparent but there is no star yet: only the fading glow of the cosmic microwave background. They fade as the first stars light up, a few hundred million years after the [Big Bang](event:1), and only end fully with reionization, around 1 billion years. Its date is given relative to the Big Bang, whose own date is known to ± 20 million years.",
-			"fr": "L'univers est transparent mais aucune étoile ne brille encore : seule la lueur déclinante du fond diffus cosmologique. Ils s'estompent quand s'allument les premières étoiles, quelques centaines de millions d'années après le Big Bang, et ne s'achèvent tout à fait qu'avec la réionisation, vers 1 milliard d'années. Sa date est donnée par rapport au Big Bang, lui-même daté à ± 20 millions d'années près."
+			"en": "The universe is transparent but there is no star yet: only the fading glow of the [cosmic microwave background](event:90). They fade as [the first stars light up](event:2), a few hundred million years after the [Big Bang](event:1), and only end fully with [reionization](event:78), around 1 billion years. Its date is given relative to the Big Bang, whose own date is known to ± 20 million years.",
+			"fr": "L'univers est transparent mais aucune étoile ne brille encore : seule la lueur déclinante du [fond diffus cosmologique](event:90). Ils s'estompent quand [s'allument les premières étoiles](event:2), quelques centaines de millions d'années après le [Big Bang](event:1), et ne s'achèvent tout à fait qu'avec la [réionisation](event:78), vers 1 milliard d'années. Sa date est donnée par rapport au Big Bang, lui-même daté à ± 20 millions d'années près."
 		},
 		"sources": [
 			{
@@ -2452,7 +2452,7 @@
 		},
 		"description": {
 			"en": "A zircon crystal found in the Jack Hills of Western Australia is dated 4.404 billion years, ± 8 million years. Its chemistry suggests that a solid crust, and perhaps liquid water, already existed only 150 million years after Earth formed.",
-			"fr": "Un cristal de zircon découvert dans les Jack Hills, en Australie-Occidentale, est daté de 4,404 milliards d'années, à ± 8 millions d'années près. Sa composition suggère qu'une croûte solide, et peut-être de l'eau liquide, existaient déjà 150 millions d'années seulement après la formation de la Terre."
+			"fr": "Un cristal de zircon découvert dans les Jack Hills, en Australie-Occidentale, est daté de 4,404 milliards d'années, à ± 8 millions d'années près. Sa composition suggère qu'une croûte solide, et peut-être de l'eau liquide, existaient déjà 150 millions d'années seulement après la [formation de la Terre](event:3)."
 		},
 		"sources": [
 			{
@@ -2710,8 +2710,8 @@
 			"fr": "Premiers insectes"
 		},
 		"description": {
-			"en": "Rhyniognatha, found in the Rhynie chert of Scotland and about 400 million years old, has long been regarded as the oldest known insect, although a 2017 study suggests it may be a centipede. Molecular clocks place the origin of insects even earlier.",
-			"fr": "Rhyniognatha, découvert dans le chert de Rhynie en Écosse et âgé d'environ 400 millions d'années, est longtemps considéré comme le plus ancien insecte connu, même si une étude de 2017 suggère qu'il pourrait s'agir d'un mille-pattes. Les horloges moléculaires placent l'origine des insectes encore plus tôt."
+			"en": "Rhyniognatha, found in the [Rhynie chert](event:219) of Scotland and about 400 million years old, has long been regarded as the oldest known insect, although a 2017 study suggests it may be a centipede. Molecular clocks place the origin of insects even earlier.",
+			"fr": "Rhyniognatha, découvert dans le [chert de Rhynie](event:219) en Écosse et âgé d'environ 400 millions d'années, est longtemps considéré comme le plus ancien insecte connu, même si une étude de 2017 suggère qu'il pourrait s'agir d'un mille-pattes. Les horloges moléculaires placent l'origine des insectes encore plus tôt."
 		},
 		"sources": [
 			{
@@ -2756,8 +2756,8 @@
 			"fr": "Extinction du Trias-Jurassique"
 		},
 		"description": {
-			"en": "The fourth great mass extinction, 201.4 million years ago, is linked to the eruptions of the Central Atlantic Magmatic Province. It wipes out many marine species and large land reptiles, leaving dinosaurs to dominate the [Jurassic](period:38).",
-			"fr": "La quatrième grande extinction de masse, il y a 201,4 millions d'années, est liée aux éruptions de la province magmatique centre-atlantique. Elle anéantit de nombreuses espèces marines et de grands reptiles terrestres, laissant les dinosaures dominer le [Jurassique](period:38)."
+			"en": "The fourth great mass extinction, 201.4 million years ago, is linked to the [eruptions of the Central Atlantic Magmatic Province](event:49). It wipes out many marine species and large land reptiles, leaving dinosaurs to dominate the [Jurassic](period:38).",
+			"fr": "La quatrième grande extinction de masse, il y a 201,4 millions d'années, est liée aux [éruptions de la province magmatique centre-atlantique](event:49). Elle anéantit de nombreuses espèces marines et de grands reptiles terrestres, laissant les dinosaures dominer le [Jurassique](period:38)."
 		},
 		"sources": [
 			{
@@ -3671,8 +3671,8 @@
 			"fr": "Galilée tourne sa lunette vers le ciel"
 		},
 		"description": {
-			"en": "From late 1609, Galileo observes the sky with a telescope he improved himself. In 1610, Sidereus Nuncius describes the mountains of the Moon, countless stars in the Milky Way and four moons orbiting Jupiter. Then the phases of Venus give strong support to Copernicus' heliocentrism.",
-			"fr": "À partir de la fin de 1609, Galilée observe le ciel avec une lunette qu'il a lui-même améliorée. En 1610, le Sidereus Nuncius décrit les montagnes de la Lune, d'innombrables étoiles dans la Voie lactée et quatre lunes en orbite autour de Jupiter. Les phases de Vénus apportent ensuite un appui de poids à l'héliocentrisme de Copernic."
+			"en": "From late 1609, Galileo observes the sky with a telescope he improved himself. In 1610, Sidereus Nuncius describes the mountains of the Moon, countless stars in the Milky Way and four moons orbiting Jupiter. Then the phases of Venus give strong support to [Copernicus' heliocentrism](event:116).",
+			"fr": "À partir de la fin de 1609, Galilée observe le ciel avec une lunette qu'il a lui-même améliorée. En 1610, le Sidereus Nuncius décrit les montagnes de la Lune, d'innombrables étoiles dans la Voie lactée et quatre lunes en orbite autour de Jupiter. Les phases de Vénus apportent ensuite un appui de poids à [l'héliocentrisme de Copernic](event:116)."
 		},
 		"sources": [
 			{
@@ -3989,7 +3989,7 @@
 		},
 		"description": {
 			"en": "Quasars are powered by gas falling onto a supermassive black hole, and the brightest outshine a galaxy like the Milky Way thousands of times. The most distant known, J1504+6252, found by Euclid and confirmed in 2026, shines 630 million years after the [Big Bang](event:1). Its black hole already weighs several hundred million Suns, which requires a massive seed or very fast early growth, an open question.",
-			"fr": "Les quasars sont alimentés par du gaz qui tombe sur un trou noir supermassif, et les plus brillants surpassent des milliers de fois une galaxie comme la Voie lactée. Le plus lointain connu, J1504+6252, repéré par Euclid et confirmé en 2026, brille 630 millions d'années après le big-bang. Son trou noir pèse déjà plusieurs centaines de millions de Soleils, ce qui suppose une graine très massive ou une croissance initiale très rapide, une question encore ouverte."
+			"fr": "Les quasars sont alimentés par du gaz qui tombe sur un trou noir supermassif, et les plus brillants surpassent des milliers de fois une galaxie comme la Voie lactée. Le plus lointain connu, J1504+6252, repéré par Euclid et confirmé en 2026, brille 630 millions d'années après le [big-bang](event:1). Son trou noir pèse déjà plusieurs centaines de millions de Soleils, ce qui suppose une graine très massive ou une croissance initiale très rapide, une question encore ouverte."
 		},
 		"sources": [
 			{
@@ -4031,7 +4031,7 @@
 		},
 		"description": {
 			"en": "MoM-z14, the most distant galaxy known, is seen about 280 million years after the [Big Bang](event:1), at a redshift of 14.44. Detected by the James Webb Space Telescope in 2025, it is about one percent the size of the Milky Way, yet remarkably bright. It overtook JADES-GS-z14-0, found in 2024. Such bright galaxies turn out to be more than ten times more common so early than expected before Webb.",
-			"fr": "MoM-z14, la galaxie la plus lointaine connue, est vue environ 280 millions d'années après le big-bang, à un décalage vers le rouge de 14,44. Détectée par le télescope spatial James Webb en 2025, elle fait environ un centième de la taille de la Voie lactée, mais elle est remarquablement brillante. Elle a détrôné JADES-GS-z14-0, découverte en 2024. Ces galaxies brillantes se révèlent plus de dix fois plus nombreuses si tôt qu'on ne le prévoyait avant Webb."
+			"fr": "MoM-z14, la galaxie la plus lointaine connue, est vue environ 280 millions d'années après le [big-bang](event:1), à un décalage vers le rouge de 14,44. Détectée par le télescope spatial James Webb en 2025, elle fait environ un centième de la taille de la Voie lactée, mais elle est remarquablement brillante. Elle a détrôné JADES-GS-z14-0, découverte en 2024. Ces galaxies brillantes se révèlent plus de dix fois plus nombreuses si tôt qu'on ne le prévoyait avant Webb."
 		},
 		"sources": [
 			{
@@ -4057,8 +4057,8 @@
 			"fr": "Formation de Jupiter"
 		},
 		"description": {
-			"en": "Jupiter is the first planet to form: isotopes in meteorites show that its core formed within about 1 million years of the start of the Solar System, and it reaches its final mass within 3 to 4 million years, while Earth takes tens of millions of years. Its early growth splits the disc of gas and dust in two, which may explain why the Solar System has no super-Earths. In the Grand Tack hypothesis, still debated, its migration toward the Sun and back would also have starved Mars of material.",
-			"fr": "Jupiter est la première planète formée : les isotopes des météorites montrent que son noyau s'est formé en environ 1 million d'années après le début du système solaire, et elle atteint sa masse finale en 3 à 4 millions d'années, quand la Terre met des dizaines de millions d'années. Sa croissance précoce coupe en deux le disque de gaz et de poussière, ce qui pourrait expliquer l'absence de super-Terres dans le système solaire. Selon l'hypothèse du Grand Tack, encore débattue, sa migration vers le Soleil puis en sens inverse aurait aussi privé Mars de matière."
+			"en": "Jupiter is the first planet to form: isotopes in meteorites show that its core formed within about 1 million years of [the start of the Solar System](event:81), and it reaches its final mass within 3 to 4 million years, while Earth takes tens of millions of years. Its early growth splits the disc of gas and dust in two, which may explain why the Solar System has no super-Earths. In the Grand Tack hypothesis, still debated, its migration toward the Sun and back would also have starved Mars of material.",
+			"fr": "Jupiter est la première planète formée : les isotopes des météorites montrent que son noyau s'est formé en environ 1 million d'années après le [début du système solaire](event:81), et elle atteint sa masse finale en 3 à 4 millions d'années, quand la Terre met des dizaines de millions d'années. Sa croissance précoce coupe en deux le disque de gaz et de poussière, ce qui pourrait expliquer l'absence de super-Terres dans le système solaire. Selon l'hypothèse du Grand Tack, encore débattue, sa migration vers le Soleil puis en sens inverse aurait aussi privé Mars de matière."
 		},
 		"sources": [
 			{
@@ -4237,7 +4237,7 @@
 			"fr": "Premiers ptérosaures, les premiers vertébrés volants"
 		},
 		"description": {
-			"en": "In the Late [Triassic](period:37), pterosaurs become the first vertebrates to evolve powered flight, long before birds and bats. Their wing is a membrane of skin and muscle stretched from a hugely lengthened fourth finger to the ankles, and the oldest known are already fully built for flight. They are not dinosaurs, but their closest relatives are small dinosaur cousins that ran on the ground, the lagerpetids. They die out 66 million years ago.",
+			"en": "In the [Late Triassic](period:68), pterosaurs become the first vertebrates to evolve powered flight, long before birds and bats. Their wing is a membrane of skin and muscle stretched from a hugely lengthened fourth finger to the ankles, and the oldest known are already fully built for flight. They are not dinosaurs, but their closest relatives are small dinosaur cousins that ran on the ground, the lagerpetids. They die out 66 million years ago.",
 			"fr": "À la fin du [Trias](period:37), les ptérosaures deviennent les premiers vertébrés à acquérir le vol battu, bien avant les oiseaux et les chauves-souris. Leur aile est une membrane de peau et de muscle tendue d'un quatrième doigt très allongé jusqu'aux chevilles, et les plus anciens connus sont déjà pleinement adaptés au vol. Ce ne sont pas des dinosaures, mais leurs plus proches parents sont de petits cousins des dinosaures qui couraient au sol, les lagerpétidés. Ils disparaissent il y a 66 millions d'années."
 		},
 		"sources": [
@@ -4565,8 +4565,8 @@
 			"fr": "Gneiss d'Acasta, plus anciennes roches connues"
 		},
 		"description": {
-			"en": "In the Northwest Territories of Canada, zircons date a granodiorite of the Acasta Gneiss to 4.031 billion years, ± 3 million years. These are the oldest well-dated rocks on Earth; an age of over 4.3 billion years proposed for the Nuvvuagittuq belt, in Quebec, remains disputed. They show that Earth was already producing granite-like crust.",
-			"fr": "Dans les Territoires du Nord-Ouest, au Canada, des zircons datent une granodiorite du gneiss d'Acasta de 4,031 milliards d'années, à 3 millions d'années près. Ce sont les plus anciennes roches bien datées de la Terre ; l'âge de plus de 4,3 milliards d'années proposé pour la ceinture de Nuvvuagittuq, au Québec, reste contesté. Elles montrent que la Terre produisait déjà une croûte proche du granite."
+			"en": "In the Northwest Territories of Canada, zircons date a granodiorite of the Acasta Gneiss to 4.031 billion years, ± 3 million years. These are the oldest well-dated rocks on Earth; an age of over 4.3 billion years proposed for the [Nuvvuagittuq belt](event:266), in Quebec, remains disputed. They show that Earth was already producing granite-like crust.",
+			"fr": "Dans les Territoires du Nord-Ouest, au Canada, des zircons datent une granodiorite du gneiss d'Acasta de 4,031 milliards d'années, à 3 millions d'années près. Ce sont les plus anciennes roches bien datées de la Terre ; l'âge de plus de 4,3 milliards d'années proposé pour la [ceinture de Nuvvuagittuq](event:266), au Québec, reste contesté. Elles montrent que la Terre produisait déjà une croûte proche du granite."
 		},
 		"sources": [
 			{
@@ -4603,7 +4603,7 @@
 			"fr": "Premiers poissons cartilagineux"
 		},
 		"description": {
-			"en": "Fossils from southern China, about 439 million years old, are the oldest undisputed remains of cartilaginous fishes, the group of sharks and rays. Older scales from the Late [Ordovician](period:32), 458 to 444 million years ago, look like theirs, but their classification remains uncertain. Shark-like forms such as Cladoselache appear in the [Devonian](period:34), and modern sharks only about 200 million years ago.",
+			"en": "Fossils from southern China, about 439 million years old, are the oldest undisputed remains of cartilaginous fishes, the group of sharks and rays. Older scales from the [Late Ordovician](period:53), 458 to 444 million years ago, look like theirs, but their classification remains uncertain. Shark-like forms such as Cladoselache appear in the [Devonian](period:34), and modern sharks only about 200 million years ago.",
 			"fr": "Des fossiles du sud de la Chine, vieux d'environ 439 millions d'années, sont les plus anciens restes incontestés de poissons cartilagineux, le groupe des requins et des raies. Des écailles plus anciennes, de l'[Ordovicien supérieur](period:53), il y a 458 à 444 millions d'années, ressemblent aux leurs, mais leur classification reste incertaine. Des formes proches des requins, comme Cladoselache, apparaissent au [Dévonien](period:34), et les requins modernes seulement il y a environ 200 millions d'années."
 		},
 		"sources": [
@@ -4708,8 +4708,8 @@
 			"fr": "Déluge de lave en Inde"
 		},
 		"description": {
-			"en": "In west-central India, floods of basalt lava, the Deccan Traps, pour out for 600,000 to 800,000 years, piling up layers more than 2 km thick over about 500,000 km². Most of the volume erupts in less than a million years, about three quarters of it after the Cretaceous–Paleogene boundary. The Chicxulub impact is now considered the main cause of the extinction; the eruptions' part in it is debated and, for most researchers, minor at most.",
-			"fr": "Dans le centre-ouest de l'Inde, des coulées de basalte, les trapps du Deccan, se répandent pendant 600 000 à 800 000 ans, empilant des couches de plus de 2 km d'épaisseur sur environ 500 000 km². L'essentiel du volume s'épanche en moins d'un million d'années, dont environ les trois quarts après la limite Crétacé-Paléogène. L'impact de Chicxulub est aujourd'hui considéré comme la cause principale de l'extinction ; le rôle des éruptions reste débattu et, pour la plupart des chercheurs, au plus secondaire."
+			"en": "In west-central India, floods of basalt lava, the Deccan Traps, pour out for 600,000 to 800,000 years, piling up layers more than 2 km thick over about 500,000 km². Most of the volume erupts in less than a million years, about three quarters of it after the Cretaceous–Paleogene boundary. The Chicxulub impact is now considered the main cause of the [extinction](event:23); the eruptions' part in it is debated and, for most researchers, minor at most.",
+			"fr": "Dans le centre-ouest de l'Inde, des coulées de basalte, les trapps du Deccan, se répandent pendant 600 000 à 800 000 ans, empilant des couches de plus de 2 km d'épaisseur sur environ 500 000 km². L'essentiel du volume s'épanche en moins d'un million d'années, dont environ les trois quarts après la limite Crétacé-Paléogène. L'impact de Chicxulub est aujourd'hui considéré comme la cause principale de l'[extinction](event:23) ; le rôle des éruptions reste débattu et, pour la plupart des chercheurs, au plus secondaire."
 		},
 		"sources": [
 			{
@@ -4751,8 +4751,8 @@
 			"fr": "Des cendres de supernovas tombent sur la Terre"
 		},
 		"description": {
-			"en": "Deep-sea crusts and sediments from all the major oceans hold atoms of iron-60, a radioactive isotope with a half-life of 2.6 million years, made by supernovae and massive stars. It fell on Earth between about 3.2 and 1.6 million years ago, and earlier between 8.7 and 6.5 million years ago, pointing to several explosions within about 300 light-years. The younger wave is linked to the Solar System's entry into the Local Bubble.",
-			"fr": "Des croûtes et des sédiments des grands fonds de tous les océans renferment des atomes de fer 60, un isotope radioactif d'une demi-vie de 2,6 millions d'années, produit par les supernovae et les étoiles massives. Il est tombé sur la Terre il y a environ 3,2 à 1,6 millions d'années, et plus tôt il y a 8,7 à 6,5 millions d'années, signe de plusieurs explosions à moins de 300 années-lumière environ. La vague la plus récente est liée à l'entrée du système solaire dans la Bulle locale."
+			"en": "Deep-sea crusts and sediments from all the major oceans hold atoms of iron-60, a radioactive isotope with a half-life of 2.6 million years, made by supernovae and massive stars. It fell on Earth between about 3.2 and 1.6 million years ago, and earlier between 8.7 and 6.5 million years ago, pointing to several explosions within about 300 light-years. The younger wave is linked to the Solar System's entry into the [Local Bubble](event:168).",
+			"fr": "Des croûtes et des sédiments des grands fonds de tous les océans renferment des atomes de fer 60, un isotope radioactif d'une demi-vie de 2,6 millions d'années, produit par les supernovae et les étoiles massives. Il est tombé sur la Terre il y a environ 3,2 à 1,6 millions d'années, et plus tôt il y a 8,7 à 6,5 millions d'années, signe de plusieurs explosions à moins de 300 années-lumière environ. La vague la plus récente est liée à l'entrée du système solaire dans la [Bulle locale](event:168)."
 		},
 		"sources": [
 			{
@@ -5153,8 +5153,8 @@
 			"fr": "Formation de Mars"
 		},
 		"description": {
-			"en": "Mars grows very fast: the decay of hafnium into tungsten, measured in Martian meteorites, shows that it reached about half its present size within about 2 million years of the birth of the Solar System, while the disc still held its gas. Models of planet formation struggle to explain why Mars is so small, about a tenth of Earth's mass. Its quick growth suggests it is a planetary embryo that escaped the giant collisions that went on building the Earth until the impact that formed the Moon, 50 to 150 million years after the start.",
-			"fr": "Mars grandit très vite : la désintégration du hafnium en tungstène, mesurée dans des météorites martiennes, montre qu'elle atteint environ la moitié de sa taille actuelle en quelque 2 millions d'années après la naissance du système solaire, quand le disque contient encore son gaz. Les modèles de formation des planètes peinent à expliquer la petite taille de Mars, environ un dixième de la masse de la Terre. Sa croissance rapide suggère qu'il s'agit d'un embryon planétaire qui a échappé aux collisions géantes, lesquelles ont continué de bâtir la Terre jusqu'à l'impact qui a formé la Lune, 50 à 150 millions d'années après le début."
+			"en": "Mars grows very fast: the decay of hafnium into tungsten, measured in Martian meteorites, shows that it reached about half its present size within about 2 million years of [the birth of the Solar System](event:81), while the disc still held its gas. Models of planet formation struggle to explain why Mars is so small, about a tenth of Earth's mass. Its quick growth suggests it is a planetary embryo that escaped the giant collisions that went on building the Earth until [the impact that formed the Moon](event:4), 50 to 150 million years after the start.",
+			"fr": "Mars grandit très vite : la désintégration du hafnium en tungstène, mesurée dans des météorites martiennes, montre qu'elle atteint environ la moitié de sa taille actuelle en quelque 2 millions d'années après [la naissance du système solaire](event:81), quand le disque contient encore son gaz. Les modèles de formation des planètes peinent à expliquer la petite taille de Mars, environ un dixième de la masse de la Terre. Sa croissance rapide suggère qu'il s'agit d'un embryon planétaire qui a échappé aux collisions géantes, lesquelles ont continué de bâtir la Terre jusqu'à [l'impact qui a formé la Lune](event:4), 50 à 150 millions d'années après le début."
 		},
 		"sources": [
 			{
@@ -5197,8 +5197,8 @@
 			"fr": "Les mers lunaires, plaines volcaniques de la Lune"
 		},
 		"description": {
-			"en": "Basaltic lava erupts into, or flows into, low-lying impact basins on the Moon, forming the maria, the dark plains that cover about 16% of its surface, mostly on the side facing Earth. Their iron-rich basalt reflects less light than the highlands, hence their dark colour. Most erupt between about 3.5 and 3 billion years ago, but dated basalts range from 4.2 to 2 billion years old, the youngest brought back by China's Chang'e 5 mission.",
-			"fr": "Des laves basaltiques jaillissent dans les bassins d'impact de la Lune, ou s'y écoulent, et forment les mers lunaires, les plaines sombres qui couvrent environ 16 % de sa surface, surtout sur la face tournée vers la Terre. Leur basalte riche en fer réfléchit moins la lumière que les hauts plateaux, d'où leur teinte sombre. La plupart se mettent en place il y a 3,5 à 3 milliards d'années environ, mais les basaltes datés ont de 4,2 à 2 milliards d'années, les plus jeunes ayant été rapportés par la mission chinoise Chang'e 5."
+			"en": "Basaltic lava erupts into, or flows into, low-lying impact basins on the Moon, forming the maria, the dark plains that cover about 16% of its surface, mostly on the side facing Earth. Their iron-rich basalt reflects less light than the highlands, hence their dark colour. Most erupt between about 3.5 and 3 billion years ago, but dated basalts range from 4.2 to 2 billion years old, [the youngest brought back by China's Chang'e 5 mission](event:276).",
+			"fr": "Des laves basaltiques jaillissent dans les bassins d'impact de la Lune, ou s'y écoulent, et forment les mers lunaires, les plaines sombres qui couvrent environ 16 % de sa surface, surtout sur la face tournée vers la Terre. Leur basalte riche en fer réfléchit moins la lumière que les hauts plateaux, d'où leur teinte sombre. La plupart se mettent en place il y a 3,5 à 3 milliards d'années environ, mais les basaltes datés ont de 4,2 à 2 milliards d'années, [les plus jeunes ayant été rapportés par la mission chinoise Chang'e 5](event:276)."
 		},
 		"sources": [
 			{
@@ -5355,8 +5355,8 @@
 			"fr": "Pluie de météorites de l'Ordovicien"
 		},
 		"description": {
-			"en": "In the asteroid belt, a body about 150 km across, the parent of the L-chondrite meteorites, is shattered. Its fragments start a rain of meteorites on Earth that continues today, and fossil meteorites are abundant in rocks of that age in southern Sweden. A 2019 study proposes that its dust cooled the Earth; a link with the [Ordovician](period:32) boom in marine life was also suggested, but a 2017 dating found none.",
-			"fr": "Dans la ceinture d'astéroïdes, un corps d'environ 150 km de diamètre, à l'origine des météorites de type chondrite L, vole en éclats. Ses fragments déclenchent sur la Terre une pluie de météorites qui dure encore aujourd'hui, et les météorites fossiles abondent dans les roches de cet âge du sud de la Suède. Une étude de 2019 suggère que sa poussière a refroidi la Terre ; un lien avec l'essor de la vie marine à l'[Ordovicien](period:32) a aussi été proposé, mais une datation de 2017 l'a écarté."
+			"en": "In the asteroid belt, a body about 150 km across, the parent of the L-chondrite meteorites, is shattered. Its fragments start a rain of meteorites on Earth that continues today, and fossil meteorites are abundant in rocks of that age in southern Sweden. A 2019 study proposes that its dust cooled the Earth; a link with the [Ordovician](period:32) [boom in marine life](event:150) was also suggested, but a 2017 dating found none.",
+			"fr": "Dans la ceinture d'astéroïdes, un corps d'environ 150 km de diamètre, à l'origine des météorites de type chondrite L, vole en éclats. Ses fragments déclenchent sur la Terre une pluie de météorites qui dure encore aujourd'hui, et les météorites fossiles abondent dans les roches de cet âge du sud de la Suède. Une étude de 2019 suggère que sa poussière a refroidi la Terre ; un lien avec l'[essor de la vie marine](event:150) à l'[Ordovicien](period:32) a aussi été proposé, mais une datation de 2017 l'a écarté."
 		},
 		"sources": [
 			{
@@ -5384,7 +5384,7 @@
 			"fr": "Premières plantes à graines"
 		},
 		"description": {
-			"en": "The oldest known seeds, about 365 million years old, belong to Elkinsia polymorpha, an early seed fern from the Late [Devonian](period:34) of West Virginia. Earlier plants reproduced with spores, and their sperm had to swim across moist ground to reach an egg; in seed plants, pollen carries the male cell and a waterproof coat encloses the seed. Later, seeds that could wait out drought before sprouting let trees spread into drier places such as dry mountain slopes.",
+			"en": "The oldest known seeds, about 365 million years old, belong to Elkinsia polymorpha, an early seed fern from the [Late Devonian](period:60) of West Virginia. Earlier plants reproduced with spores, and their sperm had to swim across moist ground to reach an egg; in seed plants, pollen carries the male cell and a waterproof coat encloses the seed. Later, seeds that could wait out drought before sprouting let trees spread into drier places such as dry mountain slopes.",
 			"fr": "Les plus anciennes graines connues, vieilles d'environ 365 millions d'années, appartiennent à Elkinsia polymorpha, une fougère à graines primitive du [Dévonien supérieur](period:60) de Virginie-Occidentale. Les plantes plus anciennes se reproduisaient par des spores, et leurs spermatozoïdes devaient nager sur un sol humide pour atteindre un ovule ; chez les plantes à graines, le pollen transporte la cellule mâle et une enveloppe imperméable enferme la graine. Plus tard, des graines capables d'attendre la fin d'une sécheresse avant de germer permettent aux arbres de gagner des milieux plus secs, comme les pentes arides des montagnes."
 		},
 		"sources": [
@@ -5511,8 +5511,8 @@
 			"fr": "Assèchement de la Méditerranée"
 		},
 		"description": {
-			"en": "During the Messinian salinity crisis, the Mediterranean, cut off from the Atlantic, dries out partly or nearly completely, in several cycles, leaving thick deposits of salt and gypsum on its floor, up to 3 to 5 km below sea level. Whether the sea ever dried out completely is still debated. The crisis ends 5.33 million years ago, when the Atlantic refills it; the ± 5,000 years on that date come from Wikipedia alone, with no reference.",
-			"fr": "Pendant la crise de salinité messinienne, la Méditerranée, coupée de l'Atlantique, s'assèche en partie ou presque entièrement, en plusieurs cycles, et laisse d'épais dépôts de sel et de gypse sur son fond, jusqu'à 3 à 5 km sous le niveau de la mer. La question de savoir si la mer s'est jamais entièrement asséchée reste débattue. La crise s'achève il y a 5,33 millions d'années, quand l'Atlantique la remplit ; les ± 5 000 ans de cette date viennent de Wikipédia seule, sans référence."
+			"en": "During the Messinian salinity crisis, the Mediterranean, cut off from the Atlantic, dries out partly or nearly completely, in several cycles, leaving thick deposits of salt and gypsum on its floor, up to 3 to 5 km below sea level. Whether the sea ever dried out completely is still debated. The crisis ends 5.33 million years ago, when [the Atlantic refills it](event:291); the ± 5,000 years on that date come from Wikipedia alone, with no reference.",
+			"fr": "Pendant la crise de salinité messinienne, la Méditerranée, coupée de l'Atlantique, s'assèche en partie ou presque entièrement, en plusieurs cycles, et laisse d'épais dépôts de sel et de gypse sur son fond, jusqu'à 3 à 5 km sous le niveau de la mer. La question de savoir si la mer s'est jamais entièrement asséchée reste débattue. La crise s'achève il y a 5,33 millions d'années, quand [l'Atlantique la remplit](event:291) ; les ± 5 000 ans de cette date viennent de Wikipédia seule, sans référence."
 		},
 		"sources": [
 			{
@@ -5665,8 +5665,8 @@
 			"fr": "Les faunes des deux Amériques se mélangent"
 		},
 		"description": {
-			"en": "In the Great American Biotic Interchange, between about 2.7 and 2.4 million years ago, as the Isthmus of Panama joins the two Americas, land animals start crossing between them on a large scale. Camelids, deer, horses, cats, dogs and bears head south; armadillos, opossums, porcupines, ground sloths, glyptodonts and terror birds head north. In the long run, the northern species fare far better than the southern ones.",
-			"fr": "Lors du grand échange interaméricain, il y a environ 2,7 à 2,4 millions d'années, alors que l'isthme de Panama relie les deux Amériques, les animaux terrestres commencent à passer en masse de l'une à l'autre. Camélidés, cerfs, chevaux, félins, chiens et ours descendent vers le sud ; tatous, opossums, porcs-épics, paresseux terrestres, glyptodontes et oiseaux-terreurs montent vers le nord. À long terme, les espèces venues du nord s'en sortent bien mieux que celles du sud."
+			"en": "In the Great American Biotic Interchange, between about 2.7 and 2.4 million years ago, as [the Isthmus of Panama joins the two Americas](event:55), land animals start crossing between them on a large scale. Camelids, deer, horses, cats, dogs and bears head south; armadillos, opossums, porcupines, ground sloths, glyptodonts and terror birds head north. In the long run, the northern species fare far better than the southern ones.",
+			"fr": "Lors du grand échange interaméricain, il y a environ 2,7 à 2,4 millions d'années, alors que [l'isthme de Panama relie les deux Amériques](event:55), les animaux terrestres commencent à passer en masse de l'une à l'autre. Camélidés, cerfs, chevaux, félins, chiens et ours descendent vers le sud ; tatous, opossums, porcs-épics, paresseux terrestres, glyptodontes et oiseaux-terreurs montent vers le nord. À long terme, les espèces venues du nord s'en sortent bien mieux que celles du sud."
 		},
 		"sources": [
 			{
@@ -5853,8 +5853,8 @@
 			"fr": "Dernier maximum glaciaire"
 		},
 		"description": {
-			"en": "The ice sheets of the last glacial period reach their greatest extent, over much of North America, northern Europe and Asia. With so much water locked up in ice, the sea is about 125 m lower than today: the western islands of Indonesia are joined to Asia, and Australia to New Guinea. The Earth is on average about 6 °C colder than now.",
-			"fr": "Les calottes de la dernière période glaciaire atteignent leur plus grande extension, sur une grande partie de l'Amérique du Nord, du nord de l'Europe et de l'Asie. Avec tant d'eau retenue dans la glace, la mer est environ 125 m plus basse qu'aujourd'hui : les îles occidentales de l'Indonésie sont reliées à l'Asie, et l'Australie à la Nouvelle-Guinée. La Terre est en moyenne plus froide d'environ 6 °C qu'aujourd'hui."
+			"en": "The ice sheets of the [last glacial period](event:37) reach their greatest extent, over much of North America, northern Europe and Asia. With so much water locked up in ice, the sea is about 125 m lower than today: the western islands of Indonesia are joined to Asia, and Australia to New Guinea. The Earth is on average about 6 °C colder than now.",
+			"fr": "Les calottes de la [dernière période glaciaire](event:37) atteignent leur plus grande extension, sur une grande partie de l'Amérique du Nord, du nord de l'Europe et de l'Asie. Avec tant d'eau retenue dans la glace, la mer est environ 125 m plus basse qu'aujourd'hui : les îles occidentales de l'Indonésie sont reliées à l'Asie, et l'Australie à la Nouvelle-Guinée. La Terre est en moyenne plus froide d'environ 6 °C qu'aujourd'hui."
 		},
 		"sources": [
 			{
@@ -5879,7 +5879,7 @@
 		},
 		"description": {
 			"en": "In Xianrendong Cave, in Jiangxi province, China, hunter-gatherers make pottery 20,000 to 19,000 years ago, the earliest yet known anywhere in the world. These mobile foragers live during the [Last Glacial Maximum](event:199), thousands of years before farming begins. Scorch marks on many of the shards suggest the pots were used for cooking.",
-			"fr": "Dans la grotte de Xianrendong, dans la province chinoise du Jiangxi, des chasseurs-cueilleurs fabriquent des poteries il y a 20 000 à 19 000 ans, les plus anciennes connues au monde. Ces nomades vivent pendant le dernier maximum glaciaire, des milliers d'années avant les débuts de l'agriculture. Des traces de brûlure sur de nombreux tessons suggèrent que les pots servaient à cuire les aliments."
+			"fr": "Dans la grotte de Xianrendong, dans la province chinoise du Jiangxi, des chasseurs-cueilleurs fabriquent des poteries il y a 20 000 à 19 000 ans, les plus anciennes connues au monde. Ces nomades vivent pendant le [dernier maximum glaciaire](event:199), des milliers d'années avant les débuts de l'agriculture. Des traces de brûlure sur de nombreux tessons suggèrent que les pots servaient à cuire les aliments."
 		},
 		"sources": [
 			{
@@ -6029,8 +6029,8 @@
 			"fr": "Derniers mammouths laineux, sur l'île Wrangel"
 		},
 		"description": {
-			"en": "The last woolly mammoths live on Wrangel Island, in the Arctic Ocean, cut off there by rising seas after the last ice age. They disappear about 4,000 years ago, centuries after the Great Pyramid of Giza was built. Their small, inbred population stayed stable for millennia, so a sudden event rather than genetic decline may have ended it.",
-			"fr": "Les derniers mammouths laineux vivent sur l'île Wrangel, dans l'océan Arctique, où la montée des mers les a isolés après la dernière glaciation. Ils disparaissent il y a environ 4 000 ans, des siècles après la construction de la grande pyramide de Gizeh. Leur petite population consanguine est restée stable pendant des millénaires : un événement soudain, plutôt qu'un déclin génétique, pourrait l'avoir éteinte."
+			"en": "The last woolly mammoths live on Wrangel Island, in the Arctic Ocean, cut off there by rising seas after the [last ice age](event:37). They disappear about 4,000 years ago, centuries after the [Great Pyramid of Giza](event:39) was built. Their small, inbred population stayed stable for millennia, so a sudden event rather than genetic decline may have ended it.",
+			"fr": "Les derniers mammouths laineux vivent sur l'île Wrangel, dans l'océan Arctique, où la montée des mers les a isolés après la [dernière glaciation](event:37). Ils disparaissent il y a environ 4 000 ans, des siècles après la [construction de la grande pyramide de Gizeh](event:39). Leur petite population consanguine est restée stable pendant des millénaires : un événement soudain, plutôt qu'un déclin génétique, pourrait l'avoir éteinte."
 		},
 		"sources": [
 			{
@@ -6137,8 +6137,8 @@
 			"fr": "Les Vikings à L'Anse aux Meadows"
 		},
 		"description": {
-			"en": "At L'Anse aux Meadows, on the northern tip of Newfoundland, Norse sailors leave a settlement of eight sod-covered buildings, the only confirmed Norse site in North America outside Greenland. Three pieces of wood from different trees, cut with metal tools that the local Indigenous peoples did not make, were all felled in 1021, a year found by counting tree rings from a jump in radiocarbon caused by a burst of cosmic rays in 993. It is the earliest secure date for Europeans in the Americas, nearly five centuries before Columbus.",
-			"fr": "À L'Anse aux Meadows, à la pointe nord de Terre-Neuve, des navigateurs vikings laissent un établissement de huit bâtiments couverts de mottes de gazon, le seul site viking confirmé en Amérique du Nord en dehors du Groenland. Trois morceaux de bois issus d'arbres différents, coupés avec des outils en métal que les peuples autochtones de la région ne fabriquaient pas, ont tous été abattus en 1021 : une année trouvée en comptant les cernes à partir d'un pic de radiocarbone dû à une bouffée de rayons cosmiques en 993. C'est la plus ancienne date sûre d'une présence européenne en Amérique, près de cinq siècles avant Colomb."
+			"en": "At L'Anse aux Meadows, on the northern tip of Newfoundland, Norse sailors leave a settlement of eight sod-covered buildings, the only confirmed Norse site in North America outside Greenland. Three pieces of wood from different trees, cut with metal tools that the local Indigenous peoples did not make, were all felled in 1021, a year found by counting tree rings from a jump in radiocarbon caused by a burst of cosmic rays in 993. It is the earliest secure date for Europeans in the Americas, nearly five centuries before [Columbus](event:17).",
+			"fr": "À L'Anse aux Meadows, à la pointe nord de Terre-Neuve, des navigateurs vikings laissent un établissement de huit bâtiments couverts de mottes de gazon, le seul site viking confirmé en Amérique du Nord en dehors du Groenland. Trois morceaux de bois issus d'arbres différents, coupés avec des outils en métal que les peuples autochtones de la région ne fabriquaient pas, ont tous été abattus en 1021 : une année trouvée en comptant les cernes à partir d'un pic de radiocarbone dû à une bouffée de rayons cosmiques en 993. C'est la plus ancienne date sûre d'une présence européenne en Amérique, près de cinq siècles avant [Colomb](event:17)."
 		},
 		"sources": [
 			{
@@ -6506,7 +6506,7 @@
 			"fr": "Le chert de Rhynie, un écosystème terrestre primitif fossilisé"
 		},
 		"description": {
-			"en": "In the Early [Devonian](period:34), about 411 to 407 million years ago, silica-rich water from volcanic hot springs near Rhynie, Scotland, turns a small ecosystem to stone. Plants, fungi, lichens, algae and animals such as mites, springtails and harvestmen are preserved so finely that individual cell walls can be seen. It shows life on land at an early stage, including the oldest known fungi living in partnership with plants (mycorrhizae).",
+			"en": "In the [Early Devonian](period:58), about 411 to 407 million years ago, silica-rich water from volcanic hot springs near Rhynie, Scotland, turns a small ecosystem to stone. Plants, fungi, lichens, algae and animals such as mites, springtails and harvestmen are preserved so finely that individual cell walls can be seen. It shows life on land at an early stage, including the oldest known fungi living in partnership with plants (mycorrhizae).",
 			"fr": "Au [Dévonien inférieur](period:58), il y a environ 411 à 407 millions d'années, l'eau riche en silice de sources chaudes volcaniques, près de Rhynie en Écosse, pétrifie un petit écosystème. Plantes, champignons, lichens, algues et animaux comme des acariens, des collemboles et des opilions y sont conservés si finement qu'on distingue les parois de chaque cellule. Il montre la vie sur la terre ferme à un stade précoce, dont les plus anciens champignons connus vivant en association avec des plantes (mycorhizes)."
 		},
 		"sources": [
@@ -6878,8 +6878,8 @@
 			"fr": "Ouverture du rift est-africain"
 		},
 		"description": {
-			"en": "After huge flood basalts erupt in Ethiopia around 30 million years ago, East Africa begins to split along the East African Rift: by about 25 million years ago, rifting is under way in both its eastern and western branches. Still active, it is slowly tearing Africa into the Nubian and Somali plates, by 8 to 9 mm a year. The uplift it brings is linked to the drying of East Africa and the evolution of its fauna, hominins included, though the timing is debated; its fast-filling valleys have preserved many hominin fossils, such as Lucy.",
-			"fr": "Après d'immenses épanchements de basaltes en Éthiopie, il y a environ 30 millions d'années, l'Afrique de l'Est commence à se fracturer le long du rift est-africain : il y a environ 25 millions d'années, le rifting a commencé dans ses branches orientale et occidentale. Toujours actif, il sépare lentement l'Afrique en deux plaques, nubienne et somalienne, de 8 à 9 mm par an. Le soulèvement qui l'accompagne est relié à l'assèchement de l'Afrique de l'Est et à l'évolution de sa faune, hominines compris, mais sa chronologie est débattue ; ses vallées, vite comblées de sédiments, ont conservé de nombreux fossiles d'hominines, comme Lucy."
+			"en": "After huge flood basalts erupt in Ethiopia around 30 million years ago, East Africa begins to split along the East African Rift: by about 25 million years ago, rifting is under way in both its eastern and western branches. Still active, it is slowly tearing Africa into the Nubian and Somali plates, by 8 to 9 mm a year. The uplift it brings is linked to the drying of East Africa and the evolution of its fauna, hominins included, though the timing is debated; its fast-filling valleys have preserved many hominin fossils, such as [Lucy](event:191).",
+			"fr": "Après d'immenses épanchements de basaltes en Éthiopie, il y a environ 30 millions d'années, l'Afrique de l'Est commence à se fracturer le long du rift est-africain : il y a environ 25 millions d'années, le rifting a commencé dans ses branches orientale et occidentale. Toujours actif, il sépare lentement l'Afrique en deux plaques, nubienne et somalienne, de 8 à 9 mm par an. Le soulèvement qui l'accompagne est relié à l'assèchement de l'Afrique de l'Est et à l'évolution de sa faune, hominines compris, mais sa chronologie est débattue ; ses vallées, vite comblées de sédiments, ont conservé de nombreux fossiles d'hominines, comme [Lucy](event:191)."
 		},
 		"sources": [
 			{
@@ -7132,8 +7132,8 @@
 			"fr": "Premiers vertébrés à mâchoires"
 		},
 		"description": {
-			"en": "The oldest unambiguous jawed vertebrates, Qianodus and Fanjingshania, lived in the early [Silurian](period:33) of Guizhou, in China, about 439 million years ago; Late [Ordovician](period:32) scales may be older still. Jaws probably come from the bending of the first pair of gill arches. Among the first jawed fishes are the armoured placoderms, which include giant predators such as Dunkleosteus and die out 358.9 million years ago. Jawed vertebrates now make up 99% of living vertebrates, about 60,000 species, humans included.",
-			"fr": "Les plus anciens vertébrés à mâchoires incontestés, Qianodus et Fanjingshania, vivaient au début du [Silurien](period:33) au Guizhou, en Chine, il y a environ 439 millions d'années ; des écailles de l'[Ordovicien supérieur](period:53) pourraient être plus anciennes encore. Les mâchoires proviennent sans doute de la courbure de la première paire d'arcs branchiaux. Parmi les premiers poissons à mâchoires figurent les placodermes cuirassés, qui comptent des prédateurs géants comme Dunkleosteus et disparaissent il y a 358,9 millions d'années. Les vertébrés à mâchoires forment aujourd'hui 99 % des vertébrés vivants, environ 60 000 espèces, humains compris."
+			"en": "The oldest unambiguous jawed vertebrates, Qianodus and Fanjingshania, lived in the early [Silurian](period:33) of Guizhou, in China, about 439 million years ago; [Late Ordovician](period:53) scales may be older still. Jaws probably come from the bending of the first pair of gill arches. Among the first jawed fishes are the armoured placoderms, which include giant predators such as [Dunkleosteus](event:297) and die out 358.9 million years ago. Jawed vertebrates now make up 99% of living vertebrates, about 60,000 species, humans included.",
+			"fr": "Les plus anciens vertébrés à mâchoires incontestés, Qianodus et Fanjingshania, vivaient au début du [Silurien](period:33) au Guizhou, en Chine, il y a environ 439 millions d'années ; des écailles de l'[Ordovicien supérieur](period:53) pourraient être plus anciennes encore. Les mâchoires proviennent sans doute de la courbure de la première paire d'arcs branchiaux. Parmi les premiers poissons à mâchoires figurent les placodermes cuirassés, qui comptent des prédateurs géants comme [Dunkleosteus](event:297) et disparaissent il y a 358,9 millions d'années. Les vertébrés à mâchoires forment aujourd'hui 99 % des vertébrés vivants, environ 60 000 espèces, humains compris."
 		},
 		"sources": [
 			{
@@ -7165,8 +7165,8 @@
 			"fr": "Asteriornis, l'un des premiers oiseaux modernes"
 		},
 		"description": {
-			"en": "Found in a quarry of the Maastricht Formation, in Belgium, and nicknamed \"Wonderchicken\", Asteriornis lived 66.8 to 66.7 million years ago, less than a million years before the asteroid that ended the [Cretaceous](period:39). It is one of the oldest birds that surely belong to the modern birds, the Neornithes, and mixes traits of chicken-like and duck-like birds, close to their last common ancestor. Small, long-legged and living by the coast, it fits the traits thought to have let modern birds survive the extinction: small size, life on the ground and a varied diet. Vegavis, from Antarctica and about 69 million years old, may be older still, but its place is debated.",
-			"fr": "Découvert dans une carrière de la formation de Maastricht, en Belgique, et surnommé « Wonderchicken », Asteriornis a vécu il y a 66,8 à 66,7 millions d'années, moins d'un million d'années avant l'astéroïde qui a mis fin au [Crétacé](period:39). C'est l'un des plus anciens oiseaux appartenant à coup sûr aux oiseaux modernes, les néornithes, et il mêle des traits des oiseaux proches des poules et de ceux proches des canards, près de leur dernier ancêtre commun. Petit, haut sur pattes et vivant près des côtes, il réunit les traits qui auraient permis aux oiseaux modernes de survivre à l'extinction : petite taille, vie au sol et régime varié. Vegavis, d'Antarctique, vieux d'environ 69 millions d'années, pourrait être plus ancien, mais sa place est débattue."
+			"en": "Found in a quarry of the Maastricht Formation, in Belgium, and nicknamed \"Wonderchicken\", Asteriornis lived 66.8 to 66.7 million years ago, less than a million years before the asteroid that ended the [Cretaceous](period:39). It is one of the oldest birds that surely belong to the modern birds, the Neornithes, and mixes traits of chicken-like and duck-like birds, close to their last common ancestor. Small, long-legged and living by the coast, it fits the traits thought to have let modern birds survive the [extinction](event:23): small size, life on the ground and a varied diet. Vegavis, from Antarctica and about 69 million years old, may be older still, but its place is debated.",
+			"fr": "Découvert dans une carrière de la formation de Maastricht, en Belgique, et surnommé « Wonderchicken », Asteriornis a vécu il y a 66,8 à 66,7 millions d'années, moins d'un million d'années avant l'astéroïde qui a mis fin au [Crétacé](period:39). C'est l'un des plus anciens oiseaux appartenant à coup sûr aux oiseaux modernes, les néornithes, et il mêle des traits des oiseaux proches des poules et de ceux proches des canards, près de leur dernier ancêtre commun. Petit, haut sur pattes et vivant près des côtes, il réunit les traits qui auraient permis aux oiseaux modernes de survivre à l'[extinction](event:23) : petite taille, vie au sol et régime varié. Vegavis, d'Antarctique, vieux d'environ 69 millions d'années, pourrait être plus ancien, mais sa place est débattue."
 		},
 		"sources": [
 			{
@@ -7225,7 +7225,7 @@
 			"fr": "Formation des Alpes"
 		},
 		"description": {
-			"en": "The Alps rise as the African plate, through its Adriatic spur, pushes north against Europe. A first collision in the Late [Cretaceous](period:39) is followed, once the Piemont-Liguria Ocean between them has sunk under the Adriatic plate, by the main collision in the [Paleocene](period:74) and [Eocene](period:75), when the Adriatic crust is thrust over the European one. In the [Oligocene](period:76) and [Miocene](period:77), the subducted slab breaks off and the thickened crust rises and erodes; folded marine rocks become peaks such as Mont Blanc, 4,808 m, and the Matterhorn. Parts of the range still rise by up to 2.5 mm a year, mainly as they rebound from the melting of their ice-age glaciers.",
+			"en": "The Alps rise as the African plate, through its Adriatic spur, pushes north against Europe. A first collision in the [Late Cretaceous](period:73) is followed, once the Piemont-Liguria Ocean between them has sunk under the Adriatic plate, by the main collision in the [Paleocene](period:74) and [Eocene](period:75), when the Adriatic crust is thrust over the European one. In the [Oligocene](period:76) and [Miocene](period:77), the subducted slab breaks off and the thickened crust rises and erodes; folded marine rocks become peaks such as Mont Blanc, 4,808 m, and the Matterhorn. Parts of the range still rise by up to 2.5 mm a year, mainly as they rebound from the melting of their ice-age glaciers.",
 			"fr": "Les Alpes s'élèvent quand la plaque africaine, par son éperon adriatique, pousse vers le nord contre l'Europe. Une première collision à la fin du [Crétacé](period:39) est suivie, une fois l'océan Piémont-Ligure qui les séparait englouti sous la plaque adriatique, de la collision principale au [Paléocène](period:74) et à l'[Éocène](period:75), quand la croûte adriatique chevauche la croûte européenne. À l'[Oligocène](period:76) et au [Miocène](period:77), la plaque plongeante se détache et la croûte épaissie remonte et s'érode ; des roches marines plissées deviennent des sommets comme le mont Blanc, 4 808 m, et le Cervin. Certaines parties de la chaîne s'élèvent encore jusqu'à 2,5 mm par an, surtout par rebond après la fonte de leurs glaciers de l'ère glaciaire."
 		},
 		"sources": [
@@ -7313,8 +7313,8 @@
 			"fr": "Homo habilis"
 		},
 		"description": {
-			"en": "Homo habilis, the \"handy man\", lives in East and South Africa from about 2.4 to 1.65 million years ago, or even 1.44 million years ago if a fossil from Kenya belongs to it. Louis Leakey, Phillip Tobias and John Napier name it in 1964 from fossils of Olduvai Gorge, in Tanzania. With a brain of about 500 to 900 cm³, larger than that of the australopithecines, it makes Oldowan stone tools, used mainly for butchering. Its place in the genus Homo was contested from the start, and it shares its world with [Homo erectus](event:34), Homo rudolfensis and Paranthropus boisei.",
-			"fr": "Homo habilis, « l'homme habile », vit en Afrique de l'Est et du Sud d'il y a environ 2,4 à 1,65 million d'années, voire 1,44 million d'années si un fossile du Kenya lui appartient. Louis Leakey, Phillip Tobias et John Napier le nomment en 1964 d'après des fossiles des gorges d'Olduvai, en Tanzanie. Avec un cerveau d'environ 500 à 900 cm³, plus gros que celui des australopithèques, il fabrique des outils de pierre de l'Oldowayen, surtout pour découper la viande. Sa place dans le genre Homo a été contestée dès le début, et il partage son monde avec [Homo erectus](event:34), Homo rudolfensis et Paranthropus boisei."
+			"en": "Homo habilis, the \"handy man\", lives in East and South Africa from about 2.4 to 1.65 million years ago, or even 1.44 million years ago if a fossil from Kenya belongs to it. Louis Leakey, Phillip Tobias and John Napier name it in 1964 from fossils of Olduvai Gorge, in Tanzania. With a brain of about 500 to 900 cm³, larger than that of the australopithecines, it makes [Oldowan stone tools](event:33), used mainly for butchering. Its place in the genus Homo was contested from the start, and it shares its world with [Homo erectus](event:34), Homo rudolfensis and Paranthropus boisei.",
+			"fr": "Homo habilis, « l'homme habile », vit en Afrique de l'Est et du Sud d'il y a environ 2,4 à 1,65 million d'années, voire 1,44 million d'années si un fossile du Kenya lui appartient. Louis Leakey, Phillip Tobias et John Napier le nomment en 1964 d'après des fossiles des gorges d'Olduvai, en Tanzanie. Avec un cerveau d'environ 500 à 900 cm³, plus gros que celui des australopithèques, il fabrique des [outils de pierre de l'Oldowayen](event:33), surtout pour découper la viande. Sa place dans le genre Homo a été contestée dès le début, et il partage son monde avec [Homo erectus](event:34), Homo rudolfensis et Paranthropus boisei."
 		},
 		"sources": [
 			{
@@ -7412,7 +7412,7 @@
 			"fr": "Eoraptor et Herrerasaurus"
 		},
 		"description": {
-			"en": "Eoraptor and Herrerasaurus live 231 to 230 million years ago, in the Carnian, in the Late [Triassic](period:37), in what is now Argentina's Ischigualasto Formation. With the slightly older finds of Brazil's Santa Maria Formation, about 233 million years old, they are among the oldest dinosaurs known from substantial remains. Eoraptor, 1.2 to 1.3 m long and 10 kg or less, probably looks like the common ancestor of all dinosaurs, which suggests that the first dinosaurs were small bipedal predators. Herrerasaurus, from the same rocks, is much larger: about 6 m long and 350 kg.",
+			"en": "Eoraptor and Herrerasaurus live 231 to 230 million years ago, in the Carnian, in the [Late Triassic](period:68), in what is now Argentina's Ischigualasto Formation. With the slightly older finds of Brazil's Santa Maria Formation, about 233 million years old, they are among the oldest dinosaurs known from substantial remains. Eoraptor, 1.2 to 1.3 m long and 10 kg or less, probably looks like the common ancestor of all dinosaurs, which suggests that the first dinosaurs were small bipedal predators. Herrerasaurus, from the same rocks, is much larger: about 6 m long and 350 kg.",
 			"fr": "Eoraptor et Herrerasaurus vivent il y a 231 à 230 millions d'années, au Carnien, au [Trias supérieur](period:68), dans l'actuelle formation d'Ischigualasto, en Argentine. Avec les fossiles un peu plus anciens de la formation de Santa Maria, au Brésil, vieux d'environ 233 millions d'années, ils comptent parmi les plus anciens dinosaures connus par des restes substantiels. Eoraptor, long de 1,2 à 1,3 m pour 10 kg au plus, ressemble sans doute à l'ancêtre commun de tous les dinosaures, ce qui suggère que les premiers dinosaures étaient de petits prédateurs bipèdes. Herrerasaurus, des mêmes roches, est bien plus grand : environ 6 m de long pour 350 kg."
 		},
 		"sources": [
@@ -7455,7 +7455,7 @@
 			"fr": "Stegosaurus"
 		},
 		"description": {
-			"en": "Stegosaurus, an armoured four-legged plant-eater of the Late [Jurassic](period:38), lives between about 155 and 147 million years ago in what are now the western United States and Portugal. It bears upright kite-shaped plates along its back, probably mainly for display, and spikes on its tail, most likely for defence against predators. The largest reach about 9 m long and over 6.9 tonnes, yet its braincase is no larger than a dog's.",
+			"en": "Stegosaurus, an armoured four-legged plant-eater of the [Late Jurassic](period:71), lives between about 155 and 147 million years ago in what are now the western United States and Portugal. It bears upright kite-shaped plates along its back, probably mainly for display, and spikes on its tail, most likely for defence against predators. The largest reach about 9 m long and over 6.9 tonnes, yet its braincase is no larger than a dog's.",
 			"fr": "Stegosaurus, un herbivore cuirassé à quatre pattes de la fin du [Jurassique](period:38), vit il y a environ 155 à 147 millions d'années dans ce qui est aujourd'hui l'ouest des États-Unis et le Portugal. Il porte sur le dos des plaques dressées en forme de cerf-volant, sans doute surtout pour la parade, et des pointes au bout de la queue, très probablement pour se défendre des prédateurs. Les plus grands atteignent environ 9 m de long et plus de 6,9 tonnes, mais sa boîte crânienne n'est pas plus grande que celle d'un chien."
 		},
 		"sources": [
@@ -7498,7 +7498,7 @@
 			"fr": "Brachiosaurus"
 		},
 		"description": {
-			"en": "Brachiosaurus, a sauropod of the Late [Jurassic](period:38), lives in North America about 156 to 147 million years ago, one of the rarer sauropods of the Morrison Formation. It is 18 to 22 m long, and its subadult holotype is estimated at 28.3 to 46.9 tonnes. Unlike most sauropods, its forelimbs are longer than its hindlimbs, so its trunk slopes steeply. Most popular images of Brachiosaurus actually show Giraffatitan, from Tanzania, first described in 1914 as one of its species.",
+			"en": "Brachiosaurus, a sauropod of the [Late Jurassic](period:71), lives in North America about 156 to 147 million years ago, one of the rarer sauropods of the Morrison Formation. It is 18 to 22 m long, and its subadult holotype is estimated at 28.3 to 46.9 tonnes. Unlike most sauropods, its forelimbs are longer than its hindlimbs, so its trunk slopes steeply. Most popular images of Brachiosaurus actually show Giraffatitan, from Tanzania, first described in 1914 as one of its species.",
 			"fr": "Brachiosaurus, un sauropode de la fin du [Jurassique](period:38), vit en Amérique du Nord il y a environ 156 à 147 millions d'années ; c'est l'un des sauropodes les plus rares de la formation de Morrison. Il mesure de 18 à 22 m de long, et son holotype, un individu pas tout à fait adulte, est estimé entre 28,3 et 46,9 tonnes. Contrairement à la plupart des sauropodes, ses pattes avant sont plus longues que ses pattes arrière, si bien que son tronc est fortement incliné. La plupart des images populaires de Brachiosaurus représentent en fait Giraffatitan, de Tanzanie, d'abord décrit en 1914 comme l'une de ses espèces."
 		},
 		"sources": [
@@ -7536,7 +7536,7 @@
 			"fr": "Sinosauropteryx, le premier dinosaure à plumes découvert"
 		},
 		"description": {
-			"en": "Found in August 1996 by Li Yumin, a farmer and part-time fossil hunter, in the Yixian Formation of Liaoning, in north-eastern China, Sinosauropteryx is the first dinosaur outside the birds and their close relatives found with evidence of feathers: a coat of very simple filaments. It is a small Early [Cretaceous](period:39) predator with an unusually long tail, up to 1.07 m long and about 0.55 kg. Structures preserved in its feathers show its colour pattern: a countershaded body and a banded tail.",
+			"en": "Found in August 1996 by Li Yumin, a farmer and part-time fossil hunter, in the Yixian Formation of Liaoning, in north-eastern China, Sinosauropteryx is the first dinosaur outside the birds and their close relatives found with evidence of feathers: a coat of very simple filaments. It is a small [Early Cretaceous](period:72) predator with an unusually long tail, up to 1.07 m long and about 0.55 kg. Structures preserved in its feathers show its colour pattern: a countershaded body and a banded tail.",
 			"fr": "Découvert en août 1996 par Li Yumin, agriculteur et chasseur de fossiles à ses heures, dans la formation d'Yixian, au Liaoning, dans le nord-est de la Chine, Sinosauropteryx est le premier dinosaure hors des oiseaux et de leurs proches parents trouvé avec des traces de plumes : un pelage de filaments très simples. C'est un petit prédateur du [Crétacé inférieur](period:72) à la queue exceptionnellement longue, jusqu'à 1,07 m de long pour environ 0,55 kg. Des structures conservées dans ses plumes révèlent ses couleurs : un corps à contre-ombrage et une queue rayée."
 		},
 		"sources": [
@@ -7925,8 +7925,8 @@
 			"fr": "Aristarque place le Soleil au centre"
 		},
 		"description": {
-			"en": "Around 270 BCE, Aristarchus of Samos presents the first known heliocentric model: the Earth revolves around the Sun once a year and turns on its axis once a day. In his only surviving work, he finds the Sun about seven times wider than the Earth (it is 109 times), which made it the most natural centre of the universe. His writings on the subject are lost, and known through Archimedes' The Sand Reckoner. The idea is rejected in favour of the geocentrism of Aristotle and Ptolemy, some 1,800 years before Copernicus.",
-			"fr": "Vers 270 av. J.-C., Aristarque de Samos présente le premier modèle héliocentrique connu : la Terre tourne autour du Soleil en un an et sur elle-même en un jour. Dans sa seule œuvre conservée, il trouve le Soleil environ sept fois plus large que la Terre (il l'est 109 fois), ce qui en fait le centre le plus naturel de l'univers. Ses écrits sur le sujet sont perdus, et connus par L'Arénaire d'Archimède. L'idée est rejetée au profit du géocentrisme d'Aristote et de Ptolémée, quelque 1 800 ans avant Copernic."
+			"en": "Around 270 BCE, Aristarchus of Samos presents the first known heliocentric model: the Earth revolves around the Sun once a year and turns on its axis once a day. In his only surviving work, he finds the Sun about seven times wider than the Earth (it is 109 times), which made it the most natural centre of the universe. His writings on the subject are lost, and known through Archimedes' The Sand Reckoner. The idea is rejected in favour of the geocentrism of [Aristotle](event:258) and [Ptolemy](event:250), some 1,800 years before [Copernicus](event:116).",
+			"fr": "Vers 270 av. J.-C., Aristarque de Samos présente le premier modèle héliocentrique connu : la Terre tourne autour du Soleil en un an et sur elle-même en un jour. Dans sa seule œuvre conservée, il trouve le Soleil environ sept fois plus large que la Terre (il l'est 109 fois), ce qui en fait le centre le plus naturel de l'univers. Ses écrits sur le sujet sont perdus, et connus par L'Arénaire d'Archimède. L'idée est rejetée au profit du géocentrisme d'[Aristote](event:258) et de [Ptolémée](event:250), quelque 1 800 ans avant [Copernic](event:116)."
 		},
 		"sources": [
 			{
@@ -7987,8 +7987,8 @@
 			"fr": "Les planètes géantes changent d'orbite"
 		},
 		"description": {
-			"en": "According to the Nice model, Jupiter, Saturn, Uranus and Neptune form on tighter orbits, then become unstable: an ice giant passing close by pushes Saturn outwards and brings Jupiter slightly closer to the Sun, Uranus and Neptune are thrown outwards and scatter the disk of icy bodies beyond them, whose remains form the Kuiper belt, and Jupiter captures its Trojan asteroids. The Nice model first placed this instability about 600 million years after the Solar System formed, to explain the Late Heavy Bombardment. Enstatite meteorites now date it 60 to 100 million years after that formation, perhaps at the time of the giant impact that formed the Moon; other models place it only a few million years after, when the gas of the disk disperses.",
-			"fr": "Selon le modèle de Nice, Jupiter, Saturne, Uranus et Neptune se forment sur des orbites plus serrées, puis deviennent instables : une géante de glace qui les frôle repousse Saturne vers l'extérieur et rapproche un peu Jupiter du Soleil, Uranus et Neptune sont projetées vers l'extérieur et dispersent le disque de corps glacés situé au-delà, dont les restes forment la ceinture de Kuiper, et Jupiter capture ses astéroïdes troyens. Le modèle de Nice plaçait d'abord cette instabilité environ 600 millions d'années après la formation du système solaire, pour expliquer le grand bombardement tardif. Les météorites à enstatite la datent aujourd'hui de 60 à 100 millions d'années après cette formation, peut-être au moment de l'impact géant qui a formé la Lune ; d'autres modèles la placent quelques millions d'années seulement après, quand le gaz du disque se dissipe."
+			"en": "According to the Nice model, Jupiter, Saturn, Uranus and Neptune form on tighter orbits, then become unstable: an ice giant passing close by pushes Saturn outwards and brings Jupiter slightly closer to the Sun, Uranus and Neptune are thrown outwards and scatter the disk of icy bodies beyond them, whose remains form the Kuiper belt, and Jupiter captures its Trojan asteroids. The Nice model first placed this instability about 600 million years after the Solar System formed, to explain the [Late Heavy Bombardment](event:82). Enstatite meteorites now date it 60 to 100 million years after that formation, perhaps at the time of the [giant impact that formed the Moon](event:4); other models place it only a few million years after, when the gas of the disk disperses.",
+			"fr": "Selon le modèle de Nice, Jupiter, Saturne, Uranus et Neptune se forment sur des orbites plus serrées, puis deviennent instables : une géante de glace qui les frôle repousse Saturne vers l'extérieur et rapproche un peu Jupiter du Soleil, Uranus et Neptune sont projetées vers l'extérieur et dispersent le disque de corps glacés situé au-delà, dont les restes forment la ceinture de Kuiper, et Jupiter capture ses astéroïdes troyens. Le modèle de Nice plaçait d'abord cette instabilité environ 600 millions d'années après la formation du système solaire, pour expliquer le [grand bombardement tardif](event:82). Les météorites à enstatite la datent aujourd'hui de 60 à 100 millions d'années après cette formation, peut-être au moment de l'[impact géant qui a formé la Lune](event:4) ; d'autres modèles la placent quelques millions d'années seulement après, quand le gaz du disque se dissipe."
 		},
 		"sources": [
 			{
@@ -8173,8 +8173,8 @@
 			"fr": "Disque épais, puis disque mince de la Voie lactée"
 		},
 		"description": {
-			"en": "Most of the Milky Way's stars lie in a disc. Its oldest part, the thick disc, starts forming about 13 billion years ago, only 0.8 billion years after the [Big Bang](event:1), from gas that keeps getting richer in heavy elements; most of its stars are born about 11 billion years ago, when Gaia-Enceladus merges with the galaxy. About 8 billion years ago, the ages of stars show a sharp break: a calmer phase begins, that of the thin disc, three to four times thinner and richer in heavy elements, which now holds about 85% of the stars in the galactic plane.",
-			"fr": "La plupart des étoiles de la Voie lactée se trouvent dans un disque. Sa partie la plus ancienne, le disque épais, commence à se former il y a environ 13 milliards d'années, 0,8 milliard d'années seulement après le Big Bang, à partir d'un gaz de plus en plus riche en éléments lourds ; la plupart de ses étoiles naissent il y a environ 11 milliards d'années, quand Gaia-Enceladus fusionne avec la galaxie. Vers 8 milliards d'années, l'âge des étoiles marque une rupture nette : commence une phase plus calme, celle du disque mince, trois à quatre fois moins épais et plus riche en éléments lourds, qui rassemble aujourd'hui environ 85 % des étoiles du plan galactique."
+			"en": "Most of the Milky Way's stars lie in a disc. Its oldest part, the thick disc, starts forming about 13 billion years ago, only 0.8 billion years after the [Big Bang](event:1), from gas that keeps getting richer in heavy elements; most of its stars are born about 11 billion years ago, when [Gaia-Enceladus](event:92) merges with the galaxy. About 8 billion years ago, the ages of stars show a sharp break: a calmer phase begins, that of the thin disc, three to four times thinner and richer in heavy elements, which now holds about 85% of the stars in the galactic plane.",
+			"fr": "La plupart des étoiles de la Voie lactée se trouvent dans un disque. Sa partie la plus ancienne, le disque épais, commence à se former il y a environ 13 milliards d'années, 0,8 milliard d'années seulement après le [Big Bang](event:1), à partir d'un gaz de plus en plus riche en éléments lourds ; la plupart de ses étoiles naissent il y a environ 11 milliards d'années, quand [Gaia-Enceladus](event:92) fusionne avec la galaxie. Vers 8 milliards d'années, l'âge des étoiles marque une rupture nette : commence une phase plus calme, celle du disque mince, trois à quatre fois moins épais et plus riche en éléments lourds, qui rassemble aujourd'hui environ 85 % des étoiles du plan galactique."
 		},
 		"sources": [
 			{
@@ -8227,8 +8227,8 @@
 			"fr": "Oméga du Centaure, cœur d'une galaxie avalée"
 		},
 		"description": {
-			"en": "Omega Centauri, the largest and most massive globular cluster of the Milky Way, visible to the naked eye, mixes stars of different ages and metallicities, unlike ordinary globular clusters: it is probably the core of a dwarf galaxy torn apart by the Milky Way. Its best candidate host is Gaia-Enceladus, swallowed between 8 and 11 billion years ago. In 2024, seven stars at its centre, moving too fast for the cluster alone to hold them, pointed to an intermediate-mass black hole of at least 8,200 solar masses, a result since questioned.",
-			"fr": "Oméga du Centaure, le plus grand et le plus massif des amas globulaires de la Voie lactée, visible à l'œil nu, mêle des étoiles d'âges et de compositions différents, contrairement aux amas globulaires ordinaires : c'est probablement le cœur d'une galaxie naine déchirée par la Voie lactée. Son meilleur candidat est Gaia-Enceladus, avalée il y a 8 à 11 milliards d'années. En 2024, sept étoiles de son centre, trop rapides pour que l'amas seul les retienne, ont révélé un trou noir de masse intermédiaire d'au moins 8 200 masses solaires, un résultat depuis contesté."
+			"en": "Omega Centauri, the largest and most massive globular cluster of the Milky Way, visible to the naked eye, mixes stars of different ages and metallicities, unlike ordinary globular clusters: it is probably the core of a dwarf galaxy torn apart by the Milky Way. Its best candidate host is [Gaia-Enceladus](event:92), swallowed between 8 and 11 billion years ago. In 2024, seven stars at its centre, moving too fast for the cluster alone to hold them, pointed to an intermediate-mass black hole of at least 8,200 solar masses, a result since questioned.",
+			"fr": "Oméga du Centaure, le plus grand et le plus massif des amas globulaires de la Voie lactée, visible à l'œil nu, mêle des étoiles d'âges et de compositions différents, contrairement aux amas globulaires ordinaires : c'est probablement le cœur d'une galaxie naine déchirée par la Voie lactée. Son meilleur candidat est [Gaia-Enceladus](event:92), avalée il y a 8 à 11 milliards d'années. En 2024, sept étoiles de son centre, trop rapides pour que l'amas seul les retienne, ont révélé un trou noir de masse intermédiaire d'au moins 8 200 masses solaires, un résultat depuis contesté."
 		},
 		"sources": [
 			{
@@ -8334,8 +8334,8 @@
 			"fr": "Vesta se couvre d'une croûte de basalte"
 		},
 		"description": {
-			"en": "The asteroid Vesta, 523 km across, melts inside from the heat of aluminium-26 and separates into layers, like a small planet, with a magma ocean. Dating of eucrites, basaltic meteorites that come from it, shows that its upper crust crystallised about 2.7 million years after the first solids of the Solar System, with a margin of 0.6 to 1.4 million years. Fragments of this crust, blasted off by later impacts, still fall on Earth as howardite–eucrite–diogenite (HED) meteorites.",
-			"fr": "L'astéroïde Vesta, 523 km de diamètre, fond de l'intérieur sous la chaleur de l'aluminium 26 et se sépare en couches, comme une petite planète, avec un océan de magma. La datation des eucrites, des météorites de basalte qui en viennent, montre que sa croûte supérieure a cristallisé environ 2,7 millions d'années après les premiers solides du système solaire, à 0,6 à 1,4 million d'années près. Des fragments de cette croûte, arrachés par des impacts plus tardifs, tombent encore sur Terre : ce sont les météorites HED, howardites, eucrites et diogénites."
+			"en": "The asteroid Vesta, 523 km across, melts inside from the heat of aluminium-26 and separates into layers, like a small planet, with a magma ocean. Dating of eucrites, basaltic meteorites that come from it, shows that its upper crust crystallised about 2.7 million years after the [first solids of the Solar System](event:260), with a margin of 0.6 to 1.4 million years. Fragments of this crust, blasted off by later impacts, still fall on Earth as howardite–eucrite–diogenite (HED) meteorites.",
+			"fr": "L'astéroïde Vesta, 523 km de diamètre, fond de l'intérieur sous la chaleur de l'aluminium 26 et se sépare en couches, comme une petite planète, avec un océan de magma. La datation des eucrites, des météorites de basalte qui en viennent, montre que sa croûte supérieure a cristallisé environ 2,7 millions d'années après les [premiers solides du système solaire](event:260), à 0,6 à 1,4 million d'années près. Des fragments de cette croûte, arrachés par des impacts plus tardifs, tombent encore sur Terre : ce sont les météorites HED, howardites, eucrites et diogénites."
 		},
 		"sources": [
 			{
@@ -8566,7 +8566,7 @@
 		},
 		"description": {
 			"en": "The James Webb Space Telescope finds supermassive black holes already in place 400 to 500 million years after the [Big Bang](event:1). GN-z11's weighs about 1.6 million Suns; UHZ1's, also detected in X-rays by the Chandra telescope behind the galaxy cluster Abell 2744, some 10 to 100 million. Growing so heavy so early implies heavy seeds, or growth faster than the usual limit. For UHZ1, the active nucleus has since been disputed.",
-			"fr": "Le télescope spatial James Webb trouve des trous noirs supermassifs déjà en place 400 à 500 millions d'années après le big-bang. Celui de GN-z11 pèse environ 1,6 million de Soleils ; celui d'UHZ1, détecté aussi en rayons X par le télescope Chandra derrière l'amas de galaxies Abell 2744, de 10 à 100 millions. Devenir aussi massifs aussi tôt suppose des germes déjà lourds, ou une croissance plus rapide que la limite habituelle. Pour UHZ1, le noyau actif a depuis été contesté."
+			"fr": "Le télescope spatial James Webb trouve des trous noirs supermassifs déjà en place 400 à 500 millions d'années après le [big-bang](event:1). Celui de GN-z11 pèse environ 1,6 million de Soleils ; celui d'UHZ1, détecté aussi en rayons X par le télescope Chandra derrière l'amas de galaxies Abell 2744, de 10 à 100 millions. Devenir aussi massifs aussi tôt suppose des germes déjà lourds, ou une croissance plus rapide que la limite habituelle. Pour UHZ1, le noyau actif a depuis été contesté."
 		},
 		"sources": [
 			{
@@ -8968,8 +8968,8 @@
 			"fr": "L'Atlantique remplit la Méditerranée"
 		},
 		"description": {
-			"en": "In the Zanclean flood, the Atlantic breaks through at Gibraltar into the dried-out Mediterranean. After a slow start that may have lasted thousands of years, 90% of the water pours in within a few months to two years, at a thousand times the flow of the Amazon, and the sea rises by more than ten metres a day. Whether the refilling was this sudden is debated. The ± 5,000 years on its date come from Wikipedia alone, with no reference.",
-			"fr": "Lors de l'inondation zancléenne, l'Atlantique s'engouffre par Gibraltar dans la Méditerranée asséchée. Après un début lent qui a pu durer des milliers d'années, 90 % de l'eau entre en quelques mois à deux ans, avec un débit mille fois supérieur à celui de l'Amazone, et la mer monte de plus de dix mètres par jour. La question de savoir si le remplissage a été aussi brutal reste débattue. Les ± 5 000 ans de sa date viennent de Wikipédia seule, sans référence."
+			"en": "In the Zanclean flood, the Atlantic breaks through at Gibraltar into the [dried-out Mediterranean](event:189). After a slow start that may have lasted thousands of years, 90% of the water pours in within a few months to two years, at a thousand times the flow of the Amazon, and the sea rises by more than ten metres a day. Whether the refilling was this sudden is debated. The ± 5,000 years on its date come from Wikipedia alone, with no reference.",
+			"fr": "Lors de l'inondation zancléenne, l'Atlantique s'engouffre par Gibraltar dans la [Méditerranée asséchée](event:189). Après un début lent qui a pu durer des milliers d'années, 90 % de l'eau entre en quelques mois à deux ans, avec un débit mille fois supérieur à celui de l'Amazone, et la mer monte de plus de dix mètres par jour. La question de savoir si le remplissage a été aussi brutal reste débattue. Les ± 5 000 ans de sa date viennent de Wikipédia seule, sans référence."
 		},
 		"sources": [
 			{
@@ -9092,8 +9092,8 @@
 			"fr": "Naissance des Pléiades"
 		},
 		"description": {
-			"en": "The Pleiades, the Seven Sisters, form while dinosaurs walk the Earth. More than a thousand stars, about 444 light-years away, born from the same cloud; the brightest six or seven are visible to the naked eye, and many peoples have named them. This age comes from the brown dwarfs of the cluster, which have not yet burnt their lithium; other methods give 100 to 125 million years.",
-			"fr": "Les Pléiades se forment alors que les dinosaures peuplent la Terre. Plus d'un millier d'étoiles, à environ 444 années-lumière, nées du même nuage ; les six ou sept plus brillantes se voient à l'œil nu, et de nombreux peuples les ont nommées. Cet âge vient des naines brunes de l'amas, qui n'ont pas encore brûlé leur lithium ; d'autres méthodes donnent 100 à 125 millions d'années."
+			"en": "The Pleiades, the Seven Sisters, form while [dinosaurs walk the Earth](event:8). More than a thousand stars, about 444 light-years away, born from the same cloud; the brightest six or seven are visible to the naked eye, and many peoples have named them. This age comes from the brown dwarfs of the cluster, which have not yet burnt their lithium; other methods give 100 to 125 million years.",
+			"fr": "Les Pléiades se forment alors que les [dinosaures peuplent la Terre](event:8). Plus d'un millier d'étoiles, à environ 444 années-lumière, nées du même nuage ; les six ou sept plus brillantes se voient à l'œil nu, et de nombreux peuples les ont nommées. Cet âge vient des naines brunes de l'amas, qui n'ont pas encore brûlé leur lithium ; d'autres méthodes donnent 100 à 125 millions d'années."
 		},
 		"sources": [
 			{
@@ -9531,8 +9531,8 @@
 			"fr": "Premiers papillons à trompe"
 		},
 		"description": {
-			"en": "About seventy tiny wing scales, found among pollen grains in a core drilled near Braunschweig, in northern Germany, show that moths already lived at the boundary between the [Triassic](period:37) and the [Jurassic](period:38), 201.4 million years ago, and came through the extinction that marks it. Some scales are hollow, like those of the moths and butterflies that feed with a proboscis: this mouthpart thus appeared long before flowers, and probably first sipped water droplets or the sugary drops of the seed plants of the time. About 180,000 species of moths and butterflies (Lepidoptera) are described today.",
-			"fr": "Environ soixante-dix minuscules écailles d'ailes, trouvées parmi des grains de pollen dans une carotte forée près de Brunswick, dans le nord de l'Allemagne, montrent que des papillons vivaient déjà à la limite entre le [Trias](period:37) et le [Jurassique](period:38), il y a 201,4 millions d'années, et qu'ils ont traversé l'extinction qui la marque. Certaines écailles sont creuses, comme celles des papillons qui se nourrissent avec une trompe : cet organe est donc apparu bien avant les fleurs, et servait sans doute d'abord à aspirer des gouttelettes d'eau ou les gouttes sucrées des plantes à graines de l'époque. Environ 180 000 espèces de papillons (lépidoptères) sont décrites aujourd'hui."
+			"en": "About seventy tiny wing scales, found among pollen grains in a core drilled near Braunschweig, in northern Germany, show that moths already lived at the boundary between the [Triassic](period:37) and the [Jurassic](period:38), 201.4 million years ago, and came through the [extinction that marks it](event:104). Some scales are hollow, like those of the moths and butterflies that feed with a proboscis: this mouthpart thus appeared long before flowers, and probably first sipped water droplets or the sugary drops of the seed plants of the time. About 180,000 species of moths and butterflies (Lepidoptera) are described today.",
+			"fr": "Environ soixante-dix minuscules écailles d'ailes, trouvées parmi des grains de pollen dans une carotte forée près de Brunswick, dans le nord de l'Allemagne, montrent que des papillons vivaient déjà à la limite entre le [Trias](period:37) et le [Jurassique](period:38), il y a 201,4 millions d'années, et qu'ils ont traversé l'[extinction qui la marque](event:104). Certaines écailles sont creuses, comme celles des papillons qui se nourrissent avec une trompe : cet organe est donc apparu bien avant les fleurs, et servait sans doute d'abord à aspirer des gouttelettes d'eau ou les gouttes sucrées des plantes à graines de l'époque. Environ 180 000 espèces de papillons (lépidoptères) sont décrites aujourd'hui."
 		},
 		"sources": [
 			{
@@ -9572,8 +9572,8 @@
 			"fr": "Peut-être les dernières éruptions sur la Lune"
 		},
 		"description": {
-			"en": "Among some 3,000 glass beads from the soil brought back by China's Chang'e 5 mission, three are judged volcanic from their chemistry and their sulphur isotopes; uranium–lead dating gives them an age of 123 ± 15 million years. If they are volcanic, the Moon was still erupting while dinosaurs lived on Earth, long after its youngest dated lavas, about 2 billion years old. Rich in thorium and rare-earth elements, they suggest that heat from radioactive elements kept parts of its mantle molten. Their volcanic origin is disputed: no vent has been found nearby, and some researchers see them as glass melted by impacts.",
-			"fr": "Parmi quelque 3 000 billes de verre du sol rapporté par la mission chinoise Chang'e 5, trois sont jugées volcaniques d'après leur chimie et leurs isotopes du soufre ; la datation uranium-plomb leur donne un âge de 123 ± 15 millions d'années. Si elles sont bien volcaniques, la Lune connaissait encore des éruptions quand les dinosaures vivaient sur Terre, longtemps après ses plus jeunes laves datées, vieilles d'environ 2 milliards d'années. Riches en thorium et en terres rares, elles suggèrent que la chaleur d'éléments radioactifs a gardé des parties de son manteau en fusion. Leur origine volcanique est discutée : aucune bouche n'a été trouvée à proximité, et certains chercheurs y voient du verre fondu par des impacts."
+			"en": "Among some 3,000 glass beads from the soil brought back by China's Chang'e 5 mission, three are judged volcanic from their chemistry and their sulphur isotopes; uranium–lead dating gives them an age of 123 ± 15 million years. If they are volcanic, the Moon was still erupting while [dinosaurs lived on Earth](event:8), long after its [youngest dated lavas](event:276), about 2 billion years old. Rich in thorium and rare-earth elements, they suggest that heat from radioactive elements kept parts of its mantle molten. Their volcanic origin is disputed: no vent has been found nearby, and some researchers see them as glass melted by impacts.",
+			"fr": "Parmi quelque 3 000 billes de verre du sol rapporté par la mission chinoise Chang'e 5, trois sont jugées volcaniques d'après leur chimie et leurs isotopes du soufre ; la datation uranium-plomb leur donne un âge de 123 ± 15 millions d'années. Si elles sont bien volcaniques, la Lune connaissait encore des éruptions quand les [dinosaures vivaient sur Terre](event:8), longtemps après ses [plus jeunes laves datées](event:276), vieilles d'environ 2 milliards d'années. Riches en thorium et en terres rares, elles suggèrent que la chaleur d'éléments radioactifs a gardé des parties de son manteau en fusion. Leur origine volcanique est discutée : aucune bouche n'a été trouvée à proximité, et certains chercheurs y voient du verre fondu par des impacts."
 		},
 		"sources": [
 			{
@@ -9667,8 +9667,8 @@
 			"fr": "Premières plantes de la famille de la marguerite"
 		},
 		"description": {
-			"en": "The oldest known fossils of the daisy family (Asteraceae), that of sunflowers and lettuce, are pollen grains from Late [Cretaceous](period:39) rocks of the Antarctic Peninsula, about 76 to 66 million years old, in layers that also hold dinosaur remains. They belong to an early branch close to the living genus Dasyphyllum, which suggests the family arose in Gondwana; most of its lineages appear 60 to 50 million years ago, after the [extinction of the dinosaurs](event:23). With more than 32,000 species, it is today the largest family of flowering plants.",
-			"fr": "Les plus anciens fossiles connus de la famille de la marguerite (astéracées), celle du tournesol et de la laitue, sont des grains de pollen des roches du [Crétacé supérieur](period:73) de la péninsule Antarctique, vieux d'environ 76 à 66 millions d'années, dans des couches qui renferment aussi des restes de dinosaures. Ils appartiennent à une branche ancienne, proche du genre actuel Dasyphyllum, ce qui suggère que la famille est née au Gondwana ; la plupart de ses lignées apparaissent il y a 60 à 50 millions d'années, après l'[extinction des dinosaures](event:23). Avec plus de 32 000 espèces, c'est aujourd'hui la plus grande famille de plantes à fleurs."
+			"en": "The oldest known fossils of the daisy family (Asteraceae), that of sunflowers and lettuce, are pollen grains from [Late Cretaceous](period:73) rocks of the Antarctic Peninsula, about 76 to 66 million years old, in layers that also hold dinosaur remains. They belong to an early branch close to the living genus Dasyphyllum, which suggests the family arose in [Gondwana](event:24); most of its lineages appear 60 to 50 million years ago, after the [extinction of the dinosaurs](event:23). With more than 32,000 species, it is today the largest family of flowering plants.",
+			"fr": "Les plus anciens fossiles connus de la famille de la marguerite (astéracées), celle du tournesol et de la laitue, sont des grains de pollen des roches du [Crétacé supérieur](period:73) de la péninsule Antarctique, vieux d'environ 76 à 66 millions d'années, dans des couches qui renferment aussi des restes de dinosaures. Ils appartiennent à une branche ancienne, proche du genre actuel Dasyphyllum, ce qui suggère que la famille est née au [Gondwana](event:24) ; la plupart de ses lignées apparaissent il y a 60 à 50 millions d'années, après l'[extinction des dinosaures](event:23). Avec plus de 32 000 espèces, c'est aujourd'hui la plus grande famille de plantes à fleurs."
 		},
 		"sources": [
 			{
@@ -9692,8 +9692,8 @@
 			"fr": "Premières vignes"
 		},
 		"description": {
-			"en": "The oldest fruits of the grape family (Vitaceae), Indovitis, were preserved in chert between the lava flows of the Deccan, in India, during the Maastrichtian, the last age of the [Cretaceous](period:39), between 72.2 and 66 million years ago. Their seeds already bear the folds that mark the family. The find suggests that grapes arose in the south, in Gondwana, before spreading to the Northern Hemisphere. In the Americas, the oldest grape seeds, from Colombia, are about 60 million years old, after the [extinction of the dinosaurs](event:23). About 910 species of the family live today.",
-			"fr": "Les plus anciens fruits de la famille de la vigne (vitacées), Indovitis, ont été conservés dans du silex entre les coulées de lave du Deccan, en Inde, au Maastrichtien, le dernier âge du [Crétacé](period:39), il y a entre 72,2 et 66 millions d'années. Leurs pépins portent déjà les replis qui distinguent la famille. La découverte suggère que la vigne est née au sud, au Gondwana, avant de gagner l'hémisphère Nord. Dans les Amériques, les plus anciens pépins de raisin, en Colombie, ont environ 60 millions d'années, après l'[extinction des dinosaures](event:23). Environ 910 espèces de la famille vivent aujourd'hui."
+			"en": "The oldest fruits of the grape family (Vitaceae), Indovitis, were preserved in chert between the [lava flows of the Deccan](event:166), in India, during the Maastrichtian, the last age of the [Cretaceous](period:39), between 72.2 and 66 million years ago. Their seeds already bear the folds that mark the family. The find suggests that grapes arose in the south, in [Gondwana](event:24), before spreading to the Northern Hemisphere. In the Americas, the oldest grape seeds, from Colombia, are about 60 million years old, after the [extinction of the dinosaurs](event:23). About 910 species of the family live today.",
+			"fr": "Les plus anciens fruits de la famille de la vigne (vitacées), Indovitis, ont été conservés dans du silex entre les [coulées de lave du Deccan](event:166), en Inde, au Maastrichtien, le dernier âge du [Crétacé](period:39), il y a entre 72,2 et 66 millions d'années. Leurs pépins portent déjà les replis qui distinguent la famille. La découverte suggère que la vigne est née au sud, au [Gondwana](event:24), avant de gagner l'hémisphère Nord. Dans les Amériques, les plus anciens pépins de raisin, en Colombie, ont environ 60 millions d'années, après l'[extinction des dinosaures](event:23). Environ 910 espèces de la famille vivent aujourd'hui."
 		},
 		"sources": [
 			{
@@ -9758,8 +9758,8 @@
 			"fr": "Premiers chênes"
 		},
 		"description": {
-			"en": "The oldest reliable oak fossils are pollen grains from marine clays at St. Pankraz, north of Salzburg, in Austria, laid down on the shore of the Tethys Ocean during the sudden warming at the boundary between the [Paleocene](period:74) and the [Eocene](period:75), about 56 million years ago. Possible older records, from the Late [Cretaceous](period:39) of North America and East Asia, are not considered definitive. The first acorns appear in Oregon some 49 million years ago. About 500 species of oaks live today.",
-			"fr": "Les plus anciens fossiles fiables de chênes sont des grains de pollen des argiles marines de St. Pankraz, au nord de Salzbourg, en Autriche, déposées sur le rivage de l'océan Téthys pendant le brusque réchauffement du passage du [Paléocène](period:74) à l'[Éocène](period:75), il y a environ 56 millions d'années. D'éventuels fossiles plus anciens, du [Crétacé supérieur](period:73) d'Amérique du Nord et d'Asie de l'Est, ne sont pas jugés probants. Les premiers glands apparaissent en Oregon il y a quelque 49 millions d'années. Environ 500 espèces de chênes vivent aujourd'hui."
+			"en": "The oldest reliable oak fossils are pollen grains from marine clays at St. Pankraz, north of Salzburg, in Austria, laid down on the shore of the Tethys Ocean during the [sudden warming](event:106) at the boundary between the [Paleocene](period:74) and the [Eocene](period:75), about 56 million years ago. Possible older records, from the [Late Cretaceous](period:73) of North America and East Asia, are not considered definitive. The first acorns appear in Oregon some 49 million years ago. About 500 species of oaks live today.",
+			"fr": "Les plus anciens fossiles fiables de chênes sont des grains de pollen des argiles marines de St. Pankraz, au nord de Salzbourg, en Autriche, déposées sur le rivage de l'océan Téthys pendant le [brusque réchauffement](event:106) du passage du [Paléocène](period:74) à l'[Éocène](period:75), il y a environ 56 millions d'années. D'éventuels fossiles plus anciens, du [Crétacé supérieur](period:73) d'Amérique du Nord et d'Asie de l'Est, ne sont pas jugés probants. Les premiers glands apparaissent en Oregon il y a quelque 49 millions d'années. Environ 500 espèces de chênes vivent aujourd'hui."
 		},
 		"sources": [
 			{
