@@ -2346,6 +2346,31 @@
 		]
 	},
 	{
+		"id": 320,
+		"importance": 2,
+		"ink": "indigo",
+		"date": -13786949000,
+		"dateUncertainty": 2000,
+		"name": {
+			"en": "Matter overtakes radiation",
+			"fr": "La matière l'emporte sur le rayonnement"
+		},
+		"description": {
+			"en": "As the universe expands, the energy of radiation thins out faster than that of matter, most of which is dark matter. About 51,000 years after the [Big Bang](event:1), matter overtakes radiation: this is matter–radiation equality, and matter now drives the expansion. Dark matter ripples, held back until then, can grow freely and become the seeds into which ordinary matter will fall to form galaxies. Light stays trapped in the plasma until the [cosmic microwave background](event:90). The date comes from the redshift measured by Planck (3387 ± 21); older estimates give 47,000 years. It is given relative to the Big Bang, whose own date is known to ± 20 million years.",
+			"fr": "À mesure que l'univers s'étend, l'énergie du rayonnement se dilue plus vite que celle de la matière, faite surtout de matière noire. Environ 51 000 ans après le [Big Bang](event:1), la matière l'emporte sur le rayonnement : c'est l'égalité matière-rayonnement, et la matière mène désormais l'expansion. Les fluctuations de matière noire, freinées jusque-là, peuvent croître librement et deviennent les germes où la matière ordinaire tombera pour former les galaxies. La lumière reste prisonnière du plasma jusqu'au [fond diffus cosmologique](event:90). La date découle du décalage vers le rouge mesuré par Planck (3387 ± 21) ; des estimations plus anciennes donnent 47 000 ans. Elle est donnée par rapport au Big Bang, lui-même daté à ± 20 millions d'années près."
+		},
+		"sources": [
+			{
+				"label": "Planck Collaboration 2020, Astronomy & Astrophysics",
+				"url": "https://doi.org/10.1051/0004-6361/201833910"
+			},
+			{
+				"label": "Wikipedia: Structure formation",
+				"url": "https://en.wikipedia.org/wiki/Structure_formation"
+			}
+		]
+	},
+	{
 		"id": 90,
 		"importance": 1,
 		"ink": "vermilion",
