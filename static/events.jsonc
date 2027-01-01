@@ -9879,6 +9879,52 @@
 		]
 	},
 	{
+		"id": 315,
+		"importance": 3,
+		"ink": "vermilion",
+		"date": -260100000,
+		"dateUncertainty": 1000000,
+		"name": {
+			"en": "Emeishan lavas and the forgotten extinction",
+			"fr": "Les laves d'Emeishan et l'extinction oubliée"
+		},
+		"description": {
+			"en": "Eight million years before the [Permian-Triassic extinction](event:7), lavas flood south-western China: the Emeishan Traps, named after Mount Emei in Sichuan, still cover more than 250,000 km². Life collapses at the same time, in two pulses about 260.6 and 259.9 million years ago, at the end of the [Guadalupian](period:64): reef-building corals, large foraminifera, brachiopods and ammonoids at sea, and on land all the dinocephalians, such as Moschops, a plant-eater of some 400 kilograms. How severe this crisis was, and whether it was global, is still debated: estimates of the marine genera lost range from 18 to 47%.",
+			"fr": "Huit millions d'années avant l'[extinction Permien-Trias](event:7), des laves inondent le sud-ouest de la Chine : les trapps d'Emeishan, du nom du mont Emei au Sichuan, couvrent encore plus de 250 000 km². La vie s'effondre au même moment, en deux vagues vers 260,6 et 259,9 millions d'années, à la fin du [Guadalupien](period:64) : coraux bâtisseurs de récifs, grands foraminifères, brachiopodes et ammonoïdes en mer, et sur terre tous les dinocéphales, comme Moschops, un herbivore de quelque 400 kilos. La gravité de cette crise, et son caractère mondial, restent débattus : les estimations des genres marins disparus vont de 18 à 47 %."
+		},
+		"sources": [
+			{
+				"label": "Wikipedia: Capitanian mass extinction event",
+				"url": "https://en.wikipedia.org/wiki/Capitanian_mass_extinction_event"
+			},
+			{
+				"label": "Wikipedia: Emeishan Traps",
+				"url": "https://en.wikipedia.org/wiki/Emeishan_Traps"
+			},
+			{
+				"label": "Zhong et al. 2014, Lithos",
+				"url": "https://doi.org/10.1016/j.lithos.2014.03.005"
+			},
+			{
+				"label": "Wikipedia: Moschops",
+				"url": "https://en.wikipedia.org/wiki/Moschops"
+			}
+		],
+		"image": {
+			"file": "moschops.webp",
+			"width": 600,
+			"height": 378,
+			"fit": "contain",
+			"alt": {
+				"en": "Mounted skeleton of Moschops, a dinocephalian, at the American Museum of Natural History, photographed in the 1920s",
+				"fr": "Squelette monté de Moschops, un dinocéphale, à l'American Museum of Natural History, photographié dans les années 1920"
+			},
+			"author": "William King Gregory, American Museum of Natural History",
+			"licence": "public domain",
+			"url": "https://commons.wikimedia.org/wiki/File:Moschops.jpg"
+		}
+	},
+	{
 		"id": 316,
 		"importance": 3,
 		"ink": "indigo",
