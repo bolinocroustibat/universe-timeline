@@ -16,6 +16,7 @@ What the server does today, and how each part works once static:
 | `/` redirects (307) to `/fr` or `/en` from the `locale` cookie, else `Accept-Language` (`src/routes/+page.server.ts`) | nginx redirects (307) the same way (step 6); a prerendered `/` that redirects in the browser stays as a fallback (step 3) |
 | Link previews: `?event=<id>` or `?period=<id>` read on each request to render the card's title, description and image in the head's Open Graph tags (`src/routes/[lang=locale]/+page.server.ts`, `getLinkPreview()` in `src/lib/utils/linkPreview.ts`) | A static file cannot depend on the query: prerender one page per card, with its tags in the HTML (step 1b) |
 | `<html lang>` from the path (`langHandle` in `hooks.server.ts`) | Unchanged: `handle` and `transformPageChunk` also run while prerendering |
+| `/sitemap.xml` (every card's `?event=` / `?period=` link) and `/robots.txt`, built from the request's origin (`src/routes/sitemap.xml`, `src/routes/robots.txt`) | Prerendered (`export const prerender = true` in both), with `kit.prerender.origin`; the sitemap then lists the card pages of step 1b instead of the query links |
 | Google tag kept in production only (`googleTagHandle`) | Unchanged, decided at build time by `PUBLIC_ENV` |
 | Sentry on the server (`hooks.server.ts`) | Nothing left to watch on the server; Sentry in the browser stays |
 | `.jsonc` files mounted over the image (`docker-compose.yaml`) | Copied into `build/` at each build; a data change ships with a tag, as it already does |
