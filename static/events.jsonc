@@ -7408,6 +7408,10 @@
 			{
 				"label": "Wikipedia: Messinian",
 				"url": "https://en.wikipedia.org/wiki/Messinian"
+			},
+			{
+				"label": "Wikipedia: Matterhorn",
+				"url": "https://en.wikipedia.org/wiki/Matterhorn"
 			}
 		],
 		"image": {
@@ -7415,8 +7419,8 @@
 			"width": 600,
 			"height": 400,
 			"alt": {
-				"en": "The Matterhorn in the Swiss Alps, its snow-covered pyramid rising against a blue sky",
-				"fr": "Le Cervin, dans les Alpes suisses, sa pyramide enneigée se dressant sur un ciel bleu"
+				"en": "The Matterhorn, carved into a pyramid by glaciers: its gneiss, pieces of the African plate, lies over ophiolites and sediments, remains of the ocean that parted Africa from Europe",
+				"fr": "Le Cervin, taillé en pyramide par les glaciers : ses gneiss, fragments de la plaque africaine, reposent sur des ophiolites et des sédiments, restes de l'océan qui séparait l'Afrique de l'Europe"
 			},
 			"author": "Photo: chil, on Camptocamp.org; derivative work: Zacharie Grossen",
 			"licence": "CC BY-SA 3.0",
