@@ -44,6 +44,7 @@ import {
 	getGeologicalPeriodCardGeometry,
 	getGeologicalPeriodUnfoldedGeometry,
 } from "#lib/utils/geologicalPeriodLayout.js"
+import { getPageTitle } from "#lib/utils/linkPreview.js"
 import { formatSourcesLine } from "#lib/utils/sourcesFormat.js"
 import { getClampedSpanPosition } from "#lib/utils/spanPosition.js"
 import { pickSurpriseEvent } from "#lib/utils/surpriseEvent.js"
@@ -375,6 +376,17 @@ $effect(() => {
 	}
 })
 
+// The tab's title names the open card, as the URL does
+const openCardName = $derived(
+	(selectedEventId !== null
+		? events.find((event) => event.id === selectedEventId)?.name
+		: selectedGeologicalPeriodId !== null
+			? geologicalPeriods.find(
+					(period) => period.id === selectedGeologicalPeriodId,
+				)?.name
+			: undefined)?.[$currentLocale] ?? null,
+)
+
 // Report the open card to Main (for the URL), once the data has loaded
 $effect(() => {
 	if (isLoading) return
@@ -475,6 +487,12 @@ const messages = {
 	},
 }
 </script>
+
+<svelte:head>
+	{#if !isLoading}
+		<title>{getPageTitle(openCardName, $currentLocale)}</title>
+	{/if}
+</svelte:head>
 
 <div
 	bind:this={contentElement}

@@ -10,11 +10,23 @@ import { formatEventDate } from "#lib/utils/eventDateFormat.js"
 import { formatGeologicalPeriodSpan } from "#lib/utils/geologicalAgeFormat.js"
 import type { TimelineUrlCard } from "#lib/utils/timelineUrl.js"
 
-/** What a link shows when shared (Open Graph and Twitter tags) */
+/** What a link shows when shared (Open Graph and Twitter tags) and to search engines */
 export type LinkPreview = {
 	title: string
 	description: string
 	image: { url: string; width: number; height: number; alt: string } | null
+	/** The card's query (`?event=<id>`, `?period=<id>`), empty for the site: the page's canonical URL */
+	search: string
+}
+
+/** The page's `<title>`: the open card's name before the site's title */
+export function getPageTitle(
+	cardName: string | null,
+	locale: SupportedLocales,
+): string {
+	return cardName === null
+		? SITE_TITLE[locale]
+		: `${cardName} — ${SITE_TITLE[locale]}`
 }
 
 /** Longest description in a preview: previews cut theirs around 200 characters */
@@ -79,6 +91,7 @@ export function getLinkPreview(
 						alt: image.alt[locale],
 					}
 				: null,
+			search: `?event=${event.id}`,
 		}
 	}
 	if (period) {
@@ -94,11 +107,13 @@ export function getLinkPreview(
 			title: period.name[locale],
 			description: describe(span, period.description[locale]),
 			image: null,
+			search: `?period=${period.id}`,
 		}
 	}
 	return {
 		title: SITE_TITLE[locale],
 		description: SITE_DESCRIPTION[locale],
 		image: null,
+		search: "",
 	}
 }

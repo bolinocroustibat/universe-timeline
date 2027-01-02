@@ -34,11 +34,14 @@ $effect.pre(() => {
 </script>
 
 <svelte:head>
-	<title>{SITE_TITLE[$currentLocale]}</title>
-	<meta name="description" content={SITE_DESCRIPTION[$currentLocale]} />
+	<!-- The timeline's page writes its own, for the card of its link -->
+	{#if !page.data.preview}
+		<title>{SITE_TITLE[$currentLocale]}</title>
+		<meta name="description" content={SITE_DESCRIPTION[$currentLocale]} />
+	{/if}
 	<link rel="manifest" href="/manifest-{$currentLocale}.webmanifest" />
 	{#each SUPPORTED_LOCALES as locale}
-		<link rel="alternate" hreflang={locale} href="{page.url.origin}{localePath(locale)}" />
+		<link rel="alternate" hreflang={locale} href="{page.url.origin}{localePath(locale, page.data.preview?.search)}" />
 	{/each}
 	<link rel="alternate" hreflang="x-default" href="{page.url.origin}/" />
 </svelte:head>

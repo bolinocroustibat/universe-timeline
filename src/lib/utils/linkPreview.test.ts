@@ -3,6 +3,7 @@ import { SITE_DESCRIPTION, SITE_TITLE } from "#lib/constants/site.js"
 import type { PointEvent } from "#lib/types/index.js"
 import {
 	getLinkPreview,
+	getPageTitle,
 	LINK_PREVIEW_DESCRIPTION_MAX,
 	truncateText,
 } from "#lib/utils/linkPreview.js"
@@ -55,6 +56,7 @@ describe("getLinkPreview", () => {
 				description:
 					"13,787 milliards av. J.-C. ± 20 millions — L'univers commence.",
 				image: null,
+				search: "?event=1",
 			},
 		)
 	})
@@ -81,6 +83,7 @@ describe("getLinkPreview", () => {
 		expect(preview.description).toBe(
 			"443.8 ± 0.75 – 419.2 ± 1.6 million years ago — Life colonizes the land.",
 		)
+		expect(preview.search).toBe("?period=33")
 	})
 
 	test("falls back on the site's preview without a card, or for an unknown id", () => {
@@ -88,6 +91,7 @@ describe("getLinkPreview", () => {
 			title: SITE_TITLE.en,
 			description: SITE_DESCRIPTION.en,
 			image: null,
+			search: "",
 		}
 		expect(getLinkPreview(none, data, "en", origin)).toEqual(site)
 		expect(
@@ -123,6 +127,16 @@ describe("getLinkPreview", () => {
 		expect(preview.description.length).toBeLessThanOrEqual(
 			LINK_PREVIEW_DESCRIPTION_MAX,
 		)
+	})
+})
+
+describe("getPageTitle", () => {
+	test("puts the open card's name before the site's title", () => {
+		expect(getPageTitle("Silurien", "fr")).toBe(`Silurien — ${SITE_TITLE.fr}`)
+	})
+
+	test("is the site's title without a card", () => {
+		expect(getPageTitle(null, "en")).toBe(SITE_TITLE.en)
 	})
 })
 
