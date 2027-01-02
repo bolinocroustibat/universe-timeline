@@ -93,6 +93,10 @@
 			{
 				"label": "Wikipedia: Galaxy formation and evolution",
 				"url": "https://en.wikipedia.org/wiki/Galaxy_formation_and_evolution"
+			},
+			{
+				"label": "Wikipedia: Hubble Ultra-Deep Field",
+				"url": "https://en.wikipedia.org/wiki/Hubble_Ultra-Deep_Field"
 			}
 		],
 		"image": {
@@ -100,8 +104,8 @@
 			"width": 600,
 			"height": 548,
 			"alt": {
-				"en": "The Hubble Ultra Deep Field: thousands of distant galaxies on a black sky",
-				"fr": "Le champ ultra-profond de Hubble : des milliers de galaxies lointaines sur un ciel noir"
+				"en": "The Hubble Ultra Deep Field: thousands of galaxies, the most distant seen as they were about 13 billion years ago, 400 to 800 million years after the Big Bang",
+				"fr": "Le champ ultra-profond de Hubble : des milliers de galaxies, les plus lointaines vues telles qu'elles étaient il y a environ 13 milliards d'années, 400 à 800 millions d'années après le Big Bang"
 			},
 			"author": "NASA, ESA, H. Teplitz, M. Rafelski, A. Koekemoer, R. Windhorst, Z. Levay",
 			"licence": "public domain",
@@ -201,8 +205,8 @@
 			"width": 600,
 			"height": 470,
 			"alt": {
-				"en": "The Pinwheel Galaxy (M101) seen by Hubble: spiral arms strewn with young stars and dust",
-				"fr": "La galaxie du Moulinet (M101) vue par Hubble : des bras spiraux semés d'étoiles jeunes et de poussière"
+				"en": "The Pinwheel Galaxy (M101) seen by Hubble: its spiral arms, where young stars rich in heavy elements form, as in the disc of our own galaxy",
+				"fr": "La galaxie du Moulinet (M101) vue par Hubble : ses bras spiraux, où naissent des étoiles jeunes riches en éléments lourds, comme dans le disque de notre galaxie"
 			},
 			"author": "European Space Agency & NASA",
 			"licence": "CC BY 4.0",
@@ -227,6 +231,10 @@
 			{
 				"label": "Wikipedia: Formation and evolution of the Solar System",
 				"url": "https://en.wikipedia.org/wiki/Formation_and_evolution_of_the_Solar_System"
+			},
+			{
+				"label": "Wikipedia: HL Tauri",
+				"url": "https://en.wikipedia.org/wiki/HL_Tauri"
 			}
 		],
 		"image": {
@@ -235,8 +243,8 @@
 			"height": 600,
 			"fit": "contain",
 			"alt": {
-				"en": "The disc of dust around the young star HL Tauri, seen by ALMA: bright rings separated by dark gaps",
-				"fr": "Le disque de poussière autour de la jeune étoile HL Tauri, vu par ALMA : des anneaux brillants séparés de sillons sombres"
+				"en": "The disc around the young star HL Tauri, seen by ALMA: a protoplanetary disc like the one the planets of the Solar System came from, its dark gaps perhaps marking planets in the making",
+				"fr": "Le disque de la jeune étoile HL Tauri, vu par ALMA : un disque protoplanétaire comme celui d'où sont nées les planètes du système solaire, ses sillons sombres trahissant peut-être des planètes en formation"
 			},
 			"author": "ALMA (ESO/NAOJ/NRAO)",
 			"licence": "CC BY 4.0",
@@ -827,8 +835,8 @@
 			"width": 600,
 			"height": 405,
 			"alt": {
-				"en": "The Andromeda galaxy, a large spiral seen at a slant, with two small companion galaxies",
-				"fr": "La galaxie d'Andromède, une grande spirale vue de biais, avec deux petites galaxies compagnes"
+				"en": "The Andromeda galaxy, seen at a slant, with two small companion galaxies: one of them, M32, is probably the stripped core of the galaxy it swallowed",
+				"fr": "La galaxie d'Andromède, vue de biais, avec deux petites galaxies compagnes : l'une d'elles, M32, est probablement le cœur mis à nu de la galaxie qu'elle a avalée"
 			},
 			"author": "David (Deddy) Dayag",
 			"licence": "CC BY-SA 4.0",
@@ -1680,8 +1688,8 @@
 			"width": 600,
 			"height": 396,
 			"alt": {
-				"en": "The Himalayas photographed from the International Space Station, looking south from the Tibetan Plateau towards Everest and Makalu",
-				"fr": "L'Himalaya photographié depuis la Station spatiale internationale, en regardant vers le sud depuis le plateau tibétain, vers l'Everest et le Makalu"
+				"en": "The Himalayas, raised by the collision of India with Asia, photographed from the International Space Station, looking south from the Tibetan Plateau towards Everest and Makalu",
+				"fr": "L'Himalaya, soulevé par la collision de l'Inde avec l'Asie, photographié depuis la Station spatiale internationale, en regardant vers le sud depuis le plateau tibétain, vers l'Everest et le Makalu"
 			},
 			"author": "NASA",
 			"licence": "public domain",
@@ -1777,8 +1785,8 @@
 			"width": 600,
 			"height": 398,
 			"alt": {
-				"en": "The Grand Canyon in the evening light, seen from Hopi Point: layered red cliffs above the Colorado",
-				"fr": "Le Grand Canyon dans la lumière du soir, vu de Hopi Point : des falaises rouges en strates au-dessus du Colorado"
+				"en": "The Grand Canyon seen from Hopi Point: layers of rock cut through by the Colorado, which flows at the bottom",
+				"fr": "Le Grand Canyon vu de Hopi Point : des couches de roche entaillées par le Colorado, qui coule au fond"
 			},
 			"author": "Tuxyso",
 			"licence": "CC BY-SA 3.0",
@@ -1814,8 +1822,8 @@
 			"width": 600,
 			"height": 450,
 			"alt": {
-				"en": "Lake Toba in Sumatra seen by Landsat in false colour: the dark lake filling the caldera around Samosir Island",
-				"fr": "Le lac Toba, à Sumatra, vu par Landsat en fausses couleurs : le lac sombre remplissant la caldeira autour de l'île de Samosir"
+				"en": "Lake Toba in Sumatra seen by Landsat in false colour: the dark lake fills the caldera left by the eruption, around Samosir Island",
+				"fr": "Le lac Toba, à Sumatra, vu par Landsat en fausses couleurs : le lac sombre remplit la caldeira laissée par l'éruption, autour de l'île de Samosir"
 			},
 			"author": "NASA Landsat",
 			"licence": "public domain",
@@ -1851,8 +1859,8 @@
 			"width": 600,
 			"height": 397,
 			"alt": {
-				"en": "The Campi Flegrei near Naples photographed from the International Space Station: the Gulf of Pozzuoli and volcanic craters, some filled by lakes",
-				"fr": "Les champs Phlégréens, près de Naples, photographiés depuis la Station spatiale internationale : le golfe de Pouzzoles et des cratères volcaniques, certains remplis par des lacs"
+				"en": "The Campi Flegrei caldera near Naples, photographed from the International Space Station: the Gulf of Pozzuoli and volcanic craters, some filled by lakes",
+				"fr": "La caldeira des champs Phlégréens, près de Naples, photographiée depuis la Station spatiale internationale : le golfe de Pouzzoles et des cratères volcaniques, certains remplis par des lacs"
 			},
 			"author": "ISS Expedition 4 crew member",
 			"licence": "public domain",
@@ -1911,8 +1919,8 @@
 			"width": 600,
 			"height": 392,
 			"alt": {
-				"en": "The flooded caldera of Santorini at sunset, ringed by cliffs",
-				"fr": "La caldeira noyée de Santorin au coucher du soleil, cernée de falaises"
+				"en": "The flooded caldera of Santorini, ringed by cliffs: the hollow left when the Minoan eruption emptied the volcano",
+				"fr": "La caldeira noyée de Santorin, cernée de falaises : le creux laissé quand l'éruption minoenne a vidé le volcan"
 			},
 			"author": "bongo vongo",
 			"licence": "CC BY-SA 2.0",
@@ -1944,8 +1952,8 @@
 			"width": 600,
 			"height": 408,
 			"alt": {
-				"en": "Mount Vesuvius seen from the ruins of Pompeii",
-				"fr": "Le Vésuve vu depuis les ruines de Pompéi"
+				"en": "Mount Vesuvius seen from the ruins of Pompeii, the town it buried in 79",
+				"fr": "Le Vésuve vu depuis les ruines de Pompéi, la ville qu'il a ensevelie en 79"
 			},
 			"author": "Morn the Gorn",
 			"licence": "CC BY-SA 3.0",
@@ -1981,8 +1989,8 @@
 			"width": 600,
 			"height": 399,
 			"alt": {
-				"en": "The caldera of Tambora, 6 km wide, photographed from the International Space Station",
-				"fr": "La caldeira du Tambora, large de 6 km, photographiée depuis la Station spatiale internationale"
+				"en": "The caldera of Tambora, 6 km wide, left by the 1815 eruption, photographed from the International Space Station",
+				"fr": "La caldeira du Tambora, large de 6 km, laissée par l'éruption de 1815, photographiée depuis la Station spatiale internationale"
 			},
 			"author": "NASA Expedition 20 crew",
 			"licence": "public domain",
@@ -2018,8 +2026,8 @@
 			"width": 600,
 			"height": 602,
 			"alt": {
-				"en": "The Vela supernova remnant: a web of red, yellow and blue gas filaments spread across the sky",
-				"fr": "Le rémanent de la supernova de Vela : une toile de filaments de gaz rouges, jaunes et bleus étendue sur le ciel"
+				"en": "The Vela supernova remnant: filaments of the gas cloud thrown out by the explosion, still expanding across the sky",
+				"fr": "Le rémanent de la supernova de Vela : les filaments du nuage de gaz projeté par l'explosion, qui s'étend encore sur le ciel"
 			},
 			"author": "CTIO/NOIRLab/DOE/NSF/AURA; image processing: T.A. Rector (University of Alaska Anchorage/NSF's NOIRLab), M. Zamani & D. de Martin (NSF's NOIRLab)",
 			"licence": "CC BY 4.0",
@@ -2236,8 +2244,8 @@
 			"width": 600,
 			"height": 398,
 			"alt": {
-				"en": "A banded iron formation in Dales Gorge, Australia: thin red and grey layers of iron-rich rock",
-				"fr": "Une formation de fer rubané à Dales Gorge, en Australie : de fines couches rouges et grises de roche riche en fer"
+				"en": "A banded iron formation in Dales Gorge, Australia: red and grey layers of iron, dissolved in the ocean, that settled on the seafloor once oxidised",
+				"fr": "Une formation de fer rubané à Dales Gorge, en Australie : des couches rouges et grises de fer, dissous dans l'océan, qui s'est déposé sur le fond une fois oxydé"
 			},
 			"author": "Graeme Churchard",
 			"licence": "CC BY 2.0",
@@ -3399,8 +3407,8 @@
 			"width": 600,
 			"height": 580,
 			"alt": {
-				"en": "The globular cluster Messier 4: a dense ball of ancient stars on a black sky",
-				"fr": "L'amas globulaire Messier 4 : une boule dense d'étoiles anciennes sur un ciel noir"
+				"en": "The globular cluster Messier 4, whose ancient stars include the pulsar and the white dwarf around which the planet orbits",
+				"fr": "L'amas globulaire Messier 4, dont les étoiles anciennes comptent le pulsar et la naine blanche autour desquels tourne la planète"
 			},
 			"author": "ESO. Acknowledgement: ESO Imaging Survey",
 			"licence": "CC BY 3.0",
@@ -4067,8 +4075,8 @@
 			"width": 600,
 			"height": 398,
 			"alt": {
-				"en": "Towers and battlements of the Theodosian Walls of Constantinople, Istanbul",
-				"fr": "Des tours et des créneaux des murailles théodosiennes de Constantinople, à Istanbul"
+				"en": "Towers and battlements of the Theodosian Walls of Constantinople, in Istanbul, breached by the Ottoman cannons in 1453",
+				"fr": "Des tours et des créneaux des murailles théodosiennes de Constantinople, à Istanbul, que les canons ottomans ont percées en 1453"
 			},
 			"author": "Carole Raddato",
 			"licence": "CC BY-SA 2.0",
@@ -7064,8 +7072,8 @@
 			"width": 600,
 			"height": 378,
 			"alt": {
-				"en": "The escarpment of the Great Rift Valley in Kenya at sunrise",
-				"fr": "L'escarpement du Grand Rift au Kenya au lever du soleil"
+				"en": "The escarpment of the Great Rift Valley in Kenya, one edge of the rift slowly tearing Africa apart",
+				"fr": "L'escarpement du Grand Rift au Kenya, l'un des bords du rift qui déchire lentement l'Afrique"
 			},
 			"author": "Ninara",
 			"licence": "CC BY 2.0",
@@ -7464,8 +7472,8 @@
 			"width": 600,
 			"height": 400,
 			"alt": {
-				"en": "The Nā Pali Coast of Kauaʻi: green ridges carved by erosion plunging into the blue Pacific",
-				"fr": "La côte de Nā Pali, à Kauaʻi : des crêtes vertes sculptées par l'érosion plongeant dans le Pacifique bleu"
+				"en": "The Nā Pali Coast of Kauaʻi: the old volcano, carried away from the hotspot, carved by erosion into green ridges",
+				"fr": "La côte de Nā Pali, à Kauaʻi : le vieux volcan, emporté loin du point chaud, sculpté par l'érosion en crêtes verdoyantes"
 			},
 			"author": "Jeff Kubina",
 			"licence": "CC BY-SA 2.0",
@@ -8421,8 +8429,8 @@
 			"width": 600,
 			"height": 565,
 			"alt": {
-				"en": "The globular cluster Omega Centauri, millions of stars photographed from ESO's La Silla Observatory",
-				"fr": "L'amas globulaire Oméga du Centaure, des millions d'étoiles photographiées depuis l'observatoire de La Silla de l'ESO"
+				"en": "Omega Centauri, photographed from ESO's La Silla Observatory: millions of stars of different ages, probably the core of a dwarf galaxy torn apart by the Milky Way",
+				"fr": "Oméga du Centaure, photographié depuis l'observatoire de La Silla de l'ESO : des millions d'étoiles d'âges différents, probablement le cœur d'une galaxie naine déchirée par la Voie lactée"
 			},
 			"author": "ESO",
 			"licence": "CC BY 4.0",
@@ -9295,8 +9303,8 @@
 			"width": 600,
 			"height": 595,
 			"alt": {
-				"en": "The Strait of Gibraltar and the western Mediterranean photographed from the Space Shuttle",
-				"fr": "Le détroit de Gibraltar et la Méditerranée occidentale photographiés depuis la navette spatiale"
+				"en": "The Strait of Gibraltar, through which the Atlantic broke into the Mediterranean, photographed from the Space Shuttle",
+				"fr": "Le détroit de Gibraltar, par lequel l'Atlantique s'est engouffré dans la Méditerranée, photographié depuis la navette spatiale"
 			},
 			"author": "NASA",
 			"licence": "public domain",
@@ -9411,8 +9419,8 @@
 			"width": 600,
 			"height": 433,
 			"alt": {
-				"en": "The Pleiades photographed from Palomar Observatory, bright stars wrapped in a haze of dust",
-				"fr": "Les Pléiades photographiées depuis l'observatoire du Mont Palomar, des étoiles brillantes enveloppées d'un voile de poussière"
+				"en": "The Pleiades photographed from Palomar Observatory: stars born from the same cloud, now passing through an unrelated cloud of dust that wraps them in a haze",
+				"fr": "Les Pléiades photographiées depuis l'observatoire du Mont Palomar : des étoiles nées d'un même nuage, qui traversent aujourd'hui un autre nuage de poussière, d'où leur voile"
 			},
 			"author": "NASA, ESA, AURA/Caltech, Palomar Observatory",
 			"licence": "public domain",
